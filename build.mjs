@@ -77,8 +77,8 @@ ${shell}
 <script>window.TOKENS=${JSON.stringify(TOKENS)};window.LOGO_NEG="assets/wings-negative.svg";window.LOGO_POS="assets/wings-positive.svg";</script>
 <script>${libSrc}</script>
 <script>${appSrc}</script>`;
-// Online build: no licensed brand files (typeface, Wings). Gill Sans fallback and a text wordmark.
-const mark = fill => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="168" height="36" viewBox="0 0 168 36"><text x="84" y="24" text-anchor="middle" font-family="Gill Sans, Gill Sans MT, Helvetica Neue, Arial, sans-serif" font-size="17" letter-spacing="6" fill="${fill}">BENTLEY</text></svg>`).toString('base64');
+// Online build: no licensed brand files (typeface, Wings). Arial fallback (the Brand Book's fallback font) and a text wordmark.
+const mark = fill => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="168" height="36" viewBox="0 0 168 36"><text x="84" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" letter-spacing="6" fill="${fill}">BENTLEY</text></svg>`).toString('base64');
 const onlineBody = siteBody
   .replace(fontCss(false), '/* The Bentley typeface is licensed for official Bentley use and is not bundled online. */')
   .replaceAll('assets/wings-negative.svg', mark('#fbfaf5'))
@@ -158,8 +158,8 @@ B.push(board('08', 'COMPONENTS', 'Selection', 'Switches act immediately and take
   part('Tags and status badges', 'Status uses a dot and a word, never colour alone.', pair('Tags', L.tag({ label: 'All', selected: true, comp: true }) + L.tag({ label: 'Charging', icon: 'bolt', comp: true }) + ['success', 'warning', 'error', 'info'].map(s => L.badge({ status: s, comp: true, label: { success: 'Charged', warning: 'Low range', error: 'Door open', info: 'Update ready' }[s] })).join('')))));
 // 09 Content
 B.push(board('09', 'COMPONENTS', 'Content and feedback', 'Cards hold one idea. List rows lead somewhere. Notifications confirm a remote command or raise something that needs attention.', 2800,
-  part('Status cards and list rows', null, pair('Cards', L.statCard({ comp: true }) + L.statCard({ icon: 'gauge', label: 'Range', value: '231', unit: 'mi', meta: 'At current consumption' }) + `<div class="fcol"${nm('Rows')}>${L.listRow({ comp: true })}${L.listRow({ icon: 'bolt', title: 'Charging schedule', sub: 'Off-peak, 00:30 to 05:30', trail: 'On' })}</div>`, 'fstage--top')) +
-  part('Notifications', null, pair('Notifications', `<div class="fcol"${nm('Stack')}>${L.toast({ comp: true })}${L.toast({ status: 'warning', title: 'Range below 30 miles', text: 'Three chargers within 2 miles of you.', comp: true })}${L.toast({ status: 'error', title: 'Could not lock', text: 'The driver door is open.', comp: true })}</div>`)) +
+  part('Status cards and list rows', null, pair('Cards', L.statCard({ comp: true }) + L.statCard({ icon: 'gauge', label: 'Range', value: '231', unit: 'miles', meta: 'At current consumption' }) + `<div class="fcol"${nm('Rows')}>${L.listRow({ comp: true })}${L.listRow({ icon: 'bolt', title: 'Charging schedule', sub: 'Off-peak, 00:30 to 05:30', trail: 'On' })}</div>`, 'fstage--top')) +
+  part('Notifications', null, pair('Notifications', `<div class="fcol"${nm('Stack')}>${L.toast({ comp: true })}${L.toast({ status: 'warning', title: 'Range below 30 miles', text: 'Three chargers within two miles of you.', comp: true })}${L.toast({ status: 'error', title: 'Could not lock', text: 'The driver door is open.', comp: true })}</div>`)) +
   part('Navigation', 'Web tabs and the app tab bar.', pair('Navigation', `<div class="fcol"${nm('Nav')}>${L.tabs({ comp: true })}${L.tabbar({ comp: true })}</div>`))));
 // 10 In-car components
 B.push(board('10', 'IN-CAR', 'In-car components', 'Sized for the 1668 x 1592 centre display at real pixels. Climate status sits above the physical controls; widgets show live state.', 3600,
