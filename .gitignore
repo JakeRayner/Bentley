@@ -1,0 +1,12 @@
+dist/
+node_modules/
+.DS_Store
+# Licensed brand files: never commit
+*.woff
+*.woff2
+*.otf
+*.ttf
+*.eot
+fonts/
+Bentley Fonts/
+Bentley Logo/
