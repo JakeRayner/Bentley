@@ -157,9 +157,9 @@ tok={"name":"Bentley Digital","version":2,
    {"name":"blur-sm","value":"8px","usage":"Subtle separation behind small chips."},
    {"name":"blur-md","value":"24px","usage":"Frosted controls and floating bars."},
    {"name":"blur-lg","value":"48px","usage":"Sheets and overlays over photography."}]},
- "shadow":{"note":"On dark themes elevation comes from surface lightness and hairlines, plus a soft mood glow on active elements. Shadows apply in Daylight only.","tokens":[
-   {"name":"elevation-1","value":{"bentley":"none","daylight":"0 1px 2px rgba(4,4,4,0.08), 0 2px 8px rgba(4,4,4,0.06)"},"usage":"Raised cards."},
-   {"name":"elevation-2","value":{"bentley":"0 16px 48px rgba(0,0,0,0.6)","daylight":"0 8px 32px rgba(4,4,4,0.14)"},"usage":"Overlays, sheets, dialogs."},
+ "shadow":{"note":"On dark themes elevation comes from surface lightness and hairlines, plus a soft mood glow on active elements. Shadows apply in Daylight only: white paper on white, shadow tinted Bentley Green. Glass is for dark themes.","tokens":[
+   {"name":"elevation-1","value":{"bentley":"none","daylight":"0 1px 4px rgba(24,51,25,0.10), 0 20px 60px -15px rgba(24,51,25,0.16)"},"usage":"Raised cards. Daylight = white paper tiles with a soft Bentley Green shadow (never grey glass, never a black shadow)."},
+   {"name":"elevation-2","value":{"bentley":"0 16px 48px rgba(0,0,0,0.6)","daylight":"0 8px 32px rgba(24,51,25,0.18)"},"usage":"Overlays, sheets, dialogs."},
    {"name":"glow-accent","value":{"bentley":"0 0 24px "+C(glow['bentley']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"dirt-trail":"0 0 24px "+C(glow['dirt-trail']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"snow-grass":"0 0 24px "+C(glow['snow-grass']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"comfort":"0 0 24px "+C(glow['comfort']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"sport":"0 0 24px "+C(glow['sport']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"refresh":"0 0 24px "+C(glow['refresh']).set('alpha',.3).convert('srgb').to_string(comma=True,precision=3),"daylight":"none"},"usage":"Light bloom on an active control or needle tip. Follows the mood."}]},
  "duration":{"note":"One motion language on every platform. Mood changes are slow, ambient cross-fades.","tokens":[
    {"name":"duration-instant","value":"100ms","usage":"Pressed states, toggles."},
