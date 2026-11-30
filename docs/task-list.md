@@ -137,4 +137,15 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - [x] Watch glance unlock button: padding, full width, black label on the white gradient. Icon button Active: chevron uses text/on-neon (was white on white).
 - [x] Board 18 Logos (vector only): `Logo / B` (5 colours), `Logo / App icon` (4), `Logo / Bentley Wings` (positive/negative, with and without wordmark); Icon / Bentley B now uses the Wings B.
 - [x] Home, Car menu and Kombi in every drive mode + Kombi at 65 mph (Screens section 237:51609); glow variables saturated at source; Light/* and Accent/* styles bound to glow variables.
-- [~] Running: themed Detox dials and screens (board 17), Bentley versions of every benchmarked app (page "Benchmark to Bentley, app") and car HMI (page "Benchmark to Bentley, car"), Configurator 2027 page.
+- [x] Board 17 Detox dials (`Detox / Analogue dial` 3 types x 3 finishes, chronograph watch, widgets, breathing ring); customised Detox swapped to dials; themed Detox screens: Breitling for Bentley, Spa wellness (partner placeholder), owner customised.
+- [x] Page "Benchmark to Bentley, app" (240:51041): 92 benchmark units, 186 frames, dark and light; DS board 13b App kit (23 components), paint style Photo/Scrim.
+- [x] Page "Benchmark to Bentley, car" (238:29914): 55 benchmarks (42 head units, 13 Kombis) + 2 screens in all six modes; 16 new widgets on board 10.
+- [x] Page "Configurator 2027" (237:72253): 68 screens (desktop 18, iPhone 16, light and dark); DS board 18 Configurator 2027 components. Logos board renamed 19.
+- [x] Selected-state icons: Mode item Selected and App Kit Control Active now use text/on-neon (were white on white).
+
+## M. Open
+- [ ] Daylight `glass/tint-*` values make light glass look muddy grey (app light screens override to surface/raised). Decide new Daylight values.
+- [ ] Welcome hero on Configurator 2027: headline crosses the grille, source photo low-res.
+- [ ] Older "Concepts · from benchmarking" HMI concepts are local frames, not DS widgets; older "Home in every mode" section duplicates the new row and lacks Sport.
+- [ ] Crystal gauge ring reads slightly brown in Comfort and Dirt & Trail.
+- [ ] Spa partner name is a placeholder; Detox needles fixed per variant.
