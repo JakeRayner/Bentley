@@ -28,3 +28,6 @@ __pycache__/
 .claude/settings.local.json
 .env
 .env.*
+
+# Private notes
+*.local.md

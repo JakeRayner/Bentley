@@ -10,7 +10,7 @@ You are helping Jake Rayner prepare for an in-person assessment for the **Senior
 - Use **only publicly available material**. Never use or reference confidential material from any employer, past or present.
 
 ## Key dates
-- **Fri 4 Dec 2026, 5:00pm:** email the finished PowerPoint to Laura.Bentley.Contractor@bentley.co.uk (recruiter Natasha Craig is on leave). Aim to send Thursday night.
+- **Fri 4 Dec 2026, 5:00pm:** email the finished PowerPoint to the recruitment contact (address in `claude-context/private.local.md`, local only; ask Jake if it is missing). Aim to send Thursday night.
 - **Mon 7 Dec 2026, 11:00am:** assessment at Bentley Motors, Pyms Lane, Crewe CW1 3PL. Arrive at CW1 House (the glass showroom building); Jai meets you there. About 2 hours. Smart casual.
 - Bring the deck on a memory stick **and** a laptop.
 

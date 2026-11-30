@@ -9,7 +9,7 @@ For a Claude Code session on another account picking this project up. Written 30
 4. `docs/app-functionality-porsche-synergies.md` (Torcal and Porsche app research, sourced).
 
 ## Deadlines
-- Thu 3 Dec night: send the 8-slide PowerPoint (hard deadline Fri 4 Dec, 5pm) to Laura.Bentley.Contractor@bentley.co.uk.
+- Thu 3 Dec night: send the 8-slide PowerPoint (hard deadline Fri 4 Dec, 5pm) to the recruitment contact (Jake has the address; `claude-context/private.local.md` on the original machine).
 - Mon 7 Dec, 11:00: assessment at Bentley, Crewe (CW1 House).
 
 ## Figma (the main body of work)
