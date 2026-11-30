@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-28T13:36:40Z"
+ },
+ "title": "Bentley Digital",
+ "namespace": "BentleyDigital",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Jake Rayner",
+  "at": "2026-11-28T13:36:40Z",
+  "via": "Claude chat",
+  "note": "Foundations v1 from the Bentley Brand Book"
+ }
+}

@@ -1,0 +1,2 @@
+- [Design quality bar](design-quality-bar.md) — Apple GUI / Porsche DS polish, Bentley Light over Regular, square edges, shiny glass, boards left to right
+- [Deck and app ideas](deck-and-app-ideas.md) — 3D render pipeline for the deck; provenance, virtual manual, order tracking in the app

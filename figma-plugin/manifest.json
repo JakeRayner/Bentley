@@ -1,0 +1,8 @@
+{
+  "name": "Bentley font refresh",
+  "id": "bentley-font-refresh-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

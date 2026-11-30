@@ -1,0 +1,458 @@
+// Bentley Digital design tokens. GENERATED from tokens.json: do not edit by hand.
+package com.bentley.design.tokens
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+object BentleyPalette {
+    val BrandGreen = Color(0xFF183319)
+    val BrandHeritage = Color(0xFFDCD8C0)
+    val BrandWhite = Color(0xFFFFFFFF)
+    val BrandBlack = Color(0xFF040404)
+    val Green50 = Color(0xFFEFF8EF)
+    val Green100 = Color(0xFFD9EAD9)
+    val Green200 = Color(0xFFB7D4B7)
+    val Green300 = Color(0xFF8AB18A)
+    val Green400 = Color(0xFF628D62)
+    val Green500 = Color(0xFF466F47)
+    val Green600 = Color(0xFF345734)
+    val Green700 = Color(0xFF254325)
+    val Green800 = Color(0xFF183319)
+    val Green900 = Color(0xFF0F2210)
+    val Green950 = Color(0xFF071307)
+    val Heritage50 = Color(0xFFFBFAF5)
+    val Heritage100 = Color(0xFFF1EFE3)
+    val Heritage200 = Color(0xFFDCD8C0)
+    val Heritage300 = Color(0xFFC2BEAA)
+    val Heritage400 = Color(0xFFA19F90)
+    val Heritage500 = Color(0xFF7D7B6F)
+    val Heritage600 = Color(0xFF5D5B52)
+    val Heritage700 = Color(0xFF414039)
+    val Ink0 = Color(0xFF040404)
+    val Ink50 = Color(0xFF0F0E0B)
+    val Ink100 = Color(0xFF181714)
+    val Ink200 = Color(0xFF21201D)
+    val Ink300 = Color(0xFF2C2B28)
+    val Ink400 = Color(0xFF393835)
+    val MoodBentley = Color(0xFFF2F4F7)
+    val MoodComfort = Color(0xFFFF7A1F)
+    val MoodSport = Color(0xFF4F94FF)
+    val MoodRefresh = Color(0xFF88C45E)
+    val MoodDirtTrail = Color(0xFFD9873F)
+    val MoodSnowGrass = Color(0xFFD3E3DE)
+    val Mood2Bentley = Color(0xFFB9BEC6)
+    val Mood2Comfort = Color(0xFF991902)
+    val Mood2Sport = Color(0xFF1E4FB8)
+    val Mood2Refresh = Color(0xFF2D6A22)
+    val Mood2DirtTrail = Color(0xFF7A3E14)
+    val Mood2SnowGrass = Color(0xFF7FA79B)
+    val DeepBentley = Color(0xFF3A3D42)
+    val DeepComfort = Color(0xFF991902)
+    val DeepSport = Color(0xFF0B2A66)
+    val DeepRefresh = Color(0xFF0F3A12)
+    val DeepDirtTrail = Color(0xFF4A2208)
+    val DeepSnowGrass = Color(0xFF23332E)
+    val StrongBentley = Color(0xFFE6E8EB)
+    val StrongComfort = Color(0xFFB23A06)
+    val StrongSport = Color(0xFF1E4FB8)
+    val StrongRefresh = Color(0xFF2D6A22)
+    val StrongDirtTrail = Color(0xFF8A4012)
+    val StrongSnowGrass = Color(0xFFC4D8D1)
+    val NeonStartBentley = Color(0xFFFFFFFF)
+    val NeonEndBentley = Color(0xFFC9CDD3)
+    val NeonStartComfort = Color(0xFFEE4903)
+    val NeonEndComfort = Color(0xFFFF8700)
+    val NeonStartSport = Color(0xFF1F5FE0)
+    val NeonEndSport = Color(0xFF3F86F5)
+    val NeonStartRefresh = Color(0xFF2A7D1E)
+    val NeonEndRefresh = Color(0xFF3F9A2C)
+    val NeonStartDirtTrail = Color(0xFF9C4C15)
+    val NeonEndDirtTrail = Color(0xFFC8782A)
+    val NeonStartSnowGrass = Color(0xFFE3EEEA)
+    val NeonEndSnowGrass = Color(0xFF9DBFB3)
+    val OnNeonBentley = Color(0xFF040404)
+    val OnNeonComfort = Color(0xFFFFFFFF)
+    val OnNeonSport = Color(0xFFFFFFFF)
+    val OnNeonRefresh = Color(0xFFFFFFFF)
+    val OnNeonDirtTrail = Color(0xFFFFFFFF)
+    val OnNeonSnowGrass = Color(0xFF040404)
+    val LightCrystal = Color(0xFF4688C2)
+    val SignalGreen = Color(0xFF6FD087)
+    val SignalAmber = Color(0xFFF3B94C)
+    val SignalRed = Color(0xFFF0574E)
+    val SignalBlue = Color(0xFF73BAEA)
+    val SignalGreenDark = Color(0xFF246E3A)
+    val SignalAmberDark = Color(0xFF915C08)
+    val SignalRedDark = Color(0xFFB02B27)
+    val SignalBlueDark = Color(0xFF176297)
+}
+
+data class BentleyColors(
+    val surfaceCanvas: Color,
+    val surfaceRaised: Color,
+    val surfaceOverlay: Color,
+    val surfaceSunken: Color,
+    val surfaceInverse: Color,
+    val strokeHairline: Color,
+    val strokeStrong: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val textTertiary: Color,
+    val textInverse: Color,
+    val accent: Color,
+    val accentSubtle: Color,
+    val textOnAccent: Color,
+    val accentNeonStart: Color,
+    val accentNeonEnd: Color,
+    val accentStrong: Color,
+    val textOnNeon: Color,
+    val accentSecondary: Color,
+    val accentDeep: Color,
+    val actionPrimary: Color,
+    val actionPrimaryPressed: Color,
+    val textOnAction: Color,
+    val frosted: Color,
+    val frostedSoft: Color,
+    val frostedStrong: Color,
+    val focusRing: Color,
+    val statusSuccess: Color,
+    val statusWarning: Color,
+    val statusError: Color,
+    val statusInfo: Color,
+    val gaugeTrack: Color,
+    val gaugeTick: Color,
+    val gaugeNeedle: Color,
+    val gaugeRedline: Color,
+    val telltaleRed: Color,
+    val telltaleAmber: Color,
+    val telltaleGreen: Color,
+    val telltaleBlue: Color,
+    val telltaleWhite: Color,
+)
+
+val BentleyScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFFF2F4F7),
+    accentSubtle = Color(0xFF2A2C30),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFFFFFFFF),
+    accentNeonEnd = Color(0xFFC9CDD3),
+    accentStrong = Color(0xFFE6E8EB),
+    textOnNeon = Color(0xFF040404),
+    accentSecondary = Color(0xFFB9BEC6),
+    accentDeep = Color(0xFF3A3D42),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFFF2F4F7),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFFF2F4F7),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val ComfortScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFFFF7A1F),
+    accentSubtle = Color(0xFF3A1103),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFFEE4903),
+    accentNeonEnd = Color(0xFFFF8700),
+    accentStrong = Color(0xFFB23A06),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF991902),
+    accentDeep = Color(0xFF991902),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFFFF7A1F),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFFFF7A1F),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val SportScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFF4F94FF),
+    accentSubtle = Color(0xFF0E1C3A),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFF1F5FE0),
+    accentNeonEnd = Color(0xFF3F86F5),
+    accentStrong = Color(0xFF1E4FB8),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF1E4FB8),
+    accentDeep = Color(0xFF0B2A66),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFF4F94FF),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFF4F94FF),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val RefreshScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFF88C45E),
+    accentSubtle = Color(0xFF15280F),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFF2A7D1E),
+    accentNeonEnd = Color(0xFF3F9A2C),
+    accentStrong = Color(0xFF2D6A22),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF2D6A22),
+    accentDeep = Color(0xFF0F3A12),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFF88C45E),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFF88C45E),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val DirtTrailScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFFD9873F),
+    accentSubtle = Color(0xFF2E1A0A),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFF9C4C15),
+    accentNeonEnd = Color(0xFFC8782A),
+    accentStrong = Color(0xFF8A4012),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF7A3E14),
+    accentDeep = Color(0xFF4A2208),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFFD9873F),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFFD9873F),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val SnowGrassScheme = BentleyColors(
+    surfaceCanvas = Color(0xFF040404),
+    surfaceRaised = Color(0xFF181714),
+    surfaceOverlay = Color(0xFF21201D),
+    surfaceSunken = Color(0xFF0F0E0B),
+    surfaceInverse = Color(0xFFDCD8C0),
+    strokeHairline = Color(0xFF2C2B28),
+    strokeStrong = Color(0xFF7D7B6F),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFC2BEAA),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFF040404),
+    accent = Color(0xFFD3E3DE),
+    accentSubtle = Color(0xFF1E2A26),
+    textOnAccent = Color(0xFF040404),
+    accentNeonStart = Color(0xFFE3EEEA),
+    accentNeonEnd = Color(0xFF9DBFB3),
+    accentStrong = Color(0xFFC4D8D1),
+    textOnNeon = Color(0xFF040404),
+    accentSecondary = Color(0xFF7FA79B),
+    accentDeep = Color(0xFF23332E),
+    actionPrimary = Color(0xFF466F47),
+    actionPrimaryPressed = Color(0xFF345734),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x14FBFAF5),
+    frostedSoft = Color(0x0DFBFAF5),
+    frostedStrong = Color(0x24FBFAF5),
+    focusRing = Color(0xFFD3E3DE),
+    statusSuccess = Color(0xFF6FD087),
+    statusWarning = Color(0xFFF3B94C),
+    statusError = Color(0xFFF0574E),
+    statusInfo = Color(0xFF73BAEA),
+    gaugeTrack = Color(0xFF21201D),
+    gaugeTick = Color(0xFFA19F90),
+    gaugeNeedle = Color(0xFFD3E3DE),
+    gaugeRedline = Color(0xFFF0574E),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val DaylightScheme = BentleyColors(
+    surfaceCanvas = Color(0xFFFFFFFF),
+    surfaceRaised = Color(0xFFFBFAF5),
+    surfaceOverlay = Color(0xFFFFFFFF),
+    surfaceSunken = Color(0xFFF1EFE3),
+    surfaceInverse = Color(0xFF183319),
+    strokeHairline = Color(0xFFC2BEAA),
+    strokeStrong = Color(0xFF5D5B52),
+    textPrimary = Color(0xFF040404),
+    textSecondary = Color(0xFF414039),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFFFFFFFF),
+    accent = Color(0xFF183319),
+    accentSubtle = Color(0xFFEFF8EF),
+    textOnAccent = Color(0xFFFFFFFF),
+    accentNeonStart = Color(0xFF183319),
+    accentNeonEnd = Color(0xFF466F47),
+    accentStrong = Color(0xFF183319),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF466F47),
+    accentDeep = Color(0xFF0F2210),
+    actionPrimary = Color(0xFF183319),
+    actionPrimaryPressed = Color(0xFF0F2210),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x0D040404),
+    frostedSoft = Color(0x08040404),
+    frostedStrong = Color(0x17040404),
+    focusRing = Color(0xFF345734),
+    statusSuccess = Color(0xFF246E3A),
+    statusWarning = Color(0xFF915C08),
+    statusError = Color(0xFFB02B27),
+    statusInfo = Color(0xFF176297),
+    gaugeTrack = Color(0xFFF1EFE3),
+    gaugeTick = Color(0xFF7D7B6F),
+    gaugeNeedle = Color(0xFF183319),
+    gaugeRedline = Color(0xFFB02B27),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleAmber = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+object BentleySpacing {
+    val Space05 = 2.dp
+    val Space1 = 4.dp
+    val Space2 = 8.dp
+    val Space3 = 12.dp
+    val Space4 = 16.dp
+    val Space6 = 24.dp
+    val Space8 = 32.dp
+    val Space12 = 48.dp
+    val Space16 = 64.dp
+    val Space24 = 96.dp
+}
+
+object BentleyRadius {
+    val RadiusNone = 0.dp
+    val RadiusFull = 9999.dp
+}
+
+object BentleyMotion {
+    const val DurationInstant = 100
+    const val DurationQuick = 200
+    const val DurationBase = 320
+    const val DurationSlow = 480
+    const val DurationAmbient = 1200
+}

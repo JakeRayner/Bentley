@@ -1,0 +1,95 @@
+# Bentley Senior UX Designer assessment: project context
+
+You are helping Jake Rayner prepare for an in-person assessment for the **Senior UX Designer** role at Bentley Motors, Crewe. Read this file first, then `NEXT_STEPS.md`.
+
+## Writing rules for anything you produce
+- British English spelling (optimising, colour).
+- No em dashes in any copy.
+- Direct and concise. Give honest pushback, not just agreement.
+- Verify facts (product names, specs, dates) before stating them. No confidently invented details.
+- Use **only publicly available material**. Never use or reference confidential material from any employer, past or present.
+
+## Key dates
+- **Fri 4 Dec 2026, 5:00pm:** email the finished PowerPoint to Laura.Bentley.Contractor@bentley.co.uk (recruiter Natasha Craig is on leave). Aim to send Thursday night.
+- **Mon 7 Dec 2026, 11:00am:** assessment at Bentley Motors, Pyms Lane, Crewe CW1 3PL. Arrive at CW1 House (the glass showroom building); Jai meets you there. About 2 hours. Smart casual.
+- Bring the deck on a memory stick **and** a laptop.
+
+## Panel
+- **Jai Bolar:** Head of Holistic, UI and Strategic Design (the hiring manager)
+- **Ian Briggs:** Functional Manager (in-car team)
+
+## Assessment structure
+1. **Competency interview (1 hour):** questions based on Bentley's 10 ChargeForward behaviours, answered with STAR. See `brief/Bentley_Assessment_Handbook.pdf`.
+2. **Technical exercise (25 min):** 15 min presentation, then about 10 min Q&A. PowerPoint, **8 slides at most** (handbook guidance).
+3. **Your questions (10 min).**
+
+The handbook asks candidates not to rely on AI *during the conversation itself*. The brief allows AI in the work as long as it is disclosed and understood.
+
+## The brief, as clarified by Jai on WhatsApp (28 Nov)
+- **Task 1:** a vision for web, app and in-car design, connected by one design system aligned to the Bentley Brand Book and identity. Redesign the provided screens so they are coherent across all platforms.
+- **Task 2:** one screen ("say web or app in your case") as an **unconstrained** direction based on Jake's own research on Bentley, free of the current brand book. **There is no mood board.** Jake has chosen **app**.
+- Brand colours: Bentley Green, Heritage White, White, Black.
+- Present the **process**, the **workflow and sign-off** with teams across the business, a **critical analysis**, and **how AI was used** (with what you would improve given more time).
+- Jai said web screens were provided, but none arrived. Use the live bentleymotors.com site as the web reference.
+
+Full requirement list: `brief/UX_Technical_exercise.pdf`. Analysis: `docs/brief-analysis.md`.
+
+## Product context (verified from public sources, Nov 2026)
+- The car is almost certainly the **Bentley Torcal**, Bentley's first EV, revealed 23 Sept 2026. It shares the PPE platform with the Porsche Cayenne Electric, including its curved OLED centre screen running a Bentley-specific UI.
+- The **Curation Engine** has four modes: **Bentley** (default), **Comfort** (softer light; includes a digital detox option), **Sport** and **Refresh** (Torcal only: more fresh air, brighter light). Source: bentleymotors.com/en/bentley-culture/torcal/curation.html
+- Physical controls are kept below the screen: climate, volume and a rotary dial.
+- For the Torcal's display graphics, Bentley filmed light passing through hand-cut crystal made by **Cumbria Crystal**. The startup graphic in the gauge cluster is real footage, not an animation. Source: bentleymotors.com/en/bentley-culture/torcal/diamond-pattern.html
+- The Porsche Cayenne Electric's infotainment runs **Android Automotive OS** (Porsche newsroom). The Torcal's OS is **assumed** to be the same: unconfirmed.
+- Bentley does not fit a front passenger screen.
+
+## The design system: "Bentley Digital" (working name)
+Foundations v1 are built and live as a browsable docs site (a claude.ai design system artifact): https://claude.ai/artifact/CZFZZUYVejBETTj7NEyMFa
+Local copy: `design-system/`.
+
+- `tokens.json` is the **single source of truth**. Every colour token is labelled [Brand book] or [Proposal].
+- Seven themes: the six drive modes **bentley** (dark, default), **comfort**, **sport**, **refresh**, **dirt-trail**, **snow-grass**, plus **daylight** (app and web light mode). Principle: *mood changes light, never legibility*. Only the accent family (`accent`, `accent-subtle`, `focus-ring`, `gauge-needle`, `glow-accent`) changes between moods.
+- All text pairs pass 4.5:1 and all control pairs 3:1 in every theme. Run `python3 scripts/check.py design-system/tokens.json` after any change.
+- Generated platform code lives in `design-system/code/`: web CSS, React Native TS, SwiftUI and Jetpack Compose (the app and Android Automotive).
+- Pipeline: edit `scripts/gen_tokens.py` (or `tokens.json` directly), then run `scripts/export.py design-system/tokens.json design-system/code`, then `check.py`. Needs `pip install coloraide`.
+- Docs: `design-system/README.md` (foundations), `platforms.md`, `governance.md` (the slide 4 material).
+
+**Latest decisions (29 Nov, from Jake):** square edges (radius tokens are only `radius-none` and `radius-full`; round only for switches, radios, dots, the play control); primary button is **Bentley Green** (brand code in Daylight, green-500 on dark, white label); the **Bentley mood accent is #4688C2, validated** by eyedropping official Torcal press imagery (Bentley Media); Comfort, Sport and Refresh remain unvalidated proposals until footage of those modes is sampled. Telltale colour tokens (`telltale-red/amber/green/blue/white`) are fixed across themes. Figma also has boards 13 Telltales (35 components, ISO 2575 meanings, verify colours against UN R121) and 14 Device frames (web breakpoints with grids, iPhones incl. Duo, Android incl. foldables, head unit and Kombi with telltale zones), and a **Reference** page (official Torcal press images with colour samples, Jai's screens, Bentley logos).
+
+**v2 (29 Nov), inspired by the Porsche Design System v4:** primary button = highest-contrast neutral (`action-primary` heritage-50 on dark, black on Daylight), secondary = `frosted` (+ `blur-md`), tertiary = outline. Radius scale xs to 4xl + full (controls 12px, cards 24px). Daylight canvas is pure white. `blur` tokens added.
+
+**Docs site (Porsche-style):** source in `site/src/` (`lib.js` = shared component renderers and the 56-icon set, `styles.css`, `app.js`). Build with `node site/build.mjs`, which reads `tokens.json` and writes:
+- `site/dist/index.html`: full-fidelity local site with the real Bentley typeface and Wings logo (open in a browser; works offline for the assessment).
+- `site/dist/artifact.html`: online version, published privately at https://claude.ai/artifact/J9hFVL3rBrGNaodYB7rns5. It does not bundle the licensed font or logo files (Gill Sans fallback, text wordmark).
+- `site/dist/figma-boards.html`: the same components as 13 boards for Figma.
+
+**Figma** (https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26): one page, "Design System", 13 boards left to right (cover, colour, themes, type, layout, icons, buttons, inputs, selection, content, in-car components, in-car home in four moods, app and web). Imported with `html_to_figma` (cssSelector `.board`) so text arrives in **Bentley**. **Bentley is now uploaded to Jake's Figma account (29 Nov), so use_figma can `loadFontAsync({family:'Bentley',style:'Light'|'Regular'|...})` and edit text directly.** Imported text renders with fallback glyphs until it is re-laid out: after any new import, re-set each text node's characters (toggle with a trailing space) to force Bentley to render. Backup plugin for the same job: `figma-plugin/` (import from manifest in Figma desktop). Layer names carry `{bg:…;fg:…;bd:…;mode:…;comp:…;v:…}` hints that a use_figma pass turns into variable bindings, modes and component sets; then a resolve pass stores resolved colours on bound paints (otherwise dark-mode bindings render as placeholder black). Variant sets keep per-variant text (no shared text property); Button has Label, Icon (instance swap) and Show icon. The Inter text styles in Figma are type tokens only: swap their family to Bentley in the desktop app.
+
+## Master visual theme: light and glass (Jake, 29 Nov). Applies to every screen and component.
+- **Light:** backgrounds are dark and lit by shafts of light (paint style `Light/Streak`, plus `Light/Cast` mood light). The Home screen keeps the crystal-blue light from the press imagery (`Torcal / Light background`). No hexagon or cube textures, no blocks of colour.
+- **Glass:** surfaces are very light glass (`Glass/Fill`, background blur, sheen, a light shine along the bottom edge). **No outlines on cards or controls. No border radius** (all radius tokens resolve to 0). Rings are allowed only where the production UI uses them (mode icons, gauges).
+- **Selected state:** a punchy gradient in the mode colour (`Accent/Fill`). Unselected: very light glass, no outline. Switch on = mode colour; switch off = a very dark version of the mode colour (`accent/subtle`). A selected list row has no fill: just the light streak and underglow beneath it (`Accent/Shine`, `Accent/Row`). The rest of a list is plain: no dividers.
+- **Crease:** the head unit bends towards the console at y 1070 of 1592 (component `Torcal / Curved zone`). Below it is still touchable but curved: controls only, nothing straddles the line.
+- **Six drive modes, one colour each. Jake's rules (30 Nov), these must not change:**
+  - **Bentley = the core brand:** white on black in dark, Bentley Green on white in Daylight. Ice white and silver, no tint, no blue or purple. Accent #f2f4f7; strong gradient #ffffff to #c9cdd3 with **black** labels.
+  - **Comfort = the darker, redder orange, Jake's exact values:** strong gradient #ee4903 to #ff8700 (buttons, switches, selected tabs), background #991902 into black. White labels only at 24 px and up, mid-gradient (3.04:1 at the midpoint).
+  - **Sport = blue** (#1f5fe0 to #3f86f5). **Refresh = green** (#2a7d1e to #3f9a2c).
+  - **Dirt & Trail = brown orange, never pink** (#9c4c15 to #c8782a).
+  - **Snow & Grass = white, silver and a light emerald tint** (#e3eeea to #9dbfb3, black labels; crystal #d3e3de to #7fa79b).
+  - Every mode has a **strong gradient** (`Accent/Fill`, variables `accent/neon-start`, `accent/neon-end`) used for switch on, selected tabs and segments, and action buttons, with labels in `text/on-neon`; a deep background (`accent/deep` into black); `accent`, `accent/secondary`, `accent/strong`, `accent/subtle`.
+- Icons are **2 pt stroke everywhere** (components and overrides).
+- **Curated Experience is an on/off modifier inside each mode, not a theme.** On: the cabin follows the mode (light, sound, seats, sunroof, airflow, on-screen light). Off: the mode colour stays, glow and ambient switch off. Figma collection "Curated Experience" (On/Off) with `curated/glow` and `curated/ambient` (opacity, percent: 100/0). Bind glow and ambient layers' opacity to them. Board 01 sections B (drive modes) and C (Curated Experience) show this.
+- Type: Bentley Light by default; Regular only for small labels and glance text.
+
+## Brand book essentials
+See `docs/brand-book-notes.md`. The most important rules:
+- Exact colour codes: #183319, #DCD8C0, #FFFFFF, #040404.
+- The Bentley typeface; Light and Regular are the main weights. Uppercase only for navigation, buttons and retailer names.
+- **No AI-generated imagery or content in visuals.** Use official Bentley media or real photography.
+- Don't use the word "luxury" in copy. "Extraordinary" is the brand promise: no synonyms.
+- In the Bentley Wings logo, the central B always stays white.
+
+## Tools and workflow Jake wants
+- **Figma:** internal design files and specs, with variables synced from `tokens.json` (via the Figma MCP).
+- **Claude (this repo and the artifact):** documentation and prototyping.
+- **Optional:** a React Native (Expo) prototype of the Task 2 app, using `design-system/code/react-native/tokens.ts`.
+- **Deliverable:** a PowerPoint deck of up to 8 slides. Plan: `docs/deck-plan.md`.

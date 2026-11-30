@@ -1,0 +1,30 @@
+# ---- Licensed brand files: never commit (public repo) ----
+*.woff
+*.woff2
+*.otf
+*.ttf
+*.eot
+fonts/
+Bentley Fonts/
+Bentley Logo/
+site/dist/assets/
+site/dist/figma-boards.html
+site/dist/index.html
+# ---- Assessment material from Bentley and personal files: keep local ----
+brief/
+reference/jai-wireframes/
+# ---- Third-party imagery and large brand book: keep local (Figma holds the references) ----
+reference/**
+!reference/**/
+!reference/**/*.md
+# ---- Separate local clone of this repo ----
+github-repo/
+# ---- OS and tooling ----
+.DS_Store
+**/.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env
+.env.*
