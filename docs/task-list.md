@@ -175,3 +175,32 @@ Open:
 - Rail items 10 and 11 sit below the crease so nothing straddles y 1070; check this matches how the production rail scrolls.
 - Alert and Toast got a dark backing (surface/overlay 82%) under the glass so they read over busy screens.
 - Notification copy is ours (charging, software update, tyres), not production strings.
+
+
+## O. Tomorrow (Jake, 30 Nov evening): materials, car assets, buttons and cells
+### Car assets: renders needed (clean cut-outs, transparent PNG, same paint and lighting)
+- [x] Front 3/4: we have it (torcal-fe-front34-cutout.png, in Car / Render)
+- [ ] Side profile: we only have a studio photo with a background (Configurator "Side profile, studio")
+- [ ] Rear 3/4 (boot): only a studio photo from above ("From above, rear lighting signature")
+- [ ] Straight front
+- [ ] Straight rear / boot open
+- [ ] Top-down (plan view): needed for doors, glass roof, parking, ADAS
+- [ ] Top-down with doors, boot and charge flap open (door control states)
+- [ ] Interior top-down (seats, cabin lighting)
+- [ ] Each view in the paint options used in the configurator (at least Electrum Satin and one dark paint)
+- [ ] Then add each as a View variant on Car / Render and swap it into the widgets, app hero and configurator
+
+### Materials (E Materials)
+- [ ] Review the 12 Material variants; cut any you don't want
+- [ ] Wire the components to use Material instances (Glass tile, Toast, Alert, Button, Segment, Menu row, Mode item, Switch) so one change updates everything
+- [ ] Decide the selected rule: in-car selected uses Accent (gradient) today, but CLAUDE.md says calm. Pick one
+- [ ] Glass vs Glass raised read very similar on black; tune the raised tint or shine if needed
+- [ ] Archive unused styles Glass/Edge and Glass/Sheen, and the per-mode Glow/* effect styles (only Bentley is used)
+- [ ] Light versions of the other mode cards if wanted (Bentley light card done)
+
+### Buttons and cells (10 In-car components, now sectioned)
+- [ ] Buttons section: check every button state reads clearly (glass, selected, super primary, icon, mode button, pill toggle)
+- [ ] Rounding: chips are rounded but the matching button example is square; align to the radius rule (in-car 4 px, super primary 24 px, web square)
+- [ ] Cells section: show default and selected side by side, with the anatomy (icon + text, optional value, chevron)
+- [ ] Merge the cell family (Menu row, Cell, Settings rail item, Settings row) into one Cell with variants (consolidation step 3)
+- [ ] Then consolidation steps 1 and 2 (archive the zero-use components, one Button / Switch / Segmented / Tabs / Radio / Input with a Platform property)

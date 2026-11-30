@@ -56,6 +56,12 @@ for k,v in strong.items(): add(f"strong-{k}",v,f"Calm selected state for {k}; la
 for k,(a,b) in neon.items():
     add(f"neon-start-{k}",a,f"Strong gradient start for {k} (switch on, selected tab, action button)."+(" Darkened from Jake's #ee4903 for white labels." if k=="comfort" else ""))
     add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Darkened from Jake's #ee4903 to #ff8700 (30 Nov) so WHITE labels and the white switch knob pass AA 4.5:1 across the whole gradient." if k=="comfort" else ""))
+# switch track (on): the knob is WHITE in every mode (Jake, 30 Nov). Bentley and Snow & Grass gradients are too
+# light for a white knob, so their tracks are darkened silver and emerald (3:1+ against white); other modes reuse neon.
+switch_on={k:v for k,v in neon.items()}; switch_on["bentley"]=("#848b93","#6f767e"); switch_on["snow-grass"]=("#5f8f80","#4c7f70")
+for k,(a,b) in switch_on.items():
+    add(f"switch-start-{k}",a,f"Switch track on, gradient start, {k}. White knob reads at 3:1+.")
+    add(f"switch-end-{k}",b,f"Switch track on, gradient end, {k}.")
 for k,v in on_neon.items(): add(f"on-neon-{k}",v,f"Label and icon colour on the {k} strong gradient and calm selected state.")
 add("light-crystal","#4688c2","[Validated] Crystal blue: the home-screen light graphic, cabin ambient light and rotary dial, sampled from official Torcal press imagery (Bentley Media).")
 # status primitives = the telltale colours (one set, 30 Nov). UN R121 Table 1 names the colour only
@@ -94,6 +100,9 @@ sem("accent-subtle",hx(.30,.01,300),"{green-50}","Tinted backgrounds behind an a
 sem("text-on-accent","{brand-black}","{brand-white}","Text and icons placed on accent.")
 sem("accent-neon-start","{neon-start-bentley}","{brand-green}","Selected state (buttons, tabs, switches, segments): gradient start, top. Follows the mode.","{neon-start-*}")
 sem("accent-neon-end","{neon-end-bentley}","{green-500}","Selected state gradient end, bottom. Labels pass AA 4.5:1 here too.","{neon-end-*}")
+sem("accent-switch-start","{switch-start-bentley}","{brand-green}","Switch track when on (top). The knob is always white.","{switch-start-*}")
+sem("accent-switch-end","{switch-end-bentley}","{green-500}","Switch track when on (bottom).","{switch-end-*}")
+sem("switch-knob","{brand-white}","{brand-white}","Switch knob: white in every mode and theme.")
 sem("accent-strong","{strong-bentley}","{brand-green}","Default selected state (segments, switches on, default buttons, radios): calm mode colour, white text passes AA 4.5:1.","{strong-*}")
 sem("text-on-neon","{on-neon-bentley}","{brand-white}","Label and icon on the strong gradient and calm selected state: black on the light Bentley and Snow & Grass gradients, white elsewhere. Labels 24 px and up, centred on the gradient.","{on-neon-*}")
 sem("accent-secondary","{mood2-bentley}","{green-500}","Second mode colour: gradient partner for light streaks, crystal images and wings.","{mood2-*}")

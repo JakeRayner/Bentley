@@ -73,6 +73,18 @@ enum BentleyPalette {
     static let neonEndDirtTrail = Color(red: 0.659, green: 0.396, blue: 0.137)
     static let neonStartSnowGrass = Color(red: 0.890, green: 0.933, blue: 0.918)
     static let neonEndSnowGrass = Color(red: 0.616, green: 0.749, blue: 0.702)
+    static let switchStartBentley = Color(red: 0.518, green: 0.545, blue: 0.576)
+    static let switchEndBentley = Color(red: 0.435, green: 0.463, blue: 0.494)
+    static let switchStartComfort = Color(red: 0.769, green: 0.235, blue: 0.000)
+    static let switchEndComfort = Color(red: 0.769, green: 0.322, blue: 0.000)
+    static let switchStartSport = Color(red: 0.165, green: 0.267, blue: 0.816)
+    static let switchEndSport = Color(red: 0.220, green: 0.345, blue: 0.910)
+    static let switchStartRefresh = Color(red: 0.165, green: 0.490, blue: 0.118)
+    static let switchEndRefresh = Color(red: 0.216, green: 0.522, blue: 0.149)
+    static let switchStartDirtTrail = Color(red: 0.612, green: 0.298, blue: 0.082)
+    static let switchEndDirtTrail = Color(red: 0.659, green: 0.396, blue: 0.137)
+    static let switchStartSnowGrass = Color(red: 0.373, green: 0.561, blue: 0.502)
+    static let switchEndSnowGrass = Color(red: 0.298, green: 0.498, blue: 0.439)
     static let onNeonBentley = Color(red: 0.016, green: 0.016, blue: 0.016)
     static let onNeonComfort = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonSport = Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -107,6 +119,9 @@ struct BentleyTheme {
     let textOnAccent: Color
     let accentNeonStart: Color
     let accentNeonEnd: Color
+    let accentSwitchStart: Color
+    let accentSwitchEnd: Color
+    let switchKnob: Color
     let accentStrong: Color
     let textOnNeon: Color
     let accentSecondary: Color
@@ -149,6 +164,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentNeonEnd: Color(red: 0.788, green: 0.804, blue: 0.827),
+        accentSwitchStart: Color(red: 0.518, green: 0.545, blue: 0.576),
+        accentSwitchEnd: Color(red: 0.435, green: 0.463, blue: 0.494),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.902, green: 0.910, blue: 0.922),
         textOnNeon: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentSecondary: Color(red: 0.725, green: 0.745, blue: 0.776),
@@ -191,6 +209,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 0.769, green: 0.235, blue: 0.000),
         accentNeonEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        accentSwitchStart: Color(red: 0.769, green: 0.235, blue: 0.000),
+        accentSwitchEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.722, green: 0.227, blue: 0.000),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.600, green: 0.098, blue: 0.008),
@@ -233,6 +254,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 0.165, green: 0.267, blue: 0.816),
         accentNeonEnd: Color(red: 0.220, green: 0.345, blue: 0.910),
+        accentSwitchStart: Color(red: 0.165, green: 0.267, blue: 0.816),
+        accentSwitchEnd: Color(red: 0.220, green: 0.345, blue: 0.910),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.137, green: 0.200, blue: 0.620),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.165, green: 0.247, blue: 0.769),
@@ -275,6 +299,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 0.165, green: 0.490, blue: 0.118),
         accentNeonEnd: Color(red: 0.216, green: 0.522, blue: 0.149),
+        accentSwitchStart: Color(red: 0.165, green: 0.490, blue: 0.118),
+        accentSwitchEnd: Color(red: 0.216, green: 0.522, blue: 0.149),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.176, green: 0.416, blue: 0.133),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.176, green: 0.416, blue: 0.133),
@@ -317,6 +344,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 0.612, green: 0.298, blue: 0.082),
         accentNeonEnd: Color(red: 0.659, green: 0.396, blue: 0.137),
+        accentSwitchStart: Color(red: 0.612, green: 0.298, blue: 0.082),
+        accentSwitchEnd: Color(red: 0.659, green: 0.396, blue: 0.137),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.541, green: 0.251, blue: 0.071),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.478, green: 0.243, blue: 0.078),
@@ -359,6 +389,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentNeonStart: Color(red: 0.890, green: 0.933, blue: 0.918),
         accentNeonEnd: Color(red: 0.616, green: 0.749, blue: 0.702),
+        accentSwitchStart: Color(red: 0.373, green: 0.561, blue: 0.502),
+        accentSwitchEnd: Color(red: 0.298, green: 0.498, blue: 0.439),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.769, green: 0.847, blue: 0.820),
         textOnNeon: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentSecondary: Color(red: 0.498, green: 0.655, blue: 0.608),
@@ -401,6 +434,9 @@ struct BentleyTheme {
         textOnAccent: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentNeonStart: Color(red: 0.094, green: 0.200, blue: 0.098),
         accentNeonEnd: Color(red: 0.275, green: 0.435, blue: 0.278),
+        accentSwitchStart: Color(red: 0.094, green: 0.200, blue: 0.098),
+        accentSwitchEnd: Color(red: 0.275, green: 0.435, blue: 0.278),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentStrong: Color(red: 0.094, green: 0.200, blue: 0.098),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.275, green: 0.435, blue: 0.278),

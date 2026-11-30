@@ -71,6 +71,18 @@
   --neon-end-dirt-trail: #a86523;
   --neon-start-snow-grass: #e3eeea;
   --neon-end-snow-grass: #9dbfb3;
+  --switch-start-bentley: #848b93;
+  --switch-end-bentley: #6f767e;
+  --switch-start-comfort: #c43c00;
+  --switch-end-comfort: #c45200;
+  --switch-start-sport: #2a44d0;
+  --switch-end-sport: #3858e8;
+  --switch-start-refresh: #2a7d1e;
+  --switch-end-refresh: #378526;
+  --switch-start-dirt-trail: #9c4c15;
+  --switch-end-dirt-trail: #a86523;
+  --switch-start-snow-grass: #5f8f80;
+  --switch-end-snow-grass: #4c7f70;
   --on-neon-bentley: #040404;
   --on-neon-comfort: #ffffff;
   --on-neon-sport: #ffffff;
@@ -102,6 +114,9 @@
   --text-on-accent: #040404;
   --accent-neon-start: #ffffff;
   --accent-neon-end: #c9cdd3;
+  --accent-switch-start: #848b93;
+  --accent-switch-end: #6f767e;
+  --switch-knob: #ffffff;
   --accent-strong: #e6e8eb;
   --text-on-neon: #040404;
   --accent-secondary: #b9bec6;
@@ -167,6 +182,8 @@
   --accent-subtle: #3a1103;
   --accent-neon-start: #c43c00;
   --accent-neon-end: #c45200;
+  --accent-switch-start: #c43c00;
+  --accent-switch-end: #c45200;
   --accent-strong: #b83a00;
   --text-on-neon: #ffffff;
   --accent-secondary: #991902;
@@ -179,6 +196,8 @@
   --accent-subtle: #10184a;
   --accent-neon-start: #2a44d0;
   --accent-neon-end: #3858e8;
+  --accent-switch-start: #2a44d0;
+  --accent-switch-end: #3858e8;
   --accent-strong: #23339e;
   --text-on-neon: #ffffff;
   --accent-secondary: #2a3fc4;
@@ -191,6 +210,8 @@
   --accent-subtle: #15280f;
   --accent-neon-start: #2a7d1e;
   --accent-neon-end: #378526;
+  --accent-switch-start: #2a7d1e;
+  --accent-switch-end: #378526;
   --accent-strong: #2d6a22;
   --text-on-neon: #ffffff;
   --accent-secondary: #2d6a22;
@@ -203,6 +224,8 @@
   --accent-subtle: #2e1a0a;
   --accent-neon-start: #9c4c15;
   --accent-neon-end: #a86523;
+  --accent-switch-start: #9c4c15;
+  --accent-switch-end: #a86523;
   --accent-strong: #8a4012;
   --text-on-neon: #ffffff;
   --accent-secondary: #7a3e14;
@@ -215,6 +238,8 @@
   --accent-subtle: #1e2a26;
   --accent-neon-start: #e3eeea;
   --accent-neon-end: #9dbfb3;
+  --accent-switch-start: #5f8f80;
+  --accent-switch-end: #4c7f70;
   --accent-strong: #c4d8d1;
   --accent-secondary: #7fa79b;
   --accent-deep: #23332e;
@@ -237,6 +262,8 @@
   --text-on-accent: #ffffff;
   --accent-neon-start: #183319;
   --accent-neon-end: #466f47;
+  --accent-switch-start: #183319;
+  --accent-switch-end: #466f47;
   --accent-strong: #183319;
   --text-on-neon: #ffffff;
   --accent-secondary: #466f47;

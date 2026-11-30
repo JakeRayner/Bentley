@@ -76,6 +76,18 @@ object BentleyPalette {
     val NeonEndDirtTrail = Color(0xFFA86523)
     val NeonStartSnowGrass = Color(0xFFE3EEEA)
     val NeonEndSnowGrass = Color(0xFF9DBFB3)
+    val SwitchStartBentley = Color(0xFF848B93)
+    val SwitchEndBentley = Color(0xFF6F767E)
+    val SwitchStartComfort = Color(0xFFC43C00)
+    val SwitchEndComfort = Color(0xFFC45200)
+    val SwitchStartSport = Color(0xFF2A44D0)
+    val SwitchEndSport = Color(0xFF3858E8)
+    val SwitchStartRefresh = Color(0xFF2A7D1E)
+    val SwitchEndRefresh = Color(0xFF378526)
+    val SwitchStartDirtTrail = Color(0xFF9C4C15)
+    val SwitchEndDirtTrail = Color(0xFFA86523)
+    val SwitchStartSnowGrass = Color(0xFF5F8F80)
+    val SwitchEndSnowGrass = Color(0xFF4C7F70)
     val OnNeonBentley = Color(0xFF040404)
     val OnNeonComfort = Color(0xFFFFFFFF)
     val OnNeonSport = Color(0xFFFFFFFF)
@@ -110,6 +122,9 @@ data class BentleyColors(
     val textOnAccent: Color,
     val accentNeonStart: Color,
     val accentNeonEnd: Color,
+    val accentSwitchStart: Color,
+    val accentSwitchEnd: Color,
+    val switchKnob: Color,
     val accentStrong: Color,
     val textOnNeon: Color,
     val accentSecondary: Color,
@@ -153,6 +168,9 @@ val BentleyScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFFFFFFFF),
     accentNeonEnd = Color(0xFFC9CDD3),
+    accentSwitchStart = Color(0xFF848B93),
+    accentSwitchEnd = Color(0xFF6F767E),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFFE6E8EB),
     textOnNeon = Color(0xFF040404),
     accentSecondary = Color(0xFFB9BEC6),
@@ -196,6 +214,9 @@ val ComfortScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFFC43C00),
     accentNeonEnd = Color(0xFFC45200),
+    accentSwitchStart = Color(0xFFC43C00),
+    accentSwitchEnd = Color(0xFFC45200),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFFB83A00),
     textOnNeon = Color(0xFFFFFFFF),
     accentSecondary = Color(0xFF991902),
@@ -239,6 +260,9 @@ val SportScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFF2A44D0),
     accentNeonEnd = Color(0xFF3858E8),
+    accentSwitchStart = Color(0xFF2A44D0),
+    accentSwitchEnd = Color(0xFF3858E8),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFF23339E),
     textOnNeon = Color(0xFFFFFFFF),
     accentSecondary = Color(0xFF2A3FC4),
@@ -282,6 +306,9 @@ val RefreshScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFF2A7D1E),
     accentNeonEnd = Color(0xFF378526),
+    accentSwitchStart = Color(0xFF2A7D1E),
+    accentSwitchEnd = Color(0xFF378526),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFF2D6A22),
     textOnNeon = Color(0xFFFFFFFF),
     accentSecondary = Color(0xFF2D6A22),
@@ -325,6 +352,9 @@ val DirtTrailScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFF9C4C15),
     accentNeonEnd = Color(0xFFA86523),
+    accentSwitchStart = Color(0xFF9C4C15),
+    accentSwitchEnd = Color(0xFFA86523),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFF8A4012),
     textOnNeon = Color(0xFFFFFFFF),
     accentSecondary = Color(0xFF7A3E14),
@@ -368,6 +398,9 @@ val SnowGrassScheme = BentleyColors(
     textOnAccent = Color(0xFF040404),
     accentNeonStart = Color(0xFFE3EEEA),
     accentNeonEnd = Color(0xFF9DBFB3),
+    accentSwitchStart = Color(0xFF5F8F80),
+    accentSwitchEnd = Color(0xFF4C7F70),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFFC4D8D1),
     textOnNeon = Color(0xFF040404),
     accentSecondary = Color(0xFF7FA79B),
@@ -411,6 +444,9 @@ val DaylightScheme = BentleyColors(
     textOnAccent = Color(0xFFFFFFFF),
     accentNeonStart = Color(0xFF183319),
     accentNeonEnd = Color(0xFF466F47),
+    accentSwitchStart = Color(0xFF183319),
+    accentSwitchEnd = Color(0xFF466F47),
+    switchKnob = Color(0xFFFFFFFF),
     accentStrong = Color(0xFF183319),
     textOnNeon = Color(0xFFFFFFFF),
     accentSecondary = Color(0xFF466F47),
