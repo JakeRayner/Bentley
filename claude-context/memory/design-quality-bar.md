@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 71d7d3b1-af3c-446f-b8af-a8d3f6443557
-  modified: 2026-11-30T08:46:08.901Z
+  modified: 2026-11-30T09:14:12.346Z
 ---
 
 Design work must look like a polished product design system at a glance: Apple's UI kit and the Porsche Design System v4 are the benchmarks. Jake rejects anything that looks like code output, a wireframe or "AI generated" (tiny swatches, flat grey tiles, outlined icon containers, plain flat outlines).
@@ -18,6 +18,8 @@ Design work must look like a polished product design system at a glance: Apple's
 - Radius (Jake, 29 Nov, supersedes "no radius"): in-car controls and cards 4 px, rows and glass tiles 2 px, icon buttons and super primary 24 px; web and brand (Bentley Green) controls square.
 - Six drive modes, one colour each (30 Nov, must not change): Bentley = core brand white on black / green on white (never blue or purple); Comfort = darker orange #ee4903 to #ff8700, background #991902 into black; Sport blue; Refresh green; Dirt & Trail brown orange (never pink); Snow & Grass white/silver/light emerald. Each mode's strong gradient drives switches, selected tabs and action buttons. Curated Experience is an on/off modifier, not a colour. Icons 2 pt everywhere. The Bentley B is never in a circle (mode-selector buttons are round only because production is).
 - Device frames: the outline stroke lives on a non-clipping wrapper frame; the screen inside clips.
+- "This is not a website" (Jake, 30 Nov): no menus, hamburger navigation or web patterns in HMI or app concepts. Every screen must serve a real Torcal function (doors, Curation, seats, sunroof, parking, ADAS, charging): see docs/torcal-requirements.md.
+- Apps come in two themes every time: dark = black and white (Bentley mode), light = white and Bentley Green (Daylight).
 - Primary button in Daylight is Bentley Green, contrast-adapted. App light mode: Bentley green and white.
 - Figma: large boards laid out left to right; everything used in screens must be a DS component; don't delete existing work, align it.
 - Show visible progress in Figma early; Jake notices when "figma has not changed yet".
