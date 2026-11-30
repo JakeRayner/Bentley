@@ -58,15 +58,19 @@ for k,(a,b) in neon.items():
     add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Darkened from Jake's #ee4903 to #ff8700 (30 Nov) so WHITE labels and the white switch knob pass AA 4.5:1 across the whole gradient." if k=="comfort" else ""))
 for k,v in on_neon.items(): add(f"on-neon-{k}",v,f"Label and icon colour on the {k} strong gradient and calm selected state.")
 add("light-crystal","#4688c2","[Validated] Crystal blue: the home-screen light graphic, cabin ambient light and rotary dial, sampled from official Torcal press imagery (Bentley Media).")
-# status primitives
-add("signal-green",hx(.78,.14,150),"[Proposal] Success and ADAS-active on dark. Replaces the off-brand lime in the current Kombi and app.")
-add("signal-amber",hx(.82,.14,80),"[Proposal] Warning on dark.")
-add("signal-red",hx(.66,.19,27),"[Proposal] Error, critical and the gauge redline on dark.")
-add("signal-blue",hx(.76,.10,240),"[Proposal] Information on dark.")
-add("signal-green-dark",hx(.48,.11,150),"[Proposal] Success on light surfaces.")
-add("signal-amber-dark",hx(.52,.11,70),"[Proposal] Warning on light surfaces.")
-add("signal-red-dark",hx(.50,.17,27),"[Proposal] Error on light surfaces.")
-add("signal-blue-dark",hx(.48,.11,245),"[Proposal] Information on light surfaces.")
+# status primitives = the telltale colours (one set, 30 Nov). UN R121 Table 1 names the colour only
+# (red, yellow, green, blue); it gives no hex or chromaticity, and 5.4.2 says functions outside Table 1
+# follow the ISO 2575:2004 clause 5 colour coding. So the same hue means the same thing on the Kombi,
+# the HMI, the app and the web. "-dark" = same OKLCH hue darkened to pass 4.5:1 on white and Daylight surfaces.
+REG=" UN R121 names the colour only; the hex is a Bentley choice."
+add("signal-green","#3fcf6e","Green: a function is on, normal or complete (turn signal, dipped beam, ADAS active, charging complete). Same as telltale-green."+REG)
+add("signal-yellow","#ffb020","Yellow (R121 says yellow; often called amber): caution, a fault or a limit. Same as telltale-yellow."+REG)
+add("signal-red","#f2453d","Red: danger, act now. Same as telltale-red."+REG)
+add("signal-blue","#3d7dff","Blue: R121 reserves it for the main-beam telltale; used for neutral information elsewhere. Same as telltale-blue."+REG)
+add("signal-green-dark","#007d38","Green on light surfaces: telltale green hue darkened to 5.2:1 on white.")
+add("signal-yellow-dark","#946300","Yellow on light surfaces: telltale yellow hue darkened to 5.2:1 on white.")
+add("signal-red-dark","#d32021","Red on light surfaces: telltale red hue darkened to 5.3:1 on white.")
+add("signal-blue-dark","#2563e3","Blue on light surfaces: telltale blue hue darkened to 5.3:1 on white.")
 
 themes=[{"id":"bentley","name":"Bentley (dark, default)"},{"id":"comfort","name":"Comfort"},{"id":"sport","name":"Sport"},{"id":"refresh","name":"Refresh"},{"id":"dirt-trail","name":"Dirt and Trail"},{"id":"snow-grass","name":"Snow and Grass"},{"id":"daylight","name":"Daylight (app and web)"}]
 def sem(name,dark,light,usage,mood=None):
@@ -102,16 +106,17 @@ sem("frosted-soft","#fbfaf50d","#04040408","Frosted hover and quiet fills.")
 sem("frosted-strong","#fbfaf524","#04040417","Frosted pressed state and floating bars over photography.")
 sem("focus-ring","{mood-bentley}","{green-600}","Keyboard and rotary-controller focus indicator, 3px.","{mood-*}")
 sem("status-success","{signal-green}","{signal-green-dark}","Success, ADAS active, charging complete. Always paired with an icon or label.")
-sem("status-warning","{signal-amber}","{signal-amber-dark}","Warnings, such as low range or service due soon.")
+sem("status-warning","{signal-yellow}","{signal-yellow-dark}","Warnings, such as low range or service due soon.")
 sem("status-error","{signal-red}","{signal-red-dark}","Errors, failed commands and critical alerts.")
 sem("status-info","{signal-blue}","{signal-blue-dark}","Neutral information.")
 sem("gauge-track","{ink-200}","{heritage-100}","Gauge dial face and progress track.")
 sem("gauge-tick","{heritage-400}","{heritage-500}","Minor ticks. Major ticks use text-secondary.")
 sem("gauge-needle","{mood-bentley}","{green-800}","Needle and active arc: follows the mood.","{mood-*}")
 sem("gauge-redline","{signal-red}","{signal-red-dark}","Redline and limit zones.")
-# telltales: fixed across every theme and mood (regulated meaning, never themed)
-for k,h,u in [("red","#f2453d","Danger: stop or act now (brake fault, seat belt, oil pressure)."),("amber","#ffb020","Caution: check soon or a system is limited (engine malfunction, tyre pressure, ESC)."),("green","#3fcf6e","A function is on (turn signal, dipped beam, cruise control)."),("blue","#3d7dff","Main beam on."),("white","#ffffff","Information or a system on standby.")]:
-    sem(f"telltale-{k}",h,h,f"[Proposal] Telltale {k}. {u} Colour category per ISO 2575 conventions; exact values to be matched to the homologated cluster. Never changes with Curation mode or theme.")
+# telltales: fixed across every theme and mood. Colours exactly per UN R121 Table 1 column 5 (checked 30 Nov);
+# rows not in Table 1 follow R121 5.4.2 = ISO 2575:2004 clause 5 colour coding.
+for k,h,u in [("red","#f2453d","R121: seat belt, hazard warning, oil pressure, coolant temperature, charging condition; brake failure and parking brake per R13-H; airbag (R121 allows yellow and/or red)."),("yellow","#ffb020","R121 Yellow (amber): rear fog, fuel low, ABS, engine malfunction, low tyre pressure, brake lining wear, passenger airbag off; ESC per R13-H."),("green","#3fcf6e","R121 Green: direction indicators, dipped beam, front fog, position and parking lamps."),("blue","#3d7dff","R121 Blue: main beam only."),("white","#ffffff","Not an R121 colour: information or standby for functions outside Table 1 (ISO 2575 clause 5).")]:
+    sem(f"telltale-{k}",h,h,f"Telltale {k}. {u} R121 names the colour only, no hex or chromaticity; the hex is the Bentley value"+(f", identical to signal-{k} so status and telltales are one set." if k!='white' else ".")+" Never changes with Curation mode or theme.")
 # accent-subtle per mood
 for t in T:
     if t["name"]=="accent-subtle":

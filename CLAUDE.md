@@ -53,7 +53,7 @@ Local copy: `design-system/`.
 - Pipeline: edit `scripts/gen_tokens.py` (or `tokens.json` directly), then run `scripts/export.py design-system/tokens.json design-system/code`, then `check.py`. Needs `pip install coloraide`.
 - Docs: `design-system/README.md` (foundations), `platforms.md`, `governance.md` (the slide 4 material).
 
-**Latest decisions (29 Nov, from Jake):** square edges (radius tokens are only `radius-none` and `radius-full`; round only for switches, radios, dots, the play control); primary button is **Bentley Green** (brand code in Daylight, green-500 on dark, white label); the **Bentley mood accent is #4688C2, validated** by eyedropping official Torcal press imagery (Bentley Media); Comfort, Sport and Refresh remain unvalidated proposals until footage of those modes is sampled. Telltale colour tokens (`telltale-red/amber/green/blue/white`) are fixed across themes. Figma also has boards 13 Telltales (35 components, ISO 2575 meanings, verify colours against UN R121) and 14 Device frames (web breakpoints with grids, iPhones incl. Duo, Android incl. foldables, head unit and Kombi with telltale zones), and a **Reference** page (official Torcal press images with colour samples, Jai's screens, Bentley logos).
+**Latest decisions (29 Nov, from Jake):** square edges (radius tokens are only `radius-none` and `radius-full`; round only for switches, radios, dots, the play control); primary button is **Bentley Green** (brand code in Daylight, green-500 on dark, white label); the **Bentley mood accent is #4688C2, validated** by eyedropping official Torcal press imagery (Bentley Media); Comfort, Sport and Refresh remain unvalidated proposals until footage of those modes is sampled. Telltale colour tokens (`telltale-red/yellow/green/blue/white`) are fixed across themes. Figma also has boards 13 Telltales (35 components, ISO 2575 symbols, colours checked against UN R121 Table 1 on 30 Nov) and 14 Device frames (web breakpoints with grids, iPhones incl. Duo, Android incl. foldables, head unit and Kombi with telltale zones), and a **Reference** page (official Torcal press images with colour samples, Jai's screens, Bentley logos).
 
 **v2 (29 Nov), inspired by the Porsche Design System v4:** primary button = highest-contrast neutral (`action-primary` heritage-50 on dark, black on Daylight), secondary = `frosted` (+ `blur-md`), tertiary = outline. Radius scale xs to 4xl + full (controls 12px, cards 24px). Daylight canvas is pure white. `blur` tokens added.
 
@@ -99,3 +99,17 @@ See `docs/brand-book-notes.md`. The most important rules:
 - **Claude (this repo and the artifact):** documentation and prototyping.
 - **Optional:** a React Native (Expo) prototype of the Task 2 app, using `design-system/code/react-native/tokens.ts`.
 - **Deliverable:** a PowerPoint deck of up to 8 slides. Plan: `docs/deck-plan.md`.
+
+## Telltale and status colours (Jake, 30 Nov: "if it's regulation it needs to be exactly what the regulation mandates")
+- **UN R121 5.4.1:** each telltale in Table 1 shows the colour named in column 5. R121 names the colour only (red, yellow, green, blue); it specifies **no hex and no chromaticity**, so the hex values are Bentley choices. R121 says "yellow", not amber.
+- **Checked 30 Nov, all 35 telltales comply.**
+  - Red: seat belt, hazard, oil, coolant, charging, airbag (R121 allows yellow and/or red).
+  - Red per R13-H: brake failure and parking brake.
+  - Yellow: rear fog, fuel, ABS, MIL, tyre pressure; ESC per R13-H.
+  - Green: indicators, dipped beam, front fog, position lamps.
+  - Blue: main beam only.
+  - Not in Table 1 (door, steering, HV fault, reduced power, low battery, washer, key, service, cruise, ACC, lane assist, ready, cable, frost): ISO 2575:2004 clause 5 coding, per R121 5.4.2.
+- **One set:**
+  - Status colours ARE the telltale colours: success = green #3fcf6e, warning = yellow #ffb020, error = red #f2453d, info = blue #3d7dff. In Figma, telltale/* alias signal/*.
+  - Daylight uses the same hues darkened for AA on white: #007d38, #946300, #d32021, #2563e3.
+  - Never introduce a second status palette.

@@ -80,14 +80,14 @@ enum BentleyPalette {
     static let onNeonDirtTrail = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonSnowGrass = Color(red: 0.016, green: 0.016, blue: 0.016)
     static let lightCrystal = Color(red: 0.275, green: 0.533, blue: 0.761)
-    static let signalGreen = Color(red: 0.435, green: 0.816, blue: 0.529)
-    static let signalAmber = Color(red: 0.953, green: 0.725, blue: 0.298)
-    static let signalRed = Color(red: 0.941, green: 0.341, blue: 0.306)
-    static let signalBlue = Color(red: 0.451, green: 0.729, blue: 0.918)
-    static let signalGreenDark = Color(red: 0.141, green: 0.431, blue: 0.227)
-    static let signalAmberDark = Color(red: 0.569, green: 0.361, blue: 0.031)
-    static let signalRedDark = Color(red: 0.690, green: 0.169, blue: 0.153)
-    static let signalBlueDark = Color(red: 0.090, green: 0.384, blue: 0.592)
+    static let signalGreen = Color(red: 0.247, green: 0.812, blue: 0.431)
+    static let signalYellow = Color(red: 1.000, green: 0.690, blue: 0.125)
+    static let signalRed = Color(red: 0.949, green: 0.271, blue: 0.239)
+    static let signalBlue = Color(red: 0.239, green: 0.490, blue: 1.000)
+    static let signalGreenDark = Color(red: 0.000, green: 0.490, blue: 0.220)
+    static let signalYellowDark = Color(red: 0.580, green: 0.388, blue: 0.000)
+    static let signalRedDark = Color(red: 0.827, green: 0.125, blue: 0.129)
+    static let signalBlueDark = Color(red: 0.145, green: 0.388, blue: 0.890)
 }
 
 struct BentleyTheme {
@@ -127,7 +127,7 @@ struct BentleyTheme {
     let gaugeNeedle: Color
     let gaugeRedline: Color
     let telltaleRed: Color
-    let telltaleAmber: Color
+    let telltaleYellow: Color
     let telltaleGreen: Color
     let telltaleBlue: Color
     let telltaleWhite: Color
@@ -160,16 +160,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 0.949, green: 0.957, blue: 0.969),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 0.949, green: 0.957, blue: 0.969),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -202,16 +202,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 1.000, green: 0.478, blue: 0.122),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 1.000, green: 0.478, blue: 0.122),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -244,16 +244,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 0.498, green: 0.612, blue: 1.000),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 0.498, green: 0.612, blue: 1.000),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -286,16 +286,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 0.533, green: 0.769, blue: 0.369),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 0.533, green: 0.769, blue: 0.369),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -328,16 +328,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 0.851, green: 0.529, blue: 0.247),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 0.851, green: 0.529, blue: 0.247),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -370,16 +370,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
         focusRing: Color(red: 0.827, green: 0.890, blue: 0.871),
-        statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
-        statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
-        statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
-        statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
+        statusSuccess: Color(red: 0.247, green: 0.812, blue: 0.431),
+        statusWarning: Color(red: 1.000, green: 0.690, blue: 0.125),
+        statusError: Color(red: 0.949, green: 0.271, blue: 0.239),
+        statusInfo: Color(red: 0.239, green: 0.490, blue: 1.000),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
         gaugeNeedle: Color(red: 0.827, green: 0.890, blue: 0.871),
-        gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
+        gaugeRedline: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -412,16 +412,16 @@ struct BentleyTheme {
         frostedSoft: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.031),
         frostedStrong: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.090),
         focusRing: Color(red: 0.204, green: 0.341, blue: 0.204),
-        statusSuccess: Color(red: 0.141, green: 0.431, blue: 0.227),
-        statusWarning: Color(red: 0.569, green: 0.361, blue: 0.031),
-        statusError: Color(red: 0.690, green: 0.169, blue: 0.153),
-        statusInfo: Color(red: 0.090, green: 0.384, blue: 0.592),
+        statusSuccess: Color(red: 0.000, green: 0.490, blue: 0.220),
+        statusWarning: Color(red: 0.580, green: 0.388, blue: 0.000),
+        statusError: Color(red: 0.827, green: 0.125, blue: 0.129),
+        statusInfo: Color(red: 0.145, green: 0.388, blue: 0.890),
         gaugeTrack: Color(red: 0.945, green: 0.937, blue: 0.890),
         gaugeTick: Color(red: 0.490, green: 0.482, blue: 0.435),
         gaugeNeedle: Color(red: 0.094, green: 0.200, blue: 0.098),
-        gaugeRedline: Color(red: 0.690, green: 0.169, blue: 0.153),
+        gaugeRedline: Color(red: 0.827, green: 0.125, blue: 0.129),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
-        telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
         telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
