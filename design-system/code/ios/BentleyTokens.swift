@@ -33,31 +33,31 @@ enum BentleyPalette {
     static let ink400 = Color(red: 0.224, green: 0.220, blue: 0.208)
     static let moodBentley = Color(red: 0.949, green: 0.957, blue: 0.969)
     static let moodComfort = Color(red: 1.000, green: 0.478, blue: 0.122)
-    static let moodSport = Color(red: 0.310, green: 0.580, blue: 1.000)
+    static let moodSport = Color(red: 0.498, green: 0.612, blue: 1.000)
     static let moodRefresh = Color(red: 0.533, green: 0.769, blue: 0.369)
     static let moodDirtTrail = Color(red: 0.851, green: 0.529, blue: 0.247)
     static let moodSnowGrass = Color(red: 0.827, green: 0.890, blue: 0.871)
     static let mood2Bentley = Color(red: 0.725, green: 0.745, blue: 0.776)
     static let mood2Comfort = Color(red: 0.600, green: 0.098, blue: 0.008)
-    static let mood2Sport = Color(red: 0.118, green: 0.310, blue: 0.722)
+    static let mood2Sport = Color(red: 0.165, green: 0.247, blue: 0.769)
     static let mood2Refresh = Color(red: 0.176, green: 0.416, blue: 0.133)
     static let mood2DirtTrail = Color(red: 0.478, green: 0.243, blue: 0.078)
     static let mood2SnowGrass = Color(red: 0.498, green: 0.655, blue: 0.608)
     static let deepBentley = Color(red: 0.227, green: 0.239, blue: 0.259)
     static let deepComfort = Color(red: 0.600, green: 0.098, blue: 0.008)
-    static let deepSport = Color(red: 0.043, green: 0.165, blue: 0.400)
+    static let deepSport = Color(red: 0.075, green: 0.125, blue: 0.478)
     static let deepRefresh = Color(red: 0.059, green: 0.227, blue: 0.071)
     static let deepDirtTrail = Color(red: 0.290, green: 0.133, blue: 0.031)
     static let deepSnowGrass = Color(red: 0.137, green: 0.200, blue: 0.180)
     static let glowBentley = Color(red: 0.949, green: 0.957, blue: 0.969)
     static let glowComfort = Color(red: 1.000, green: 0.353, blue: 0.039)
-    static let glowSport = Color(red: 0.184, green: 0.482, blue: 1.000)
+    static let glowSport = Color(red: 0.239, green: 0.420, blue: 1.000)
     static let glowRefresh = Color(red: 0.298, green: 0.722, blue: 0.180)
     static let glowDirtTrail = Color(red: 0.824, green: 0.463, blue: 0.122)
     static let glowSnowGrass = Color(red: 0.761, green: 0.902, blue: 0.847)
     static let strongBentley = Color(red: 0.902, green: 0.910, blue: 0.922)
     static let strongComfort = Color(red: 0.863, green: 0.267, blue: 0.016)
-    static let strongSport = Color(red: 0.118, green: 0.310, blue: 0.722)
+    static let strongSport = Color(red: 0.137, green: 0.200, blue: 0.620)
     static let strongRefresh = Color(red: 0.176, green: 0.416, blue: 0.133)
     static let strongDirtTrail = Color(red: 0.541, green: 0.251, blue: 0.071)
     static let strongSnowGrass = Color(red: 0.769, green: 0.847, blue: 0.820)
@@ -65,8 +65,8 @@ enum BentleyPalette {
     static let neonEndBentley = Color(red: 0.788, green: 0.804, blue: 0.827)
     static let neonStartComfort = Color(red: 0.933, green: 0.286, blue: 0.012)
     static let neonEndComfort = Color(red: 1.000, green: 0.529, blue: 0.000)
-    static let neonStartSport = Color(red: 0.122, green: 0.373, blue: 0.878)
-    static let neonEndSport = Color(red: 0.094, green: 0.431, blue: 0.953)
+    static let neonStartSport = Color(red: 0.165, green: 0.267, blue: 0.816)
+    static let neonEndSport = Color(red: 0.220, green: 0.345, blue: 0.910)
     static let neonStartRefresh = Color(red: 0.165, green: 0.490, blue: 0.118)
     static let neonEndRefresh = Color(red: 0.216, green: 0.522, blue: 0.149)
     static let neonStartDirtTrail = Color(red: 0.612, green: 0.298, blue: 0.082)
@@ -228,29 +228,29 @@ struct BentleyTheme {
         textSecondary: Color(red: 0.761, green: 0.745, blue: 0.667),
         textTertiary: Color(red: 0.490, green: 0.482, blue: 0.435),
         textInverse: Color(red: 0.016, green: 0.016, blue: 0.016),
-        accent: Color(red: 0.310, green: 0.580, blue: 1.000),
-        accentSubtle: Color(red: 0.055, green: 0.110, blue: 0.227),
+        accent: Color(red: 0.498, green: 0.612, blue: 1.000),
+        accentSubtle: Color(red: 0.063, green: 0.094, blue: 0.290),
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
-        accentNeonStart: Color(red: 0.122, green: 0.373, blue: 0.878),
-        accentNeonEnd: Color(red: 0.094, green: 0.431, blue: 0.953),
-        accentStrong: Color(red: 0.118, green: 0.310, blue: 0.722),
+        accentNeonStart: Color(red: 0.165, green: 0.267, blue: 0.816),
+        accentNeonEnd: Color(red: 0.220, green: 0.345, blue: 0.910),
+        accentStrong: Color(red: 0.137, green: 0.200, blue: 0.620),
         textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
-        accentSecondary: Color(red: 0.118, green: 0.310, blue: 0.722),
-        accentDeep: Color(red: 0.043, green: 0.165, blue: 0.400),
+        accentSecondary: Color(red: 0.165, green: 0.247, blue: 0.769),
+        accentDeep: Color(red: 0.075, green: 0.125, blue: 0.478),
         actionPrimary: Color(red: 0.275, green: 0.435, blue: 0.278),
         actionPrimaryPressed: Color(red: 0.204, green: 0.341, blue: 0.204),
         textOnAction: Color(red: 1.000, green: 1.000, blue: 1.000),
         frosted: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.078),
         frostedSoft: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.051),
         frostedStrong: Color(red: 0.984, green: 0.980, blue: 0.961).opacity(0.141),
-        focusRing: Color(red: 0.310, green: 0.580, blue: 1.000),
+        focusRing: Color(red: 0.498, green: 0.612, blue: 1.000),
         statusSuccess: Color(red: 0.435, green: 0.816, blue: 0.529),
         statusWarning: Color(red: 0.953, green: 0.725, blue: 0.298),
         statusError: Color(red: 0.941, green: 0.341, blue: 0.306),
         statusInfo: Color(red: 0.451, green: 0.729, blue: 0.918),
         gaugeTrack: Color(red: 0.129, green: 0.125, blue: 0.114),
         gaugeTick: Color(red: 0.631, green: 0.624, blue: 0.565),
-        gaugeNeedle: Color(red: 0.310, green: 0.580, blue: 1.000),
+        gaugeNeedle: Color(red: 0.498, green: 0.612, blue: 1.000),
         gaugeRedline: Color(red: 0.941, green: 0.341, blue: 0.306),
         telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
         telltaleAmber: Color(red: 1.000, green: 0.690, blue: 0.125),

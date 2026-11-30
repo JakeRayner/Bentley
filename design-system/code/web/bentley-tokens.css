@@ -31,31 +31,31 @@
   --ink-400: #393835;
   --mood-bentley: #f2f4f7;
   --mood-comfort: #ff7a1f;
-  --mood-sport: #4f94ff;
+  --mood-sport: #7f9cff;
   --mood-refresh: #88c45e;
   --mood-dirt-trail: #d9873f;
   --mood-snow-grass: #d3e3de;
   --mood2-bentley: #b9bec6;
   --mood2-comfort: #991902;
-  --mood2-sport: #1e4fb8;
+  --mood2-sport: #2a3fc4;
   --mood2-refresh: #2d6a22;
   --mood2-dirt-trail: #7a3e14;
   --mood2-snow-grass: #7fa79b;
   --deep-bentley: #3a3d42;
   --deep-comfort: #991902;
-  --deep-sport: #0b2a66;
+  --deep-sport: #13207a;
   --deep-refresh: #0f3a12;
   --deep-dirt-trail: #4a2208;
   --deep-snow-grass: #23332e;
   --glow-bentley: #f2f4f7;
   --glow-comfort: #ff5a0a;
-  --glow-sport: #2f7bff;
+  --glow-sport: #3d6bff;
   --glow-refresh: #4cb82e;
   --glow-dirt-trail: #d2761f;
   --glow-snow-grass: #c2e6d8;
   --strong-bentley: #e6e8eb;
   --strong-comfort: #dc4404;
-  --strong-sport: #1e4fb8;
+  --strong-sport: #23339e;
   --strong-refresh: #2d6a22;
   --strong-dirt-trail: #8a4012;
   --strong-snow-grass: #c4d8d1;
@@ -63,8 +63,8 @@
   --neon-end-bentley: #c9cdd3;
   --neon-start-comfort: #ee4903;
   --neon-end-comfort: #ff8700;
-  --neon-start-sport: #1f5fe0;
-  --neon-end-sport: #186ef3;
+  --neon-start-sport: #2a44d0;
+  --neon-end-sport: #3858e8;
   --neon-start-refresh: #2a7d1e;
   --neon-end-refresh: #378526;
   --neon-start-dirt-trail: #9c4c15;
@@ -174,16 +174,16 @@
   --gauge-needle: #ff7a1f;
 }
 [data-theme="sport"] {
-  --accent: #4f94ff;
-  --accent-subtle: #0e1c3a;
-  --accent-neon-start: #1f5fe0;
-  --accent-neon-end: #186ef3;
-  --accent-strong: #1e4fb8;
+  --accent: #7f9cff;
+  --accent-subtle: #10184a;
+  --accent-neon-start: #2a44d0;
+  --accent-neon-end: #3858e8;
+  --accent-strong: #23339e;
   --text-on-neon: #ffffff;
-  --accent-secondary: #1e4fb8;
-  --accent-deep: #0b2a66;
-  --focus-ring: #4f94ff;
-  --gauge-needle: #4f94ff;
+  --accent-secondary: #2a3fc4;
+  --accent-deep: #13207a;
+  --focus-ring: #7f9cff;
+  --gauge-needle: #7f9cff;
 }
 [data-theme="refresh"] {
   --accent: #88c45e;

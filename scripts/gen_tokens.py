@@ -35,23 +35,23 @@ SRC="Sampled from the crystal image on each Torcal drive-mode screen (bentleylee
 # and a calm strong colour. Labels pass AA 4.5:1 at every point of the gradient (Jake, 30 Nov).
 moods={"bentley":("#f2f4f7","[Jake] Ice white. Bentley mode is the core brand: white on black."),
        "comfort":("#ff7a1f","[Jake] Orange, from Jake's Comfort button gradient #ee4903 to #ff8700."),
-       "sport":("#4f94ff","[Jake] Blue. Sport was not shown in the reference stills."),
+       "sport":("#7f9cff","[Jake + sampled] Production Torcal Sport blue: deep navy and indigo with bright blue to periwinkle light (Sport mode and Settings photos, 30 Nov). Periwinkle accent holds 7.9:1 on black."),
        "refresh":("#88c45e","[Jake + sampled] Leaf green. "+SRC),
        "dirt-trail":("#d9873f","[Jake] Brown orange. No pink."),
        "snow-grass":("#d3e3de","[Jake] White and silver with a light emerald tint.")}
 for k,(v,u) in moods.items(): add(f"mood-{k}",v,f"Drive mode '{k}' accent. {u}")
-mood2={"bentley":"#b9bec6","comfort":"#991902","sport":"#1e4fb8","refresh":"#2d6a22","dirt-trail":"#7a3e14","snow-grass":"#7fa79b"}
+mood2={"bentley":"#b9bec6","comfort":"#991902","sport":"#2a3fc4","refresh":"#2d6a22","dirt-trail":"#7a3e14","snow-grass":"#7fa79b"}
 for k,v in mood2.items(): add(f"mood2-{k}",v,f"Drive mode '{k}' second colour: gradient partner for light streaks and the crystal image.")
-deep={"bentley":"#3a3d42","comfort":"#991902","sport":"#0b2a66","refresh":"#0f3a12","dirt-trail":"#4a2208","snow-grass":"#23332e"}
+deep={"bentley":"#3a3d42","comfort":"#991902","sport":"#13207a","refresh":"#0f3a12","dirt-trail":"#4a2208","snow-grass":"#23332e"}
 for k,v in deep.items(): add(f"deep-{k}",v,f"Drive mode '{k}' background: a gradient from this colour into black."+(" Jake's exact value." if k=="comfort" else ""))
 # saturated light-glow base colour per mode (Figma accent/glow-0..70 alpha variables; Jake 30 Nov: "more colour")
-glow={"bentley":"#f2f4f7","comfort":"#ff5a0a","sport":"#2f7bff","refresh":"#4cb82e","dirt-trail":"#d2761f","snow-grass":"#c2e6d8"}
+glow={"bentley":"#f2f4f7","comfort":"#ff5a0a","sport":"#3d6bff","refresh":"#4cb82e","dirt-trail":"#d2761f","snow-grass":"#c2e6d8"}
 for k,v in glow.items(): add(f"glow-{k}",v,f"Light glow base for {k}: light casts, streaks and underglow, used at 0 to 70% alpha.")
 # strong neon gradient: switch on, selected tabs and segments, action buttons (Jake, 30 Nov)
-neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#ee4903","#ff8700"),"sport":("#1f5fe0","#186ef3"),
+neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#ee4903","#ff8700"),"sport":("#2a44d0","#3858e8"),
       "refresh":("#2a7d1e","#378526"),"dirt-trail":("#9c4c15","#a86523"),"snow-grass":("#e3eeea","#9dbfb3")}
 on_neon={"bentley":"#040404","comfort":"#040404","sport":"#ffffff","refresh":"#ffffff","dirt-trail":"#ffffff","snow-grass":"#040404"}
-strong={"bentley":"#e6e8eb","comfort":"#dc4404","sport":"#1e4fb8","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
+strong={"bentley":"#e6e8eb","comfort":"#dc4404","sport":"#23339e","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
 for k,v in strong.items(): add(f"strong-{k}",v,f"Calm selected state for {k}; label colour is text-on-neon for the mode.")
 for k,(a,b) in neon.items():
     add(f"neon-start-{k}",a,f"Strong gradient start for {k} (switch on, selected tab, action button)."+(" Jake's exact value." if k=="comfort" else ""))
@@ -115,7 +115,7 @@ for k,h,u in [("red","#f2453d","Danger: stop or act now (brake fault, seat belt,
 # accent-subtle per mood
 for t in T:
     if t["name"]=="accent-subtle":
-        for m,v in {"bentley":"#2a2c30","comfort":"#3a1103","sport":"#0e1c3a","refresh":"#15280f","dirt-trail":"#2e1a0a","snow-grass":"#1e2a26"}.items(): t["value"][m]=v
+        for m,v in {"bentley":"#2a2c30","comfort":"#3a1103","sport":"#10184a","refresh":"#15280f","dirt-trail":"#2e1a0a","snow-grass":"#1e2a26"}.items(): t["value"][m]=v
 
 tok={"name":"Bentley Digital","version":2,
  "color":{"themes":themes,"tokens":T},

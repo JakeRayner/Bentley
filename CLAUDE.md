@@ -73,7 +73,7 @@ Local copy: `design-system/`.
 - **Six drive modes, one colour each. Jake's rules (30 Nov), these must not change:**
   - **Bentley = the core brand:** white on black in dark, Bentley Green on white in Daylight. Ice white and silver, no tint, no blue or purple. Accent #f2f4f7; strong gradient #ffffff to #c9cdd3 with **black** labels.
   - **Comfort = the darker, redder orange, Jake's exact values:** strong gradient #ee4903 to #ff8700 (buttons, switches, selected tabs), background #991902 into black. **Black labels** (5.5:1 and up; white fails AA on this gradient). Calm selected #dc4404.
-  - **Sport = blue** (#1f5fe0 to #186ef3). **Refresh = green** (#2a7d1e to #378526).
+  - **Sport = production Torcal blue** (sampled from the Sport mode and Settings photos, 30 Nov): deep navy background #13207a into black, indigo partner #2a3fc4, periwinkle accent #7f9cff (7.9:1 on black), glow #3d6bff, strong gradient #2a44d0 to #3858e8 with white labels (7.4 to 5.6:1), calm selected #23339e (10.3:1), switch off #10184a. **Refresh = green** (#2a7d1e to #378526).
   - **Dirt & Trail = brown orange, never pink** (#9c4c15 to #a86523).
   - **AA everywhere (Jake, 30 Nov):** every label passes 4.5:1 at every point of its gradient (check.py tests start, mid and end). Gradient ends were darkened for Sport, Refresh and Dirt & Trail to get there.
   - **Glow base colours (saturated, 30 Nov):** comfort #ff5a0a, sport #2f7bff, refresh #4cb82e, dirt-trail #d2761f, snow-grass #c2e6d8 (tokens `glow-*`, Figma `accent/glow-*`).

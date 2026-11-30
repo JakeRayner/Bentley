@@ -149,3 +149,10 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - [ ] Older "Concepts · from benchmarking" HMI concepts are local frames, not DS widgets; older "Home in every mode" section duplicates the new row and lacks Sport.
 - [ ] Crystal gauge ring reads slightly brown in Comfort and Dirt & Trail.
 - [ ] Spa partner name is a placeholder; Detox needles fixed per variant.
+
+## N. Menu pages, Settings, Sport blue (30 Nov, late)
+- Sport retuned to the production navy/indigo + periwinkle (tokens + Figma Sport mode variables + mood/sport primitives). check.py fails 0.
+- Torcal / Mode selector now has six items incl. Sport (Icon / Heat waves) and a Selected=Sport variant; mode screens recentred.
+- New DS components: HMI / Settings rail item (nests Torcal / Menu row), HMI / Settings row (label, optional value, chevron; Default/Selected).
+- New Screens section "In-car · Menu pages, Settings and Sport": Menu page 1 + 2 (Sport), page 2 (Bentley), Settings General (Sport, Bentley), Mode Sport.
+- Open: Jake's "Bentley blue" (production default UI looks navy) vs our rule Bentley = white on black: confirm with Jake. Settings to move onto HMI / Page template once that lands.
