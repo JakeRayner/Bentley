@@ -112,3 +112,14 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - [ ] Update the docs site and the public repo to the six-mode tokens.
 - [ ] Hard-coded colours that predate the six-mode sync (some in-car components, crystal gauge) may still show old hues: sweep with a variable-binding pass.
 - [ ] Deck (8 slides), copy skill run, STAR prep (see NEXT_STEPS.md).
+
+## I. Done later on 30 Nov
+- [x] Final six-mode colours (Jake's rules): Bentley white on black / green on white; Comfort #ee4903 to #ff8700 with #991902 background; Sport blue; Refresh green; Dirt & Trail brown orange; Snow & Grass white, silver, emerald tint. Strong gradient now drives switches, selected tabs and segments, and action buttons (labels in text/on-neon). Tokens and variables synced, check.py fails 0.
+- [x] Icons 2 pt everywhere (78 icon components, instance overrides and detached icons on all pages).
+- [x] Kombi section ordered as a numbered sequence (start-up 1 to 4, Park, Drive Bentley, Drive Comfort, Resting wings, Goodbye); the old Streams frame is archived.
+- [x] New 01 Colour board in a simple swatch style (brand, modes, status and telltales, core palette, textures, outlines, shadows); the previous board is archived below.
+- [x] `docs/torcal-requirements.md`: context and functional requirements per function, sourced.
+- [x] Project pushed to https://github.com/JakeRayner/Bentley (public; licensed fonts, logos, brief, Jai's wireframes and third-party imagery kept local).
+
+## J. In progress
+- [ ] Concepts from the benchmarking: a Bentley version of every benchmarked app (dark black and white, light white and green), new app ideas, and HMI concepts built on the requirements.
