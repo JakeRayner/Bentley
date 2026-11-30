@@ -116,7 +116,7 @@ See `docs/brand-book-notes.md`. The most important rules:
 - **Board:** one board, a Dark strip (red, yellow, green, blue, white) and a Light strip (the same four plus ink #040404). Each swatch shows a name and a hex only.
 
 ## Materials (Figma 01 Colour > E Materials, component "Material", 30 Nov)
-Colour then material. Every surface in the UI is one Material variant, and each variant holds all of its layers. Styles and effects are ingredients, never used on their own.
+Colour then material. The board IS the components (no instances): set "Material" (dark, 10) and "Material / Daylight" (Paper, Paper raised). Every surface in the UI is one Material variant, and each variant holds all of its layers. Styles and effects are ingredients, never used on their own.
 - **Dark:**
   - **Background:** behind every screen.
   - **Stage:** light for a car asset; the car is a separate Car / Render.
