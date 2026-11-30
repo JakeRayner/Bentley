@@ -114,3 +114,20 @@ See `docs/brand-book-notes.md`. The most important rules:
   - Daylight uses the same hues darkened for AA on white: #007d38, #946300, #d32021, #2563e3.
   - Never introduce a second status palette.
 - **Board:** one board, a Dark strip (red, yellow, green, blue, white) and a Light strip (the same four plus ink #040404). Each swatch shows a name and a hex only.
+
+## Surfaces = layer recipes (Figma board "E Surfaces", 30 Nov)
+The paint and effect styles are layers, never surfaces on their own. Every surface is one recipe, bottom layer first:
+- **Background:** Light/Cast + Light/Soft + Light/Sweep (Blur/Sweep 48) + Light/Streak rays + Light/Vignette (Torcal / Ambient light).
+- **Car stage:** Light/Stage + Light/Floor (Blur/Glow 24) + Light/Floor line (app and web hero).
+- **Glass:** Glass/Fill + Glass/Panel effect.
+- **Floating glass:** Glass/Fill strong + Glass/Panel + Glass/Shine glow + Glass/Shine.
+- **Selected:** Accent/Fill + Glass/Selected + Glass/Shine glow + Glass/Shine.
+- **Super primary:** Accent/Fill + Glass/Accent.
+- **Calm selected:** Accent/Selected (app, web and watch).
+- **Selected row:** Accent/Row + Accent/Shine glow + Accent/Shine.
+- **Mode button:** Glass/Ring fill + Glass/Ring + Glass/Recessed. Selected = Accent/Ring + Glass/Accent halo.
+- **Switch:** track Glass/Recessed (off) or Accent/Fill + Glass/Selected (on), plus the Glass/Knob fill and effect.
+- **Divider:** Accent/Divider glow (Blur/Glow 8) + Accent/Divider.
+- **Crystal:** Facet lit, lit (back), mid, shadow, specular, dispersion + Crystal/Edge (+ Glass/Ring bezel).
+
+Unused styles: Glass/Edge and Glass/Sheen (0 uses).
