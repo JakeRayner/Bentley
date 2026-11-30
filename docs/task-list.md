@@ -163,3 +163,15 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - Done: Screens section 260:79204 "In-car, Kombi two-dial views": frames 10 to 24 (start-up slide, map park, map 65 with turn, ADAS 65, ADAS park door open, lighting fault, tyre pressure not monitored, single dial 21 and 65, ADAS 65 in all six modes).
 - Moved loose reference images 188:51987 / 188:51985 to the left of the Screens page to make room.
 - Open: Kombi / IOD variant names still use the middle dot; power dial value is a proposal (kW); map is a stylised drawing, not real cartography.
+
+## N. HMI page template, drawer, car off, glass roof, alerts (30 Nov, from Jake's photos 1385 to 1402)
+Done (Figma BY-26):
+- DS board "20 HMI page templates, alerts and controls" 260:77948 (Design System page, x 81000).
+- HMI / Page template 260:93724: Rail + 2 columns, Rail + 1 column, Full, Car off; "Show guides" toggle. Rail x 48 w 560, curve safe area x 608 to 672 (divider only), columns from x 672 (2 x 462 or 948), content ends y 1420, climate from y 1452, crease y 1070.
+- New components: HMI / Alert 260:78449, HMI / Toast 260:78440, HMI / Notification card 260:78464, HMI / Quick setting tile 260:78486, HMI / Slider 260:78491, HMI / Segmented buttons 260:78501, HMI / Door control tile 260:78528, HMI / Roof shade option 260:78545, HMI / Roof visual 260:93455.
+- New icons: Icon / Door 260:77907, Boot 260:77918, Window 260:77928, Roof 260:77939 (2 pt, text/primary).
+- Screens section 262:58010 (Screens page x 33720): Settings Approach and exit (Comfort + Bentley), notification drawer, car off Goodbye, car on Home, assisted driving + glass roof idle and interacting (rest dimmed to 24%), emergency stop alert entering + settled, toast.
+Open:
+- Rail items 10 and 11 sit below the crease so nothing straddles y 1070; check this matches how the production rail scrolls.
+- Alert and Toast got a dark backing (surface/overlay 82%) under the glass so they read over busy screens.
+- Notification copy is ours (charging, software update, tyres), not production strings.
