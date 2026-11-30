@@ -113,3 +113,4 @@ See `docs/brand-book-notes.md`. The most important rules:
   - Status colours ARE the telltale colours: success = green #3fcf6e, warning = yellow #ffb020, error = red #f2453d, info = blue #3d7dff. In Figma, telltale/* alias signal/*.
   - Daylight uses the same hues darkened for AA on white: #007d38, #946300, #d32021, #2563e3.
   - Never introduce a second status palette.
+- **Board:** one board, a Dark strip (red, yellow, green, blue, white) and a Light strip (the same four plus ink #040404). Each swatch shows a name and a hex only.
