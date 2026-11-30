@@ -156,3 +156,10 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - New DS components: HMI / Settings rail item (nests Torcal / Menu row), HMI / Settings row (label, optional value, chevron; Default/Selected).
 - New Screens section "In-car · Menu pages, Settings and Sport": Menu page 1 + 2 (Sport), page 2 (Bentley), Settings General (Sport, Bentley), Mode Sport.
 - Open: Jake's "Bentley blue" (production default UI looks navy) vs our rule Bentley = white on black: confirm with Jake. Settings to move onto HMI / Page template once that lands.
+
+## N. Kombi tach spike + two-dial views (30 Nov, late)
+- Done: `Kombi / Speed dial` (208:29095) rebuilt: arc starts bottom-left (135°) and sweeps 270° for 0 to 180 mph; the wide ray fan is gone, ONE light spike sits at the needle; 12 o'clock tick added to `Torcal / Crystal gauge` (87:155). Screens Kombi gauges swapped to Speed dial variants.
+- Done: DS board 16, section F Two-dial: `Kombi / Centre view` (260:74307, View = Map, Map route, ADAS, Door; dark map, alpha-masked), `Kombi / Power dial` (260:78439, Power = 0, 42, 80), `Kombi / Two-dial` (260:77304, booleans Door panel, Power dial).
+- Done: Screens section 260:79204 "In-car, Kombi two-dial views": frames 10 to 24 (start-up slide, map park, map 65 with turn, ADAS 65, ADAS park door open, lighting fault, tyre pressure not monitored, single dial 21 and 65, ADAS 65 in all six modes).
+- Moved loose reference images 188:51987 / 188:51985 to the left of the Screens page to make room.
+- Open: Kombi / IOD variant names still use the middle dot; power dial value is a proposal (kW); map is a stylised drawing, not real cartography.
