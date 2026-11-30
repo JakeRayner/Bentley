@@ -121,5 +121,11 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - [x] `docs/torcal-requirements.md`: context and functional requirements per function, sourced.
 - [x] Project pushed to https://github.com/JakeRayner/Bentley (public; licensed fonts, logos, brief, Jai's wireframes and third-party imagery kept local).
 
-## J. In progress
-- [ ] Concepts from the benchmarking: a Bentley version of every benchmarked app (dark black and white, light white and green), new app ideas, and HMI concepts built on the requirements.
+## J. Concepts from the benchmarking (done 30 Nov)
+- [x] Figma page "Concepts · from benchmarking" (223:29993): 30 Bentley versions of the benchmarked apps (VW Group and My Bentley, ultra-luxury rivals, Chinese challengers, tech-led), each in dark (black and white) and light (white and green); 12 new app ideas built on the requirements (arrive in your mode, hold to move, doors for guests, charge journey, provenance, order journey, status first, seats and wellness, sunroof and light, keys, care, last drive); 12 HMI concepts for the centre display (zero layer, car at the centre, widget wall, mode first, maps first, three panels, calm, assistant, Park Assist, charging stop, seats and wellness, off-road view). 84 app screens, 12 HMI screens.
+- [x] Figma quirk fixed: semi-transparent paints bound to variables render their stored fallback colour; a resolve pass now stores the resolved colour (Concepts, Screens and Design System pages).
+
+## K. Next
+- [ ] Review the concepts with Jake; choose the directions for Task 1 and Task 2.
+- [ ] Deck (8 slides), copy skill run, STAR prep (see NEXT_STEPS.md).
+- [ ] Decide whether the GitHub repo should be private (then add fonts, brief and references; scrub the email from history).

@@ -16,7 +16,7 @@ For a Claude Code session on another account picking this project up. Written 30
 File BY-26: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26
 The new account's Figma connector must be signed in to a Figma account that can edit this file (share it with that account, or use the same Figma login). The Bentley typeface is uploaded to Jake's Figma account; use_figma loads it with `loadFontAsync({family:'Bentley', style:'Light'|'Regular'})`.
 
-Pages: Design System `0:1`, Screens `76:157`, Reference `62:41`, Concepts `179:12076`, Benchmarking `201:11808`, Copy skill `96:1345`.
+Pages: Design System `0:1`, Screens `76:157`, Reference `62:41`, Concepts `179:12076`, Benchmarking `201:11808`, Concepts · from benchmarking `223:29993` (84 app screens, 12 HMI), Copy skill `96:1345`.
 
 Design System boards (left to right): 00 Cover `32:2`, 01 Colour, modes and curation `33:2` (B drive modes `172:12022`, C Curated Experience `172:12148`), 03 Type `35:2`, 04 Layout `36:2`, 05 Icons `37:2`, 06 Controls (brand and HMI) `38:2`, 07 Inputs `51:220`, 08 Selection `52:220`, 09 Content `53:220`, 10 In-car components `42:2`, 11 Telltales `65:41`, 12 Device frames `66:128`, 13 App components `110:1453`, 14 Web `118:1615`, 15 Configurator `124:2943`, 16 Kombi · cluster `208:11808`.
 
@@ -26,7 +26,7 @@ Variables: Semantic collection `VariableCollectionId:3:44` (modes bentley, comfo
 
 Screens page sections: App B dark `113:10510`, App B light `177:32759`, Kombi `133:20357`, Jake's Streams Kombi `188:51382`, In-car home in every mode `176:31512`.
 
-Figma API lessons from this project: load fonts before any text change; `resize()` resets auto-layout sizing to fixed (set hug again after); binding a gradient stop to a variable drops its alpha (use alpha variables such as `accent/glow-0`); opacity variables are percentages; strokes count in auto-layout unless `strokesIncludedInLayout = false`; the Bentley font has no Chinese glyphs.
+Figma API lessons from this project: a semi-transparent paint bound to a variable renders its stored fallback colour, so store the resolved colour (variable.resolveForConsumer) after binding; load fonts before any text change; `resize()` resets auto-layout sizing to fixed (set hug again after); binding a gradient stop to a variable drops its alpha (use alpha variables such as `accent/glow-0`); opacity variables are percentages; strokes count in auto-layout unless `strokesIncludedInLayout = false`; the Bentley font has no Chinese glyphs.
 
 ## Claude artifacts (tied to the original Claude account)
 - Design system docs site (online version): https://claude.ai/artifact/J9hFVL3rBrGNaodYB7rns5
