@@ -56,15 +56,15 @@ enum BentleyPalette {
     static let glowDirtTrail = Color(red: 0.824, green: 0.463, blue: 0.122)
     static let glowSnowGrass = Color(red: 0.761, green: 0.902, blue: 0.847)
     static let strongBentley = Color(red: 0.902, green: 0.910, blue: 0.922)
-    static let strongComfort = Color(red: 0.863, green: 0.267, blue: 0.016)
+    static let strongComfort = Color(red: 0.722, green: 0.227, blue: 0.000)
     static let strongSport = Color(red: 0.137, green: 0.200, blue: 0.620)
     static let strongRefresh = Color(red: 0.176, green: 0.416, blue: 0.133)
     static let strongDirtTrail = Color(red: 0.541, green: 0.251, blue: 0.071)
     static let strongSnowGrass = Color(red: 0.769, green: 0.847, blue: 0.820)
     static let neonStartBentley = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let neonEndBentley = Color(red: 0.788, green: 0.804, blue: 0.827)
-    static let neonStartComfort = Color(red: 0.933, green: 0.286, blue: 0.012)
-    static let neonEndComfort = Color(red: 1.000, green: 0.529, blue: 0.000)
+    static let neonStartComfort = Color(red: 0.769, green: 0.235, blue: 0.000)
+    static let neonEndComfort = Color(red: 0.769, green: 0.322, blue: 0.000)
     static let neonStartSport = Color(red: 0.165, green: 0.267, blue: 0.816)
     static let neonEndSport = Color(red: 0.220, green: 0.345, blue: 0.910)
     static let neonStartRefresh = Color(red: 0.165, green: 0.490, blue: 0.118)
@@ -74,7 +74,7 @@ enum BentleyPalette {
     static let neonStartSnowGrass = Color(red: 0.890, green: 0.933, blue: 0.918)
     static let neonEndSnowGrass = Color(red: 0.616, green: 0.749, blue: 0.702)
     static let onNeonBentley = Color(red: 0.016, green: 0.016, blue: 0.016)
-    static let onNeonComfort = Color(red: 0.016, green: 0.016, blue: 0.016)
+    static let onNeonComfort = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonSport = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonRefresh = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonDirtTrail = Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -189,10 +189,10 @@ struct BentleyTheme {
         accent: Color(red: 1.000, green: 0.478, blue: 0.122),
         accentSubtle: Color(red: 0.227, green: 0.067, blue: 0.012),
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
-        accentNeonStart: Color(red: 0.933, green: 0.286, blue: 0.012),
-        accentNeonEnd: Color(red: 1.000, green: 0.529, blue: 0.000),
-        accentStrong: Color(red: 0.863, green: 0.267, blue: 0.016),
-        textOnNeon: Color(red: 0.016, green: 0.016, blue: 0.016),
+        accentNeonStart: Color(red: 0.769, green: 0.235, blue: 0.000),
+        accentNeonEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        accentStrong: Color(red: 0.722, green: 0.227, blue: 0.000),
+        textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
         accentSecondary: Color(red: 0.600, green: 0.098, blue: 0.008),
         accentDeep: Color(red: 0.600, green: 0.098, blue: 0.008),
         actionPrimary: Color(red: 0.275, green: 0.435, blue: 0.278),

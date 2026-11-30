@@ -54,15 +54,15 @@
   --glow-dirt-trail: #d2761f;
   --glow-snow-grass: #c2e6d8;
   --strong-bentley: #e6e8eb;
-  --strong-comfort: #dc4404;
+  --strong-comfort: #b83a00;
   --strong-sport: #23339e;
   --strong-refresh: #2d6a22;
   --strong-dirt-trail: #8a4012;
   --strong-snow-grass: #c4d8d1;
   --neon-start-bentley: #ffffff;
   --neon-end-bentley: #c9cdd3;
-  --neon-start-comfort: #ee4903;
-  --neon-end-comfort: #ff8700;
+  --neon-start-comfort: #c43c00;
+  --neon-end-comfort: #c45200;
   --neon-start-sport: #2a44d0;
   --neon-end-sport: #3858e8;
   --neon-start-refresh: #2a7d1e;
@@ -72,7 +72,7 @@
   --neon-start-snow-grass: #e3eeea;
   --neon-end-snow-grass: #9dbfb3;
   --on-neon-bentley: #040404;
-  --on-neon-comfort: #040404;
+  --on-neon-comfort: #ffffff;
   --on-neon-sport: #ffffff;
   --on-neon-refresh: #ffffff;
   --on-neon-dirt-trail: #ffffff;
@@ -165,9 +165,10 @@
 [data-theme="comfort"] {
   --accent: #ff7a1f;
   --accent-subtle: #3a1103;
-  --accent-neon-start: #ee4903;
-  --accent-neon-end: #ff8700;
-  --accent-strong: #dc4404;
+  --accent-neon-start: #c43c00;
+  --accent-neon-end: #c45200;
+  --accent-strong: #b83a00;
+  --text-on-neon: #ffffff;
   --accent-secondary: #991902;
   --accent-deep: #991902;
   --focus-ring: #ff7a1f;
