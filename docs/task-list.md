@@ -129,3 +129,12 @@ Notes: Figma first-party shaders are not available through the API in this file 
 - [ ] Review the concepts with Jake; choose the directions for Task 1 and Task 2.
 - [ ] Deck (8 slides), copy skill run, STAR prep (see NEXT_STEPS.md).
 - [ ] Decide whether the GitHub repo should be private (then add fonts, brief and references; scrub the email from history).
+
+## L. Done 30 Nov (evening, new session)
+- [x] AA contrast fix: Sport, Refresh, Dirt & Trail gradient ends darkened; Comfort labels black (Jake's exact gradient kept); check.py now tests labels at 4.5:1 on start, mid and end; Figma variables synced; board 01 B values updated.
+- [x] Android device frames: camera dots removed (the Material status bar has the cut-out).
+- [x] DS Kombi template (185:12437) rebuilt on the Welcome production layout, zones fitted to real element bounds.
+- [x] Watch glance unlock button: padding, full width, black label on the white gradient. Icon button Active: chevron uses text/on-neon (was white on white).
+- [x] Board 18 Logos (vector only): `Logo / B` (5 colours), `Logo / App icon` (4), `Logo / Bentley Wings` (positive/negative, with and without wordmark); Icon / Bentley B now uses the Wings B.
+- [x] Home, Car menu and Kombi in every drive mode + Kombi at 65 mph (Screens section 237:51609); glow variables saturated at source; Light/* and Accent/* styles bound to glow variables.
+- [~] Running: themed Detox dials and screens (board 17), Bentley versions of every benchmarked app (page "Benchmark to Bentley, app") and car HMI (page "Benchmark to Bentley, car"), Configurator 2027 page.

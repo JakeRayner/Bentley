@@ -71,12 +71,15 @@ Local copy: `design-system/`.
 - **Crease:** the head unit bends towards the console at y 1070 of 1592 (component `Torcal / Curved zone`). Below it is still touchable but curved: controls only, nothing straddles the line.
 - **Six drive modes, one colour each. Jake's rules (30 Nov), these must not change:**
   - **Bentley = the core brand:** white on black in dark, Bentley Green on white in Daylight. Ice white and silver, no tint, no blue or purple. Accent #f2f4f7; strong gradient #ffffff to #c9cdd3 with **black** labels.
-  - **Comfort = the darker, redder orange, Jake's exact values:** strong gradient #ee4903 to #ff8700 (buttons, switches, selected tabs), background #991902 into black. White labels only at 24 px and up, mid-gradient (3.04:1 at the midpoint).
-  - **Sport = blue** (#1f5fe0 to #3f86f5). **Refresh = green** (#2a7d1e to #3f9a2c).
-  - **Dirt & Trail = brown orange, never pink** (#9c4c15 to #c8782a).
+  - **Comfort = the darker, redder orange, Jake's exact values:** strong gradient #ee4903 to #ff8700 (buttons, switches, selected tabs), background #991902 into black. **Black labels** (5.5:1 and up; white fails AA on this gradient). Calm selected #dc4404.
+  - **Sport = blue** (#1f5fe0 to #186ef3). **Refresh = green** (#2a7d1e to #378526).
+  - **Dirt & Trail = brown orange, never pink** (#9c4c15 to #a86523).
+  - **AA everywhere (Jake, 30 Nov):** every label passes 4.5:1 at every point of its gradient (check.py tests start, mid and end). Gradient ends were darkened for Sport, Refresh and Dirt & Trail to get there.
+  - **Glow base colours (saturated, 30 Nov):** comfort #ff5a0a, sport #2f7bff, refresh #4cb82e, dirt-trail #d2761f, snow-grass #c2e6d8 (tokens `glow-*`, Figma `accent/glow-*`).
   - **Snow & Grass = white, silver and a light emerald tint** (#e3eeea to #9dbfb3, black labels; crystal #d3e3de to #7fa79b).
   - Every mode has a **strong gradient** (`Accent/Fill`, variables `accent/neon-start`, `accent/neon-end`) used for switch on, selected tabs and segments, and action buttons, with labels in `text/on-neon`; a deep background (`accent/deep` into black); `accent`, `accent/secondary`, `accent/strong`, `accent/subtle`.
 - Icons are **2 pt stroke everywhere** (components and overrides).
+- **Logos (30 Nov):** DS board 18 Logos, vector only. The B mark is the B from the Wings badge (`Logo / B`, `Logo / App icon`, and inside `Icon / Bentley B` for tab bars); never the B from the typeface.
 - **Curated Experience is an on/off modifier inside each mode, not a theme.** On: the cabin follows the mode (light, sound, seats, sunroof, airflow, on-screen light). Off: the mode colour stays, glow and ambient switch off. Figma collection "Curated Experience" (On/Off) with `curated/glow` and `curated/ambient` (opacity, percent: 100/0). Bind glow and ambient layers' opacity to them. Board 01 sections B (drive modes) and C (Curated Experience) show this.
 - Type: Bentley Light by default; Regular only for small labels and glance text.
 

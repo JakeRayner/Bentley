@@ -32,7 +32,7 @@ SRC="Sampled from the crystal image on each Torcal drive-mode screen (bentleylee
 #   Dirt & Trail = brown orange (no pink). Snow & Grass = white, silver and a light emerald tint.
 # Each mode has: accent (icons, needle, small accents), mood2 (crystal partner), a strong neon gradient
 # (switch on, selected tabs and segments, action buttons), a deep background gradient (deep into black),
-# and a calm strong colour. Labels sit at the gradient midpoint: 24 px+ labels need 3:1 there.
+# and a calm strong colour. Labels pass AA 4.5:1 at every point of the gradient (Jake, 30 Nov).
 moods={"bentley":("#f2f4f7","[Jake] Ice white. Bentley mode is the core brand: white on black."),
        "comfort":("#ff7a1f","[Jake] Orange, from Jake's Comfort button gradient #ee4903 to #ff8700."),
        "sport":("#4f94ff","[Jake] Blue. Sport was not shown in the reference stills."),
@@ -44,15 +44,18 @@ mood2={"bentley":"#b9bec6","comfort":"#991902","sport":"#1e4fb8","refresh":"#2d6
 for k,v in mood2.items(): add(f"mood2-{k}",v,f"Drive mode '{k}' second colour: gradient partner for light streaks and the crystal image.")
 deep={"bentley":"#3a3d42","comfort":"#991902","sport":"#0b2a66","refresh":"#0f3a12","dirt-trail":"#4a2208","snow-grass":"#23332e"}
 for k,v in deep.items(): add(f"deep-{k}",v,f"Drive mode '{k}' background: a gradient from this colour into black."+(" Jake's exact value." if k=="comfort" else ""))
+# saturated light-glow base colour per mode (Figma accent/glow-0..70 alpha variables; Jake 30 Nov: "more colour")
+glow={"bentley":"#f2f4f7","comfort":"#ff5a0a","sport":"#2f7bff","refresh":"#4cb82e","dirt-trail":"#d2761f","snow-grass":"#c2e6d8"}
+for k,v in glow.items(): add(f"glow-{k}",v,f"Light glow base for {k}: light casts, streaks and underglow, used at 0 to 70% alpha.")
 # strong neon gradient: switch on, selected tabs and segments, action buttons (Jake, 30 Nov)
-neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#ee4903","#ff8700"),"sport":("#1f5fe0","#3f86f5"),
-      "refresh":("#2a7d1e","#3f9a2c"),"dirt-trail":("#9c4c15","#c8782a"),"snow-grass":("#e3eeea","#9dbfb3")}
-on_neon={"bentley":"#040404","comfort":"#ffffff","sport":"#ffffff","refresh":"#ffffff","dirt-trail":"#ffffff","snow-grass":"#040404"}
-strong={"bentley":"#e6e8eb","comfort":"#b23a06","sport":"#1e4fb8","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
+neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#ee4903","#ff8700"),"sport":("#1f5fe0","#186ef3"),
+      "refresh":("#2a7d1e","#378526"),"dirt-trail":("#9c4c15","#a86523"),"snow-grass":("#e3eeea","#9dbfb3")}
+on_neon={"bentley":"#040404","comfort":"#040404","sport":"#ffffff","refresh":"#ffffff","dirt-trail":"#ffffff","snow-grass":"#040404"}
+strong={"bentley":"#e6e8eb","comfort":"#dc4404","sport":"#1e4fb8","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
 for k,v in strong.items(): add(f"strong-{k}",v,f"Calm selected state for {k}; label colour is text-on-neon for the mode.")
 for k,(a,b) in neon.items():
     add(f"neon-start-{k}",a,f"Strong gradient start for {k} (switch on, selected tab, action button)."+(" Jake's exact value." if k=="comfort" else ""))
-    add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Jake's exact value. White labels pass 3:1 only at 24 px and up, placed mid-gradient." if k=="comfort" else ""))
+    add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Jake's exact value. Labels are black (passes AA 4.5:1 across the whole gradient; white fails)." if k=="comfort" else ""))
 for k,v in on_neon.items(): add(f"on-neon-{k}",v,f"Label and icon colour on the {k} strong gradient and calm selected state.")
 add("light-crystal","#4688c2","[Validated] Crystal blue: the home-screen light graphic, cabin ambient light and rotary dial, sampled from official Torcal press imagery (Bentley Media).")
 # status primitives
@@ -86,7 +89,7 @@ sem("accent","{mood-bentley}","{green-800}","The mood colour: active states, gau
 sem("accent-subtle",hx(.30,.01,300),"{green-50}","Tinted backgrounds behind an active item.",None)
 sem("text-on-accent","{brand-black}","{brand-white}","Text and icons placed on accent.")
 sem("accent-neon-start","{neon-start-bentley}","{brand-green}","Selected state (buttons, tabs, switches, segments): gradient start, top. Follows the mode.","{neon-start-*}")
-sem("accent-neon-end","{neon-end-bentley}","{green-500}","Selected state gradient end, bottom. Decorative: never place small text on this colour alone.","{neon-end-*}")
+sem("accent-neon-end","{neon-end-bentley}","{green-500}","Selected state gradient end, bottom. Labels pass AA 4.5:1 here too.","{neon-end-*}")
 sem("accent-strong","{strong-bentley}","{brand-green}","Default selected state (segments, switches on, default buttons, radios): calm mode colour, white text passes AA 4.5:1.","{strong-*}")
 sem("text-on-neon","{on-neon-bentley}","{brand-white}","Label and icon on the strong gradient and calm selected state: black on the light Bentley and Snow & Grass gradients, white elsewhere. Labels 24 px and up, centred on the gradient.","{on-neon-*}")
 sem("accent-secondary","{mood2-bentley}","{green-500}","Second mode colour: gradient partner for light streaks, crystal images and wings.","{mood2-*}")
@@ -157,7 +160,7 @@ tok={"name":"Bentley Digital","version":2,
  "shadow":{"note":"On dark themes elevation comes from surface lightness and hairlines, plus a soft mood glow on active elements. Shadows apply in Daylight only.","tokens":[
    {"name":"elevation-1","value":{"bentley":"none","daylight":"0 1px 2px rgba(4,4,4,0.08), 0 2px 8px rgba(4,4,4,0.06)"},"usage":"Raised cards."},
    {"name":"elevation-2","value":{"bentley":"0 16px 48px rgba(0,0,0,0.6)","daylight":"0 8px 32px rgba(4,4,4,0.14)"},"usage":"Overlays, sheets, dialogs."},
-   {"name":"glow-accent","value":{"bentley":"0 0 24px "+C(moods['bentley'][0]).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"dirt-trail":"0 0 24px "+C(moods['dirt-trail'][0]).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"snow-grass":"0 0 24px "+C(moods['snow-grass'][0]).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"comfort":"0 0 24px "+C(moods['comfort'][0]).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"sport":"0 0 24px "+C(moods['sport'][0]).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"refresh":"0 0 24px "+C(moods['refresh'][0]).set('alpha',.3).convert('srgb').to_string(comma=True,precision=3),"daylight":"none"},"usage":"Light bloom on an active control or needle tip. Follows the mood."}]},
+   {"name":"glow-accent","value":{"bentley":"0 0 24px "+C(glow['bentley']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"dirt-trail":"0 0 24px "+C(glow['dirt-trail']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"snow-grass":"0 0 24px "+C(glow['snow-grass']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"comfort":"0 0 24px "+C(glow['comfort']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"sport":"0 0 24px "+C(glow['sport']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"refresh":"0 0 24px "+C(glow['refresh']).set('alpha',.3).convert('srgb').to_string(comma=True,precision=3),"daylight":"none"},"usage":"Light bloom on an active control or needle tip. Follows the mood."}]},
  "duration":{"note":"One motion language on every platform. Mood changes are slow, ambient cross-fades.","tokens":[
    {"name":"duration-instant","value":"100ms","usage":"Pressed states, toggles."},
    {"name":"duration-quick","value":"200ms","usage":"Hover, small reveals."},
