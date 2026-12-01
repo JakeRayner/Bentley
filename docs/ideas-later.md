@@ -15,3 +15,6 @@
 ## Device scope to show in the presentation
 - The connected car app across Apple devices: iPhone (incl. iPhone Duo), iPad, Mac, Apple Watch, Apple Vision Pro, and widgets on every device. Android via Material 3.
 - App Store screenshot template.
+
+## Watch-linked dials (Jake, 1 Dec 2026)
+Sell the real watch, and owning it is the only way to unlock its dial face in the car.

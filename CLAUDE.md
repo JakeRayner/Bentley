@@ -202,3 +202,18 @@ Colour then material. The board IS the components (no instances): set "Material"
 - Light app theme: white on white, very soft neutral shadows. Ambient (light) is plain white with a 10% mood light, no vignette; Elevation/1 and /2 Daylight are black at 3 to 7%, never green.
 - Selected rows (Cell, Menu row, Settings row): full-height underglow at 45%, blur 15, shine glow at 50%. Soft and diffused, as the production photo.
 - Icons inside an Active icon button are bound to text/on-action. After swapping an icon in an active button, rebind its vectors (overrides do not survive a swap).
+
+## Design system fixes after Jake's review (1 Dec 2026, late)
+- Logos follow the brand book: one `Logo / Bentley Wings` set, always with the wordmark, four colourways (White, Heritage White, Black, Bentley Green). No wings-only component. App icon is one component, the B on Bentley Green. Minimum Wings width 80 px. A "Logo rules" list sits at the bottom of 06 Logos. New foundations board `Imagery` (six photography principles, rules, no AI imagery).
+- Brand Black is #040404 everywhere on the brand page; pure #000000 only where the HMI needs it.
+- Icons: every line icon in the library is ONE vector, so one colour change recolours the whole icon. An icon always uses the same colour variable as the label beside it. Never recolour part of an icon.
+- Figma variables: palette collection is `Colours` with groups Core (White, Black, Bentley Green, Heritage White, Grey, Off black, Heritage, Green), Modes, Status and telltales, Extended. The theme collection is `Theme, automatic (light, dark and drive modes)`: it drives light, dark and mode switching and is hidden from the colour picker (scopes empty). Do not delete it. The code tokens keep their old names.
+- Three background components exist (Torcal / Light background, Torcal / Ambient light, Material=Background). A change to streaks, glow or vignette must be made in all three. Streak blur 140. In Daylight the streaks are off, the glow is 10% and there is no vignette (variables light/streaks, light/glow, light/vignette): the light HMI is white paper with soft shadows, not glass.
+- Mode buttons (Torcal / Mode): selected = glassy white ring, white icon; not selected = icon only, no circle; the Bentley B keeps its own small ring.
+- Selected glow (Underglow full height at 45%, blur 15; Shine glow 50%) applies to every Torcal and HMI component, not only cells.
+- Comfort strong gradient is the bright #EE4903 to #FF8700 again, with black labels.
+- iOS glass tab bar: selected icon is filled; variants have no background; the set sits on a split backing (white top, dark bottom). Apple glass controls use Mode=Dark and Color Scheme Dark on dark boards.
+- Inputs (brand): outline is stroke/hairline unless the field is active.
+- Stale paints: if a bound colour renders wrong although its variable resolves correctly, re-bind the paint (found 52 on the brand page).
+- Brand page now has light and dark boards for 09 App, 10 Web and 11 Configurator (dark = instances of the same masters).
+- Open: the dial photos Jake sent were not saved, so the extra dials are not built. Idea banked: the dial face is unlocked by buying the real watch.

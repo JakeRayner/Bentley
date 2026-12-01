@@ -56,15 +56,15 @@ enum BentleyPalette {
     static let glowDirtTrail = Color(red: 0.824, green: 0.463, blue: 0.122)
     static let glowSnowGrass = Color(red: 0.761, green: 0.902, blue: 0.847)
     static let strongBentley = Color(red: 0.902, green: 0.910, blue: 0.922)
-    static let strongComfort = Color(red: 0.722, green: 0.227, blue: 0.000)
+    static let strongComfort = Color(red: 0.910, green: 0.337, blue: 0.039)
     static let strongSport = Color(red: 0.137, green: 0.200, blue: 0.620)
     static let strongRefresh = Color(red: 0.176, green: 0.416, blue: 0.133)
     static let strongDirtTrail = Color(red: 0.541, green: 0.251, blue: 0.071)
     static let strongSnowGrass = Color(red: 0.769, green: 0.847, blue: 0.820)
     static let neonStartBentley = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let neonEndBentley = Color(red: 0.788, green: 0.804, blue: 0.827)
-    static let neonStartComfort = Color(red: 0.769, green: 0.235, blue: 0.000)
-    static let neonEndComfort = Color(red: 0.769, green: 0.322, blue: 0.000)
+    static let neonStartComfort = Color(red: 0.933, green: 0.286, blue: 0.012)
+    static let neonEndComfort = Color(red: 1.000, green: 0.529, blue: 0.000)
     static let neonStartSport = Color(red: 0.165, green: 0.267, blue: 0.816)
     static let neonEndSport = Color(red: 0.220, green: 0.345, blue: 0.910)
     static let neonStartRefresh = Color(red: 0.165, green: 0.490, blue: 0.118)
@@ -75,8 +75,8 @@ enum BentleyPalette {
     static let neonEndSnowGrass = Color(red: 0.616, green: 0.749, blue: 0.702)
     static let switchStartBentley = Color(red: 0.518, green: 0.545, blue: 0.576)
     static let switchEndBentley = Color(red: 0.435, green: 0.463, blue: 0.494)
-    static let switchStartComfort = Color(red: 0.769, green: 0.235, blue: 0.000)
-    static let switchEndComfort = Color(red: 0.769, green: 0.322, blue: 0.000)
+    static let switchStartComfort = Color(red: 0.933, green: 0.286, blue: 0.012)
+    static let switchEndComfort = Color(red: 1.000, green: 0.529, blue: 0.000)
     static let switchStartSport = Color(red: 0.165, green: 0.267, blue: 0.816)
     static let switchEndSport = Color(red: 0.220, green: 0.345, blue: 0.910)
     static let switchStartRefresh = Color(red: 0.165, green: 0.490, blue: 0.118)
@@ -86,7 +86,7 @@ enum BentleyPalette {
     static let switchStartSnowGrass = Color(red: 0.373, green: 0.561, blue: 0.502)
     static let switchEndSnowGrass = Color(red: 0.298, green: 0.498, blue: 0.439)
     static let onNeonBentley = Color(red: 0.016, green: 0.016, blue: 0.016)
-    static let onNeonComfort = Color(red: 1.000, green: 1.000, blue: 1.000)
+    static let onNeonComfort = Color(red: 0.016, green: 0.016, blue: 0.016)
     static let onNeonSport = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonRefresh = Color(red: 1.000, green: 1.000, blue: 1.000)
     static let onNeonDirtTrail = Color(red: 1.000, green: 1.000, blue: 1.000)
@@ -207,13 +207,13 @@ struct BentleyTheme {
         accent: Color(red: 1.000, green: 0.478, blue: 0.122),
         accentSubtle: Color(red: 0.227, green: 0.067, blue: 0.012),
         textOnAccent: Color(red: 0.016, green: 0.016, blue: 0.016),
-        accentNeonStart: Color(red: 0.769, green: 0.235, blue: 0.000),
-        accentNeonEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
-        accentSwitchStart: Color(red: 0.769, green: 0.235, blue: 0.000),
-        accentSwitchEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        accentNeonStart: Color(red: 0.933, green: 0.286, blue: 0.012),
+        accentNeonEnd: Color(red: 1.000, green: 0.529, blue: 0.000),
+        accentSwitchStart: Color(red: 0.933, green: 0.286, blue: 0.012),
+        accentSwitchEnd: Color(red: 1.000, green: 0.529, blue: 0.000),
         switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
-        accentStrong: Color(red: 0.722, green: 0.227, blue: 0.000),
-        textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentStrong: Color(red: 0.910, green: 0.337, blue: 0.039),
+        textOnNeon: Color(red: 0.016, green: 0.016, blue: 0.016),
         accentSecondary: Color(red: 0.600, green: 0.098, blue: 0.008),
         accentDeep: Color(red: 0.600, green: 0.098, blue: 0.008),
         actionPrimary: Color(red: 1.000, green: 1.000, blue: 1.000),

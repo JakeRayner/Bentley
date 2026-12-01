@@ -48,14 +48,14 @@ for k,v in deep.items(): add(f"deep-{k}",v,f"Drive mode '{k}' background: a grad
 glow={"bentley":"#f2f4f7","comfort":"#ff5a0a","sport":"#3d6bff","refresh":"#4cb82e","dirt-trail":"#d2761f","snow-grass":"#c2e6d8"}
 for k,v in glow.items(): add(f"glow-{k}",v,f"Light glow base for {k}: light casts, streaks and underglow, used at 0 to 70% alpha.")
 # strong neon gradient: switch on, selected tabs and segments, action buttons (Jake, 30 Nov)
-neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#c43c00","#c45200"),"sport":("#2a44d0","#3858e8"),
+neon={"bentley":("#ffffff","#c9cdd3"),"comfort":("#ee4903","#ff8700"),"sport":("#2a44d0","#3858e8"),
       "refresh":("#2a7d1e","#378526"),"dirt-trail":("#9c4c15","#a86523"),"snow-grass":("#e3eeea","#9dbfb3")}
-on_neon={"bentley":"#040404","comfort":"#ffffff","sport":"#ffffff","refresh":"#ffffff","dirt-trail":"#ffffff","snow-grass":"#040404"}
-strong={"bentley":"#e6e8eb","comfort":"#b83a00","sport":"#23339e","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
+on_neon={"bentley":"#040404","comfort":"#040404","sport":"#ffffff","refresh":"#ffffff","dirt-trail":"#ffffff","snow-grass":"#040404"}
+strong={"bentley":"#e6e8eb","comfort":"#e8560a","sport":"#23339e","refresh":"#2d6a22","dirt-trail":"#8a4012","snow-grass":"#c4d8d1"}
 for k,v in strong.items(): add(f"strong-{k}",v,f"Calm selected state for {k}; label colour is text-on-neon for the mode.")
 for k,(a,b) in neon.items():
-    add(f"neon-start-{k}",a,f"Strong gradient start for {k} (switch on, selected tab, action button)."+(" Darkened from Jake's #ee4903 for white labels." if k=="comfort" else ""))
-    add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Darkened from Jake's #ee4903 to #ff8700 (30 Nov) so WHITE labels and the white switch knob pass AA 4.5:1 across the whole gradient." if k=="comfort" else ""))
+    add(f"neon-start-{k}",a,f"Strong gradient start for {k} (switch on, selected tab, action button)."+(" Jake's bright orange (restored 1 Dec); labels are black." if k=="comfort" else ""))
+    add(f"neon-end-{k}",b,f"Strong gradient end for {k}."+(" Jake's #ee4903 to #ff8700 restored 1 Dec; labels and knob are brand black so AA still passes." if k=="comfort" else ""))
 # switch track (on): the knob is WHITE in every mode (Jake, 30 Nov). Bentley and Snow & Grass gradients are too
 # light for a white knob, so their tracks are darkened silver and emerald (3:1+ against white); other modes reuse neon.
 switch_on={k:v for k,v in neon.items()}; switch_on["bentley"]=("#848b93","#6f767e"); switch_on["snow-grass"]=("#5f8f80","#4c7f70")
