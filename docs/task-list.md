@@ -205,10 +205,12 @@ Open:
 - [ ] Merge the cell family (Menu row, Cell, Settings rail item, Settings row) into one Cell with variants (consolidation step 3)
 - [ ] Then consolidation steps 1 and 2 (archive the zero-use components, one Button / Switch / Segmented / Tabs / Radio / Input with a Platform property)
 
-## P. Design System page by style (1 Dec)
-- [x] Page rearranged into rows: Foundations, Style 1 Brand light, Style 2 Brand dark, Style 3 HMI in-car, Style 4 Glass, Archive. Nothing deleted (341 components before and after).
-- [x] Telltales moved into 04 Icons; loose logo sets and reference logos moved into 06 Logos.
-- [ ] Brand dark gaps: no dark Button matrix, Brand masters (icon button, switch, radio, tabs, segment, cell, toggle card), Input field matrix, or app / web / configurator kits.
-- [ ] HMI gaps: no Selection or Content and feedback sheet (those parts sit inside In-car components).
-- [ ] Two button systems in Brand dark (Button 48:35, Icon button 48:36) differ from Brand light (Button 163:11940): merge.
+## P. Design System page by theme (1 Dec)
+- [x] Page in rows: Foundations, Style 1 Brand light, Style 2 Brand dark, Style 3 HMI in-car, Next exercise (Glass), Archive. 341 components before and after.
+- [x] Telltales inside 04 Icons; logo sets and reference logos inside 06 Logos.
+- [x] Controls, Inputs, Selection, Content sheets share one layout across the three themes.
+- [ ] HMI components to design (empty slots): button Pressed / Disabled / Loading / Success / Small / Text; input Password, Dropdown, Long text, Date, Error filled; Select; Checkbox; Tag; Status badge; Status card.
+- [ ] Brand light and dark: Selection and Content use an older set (Switch 54:244, Radio 54:246, Segmented control 54:237, Tabs 54:254) next to the Brand / masters on Controls. Merge to one.
+- [ ] App, Web, Configurator kits exist in Brand light only: mirror to Brand dark and HMI once the core sheets are signed off.
+- [ ] Sheet lead texts on the dark and HMI copies still carry the Brand light wording.
 - [ ] Icons: relink about 100 detached icons; add masters for app tab bar, status bar glyphs, notification Close / Status, search Clear, Kombi arrows, Charge ring.
