@@ -121,9 +121,9 @@
   --text-on-neon: #040404;
   --accent-secondary: #b9bec6;
   --accent-deep: #3a3d42;
-  --action-primary: #466f47;
-  --action-primary-pressed: #345734;
-  --text-on-action: #ffffff;
+  --action-primary: #ffffff;
+  --action-primary-pressed: #b9bec6;
+  --text-on-action: #040404;
   --frosted: #fbfaf514;
   --frosted-soft: #fbfaf50d;
   --frosted-strong: #fbfaf524;
@@ -270,6 +270,7 @@
   --accent-deep: #0f2210;
   --action-primary: #183319;
   --action-primary-pressed: #0f2210;
+  --text-on-action: #ffffff;
   --frosted: #0404040d;
   --frosted-soft: #04040408;
   --frosted-strong: #04040417;
