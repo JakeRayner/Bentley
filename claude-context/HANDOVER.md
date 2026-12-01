@@ -18,7 +18,7 @@ The new account's Figma connector must be signed in to a Figma account that can 
 
 Pages: Design System `0:1`, Screens `76:157`, Reference `62:41`, Concepts `179:12076`, Benchmarking `201:11808`, Concepts · from benchmarking `223:29993` (84 app screens, 12 HMI), Copy skill `96:1345`.
 
-Design System boards (left to right): 00 Cover `32:2`, 01 Colour, modes and curation `33:2` (B drive modes `172:12022`, C Curated Experience `172:12148`), 03 Type `35:2`, 04 Layout `36:2`, 05 Icons `37:2`, 06 Controls (brand and HMI) `38:2`, 07 Inputs `51:220`, 08 Selection `52:220`, 09 Content `53:220`, 10 In-car components `42:2`, 11 Telltales `65:41`, 12 Device frames `66:128`, 13 App components `110:1453`, 14 Web `118:1615`, 15 Configurator `124:2943`, 16 Kombi · cluster `208:11808`.
+Design System boards (left to right, renumbered 1 Dec): 00 Cover `32:2`, 01 Colour `219:29993`, 02 Typography `35:2`, 03 Layout `36:2`, 04 Icons `37:2`, 05 Controls `38:2`, 06 Inputs `51:220`, 07 Selection `52:220`, 08 Content `53:220`, 09 In-car components `42:2`, 10 Telltales `65:41`, 11 Device frames `66:128`, 12 App components `110:1453`, 12b App kit `238:29720`, 13 Web `118:1615`, 14 Configurator `124:2943`, 15 Kombi `208:11808`, 16 Detox dials `237:51603`, 17 Configurator 2027 `237:73813`, 18 Logos `237:72363`, 19 HMI templates `260:77948`.
 
 Key components: `Kombi / State` `209:30127` (Welcome, Goodbye, Resting, Operational; exposed speed dial and IOD slots), `Kombi / Speed dial` `208:29095` (0 to 180 mph), `Kombi / IOD` `208:12111` (27 messages + empty slot), `Torcal / Crystal gauge` `87:155`, `App Glass / Door tile` `213:30012`, `Icon / Bentley B` `104:1370`, `Switch` `54:244`, `App / Tab bar · Glass` `157:29722`.
 
@@ -41,7 +41,7 @@ A different account cannot edit these. Rebuild and republish from `site/` (`node
 ## Decisions to respect
 - Light and glass master theme; slight in-car radius (4, 2, 24); web and brand controls square.
 - Six drive modes, one colour each (see CLAUDE.md for exact values): Bentley white on black / green on white (core brand), Comfort darker orange (#ee4903 to #ff8700, background #991902 into black), Sport blue, Refresh green, Dirt & Trail brown orange (never pink), Snow & Grass white, silver and a light emerald tint. Each has a strong gradient for switches, selected tabs and action buttons. Curated Experience is on/off inside each mode.
-- Icons are 2 pt stroke everywhere.
+- Icons: masters at 1 px stroke, weight set in situ (1 Dec).
 - Two versions everywhere: A (current state, pixel-accurate) and B (glass, elevated), B also in light.
 - Everything in screens is a DS component; telltale colours never change; nothing overlaps a telltale; nothing straddles the head-unit crease at y 1070.
 - Public material only; credit every third-party image; no AI-generated imagery; "Extraordinary" takes no synonyms; never "luxury" in copy.
