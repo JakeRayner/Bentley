@@ -39,3 +39,20 @@ Six principles, developed with Greg Williams. Authentic and candid, with people 
 
 ## Customer experience principles
 Surprise & Delight · Human Relationships · Curated Access · Collaborate to Create Value · **Responsive Customer Care** (anticipate needs, for example contacting owners before a service is due). Powered by Customer 360 within ORBIT.
+
+## Re-read 1 Dec 2026 (Basics and Guides pages, public area) and audit of the Brand design system page
+New rules picked up:
+- Emblem: winged B and BENTLEY wordmark always together. The B alone only on the car badge and in digital applications. Clear space at least 20% of the emblem width. Minimum 80 px or 21 mm wide. Only on brand colour backgrounds. Use the supplied negative version, never invert.
+- Digital brand mark (social profile, browser tab, app icon): the B on Bentley Green. No other background colours.
+- Type: black or white; greyscale allowed in digital for functional reasons. Headline tracking -15. No outlined type, no colour underlay, no vertical type. Uppercase only for online navigation, buttons and retailer names.
+- Copy: also avoid incomparable, sumptuous, outstanding, stunning, thunderous, sensational. Numbers to ten in words, 11 onwards in figures.
+- Photography: natural light only, 28 to 75 mm, invisible grade. No AI-generated content.
+- Not public: digital colour palette, the Digital section, any UI component, radius, icon, grid or spacing rules.
+
+Audit result (Figma page "Brand design system", 1,110 text layers):
+- Pass: Bentley typeface throughout (SF Pro and Roboto only inside the iOS and Android system bars), no banned words, no outlined type, four primary colours match the exact codes.
+- Breach: "Logo / Bentley Wings, no wordmark" set (wings without the wordmark). Not used on any screen yet.
+- Breach: Wings used at 62 px wide in the mobile web header (minimum 80 px).
+- Breach: App icon on Black, White and Heritage White. Only Bentley Green is allowed.
+- Breach, documentation only: uppercase kickers and state labels (FOUNDATIONS, DEFAULT, ACTIVE) on the boards.
+- Check: raw #000000 used 44 times on shapes and 25 on text where brand Black is #040404; four headlines at 0 tracking; confirm no car image is AI-generated.

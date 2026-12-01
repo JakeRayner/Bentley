@@ -192,3 +192,13 @@ Colour then material. The board IS the components (no instances): set "Material"
   - The track uses `accent/switch-*` (style Accent/Switch).
   - It equals the mode gradient, except Bentley (#848b93 to #6f767e) and Snow & Grass (#5f8f80 to #4c7f70), which are darkened so the knob reads at 3:1+.
 - **Car assets are bare renders (Car / Render, View variants).** Glow and light come from Material / Stage. Torcal / Stage = Material Stage + Car / Render.
+
+## Screens pages and review pages (1 Dec 2026, evening)
+- File pages now: `Screens, Brand design system` (398:2) and `Screens, HMI design system` (393:2), each with rows Head unit, Kombi, App, Web, Configurator. HMI page also has `Head unit, light`. Brand head unit and Kombi screens are built only from brand page components (Input field, Button, Tabs, Cell, Toggle card, Segmented control, Icon button, library icons and telltales); the launcher tile is the one part with no brand component yet.
+- `Review, app designs` (400:8830) and `Review, in-car designs` (400:28038) hold every Bentley design that used to sit beside a competitor image. `Benchmarks, app` and `Benchmarks, car` now hold only the competitor references. Never mix the two again.
+- Logos: Bentley Wings is two sets, `Logo / Bentley Wings, with wordmark` (237:72503) and `Logo / Bentley Wings, no wordmark` (395:1481). Brand book says wings and wordmark stay together: see docs/brand-book-notes.md audit.
+- No glow around car renders (Jake, 1 Dec: "stop doing that"). Glow layer hidden in App Kit / Car top view.
+- Light streaks: Ray blur is 140 in Torcal / Light background (was 48). Soft and diffused, never hard-edged.
+- Light app theme: white on white, very soft neutral shadows. Ambient (light) is plain white with a 10% mood light, no vignette; Elevation/1 and /2 Daylight are black at 3 to 7%, never green.
+- Selected rows (Cell, Menu row, Settings row): full-height underglow at 45%, blur 15, shine glow at 50%. Soft and diffused, as the production photo.
+- Icons inside an Active icon button are bound to text/on-action. After swapping an icon in an active button, rebind its vectors (overrides do not survive a swap).
