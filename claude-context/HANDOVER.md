@@ -18,7 +18,7 @@ The new account's Figma connector must be signed in to a Figma account that can 
 
 Pages: Design System `0:1`, Screens `76:157`, Reference `62:41`, Concepts `179:12076`, Benchmarking `201:11808`, Concepts · from benchmarking `223:29993` (84 app screens, 12 HMI), Copy skill `96:1345`.
 
-Design System boards (left to right, renumbered 1 Dec): 00 Cover `32:2`, 01 Colour `219:29993`, 02 Typography `35:2`, 03 Layout `36:2`, 04 Icons `37:2`, 05 Controls `38:2`, 06 Inputs `51:220`, 07 Selection `52:220`, 08 Content `53:220`, 09 In-car components `42:2`, 10 Telltales `65:41`, 11 Device frames `66:128`, 12 App components `110:1453`, 12b App kit `238:29720`, 13 Web `118:1615`, 14 Configurator `124:2943`, 15 Kombi `208:11808`, 16 Detox dials `237:51603`, 17 Configurator 2027 `237:73813`, 18 Logos `237:72363`, 19 HMI templates `260:77948`.
+Design System page (1 Dec): rows per style, Foundations / Style 1 Brand light / Style 2 Brand dark / Style 3 HMI in-car / Style 4 Glass / Archive. Board ids are listed in CLAUDE.md under 'DS page layout'.
 
 Key components: `Kombi / State` `209:30127` (Welcome, Goodbye, Resting, Operational; exposed speed dial and IOD slots), `Kombi / Speed dial` `208:29095` (0 to 180 mph), `Kombi / IOD` `208:12111` (27 messages + empty slot), `Torcal / Crystal gauge` `87:155`, `App Glass / Door tile` `213:30012`, `Icon / Bentley B` `104:1370`, `Switch` `54:244`, `App / Tab bar · Glass` `157:29722`.
 
