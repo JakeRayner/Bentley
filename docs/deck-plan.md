@@ -7,6 +7,6 @@
 5. **Task 1, in-car.** Before (the app grid) and after (a live home screen with climate status), shown in two or three Curation moods. Mention the Kombi alignment.
 6. **Task 1, app and web.** Before and after for the app dashboard. Web as proof the system stretches. Call out the moment that connects app and car: setting the Curation mode before you arrive.
 7. **Task 2, Cut Light.** The concept, crafted crystal textures, a 60 to 90 second prototype clip if built.
-8. **Critical analysis, AI, next steps.** What works, what doesn't, the customisation risks, how AI was used (and where you overrode it), testing evidence, what you'd do with more time.
+8. **Critical analysis, AI, next steps.** What works, what doesn't, the customisation risks, how AI was used (and where you overrode it; position: AI for asset creation, batch work, automation and pace, not creativity or ideation, see process-ai-testing.md), testing evidence, what you'd do with more time.
 
 **Say the scope choice out loud:** the in-car screen fully finished, the app to a solid level, web to show the system's reach.
