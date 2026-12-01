@@ -33,7 +33,7 @@
   --mood-comfort: #ff7a1f;
   --mood-sport: #7f9cff;
   --mood-refresh: #88c45e;
-  --mood-dirt-trail: #d9873f;
+  --mood-dirt-trail: #f58a1f;
   --mood-snow-grass: #d3e3de;
   --mood2-bentley: #b9bec6;
   --mood2-comfort: #991902;
@@ -51,13 +51,13 @@
   --glow-comfort: #ff5a0a;
   --glow-sport: #3d6bff;
   --glow-refresh: #4cb82e;
-  --glow-dirt-trail: #d2761f;
+  --glow-dirt-trail: #f58a1f;
   --glow-snow-grass: #c2e6d8;
   --strong-bentley: #e6e8eb;
   --strong-comfort: #e8560a;
   --strong-sport: #23339e;
   --strong-refresh: #2d6a22;
-  --strong-dirt-trail: #8a4012;
+  --strong-dirt-trail: #e07a14;
   --strong-snow-grass: #c4d8d1;
   --neon-start-bentley: #ffffff;
   --neon-end-bentley: #c9cdd3;
@@ -67,8 +67,8 @@
   --neon-end-sport: #3858e8;
   --neon-start-refresh: #2a7d1e;
   --neon-end-refresh: #378526;
-  --neon-start-dirt-trail: #9c4c15;
-  --neon-end-dirt-trail: #a86523;
+  --neon-start-dirt-trail: #e8740c;
+  --neon-end-dirt-trail: #ff9a2e;
   --neon-start-snow-grass: #e3eeea;
   --neon-end-snow-grass: #9dbfb3;
   --switch-start-bentley: #848b93;
@@ -79,15 +79,15 @@
   --switch-end-sport: #3858e8;
   --switch-start-refresh: #2a7d1e;
   --switch-end-refresh: #378526;
-  --switch-start-dirt-trail: #9c4c15;
-  --switch-end-dirt-trail: #a86523;
+  --switch-start-dirt-trail: #e8740c;
+  --switch-end-dirt-trail: #ff9a2e;
   --switch-start-snow-grass: #5f8f80;
   --switch-end-snow-grass: #4c7f70;
   --on-neon-bentley: #040404;
   --on-neon-comfort: #040404;
   --on-neon-sport: #ffffff;
   --on-neon-refresh: #ffffff;
-  --on-neon-dirt-trail: #ffffff;
+  --on-neon-dirt-trail: #040404;
   --on-neon-snow-grass: #040404;
   --light-crystal: #4688c2;
   --signal-green: #3fcf6e;
@@ -219,18 +219,17 @@
   --gauge-needle: #88c45e;
 }
 [data-theme="dirt-trail"] {
-  --accent: #d9873f;
+  --accent: #f58a1f;
   --accent-subtle: #2e1a0a;
-  --accent-neon-start: #9c4c15;
-  --accent-neon-end: #a86523;
-  --accent-switch-start: #9c4c15;
-  --accent-switch-end: #a86523;
-  --accent-strong: #8a4012;
-  --text-on-neon: #ffffff;
+  --accent-neon-start: #e8740c;
+  --accent-neon-end: #ff9a2e;
+  --accent-switch-start: #e8740c;
+  --accent-switch-end: #ff9a2e;
+  --accent-strong: #e07a14;
   --accent-secondary: #7a3e14;
   --accent-deep: #4a2208;
-  --focus-ring: #d9873f;
-  --gauge-needle: #d9873f;
+  --focus-ring: #f58a1f;
+  --gauge-needle: #f58a1f;
 }
 [data-theme="snow-grass"] {
   --accent: #d3e3de;

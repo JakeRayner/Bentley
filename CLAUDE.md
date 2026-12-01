@@ -217,3 +217,16 @@ Colour then material. The board IS the components (no instances): set "Material"
 - Stale paints: if a bound colour renders wrong although its variable resolves correctly, re-bind the paint (found 52 on the brand page).
 - Brand page now has light and dark boards for 09 App, 10 Web and 11 Configurator (dark = instances of the same masters).
 - Open: the dial photos Jake sent were not saved, so the extra dials are not built. Idea banked: the dial face is unlocked by buying the real watch.
+
+## Second review round (1 Dec 2026, night)
+- Imagery board uses real Bentley Media press photos (bentleymedia.com `/image/<id>?mode=max&width=1600&format=jpg`), each matched to its principle. Rule "One brand, one identity" removed. Never use placeholder or reused web images there.
+- Light streaks: EVERY node named Ray or Light streaks in the whole file is 140 blur (masters, loose copies and instance overrides, all pages). When Jake says "all", sweep every page, not just the masters.
+- Colours: every solid colour on the two design system pages and the two screens pages is linked to a variable. 18 variables were added for colours that had none (Core/Grey/Grey xx, Extended/HMI/Black xx, Status and telltales/Red F0). Do not introduce raw hex values.
+- surface/sunken in Daylight is Heritage 50.
+- Logos board order: Bentley Wings, B mark, App icon, rules. Colour order in both rows: white, green, black, heritage.
+- No ground shadow or floor glow under a car render that already has its own shadow.
+- Mode selector: five modes visible, the selected one always in the centre, the others rotate around it. The Bentley B never has a circle, selected or not.
+- Dirt and Trail accent is the bright #F58A1F (strong gradient #E8740C to #FF9A2E, black labels).
+- Brand screens page, head unit = the four core HMI screens (Home, Car menu Driving, Detox, Mode) rebuilt flat from brand components, light and dark. Brand controls are scaled 1.6 on in-car screens so labels are about 29 px; a proper in-car size variant of the brand controls is still missing.
+- HMI screens page has a row "Head unit, mode screen in every drive mode".
+- Watches parked (not essential).
