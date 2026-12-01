@@ -208,7 +208,10 @@ Open:
 ## P. Design System page by theme (1 Dec)
 - [x] Page in rows: Foundations, Style 1 Brand light, Style 2 Brand dark, Style 3 HMI in-car, Next exercise (Glass), Archive. 341 components before and after.
 - [x] Telltales inside 04 Icons; logo sets and reference logos inside 06 Logos.
-- [x] Controls, Inputs, Selection, Content sheets share one layout across the three themes.
+- [x] Controls and Inputs sheets share one layout across the three themes. Selection and Content retired to Archive after the usage audit (unused duplicates).
+- [ ] Brand components do not use the Materials from 01 Colour (Paper, Paper raised, Glass): wire them.
+- [ ] App B Cabin screens still use the old Switch 54:244 (with label): rebuild as a labelled row on Brand / Switch, then delete the old set.
+- [ ] Checkbox, tag and status badge: no current version in any theme. Add to Controls only if a screen needs one.
 - [ ] HMI components to design (empty slots): button Pressed / Disabled / Loading / Success / Small / Text; input Password, Dropdown, Long text, Date, Error filled; Select; Checkbox; Tag; Status badge; Status card.
 - [ ] Brand light and dark: Selection and Content use an older set (Switch 54:244, Radio 54:246, Segmented control 54:237, Tabs 54:254) next to the Brand / masters on Controls. Merge to one.
 - [ ] App, Web, Configurator kits exist in Brand light only: mirror to Brand dark and HMI once the core sheets are signed off.
