@@ -1,79 +1,69 @@
 # Deck outline: 8 slides, 15 minutes, Teams, Wed 16 Dec
 
-Speaker notes are prompts, not a script. Say them in your own words.
-Timings add up to 15:00 and include the two live demos (2:15 in total).
-Images are in `deck/images/`. Live URLs and click paths are in `DEMO.md`.
+One point per slide. The headline is the point. Notes are prompts, not a script.
+The browser deck is at `#/deck` on the site and follows this outline. Images are in `deck/images/`. Click paths are in `DEMO.md`.
 
-| # | Time | Title | On the slide | Frame or demo |
+| # | Time | Headline (the one point) | On the slide | Frame or demo |
 |---|---|---|---|---|
-| 1 | 1:00 | One Bentley, three stages | Title, the three stages in one line each, one hero thumbnail per task | `01`, `03`, `04`, `05` as four thumbnails |
-| 2 | 1:30 | As it is today | Production HMI, site, app and configurator, rebuilt as a working design system. Callouts for what the audit found | `08-hmi-home-all-modes.png`, `07-hmi-mode-switch-all-modes.png` |
-| 3 | 2:00 | Brand design system | Four brand colours, type, logo rules, light and dark, one token file feeding Figma and code. Breaches found and fixed | `11-logos-board.png` plus the live site, Brand page (30 s) |
-| 4 | 2:30 | Task 1, in-car home | Hero at 1668 x 1592 with climate status. Live demo of mode switch and re-theming | `01-task1-in-car-home.png`, then demo 1 (1:15) |
-| 5 | 1:45 | Task 1, app and web | App landing light and dark, web page with photography, story and specifications | `03`, `06`, `04` (crop the web page to three sections) |
-| 6 | 2:30 | Task 2, Glass: cut, not frosted | The idea in one line, real cut crystal photos, the material, the app flow. Live demo | Your crystal photos, `05-task2-concept-base.png`, then demo 2 (1:00) |
-| 7 | 2:00 | How it ships: workflow and sign-off | One diagram: brand, HMI, engineering, VW Group shared apps, with the sign-off gates. Customisation rule | Diagram to draw from `design-system/governance.md` |
-| 8 | 1:45 | Critical analysis, AI and next | What works, what does not, how AI was used, what I would do with more time | Text only, plus one before and after of a fixed breach |
+| 1 | 1:00 | One system, three stages | The three stages, one hero thumbnail per task | `01`, `03`, `04`, `05` |
+| 2 | 1:30 | Today's home screen is a launcher | Production HMI rebuilt as components, three findings | `08`, `07` |
+| 3 | 2:00 | One brand book, one token file, light and dark | Four colours, token flow, breaches fixed | Live site, `#/brand/colour` (30 s) |
+| 4 | 2:30 | A live home, with climate status | HMI glass hero, Comfort re-theme, brand-flat as support | `01`, `10`, `02`, then demo 1 (1:15) |
+| 5 | 1:45 | The same system on phone and web | App light and dark, web page | `03`, `06`, `04`, web prototype if time |
+| 6 | 2:30 | Cut, not frosted | The material, crystal photos, app concept | Your photos, `05`, then demo 2 (1:00) |
+| 7 | 2:00 | Who signs off what | Four layers, four gates, the customisation rule | Diagram on the slide |
+| 8 | 1:45 | What works, what does not, what is next | Three columns and the AI line | Text only |
 
-Total: 1:00 + 1:30 + 2:00 + 2:30 + 1:45 + 2:30 + 2:00 + 1:45 = 15:00
+Total: 15:00, with 2:45 of live demo inside it.
 
 ## Speaker notes
 
-### 1. One Bentley, three stages (1:00)
-- The brief asked for a global system plus three screens and one free concept. I answered in three stages.
-- Stage one: as it is today. Stage two: a brand design system built on the brand book. Stage three: where it could go, Glass.
-- One hero screen leads each task. Everything else is labelled as further exploration.
-- I went wider than the brief on purpose, to prove the system stretches, and I will say where I stopped.
+### 1. One system, three stages (1:00)
+- Today, the brand system, then where it could go.
+- One hero per task. Everything else is further exploration.
+- I went wider than the brief on purpose, and I will say where I stopped.
 
-### 2. As it is today (1:30)
-- I rebuilt the production HMI, site, app and configurator as components, so I was critiquing something I could change, not screenshots.
-- Six drive modes, one colour each, across four head unit screens and four cluster screens, dark and light.
-- What the audit found: the home screen is a launcher with nothing live on it, the app buries service, status colours are off brand.
-- The cluster reference is a petrol layout and the brief is an EV. One system has to cover both lifecycles.
+### 2. Today's home screen is a launcher (1:30)
+- I rebuilt production as components so I could change it, not just critique it.
+- Nothing live on the home screen. Service is buried in the app. Status colours are off brand.
+- The cluster reference is petrol and the brief is electric: one system has to span both.
 
-### 3. Brand design system (2:00)
-- Built strictly on the public brand book: four colours with exact codes, the Bentley typeface, Wings always with the wordmark.
-- Light and dark for every component. Every colour is a variable. One master per component, so one change shows everywhere.
-- One token file exported from the Figma variables feeds the live site and the prototypes (show the site for 30 seconds).
-- Rigour: I audited my own first pass against the brand book and fixed the breaches. Examples: Wings shown without the wordmark, a B inside a circle, app icons in several colours, the banned word in copy, a dark green on black logo.
-- The digital palette sits behind a login, so my extended palette is a proposal and labelled as one.
+### 3. One brand book, one token file, light and dark (2:00)
+- Four colours, one typeface, Wings always with the wordmark. Nothing invented at the brand layer.
+- One token file from the Figma variables drives the site and every prototype (show light and dark).
+- I audited my own first pass and fixed five breaches. Name two.
+- The digital palette is behind a login, so my ramps are labelled as a proposal.
 
-### 4. Task 1, in-car home (2:30, demo 1 inside)
-- A home screen, not a launcher: range, cabin climate, next destination and route are live above the crease.
-- Climate is status only on the screen because the controls are physical, beside the display.
-- Nothing straddles the crease. Glanceable content sits above it, touch targets below.
-- Demo: change the drive mode and the whole interface re-themes. Colour changes, structure does not. Then light and dark.
-- Shared VW Group apps sit inside the same frame and take the tokens, so they look native without being rebuilt.
+### 4. A live home, with climate status (2:30)
+- Range, cabin, next destination and route above the crease. Touch below it. Nothing across it.
+- Climate is status only, because the controls are physical.
+- Demo: change the mode. Colour changes, structure does not.
+- Shared VW Group apps sit in the same frame and take the tokens.
 
-### 5. Task 1, app and web (1:45)
-- App landing: greeting, the car, lock state, range and cabin in one view. Service has a person attached and sits at the top.
-- It follows iOS conventions (tab bar, sheets) and is still clearly Bentley through colour, type and the B.
-- Web: heavy photography, the range story and the specifications on one page, from the same components.
-- The link between them: plan on the phone and send to the car.
+### 5. The same system on phone and web (1:45)
+- App: the car, lock state, range and cabin in one view, on iOS conventions.
+- Web: photography, story and specifications from the same components.
+- The link: plan on the phone, send to the car.
 
-### 6. Task 2, Glass: cut, not frosted (2:30, demo 2 inside)
-- Everyone is doing frosted glass. Bentley already has a better material: hand cut crystal.
-- Cut, not frosted: sharp facets, highlights and refraction, no blur. I photographed real cut crystal as the source. No AI imagery.
-- Text always sits on a solid plate. The crystal lives on edges and highlights, so contrast stays at AA.
-- Demo: set the Curation mode from the app before getting in, then prepare the cabin.
-- Reduced motion and reduced transparency both have a static, solid fallback.
+### 6. Cut, not frosted (2:30)
+- Everyone has frosted glass. Bentley already has hand cut crystal.
+- Facets and sharp highlights, no blur. Photographed, not generated.
+- Text sits on a solid plate, so contrast holds at AA.
+- Demo: set the Curation mode from the app before getting in.
 
-### 7. How it ships: workflow and sign-off (2:00)
-- Four groups, four different change routes: brand layer (Brand Communications only), semantic layer (UX/UI Forum), platform layer (platform lead), components (contribution model).
-- Four sign-off gates for a programme: direction (Head of Design), foundations (UX/UI Forum, with VW Group alignment), components and screens (tested, then product owner and engineering), vehicle validation (distraction and legibility on the real display, then HMI release).
-- VW Group shared apps: we supply tokens and a frame, they keep their flows. Agree the contract early.
-- Customisation: customers customise content (widgets, order, favourites), never brand (colour and type stay fixed, apart from the Curation moods).
-- The risks I am managing: distraction, inconsistency across shared apps, brand dilution, QA load, multi-driver profiles.
+### 7. Who signs off what (2:00)
+- Brand layer: Brand Communications. Semantic: UX/UI Forum. Platform: platform lead. Components: contribution model.
+- Four gates: direction, foundations, components and screens, vehicle validation.
+- VW Group shared apps get tokens and a frame, and keep their flows.
+- Customers customise content, never brand.
 
-### 8. Critical analysis, AI and next (1:45)
-- What works: one source of truth, mode re-theming, light and dark. What does not yet: light themes for two modes, in-car sizes for brand controls, no validation in a vehicle.
-- AI: used for assets, batch work, automation and pace. Not for ideas. The direction, the cuts and every correction were mine.
-- One concrete example of each: an automated contrast check across ten themes, and a place I overrode it.
-- With more time: test in a simulator, motion principles across platforms, accessibility audit with real users, the cluster for both powertrains.
-- Close on the role: this is how I would run the system with your teams.
+### 8. What works, what does not, what is next (1:45)
+- Works: one source of truth, mode re-theming, light and dark.
+- Does not yet: two modes have no light theme, nothing is validated in a vehicle.
+- AI: assets, batch work, automation and pace. Not ideas. Give one example of each.
+- Next: simulator testing, motion principles, the cluster for both powertrains.
 
 ## Still needed from you
-- Your crystal photos for slide 6 (drop them in `web/public/assets/glass-capture/` as well, see its README).
-- The workflow diagram for slide 7.
-- One real testing quote and one change made because of it, if the guerrilla test happens before the 16th.
-- Confirm the source of the "asset creation is a necessary but insufficient condition" line before quoting it. If you cannot, paraphrase and do not attribute.
+- Crystal photos for slide 6 (see `web/public/assets/glass-capture/README.md`).
+- One testing quote and one change made because of it, if the guerrilla test happens.
+- The source of the "necessary but insufficient" line before quoting it. Otherwise paraphrase and do not attribute.

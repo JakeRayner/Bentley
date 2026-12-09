@@ -13,7 +13,7 @@ Concept work for the Bentley Motors Senior UX Designer assessment (December 2026
 | `docs/task-list.md` | Every request in order, with what is done and what is next. |
 | `docs/torcal-requirements.md` | Torcal context and functional requirements (when present). |
 | `design-system/` | `tokens.json` (single source of truth) and generated code: web CSS, React Native, SwiftUI, Jetpack Compose. |
-| `site/` | Docs site source (`node site/build.mjs`); `site/dist/online.html` is the public build. |
+| `web/` | Design system site, prototypes and browser deck (React and Vite). `site/` is the older docs site source. |
 | `scripts/` | Token generation, export and the contrast check (`python3 scripts/check.py design-system/tokens.json` must print "fails 0"). |
 
 ## Figma
