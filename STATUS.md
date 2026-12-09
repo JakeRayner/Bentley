@@ -44,7 +44,7 @@ Branch `presentation-16-dec`. Nothing was pushed to `main`.
 - **Needs you:** crystal photos, the workflow diagram for slide 7, a testing quote, and the source of the "necessary but insufficient" line before it is quoted.
 
 ## Links
-- Pull request: see the PR for branch `presentation-16-dec` on GitHub
+- Pull request: https://github.com/JakeRayner/Bentley/pull/1
 - Figma, Shortlist: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=437-2
 - Figma, HMI screens grid: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=393-2
 - Figma, brand per-mode grid (first pass): https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=441-43449
