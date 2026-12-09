@@ -1,36 +1,23 @@
 import React from 'react'
+import { Doc, Sec } from '../docs/DocKit.jsx'
 const STAGES = [
-  ['One', 'As it is today', 'The production in-car display, the live site, the app and the configurator, captured and rebuilt as a working design system so every later decision starts from what exists.', [['#/hmi', 'HMI design system'], ['#/icons', 'Icons and telltales']]],
-  ['Two', 'Brand design system', 'Task 1. Foundations and components built strictly on the brand book, in light and dark, then used for the in-car home screen, the app landing page and a web page.', [['#/brand', 'Brand design system'], ['#/logos', 'Logo and imagery rules'], ['#/accessibility', 'Accessibility'], ['#/prototype/in-car', 'In-car prototype']]],
-  ['Three', 'Future direction: Glass', 'Task 2. Cut, not frosted. Bentley already films light through hand-cut crystal for the Torcal display. This takes that from one moment to a whole material: sharp facets and refraction, not blur.', [['#/glass', 'The Glass material'], ['#/prototype/app', 'App prototype']]],
+  ['Stage one', 'As it is today', 'The production in-car interface, rebuilt as a working design system with six drive modes.', '#/hmi/drive-modes', 'In-car design system'],
+  ['Stage two, Task 1', 'Brand design system', 'Built strictly on the public brand book, in light and dark, for app and web.', '#/brand/colour', 'Brand design system'],
+  ['Stage three, Task 2', 'Glass: cut, not frosted', 'A future direction that takes its material from hand cut crystal.', '#/glass', 'Glass'],
 ]
 export default function Overview() {
   return (
-    <div className="page">
-      <header>
-        <span className="upper">Senior UX Designer assessment</span>
-        <h1>One system, from the brand book to the cabin</h1>
-        <p>A design system and screens for the Torcal in-car displays, the My Bentley app and bentleymotors.com, told in three stages. One hero screen leads each task. Everything else is further exploration.</p>
-      </header>
-      <section className="grid wide">
-        {STAGES.map(([n, t, d, links]) => (
-          <article className="panel" key={n}>
-            <span className="upper">Stage {n.toLowerCase()}</span>
-            <h2>{t}</h2>
-            <p>{d}</p>
-            <div className="row">{links.map(([h, l]) => <a key={h} className="btn secondary" href={h}>{l}</a>)}</div>
-          </article>
-        ))}
-      </section>
-      <section className="sec">
-        <h2>How the system is put together</h2>
-        <ol className="rules">
-          <li>Colours, modes and status values live once, as Figma variables, and are exported to one shared token file that this site and both prototypes read.</li>
-          <li>Ten themes come from the same tokens: six dark drive modes and four light ones. A component never names a colour, only a role.</li>
-          <li>The drive mode changes colour and light. It never changes layout, type or where a control sits.</li>
-          <li>Customers can change content, such as which widgets they see and in what order. They cannot change the brand: colour and type stay fixed apart from the Curation moods.</li>
-        </ol>
-      </section>
-    </div>
+    <Doc group="Introduction" title="Bentley Design System, concept" lead="One system for the car, the app and the web, shown in three stages.">
+      <Sec><div className="grid wide">{STAGES.map(([k, t, d, h, l]) => <a key={t} href={h} className="stagecard"><span className="upper">{k}</span><h2>{t}</h2><p>{d}</p><span className="upper link">{l}</span></a>)}</div></Sec>
+      <Sec title="Prototypes"><div className="row"><a className="btn primary" href="#/prototype/in-car">In-car</a><a className="btn secondary" href="#/prototype/app">App</a><a className="btn secondary" href="#/prototype/web">Website</a><a className="btn ghost" href="#/deck">Presentation</a></div></Sec>
+      <Sec title="What is real and what is a proposal">
+        <div className="scroll"><table><thead><tr><th>Part</th><th>Source</th></tr></thead><tbody>
+          <tr><td>Four primary colours, typeface, logo, imagery and tone rules</td><td>Public Bentley brand book</td></tr>
+          <tr><td>Drive modes, mode names and the centre display size</td><td>The production car and the brief</td></tr>
+          <tr><td>Extended colour ramps, light themes, components and layouts</td><td>Proposal</td></tr>
+          <tr><td>Glass</td><td>Proposal, future direction</td></tr>
+        </tbody></table></div>
+      </Sec>
+    </Doc>
   )
 }

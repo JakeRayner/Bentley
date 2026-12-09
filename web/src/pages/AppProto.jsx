@@ -1,57 +1,124 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import '../proto.css'
+import '../glass/glass.css'
 import { MODES } from '../data.js'
 import { Icon } from '../icons.jsx'
 import CutGlass from '../glass/CutGlass.jsx'
+
 const TIMES = ['07:00', '07:30', '08:00']
+const TABS = [['b', 'Home'], ['apps', 'Controls'], ['nav', 'Navigate'], ['bell', 'Alerts'], ['user', 'Profile']]
+const CONTROLS = [['lock', 'Doors', 'Locked', 'Unlocked'], ['thermo', 'Cabin', 'Pre-conditioning', 'Off'], ['charge', 'Charging', 'Charging', 'Paused'], ['seatHeat', 'Seat heat', 'On', 'Off']]
+
 export default function AppProto() {
-  const [step, setStep] = useState('home') // home, sheet, done
+  const [tab, setTab] = useState(0)
+  const [sheet, setSheet] = useState(false), [closing, setClosing] = useState(false)
   const [temp, setTemp] = useState(21.5), [mode, setMode] = useState('comfort'), [time, setTime] = useState('07:30')
-  const [set, setSet] = useState(null), [tab, setTab] = useState(0)
+  const [set, setSet] = useState(null), [warm, setWarm] = useState(0)
+  const [ctl, setCtl] = useState([true, false, true, false]), [sent, setSent] = useState(false), [read, setRead] = useState(false)
   const active = set ? MODES.find(x => x.id === set.mode) : MODES[0]
   const pick = MODES.find(x => x.id === mode)
-  const confirm = () => { setSet({ mode, temp, time }); setStep('done') }
-  const reset = () => { setSet(null); setStep('home'); setMode('comfort'); setTemp(21.5); setTime('07:30') }
+  // the cabin warms up after a departure is set, so the confirmation is visible, not just stated
+  useEffect(() => {
+    if (!set) { setWarm(0); return }
+    setWarm(8)
+    const t = setInterval(() => setWarm(w => (w >= 100 ? 100 : w + 4)), 500)
+    return () => clearInterval(t)
+  }, [set])
+  const close = () => { setClosing(true); setTimeout(() => { setSheet(false); setClosing(false) }, 240) }
+  const confirm = () => { setSet({ mode, temp, time }); close(); setTab(0) }
+  const reset = () => { setSet(null); setSheet(false); setTab(0); setMode('comfort'); setTemp(21.5); setTime('07:30'); setSent(false); setRead(false); setCtl([true, false, true, false]) }
+  const cabinNow = set ? (19 + (set.temp - 19) * warm / 100).toFixed(1) : '19.0'
   return (
-    <div className="proto">
-      <div className="toolbar">
-        <span className="lab">Task 2 concept, clickable</span>
-        <span className="cap">Tap Prepare for departure, choose the cabin, the Curation mode and the time, then confirm.</span>
-        <button className="btn ghost" onClick={reset}>Start again</button>
-      </div>
-      <div className="phone" data-theme={active.id}>
-        <div className="streaks" style={{ top: '-18%', height: '55%' }} />
-        <div className="sb"><span>9:41</span><span>5G</span></div>
-        <div className="body">
-          <div><h2 style={{ fontSize: 26 }}>Good evening, Jake</h2><span>Torcal, at home in Cheshire, locked</span></div>
-          {step === 'done' && set && (
-            <div className="banner" role="status"><Icon name="check" /><span><b style={{ fontWeight: 400 }}>{active.name} is set for {set.time}</b><br />Your Torcal will be ready when you get in.</span></div>
-          )}
-          <div className="carph" role="img" aria-label="Placeholder for a photograph of the Torcal"><span>Torcal photograph goes here<br />Press photography only, no generated imagery</span></div>
-          <div className="tiles">
-            <CutGlass edge={6} seed={2}><div className="tile"><span className="k"><Icon name="lock" size={16} />Doors</span><span className="v">Locked</span><span className="s">All doors and boot</span></div></CutGlass>
-            <CutGlass edge={6} seed={3}><div className="tile"><span className="k"><Icon name="range" size={16} />Range</span><span className="v">312 mi</span><span className="s">84%, ready to drive</span></div></CutGlass>
-            <CutGlass edge={6} seed={4}><div className="tile"><span className="k"><Icon name="thermo" size={16} />Cabin</span><span className="v">{set ? `${set.temp.toFixed(1)}°` : '19°'}</span><span className="s">{set ? `Warming, ready by ${set.time}` : 'Off'}</span></div></CutGlass>
-            <CutGlass edge={6} seed={5} as="button" onClick={() => setStep('sheet')} aria-label={`Drive mode, ${active.name}. Change`}><div className="tile"><span className="k"><Icon name={active.icon} size={16} />Drive mode</span><span className="v">{active.name}</span><span className="s">{set ? `Set for ${set.time}` : 'Curated Experience on'}</span></div></CutGlass>
-          </div>
-          <button className="btn primary block" onClick={() => setStep('sheet')}>{set ? 'Change departure' : 'Prepare for departure'}</button>
+    <div className="px" data-theme="daylight">
+      <div className="px-bars">
+        <div className="px-bar">
+          <span className="lab" style={{ minWidth: 0 }}>Task 2 concept</span>
+          <span>Tap Prepare for departure, choose the cabin, the mode and the time, then confirm. Every tab works.</span>
+          <button className="px-chip" onClick={reset}>Start again</button>
         </div>
-        <div className="tabwrap"><div className="tabbar" role="tablist" aria-label="App sections">{['b', 'apps', 'nav', 'bell', 'user'].map((i, n) => <button key={i} role="tab" aria-selected={tab === n} aria-current={tab === n} aria-label={['Home', 'Controls', 'Navigation', 'Notifications', 'Account'][n]} onClick={() => setTab(n)}><Icon name={i} /></button>)}</div></div>
-        {step === 'sheet' && (
-          <>
-            <div className="scrim" onClick={() => setStep(set ? 'done' : 'home')} />
-            <div className="sheet" role="dialog" aria-modal="true" aria-label="Prepare for departure" data-theme={mode}>
-              <div className="row" style={{ justifyContent: 'space-between' }}><h2 style={{ fontSize: 22 }}>Prepare for departure</h2><button aria-label="Close" onClick={() => setStep(set ? 'done' : 'home')} style={{ width: 44, height: 44, display: 'grid', placeItems: 'center' }}><Icon name="close" /></button></div>
-              <div className="sec" style={{ gap: 8 }}><span className="upper">Cabin</span>
-                <div className="stepper"><button aria-label="Cooler" onClick={() => setTemp(t => Math.max(16, t - 0.5))}><Icon name="minus" /></button><output aria-live="polite">{temp.toFixed(1)}°</output><button aria-label="Warmer" onClick={() => setTemp(t => Math.min(28, t + 0.5))}><Icon name="plus" /></button></div></div>
-              <div className="sec" style={{ gap: 8 }}><span className="upper">Mode when you get in</span>
-                <div className="modegrid" role="group" aria-label="Curation mode">{MODES.map(x => <button key={x.id} aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={22} /><span>{x.name}</span></button>)}</div>
-                <span className="cap">{pick.desc}</span></div>
-              <div className="sec" style={{ gap: 8 }}><span className="upper">Leave at</span>
-                <div className="seg" role="group" aria-label="Departure time" style={{ display: 'flex' }}>{TIMES.map(t => <button key={t} style={{ flex: 1 }} aria-pressed={t === time} onClick={() => setTime(t)}>{t}</button>)}</div></div>
-              <button className="btn primary block" onClick={confirm}>Set {pick.name} for {time}</button>
+      </div>
+      <div className="pxa-wrap">
+        <div className="pxa" data-theme={active.id}>
+          <div key={active.id} className="px-lightfade"><div className="px-streaks" style={{ top: '-18%', height: '55%' }} /></div>
+          <div className="sb"><span>9:41</span><span>5G</span></div>
+
+          {tab === 0 && (
+            <div className="body" key="home">
+              <div><h2>Good evening, Jake</h2><span>Torcal, at home in Cheshire, locked</span></div>
+              {set && (
+                <div className="abanner" role="status"><Icon name="check" /><span><span style={{ fontWeight: 400 }}>{active.name} is set for {set.time}</span><br />Your Torcal will be ready when you get in.</span></div>
+              )}
+              <div className="carph" role="img" aria-label="Placeholder for a photograph of the Torcal"><span>Torcal photograph goes here<br />Press photography only, no generated imagery</span></div>
+              <div className="tiles">
+                <CutGlass edge={6} seed={2}><div className="tile"><span className="k"><Icon name="lock" size={16} />Doors</span><span className="v">{ctl[0] ? 'Locked' : 'Unlocked'}</span><span className="s">All doors and boot</span></div></CutGlass>
+                <CutGlass edge={6} seed={3}><div className="tile"><span className="k"><Icon name="range" size={16} />Range</span><span className="v">312 mi</span><span className="s">84%, ready to drive</span></div></CutGlass>
+                <CutGlass edge={6} seed={4}><div className="tile"><span className="k"><Icon name="thermo" size={16} />Cabin</span><span className="v">{cabinNow}°</span><span className="s">{set ? (warm >= 100 ? `Ready at ${set.temp.toFixed(1)}°` : `Warming to ${set.temp.toFixed(1)}° by ${set.time}`) : 'Off'}</span>{set && <div className="warm" role="progressbar" aria-label="Cabin warming" aria-valuenow={warm} aria-valuemin="0" aria-valuemax="100"><i style={{ width: warm + '%' }} /></div>}</div></CutGlass>
+                <CutGlass edge={6} seed={5} as="button" onClick={() => setSheet(true)} aria-label={`Drive mode, ${active.name}. Change`}><div className="tile"><span className="k"><Icon name={active.icon} size={16} />Drive mode</span><span className="v">{active.name}</span><span className="s">{set ? `Set for ${set.time}` : 'Curated Experience on'}</span></div></CutGlass>
+              </div>
+              <button className="abtn" onClick={() => setSheet(true)}>{set ? 'Change departure' : 'Prepare for departure'}</button>
             </div>
-          </>
-        )}
+          )}
+
+          {tab === 1 && (
+            <div className="body" key="controls">
+              <div><h2>Controls</h2><span>Tap a control to switch it</span></div>
+              <div className="ctls">{CONTROLS.map(([i, name, on, off], n) => (
+                <button key={name} className="actl" aria-pressed={ctl[n]} onClick={() => setCtl(c => c.map((v, k) => (k === n ? !v : v)))}><Icon name={i} /><span><span style={{ fontWeight: 400 }}>{name}</span><br /><small>{ctl[n] ? on : off}</small></span></button>
+              ))}</div>
+              <button className="abtn ghost" onClick={() => { setTab(0); setSheet(true) }}>Prepare for departure</button>
+            </div>
+          )}
+
+          {tab === 2 && (
+            <div className="body" key="nav">
+              <div><h2>Navigate</h2><span>Plan here, drive there</span></div>
+              <div className="map" role="img" aria-label="Route from home to Bray">
+                <svg viewBox="0 0 360 220" width="100%" height="100%" aria-hidden="true"><g stroke="var(--stroke-hairline)" fill="none">{[40, 100, 160].map(y => <path key={y} d={`M0 ${y}H360`} />)}{[70, 170, 280].map(x => <path key={x} d={`M${x} 0V220`} />)}</g><path d="M40 180C110 170 150 70 320 44" fill="none" stroke="var(--accent-strong)" strokeWidth="3" strokeLinecap="round" /><circle cx="40" cy="180" r="6" fill="var(--text-primary)" /><circle cx="320" cy="44" r="6" fill="var(--text-primary)" /></svg>
+              </div>
+              <div className="arow"><Icon name="pin" /><span>The Waterside, Bray<small>38 miles, 46 minutes, arrive with 61%</small></span></div>
+              {sent && <div className="toast" role="status">Sent. The route will be waiting on the centre display.</div>}
+              <button className="abtn" onClick={() => setSent(true)}>{sent ? 'Sent to Torcal' : 'Send to Torcal'}</button>
+            </div>
+          )}
+
+          {tab === 3 && (
+            <div className="body" key="alerts">
+              <div><h2>Alerts</h2><span>{read ? 'Nothing new' : 'Two new'}</span></div>
+              <div className="arow"><Icon name="charge" /><span style={{ fontWeight: read ? 300 : 400 }}>Charging will finish at 07:00<small>Home charger, 90% target</small></span></div>
+              <div className="arow"><Icon name="calendar" /><span style={{ fontWeight: read ? 300 : 400 }}>Service in 212 days<small>Bentley Manchester will be in touch</small></span></div>
+              <button className="abtn ghost" onClick={() => setRead(true)} disabled={read} style={read ? { opacity: .5, cursor: 'default' } : undefined}>{read ? 'All read' : 'Mark all as read'}</button>
+            </div>
+          )}
+
+          {tab === 4 && (
+            <div className="body" key="profile">
+              <div><h2>Jake</h2><span>Torcal, First Edition</span></div>
+              <div className="arow"><Icon name="key" /><span>Digital key<small>On this phone</small></span></div>
+              <div className="arow"><Icon name="mode" /><span>Favourite mode<small>{active.name}</small></span></div>
+              <div className="arow"><Icon name="info" /><span>About this concept<small>Interview work, not a Bentley Motors product</small></span></div>
+              <button className="abtn ghost" onClick={reset}>Start again</button>
+            </div>
+          )}
+
+          <div className="tabwrap"><div className="atabs" role="tablist" aria-label="App sections">{TABS.map(([i, label], n) => <button key={i} role="tab" aria-selected={tab === n} aria-label={label} onClick={() => setTab(n)}><Icon name={i} /></button>)}</div></div>
+
+          {sheet && (
+            <>
+              <div className="scrim" onClick={close} />
+              <div className={'sheet' + (closing ? ' out' : '')} role="dialog" aria-modal="true" aria-label="Prepare for departure" data-theme={mode}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2>Prepare for departure</h2><button aria-label="Close" onClick={close} style={{ width: 44, height: 44, display: 'grid', placeItems: 'center' }}><Icon name="close" /></button></div>
+                <div className="asec"><span className="px-up">Cabin</span>
+                  <div className="astep"><button aria-label="Cooler" onClick={() => setTemp(t => Math.max(16, t - 0.5))}><Icon name="minus" /></button><output aria-live="polite">{temp.toFixed(1)}°</output><button aria-label="Warmer" onClick={() => setTemp(t => Math.min(28, t + 0.5))}><Icon name="plus" /></button></div></div>
+                <div className="asec"><span className="px-up">Mode when you get in</span>
+                  <div className="amodes" role="group" aria-label="Curation mode">{MODES.map(x => <button key={x.id} aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={22} /><span>{x.name}</span></button>)}</div>
+                  <span style={{ fontSize: 12 }}>{pick.desc}</span></div>
+                <div className="asec"><span className="px-up">Leave at</span>
+                  <div className="times" role="group" aria-label="Departure time">{TIMES.map(t => <button key={t} aria-pressed={t === time} onClick={() => setTime(t)}>{t}</button>)}</div></div>
+                <button className="abtn" onClick={confirm}>Set {pick.name} for {time}</button>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   )

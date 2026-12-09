@@ -27,7 +27,29 @@ export function GlassProvider({ children, reduceTransparency = false }) {
   const sys = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches
   return <GlassCtx.Provider value={{ images, reduce: reduceTransparency || sys }}>{children}</GlassCtx.Provider>
 }
-export const useGlass = () => useContext(GlassCtx)
+// Works with or without a GlassProvider above it: without one, the component loads the photo manifest itself.
+function useOwnImages(skip) {
+  const [images, setImages] = useState({})
+  useEffect(() => {
+    if (skip) return
+    let live = true
+    loadManifest().then(m => {
+      if (!live) return
+      const out = {}
+      for (const im of m.images || []) if (im && im.role && im.file) out[im.role] = './assets/glass-capture/' + im.file
+      setImages(out)
+    })
+    return () => { live = false }
+  }, [skip])
+  return images
+}
+export const useGlass = () => {
+  const ctx = useContext(GlassCtx)
+  const has = Object.keys(ctx.images || {}).length > 0
+  const own = useOwnImages(has)
+  const sys = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches
+  return { images: has ? ctx.images : own, reduce: ctx.reduce || sys }
+}
 
 // Deterministic pseudo random so the cut is the same on every render.
 function rnd(seed) { let s = seed * 9301 + 49297; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280 } }

@@ -1,52 +1,57 @@
-# Status, Wed 9 Dec 2026 (for the presentation on Wed 16 Dec)
+# Status, Wed 9 Dec 2026, second pass (for the presentation on Wed 16 Dec)
 
-Branch `presentation-16-dec`. Nothing was pushed to `main`.
+Branch `presentation-16-dec`, pull request https://github.com/JakeRayner/Bentley/pull/1. Nothing was pushed to `main`. No force pushes, no history rewrites, no branches deleted, nothing deleted in Figma.
 
-## Proposed heroes
-| Task | Hero | Where |
-|---|---|---|
-| Task 1, in-car home | Live home: range, cabin climate status, next destination and route above the crease, toggles below | Shortlist page, frame "Task 1, in-car home". `deck/images/01-task1-in-car-home.png` |
-| Task 1, app landing | Bentley dashboard, light: greeting, car, lock state, range, cabin | `deck/images/03-task1-app-landing-light.png` |
-| Task 1, web page | Torcal range page: photography, story, specifications | `deck/images/04-task1-web-torcal-range.png` |
-| Task 2, concept | Car remote with the Drive mode tile and Prepare for departure, as the base for Glass, "Cut, not frosted" | `deck/images/05-task2-concept-base.png`, live at `#/prototype/app` |
+## The three things you asked for
+1. **Web design system link:** https://jakerayner.github.io/Bentley/ (live as soon as you switch on Pages, steps in `DEMO.md`). Documentation format with a sidebar, a page per component with Configurator, Usage and Accessibility tabs, the brand system in light and dark, and the in-car system with the six drive modes.
+2. **Presentation:** https://jakerayner.github.io/Bentley/#/deck. Eight slides built from the Figma screens, one point each, speaker notes on N, buttons into the demos. Outline in `deck/outline.md`, images in `deck/images/`.
+3. **Prototypes:** in-car `#/prototype/in-car`, app `#/prototype/app`, website `#/prototype/web`.
 
-## Top 5 decisions for tonight
-1. **In-car hero: live widgets or brand-flat?** The proposed hero answers the brief best (climate status, live content) but it is drawn in the HMI glass style. The brand-flat home is strictly on the brand book but is an app grid. Both are side by side on the Shortlist page. Pick one, or ask for the live-widget layout to be rebuilt flat.
-2. **Switch on GitHub Pages, or demo from your laptop?** The account that pushes has no admin rights on the repo, so Pages could not be switched on. The build is ready on the `gh-pages` branch. Steps are in `DEMO.md`.
-3. **Licensed fonts and logos in a public repo.** The Bentley typeface and logo files are already tracked in this public repo, and the site build serves two font files. Keep as is for the interview, or remove them and fall back to a system font on the public site.
-4. **Brand theme per drive mode: is this the right idea?** The first pass is built, but in the brand theme dark screens stay black and white in every mode, and only light screens pick up the mode colour. Decide whether brand dark should take an accent, or whether the brand theme simply does not re-colour.
-5. **Glass: is the drawn facet pattern acceptable until your photos arrive?** It is a geometric stand-in and reads as a pattern, not crystal. Your photos replace it without code changes (see `web/public/assets/glass-capture/README.md`).
+## What changed in this pass
+**Your decisions**
+1. HMI glass in-car hero leads. The brand-flat home is a supporting thumbnail on slide 4.
+2. Pages: the `gh-pages` build was rebuilt and tested from a `/Bentley/` sub-path in a headless browser: 15 routes, no console errors, no missing files, in-car prototype loads in about half a second. `DEMO.md` links to it throughout.
+3. Licensed files: the Bentley typeface folder, the logo folder, the old `site/dist` build (its pages had the fonts embedded) and the font and logo copies under `web/public` were removed in a normal commit and added to `.gitignore`. Local copies are in `~/Bentley-licensed-assets/`. The public site uses a fallback font stack and a neutral logo placeholder. The local dev site still uses the real typeface if the files are in `web/public/fonts/` (they are, on this machine).
+4. Brand dark stays black and white in every mode. The brand Mode screens now show their own selected mode, name and description in all ten themes. Checked by screenshot.
+5. The drawn glass stand-in is kept.
 
-## Done
-1. **Heroes (Figma).** New page "Shortlist": five proposed hero frames (one per task plus the brand-flat alternative), nine shortlisted screens and six extras, each with a one-line reason and its source name. Everything is a duplicate, nothing was deleted or moved. All ten review sections were looked at (186 app screens, 67 in-car screens).
-2. **Figma gaps.**
-   - Light cluster: Welcome, Resting, Single dial and Two-dial with map now render light in all four light modes (white dials, black figures, black labels). Checked by screenshot.
-   - Light Mode switch: the black band is gone, the selected mode shows in the centre, and each header now names its own mode. Checked by screenshot.
-   - Settings and Home in the HMI grid: checked. Settings was fine. Home had a solid white search bar in all six dark modes, now fixed at the component.
-   - Fixes were made on the master components (cluster background, gauge, cluster base, crystal sculpture, search field, page dots), so they apply wherever those are used.
-   - Brand theme per-mode grid: first pass built (Home, Car menu, Mode, Detox in six dark and four light modes). See "Not done" for its limits.
-3. **Tokens.** `tokens/build_tokens.py` holds the Figma variables (Core, Modes, Status and telltales, and the ten themes) and writes `tokens/tokens.json` and `tokens/tokens.css`. The site and both prototypes read only from these.
-4. **Site and prototypes (`web/`, React and Vite).** Nine routes: overview, Brand DS with light and dark, HMI DS with drive modes and materials, icons and telltales, logos and imagery, accessibility (contrast worked out live from the tokens across ten themes), Glass, the in-car prototype at 1668 x 1592 and the Task 2 app flow. Build passes. All routes and both click paths were run in a headless browser with no console errors.
-5. **Deck.** `deck/outline.md`: eight slides, timings adding up to 15:00 with the demos inside, speaker-note bullets, and the required topics (workflow and sign-off, customisation risk, breaches found and fixed, AI use, more time). Eleven PNGs in `deck/images/`.
-6. **Demo-proof.** `DEMO.md`: URLs, exact click paths, pre-call checklist, five backup clips to record.
+**Then, in order**
+- **Figma icon library in the web build:** 52 library icons exported as path data and used everywhere, including the real B mark. One icon (`swap`) had no library match and is still drawn. Telltales on the site are still the earlier drawn set.
+- **Phone frames at 3x:** `deck/images/03`, `05` and `06` are now 1206 x 2622. Figma would not export above 1x, so three 3x copies were added on a new Figma page "Exports, 3x copies" and exported from there.
+- **Prototype polish:** theme cross-fade, rotating mode selector, screen transitions, every tile opens a panel with Back, working media controls, presenter view (P), five working app tabs, sheet animation, cabin warming progress. Every click path was run in a headless browser with no errors.
+- **Website prototype (new):** the Torcal range page as a real responsive page with the wording from the Figma export.
+- **Deck outline tightened:** each slide has one headline that is the point, and three or four prompts.
 
-## Not done, or weak
-- **Live URL is not live.** Needs Pages switched on (decision 2).
-- **Brand per-mode grid is a first pass.** It has no Settings split view and no cluster screens, the Mode screen shows Bentley selected in every mode, and dark modes do not show a mode colour.
-- **No light theme for Dirt and Trail or Snow and Grass.** Figma allows ten theme modes.
-- **Light two-dial cluster:** the white flare on the dial arc does not show on white. Minor.
-- **Prototype fidelity.** Icons in the web build are redrawn single-line icons, not the Figma library set, and the seat icon is crude. The B in the tab bar and mode selector is a typed letter, not the B mark. There is no car image, only a labelled placeholder (no press photo was added to the public site).
-- **Glass.** The photo swap path is built but untested with real photos.
-- **Deck images.** The three phone frames exported at 402 x 874 (1x). Export at 3x from Figma if they look soft on a slide.
-- **Not inspected by eye:** the icons, logos and overview pages of the site (they loaded without errors).
-- **Still open from before:** streak blur sweep on Configurator 2027, Concepts from benchmarking, Review app designs and Archive; proper in-car sizes for brand controls.
-- **Housekeeping:** the old scratch copy of the repo on this machine was replaced with a fresh clone at the start. The earlier work had been pushed (7fb5dfa), and nothing was found missing.
-- **Needs you:** crystal photos, the workflow diagram for slide 7, a testing quote, and the source of the "necessary but insufficient" line before it is quoted.
+## What is left
+- **Switch on Pages** (yours, decision 2). Until then every live link returns 404.
+- **Public site look:** with the fallback typeface and logo placeholder it reads less like Bentley than the local version. For the call, consider presenting from `npm run dev` on your laptop.
+- **Deck:** it is a first build to iterate. It has no workflow photo or crystal photos yet (slide 6 has a labelled empty slot). Slide text has not been read aloud for timing.
+- **Website prototype:** the six ownership accordion answers are placeholder copy written for the prototype (only the headings come from Figma). The hero photo is upscaled and slightly soft. Photos are crops of the press images already in your Figma design.
+- **Glass:** the photo swap path is still untested with real photos.
+- **Brand per-mode grid in Figma:** still has no Settings split view and no cluster screens. On the Bentley frames the selected B still sits in a filled circle, as in the screen you edited; say if that should change to match the HMI rule.
+- **Not inspected by eye on the site:** tokens, typography, logo, imagery, tone, layout, materials, telltales and input pages (they load without errors).
+- **Still open from before:** no light theme for Dirt and Trail or Snow and Grass; streak blur sweep on four older Figma pages; proper in-car sizes for brand controls.
+- **Needs you:** crystal photos, a testing quote, and the source of the "necessary but insufficient" line.
+
+## Skipped for safety (jobs for you)
+1. **Git history still contains the licensed fonts and logos.** They are gone from the branch tip and from the new `gh-pages` commit, but earlier commits on `main`, on this branch and the first `gh-pages` commit still hold them, and `main` still has them at its tip until this pull request is merged. Removing them fully means rewriting history and force pushing, which was not done.
+2. **The old Bentley logo exports inside screenshots.** `deck/images/11-logos-board.png` is a picture of the Figma logos board. It is still in the repo (not used on the site). Delete it in a normal commit if you want it gone.
+3. **Nothing was removed in Figma.** The first-pass brand grid, the 3x export copies and the Shortlist page are all additions. Delete the "Exports, 3x copies" page yourself if you do not want it.
+4. **Unused files left in place:** `web/src/pages/Brand.jsx` and `Hmi.jsx` are no longer used by the site and were not deleted.
+
+## Proposed heroes (unchanged, with your decision applied)
+| Task | Hero |
+|---|---|
+| Task 1, in-car home | HMI glass live home (`deck/images/01`), brand-flat home as support (`02`) |
+| Task 1, app landing | Bentley dashboard, light (`03`) |
+| Task 1, web page | Torcal range page (`04`, and live at `#/prototype/web`) |
+| Task 2, concept | Car remote with Prepare for departure, in Glass (`05`, and live at `#/prototype/app`) |
 
 ## Links
 - Pull request: https://github.com/JakeRayner/Bentley/pull/1
+- Site, once Pages is on: https://jakerayner.github.io/Bentley/
 - Figma, Shortlist: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=437-2
 - Figma, HMI screens grid: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=393-2
-- Figma, brand per-mode grid (first pass): https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=441-43449
-- Site, once Pages is on: https://jakerayner.github.io/Bentley/
-- Deck outline: `deck/outline.md`. Demo guide: `DEMO.md`. Glass photo guide: `web/public/assets/glass-capture/README.md`
+- Figma, brand per-mode grid: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=441-43449
+- Figma, 3x export copies: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=444-3
+- Demo guide: `DEMO.md`. Deck outline: `deck/outline.md`. Glass photo guide: `web/public/assets/glass-capture/README.md`

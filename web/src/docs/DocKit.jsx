@@ -1,0 +1,87 @@
+import React, { useState, useId } from 'react'
+import { MODES, themeFor } from '../data.js'
+import { Icon } from '../icons.jsx'
+
+export function Doc({ group, title, lead, children }) {
+  return (
+    <article className="doc">
+      <header className="doc-head"><span className="upper">{group}</span><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</header>
+      {children}
+    </article>
+  )
+}
+export const Sec = ({ title, children }) => <section className="sec">{title && <h2>{title}</h2>}{children}</section>
+export const Rules = ({ items }) => <ol className="rules">{items.map(t => <li key={t}>{t}</li>)}</ol>
+export function DoDont({ dos, donts }) {
+  return (
+    <div className="dodont">
+      <div><h3>Do</h3><ul>{dos.map(t => <li key={t}>{t}</li>)}</ul></div>
+      <div><h3>Do not</h3><ul>{donts.map(t => <li key={t}>{t}</li>)}</ul></div>
+    </div>
+  )
+}
+export function Tabs({ tabs }) {
+  const [i, setI] = useState(0), id = useId()
+  const key = e => { if (e.key === 'ArrowRight') setI((i + 1) % tabs.length); if (e.key === 'ArrowLeft') setI((i + tabs.length - 1) % tabs.length) }
+  return (
+    <div>
+      <div className="tabs" role="tablist" onKeyDown={key}>
+        {tabs.map(([l], n) => <button key={l} role="tab" id={`${id}t${n}`} aria-selected={n === i} aria-controls={`${id}p${n}`} tabIndex={n === i ? 0 : -1} onClick={() => setI(n)}>{l}</button>)}
+      </div>
+      <div className="tabpanel" role="tabpanel" id={`${id}p${i}`} aria-labelledby={`${id}t${i}`}>{tabs[i][1]}</div>
+    </div>
+  )
+}
+function Copy({ text }) {
+  const [ok, setOk] = useState(false)
+  const go = async () => { try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 1600) } catch (e) { setOk(false) } }
+  return <button className="copy upper" onClick={go} aria-live="polite">{ok ? 'Copied' : 'Copy'}</button>
+}
+export function ThemeBar({ kind, mode, setMode, light, setLight }) {
+  const m = MODES.find(x => x.id === mode)
+  return (
+    <div className="cfg-theme">
+      {kind === 'hmi' && <div className="row" role="group" aria-label="Drive mode">{MODES.map(x => <button key={x.id} className="chip sm" aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={16} />{x.name}</button>)}</div>}
+      <div className="seg sm" role="group" aria-label="Theme"><button aria-pressed={light} onClick={() => setLight(true)}>Light</button><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button></div>
+      {kind === 'hmi' && light && !m.light && <span className="cap" role="status">{m.name} has no light theme, so it is shown in dark.</span>}
+    </div>
+  )
+}
+/* controls: [{ k, label, type: 'select' | 'text' | 'bool' | 'range', options, min, max }] */
+export function Configurator({ kind = 'brand', defaults, controls = [], render, code, tokens = [], shellLight = true, stageStyle }) {
+  const [v, setV] = useState(defaults)
+  const [mode, setMode] = useState('bentley'), [light, setLight] = useState(kind === 'brand' ? shellLight : false)
+  const theme = kind === 'hmi' ? themeFor(mode, light) : (light ? 'daylight' : 'bentley')
+  const set = (k, x) => setV(s => ({ ...s, [k]: x }))
+  const src = code(v)
+  return (
+    <div className="cfg">
+      <ThemeBar kind={kind} mode={mode} setMode={setMode} light={light} setLight={setLight} />
+      <div className={'cfg-stage' + (kind === 'hmi' ? ' hmi-stage' : '')} data-theme={theme} style={stageStyle}>
+        {kind === 'hmi' && (theme.startsWith('daylight') ? <div className="paperhint" /> : <div className="streaks" />)}
+        <div className="cfg-inner">{render(v, { theme, mode, setMode, set })}</div>
+      </div>
+      {controls.length > 0 && <div className="cfg-controls">
+        {controls.map(c => <label key={c.k} className="ctl"><span>{c.label}</span>
+          {c.type === 'select' && <select value={v[c.k]} onChange={e => set(c.k, e.target.value)}>{c.options.map(o => <option key={o}>{o}</option>)}</select>}
+          {c.type === 'text' && <input type="text" value={v[c.k]} onChange={e => set(c.k, e.target.value)} />}
+          {c.type === 'range' && <input type="range" min={c.min} max={c.max} value={v[c.k]} onChange={e => set(c.k, +e.target.value)} />}
+          {c.type === 'bool' && <button className="switch" role="switch" aria-checked={!!v[c.k]} aria-label={c.label} onClick={() => set(c.k, !v[c.k])} />}
+        </label>)}
+      </div>}
+      <div className="cfg-code"><div className="cfg-code-head"><span className="upper">Code</span><Copy text={src} /></div><pre tabIndex={0}><code>{src}</code></pre>
+        {tokens.length > 0 && <p className="cap">Tokens used: {tokens.join(', ')}</p>}</div>
+    </div>
+  )
+}
+export function ComponentPage({ group, title, lead, cfg, dos, donts, a11y, shellLight }) {
+  return (
+    <Doc group={group} title={title} lead={lead}>
+      <Tabs tabs={[
+        ['Configurator', <Configurator {...cfg} shellLight={shellLight} />],
+        ['Usage', <DoDont dos={dos} donts={donts} />],
+        ['Accessibility', <Rules items={a11y} />],
+      ]} />
+    </Doc>
+  )
+}
