@@ -187,3 +187,12 @@
 .dk .endrow .big{font-size:27px;max-width:none}
 
 .dk .shot.browser .fr{height:470px}
+
+/* four materials */
+.dk .m22{display:grid;grid-template-columns:78px 226px 226px;gap:12px 16px;align-items:start}
+.dk .m22-h{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.dk .m22-r{display:grid;gap:2px;font-size:15px}.dk .m22-r b{font-weight:400;font-size:19px}
+.dk .m22-c{gap:6px;grid-template-rows:auto auto}
+.dk .m22-c .mat{box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(0,0,0,.45)}
+.dk .m22-c figcaption b{font-weight:400;font-size:14px}
+.dk .m22.phones{grid-template-columns:repeat(2,104px);gap:12px 14px}

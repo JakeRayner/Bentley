@@ -288,3 +288,18 @@
 
 .pxi.noglass .px-cell{background:var(--surface-raised);box-shadow:inset 0 0 0 1px var(--stroke-hairline)}
 .pxi.noglass .px-lightfade{display:none}
+
+/* materials in the prototypes */
+.tl-glass{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(220,216,192,.14),0 14px 30px -18px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tl-emb{background:#eeeeea;box-shadow:5px 5px 12px rgba(150,148,138,.55),-5px -5px 12px #fff,inset 0 0 0 1px rgba(4,4,4,.14)}
+.pxa[data-opt=embossed],.dcard[data-opt=embossed]{background:#eeeeea}
+.pxa[data-opt=embossed] .abtn{background:#183319;color:#fff;box-shadow:5px 5px 12px rgba(120,118,108,.6),-5px -5px 12px #fff}
+.pxa[data-opt=embossed] .atabs{background:#eeeeea;border-radius:0;box-shadow:5px 5px 12px rgba(150,148,138,.55),-5px -5px 12px #fff,inset 0 0 0 1px rgba(4,4,4,.14)}
+.pxa .abtn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-on-action) 24%,transparent)}
+.pxi.mat-crystal{--cx-cut:repeating-conic-gradient(from 45deg,color-mix(in srgb,var(--accent) 80%,transparent) 0 25%,color-mix(in srgb,var(--text-primary) 8%,transparent) 0 50%,color-mix(in srgb,var(--accent-strong) 55%,transparent) 0 75%,color-mix(in srgb,var(--text-primary) 4%,transparent) 0 100%)}
+.pxi.mat-crystal .px-cell{border:7px solid transparent;background:linear-gradient(var(--surface-canvas),var(--surface-canvas)) padding-box,var(--cx-cut) 0 0/16px 16px border-box;box-shadow:0 0 0 1px color-mix(in srgb,var(--text-primary) 45%,transparent)}
+.pxi.mat-crystal .px-lightfade{display:none}
+.pxi.mat-embossed{--surface-canvas:#eeeeea}
+.pxi.mat-embossed .px-cell{background:#eeeeea;box-shadow:10px 10px 24px rgba(150,148,138,.55),-10px -10px 24px #fff,inset 0 0 0 1px rgba(4,4,4,.14)}
+.pxi.mat-embossed .px-lightfade{display:none}
+.pxi .curated .px-switch[aria-checked=true]{background:var(--curated)}

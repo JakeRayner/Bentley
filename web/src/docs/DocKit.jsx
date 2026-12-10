@@ -5,7 +5,7 @@ import { Icon } from '../icons.jsx'
 export function Doc({ group, title, lead, children, wide }) {
   return (
     <article className={'doc' + (wide ? ' wide' : '')}>
-      <header className="doc-head"><span className="upper">{group}</span><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</header>
+      <header className="doc-head"><h1>{title}</h1></header>
       {children}
     </article>
   )

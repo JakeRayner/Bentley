@@ -5,6 +5,7 @@ import { Icon } from '../icons.jsx'
 import CutGlass from '../glass/CutGlass.jsx'
 import { DirectionCard } from './appkit.jsx'
 import { checks, dir } from '../directions.js'
+import { MATERIALS, Mat, MiniCar, MiniApp } from '../materials.jsx'
 
 // Eight slides, 15 minutes. Each slide makes one point, and the point is its headline.
 // Images are exports of Figma frames (file BY-26), stored in public/deck.
@@ -25,7 +26,7 @@ const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(
 const SLIDES = [
   {
     tone: 'dark', kind: 'cover', section: 'Introduction', eyebrow: 'Senior UX Designer assessment', title: 'Closing the gap', time: '1:00',
-    notes: ['Open with the line on the slide. It is the whole talk in one sentence.', 'The brief: a global system, three screens and one free concept.', 'Three beats: the gap today, one system with two expressions, where it goes next.', 'One hero per task. Everything else is further exploration.'],
+    notes: ['Open with the line on the slide. It is the whole talk in one sentence.', 'The brief: a global system, three screens and one free concept.', 'Three beats: the gap today, one system with four materials, where it goes next.', 'One hero per task. Everything else is further exploration.'],
     render: s => (<>
       <div className="cover-art" aria-hidden="true"><div className="flutes" />
         <div className="c-car"><img src={img('01')} alt="" /></div>
@@ -35,7 +36,7 @@ const SLIDES = [
         <span className="dk-eyebrow">{s.eyebrow}</span>
         <div><h1>Closing<br />the gap</h1>
           <p className="open">“When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I’d close that gap.”</p>
-          <ol className="stages">{['The gap today', 'One system, two expressions', 'Where it goes next'].map((t, i) => <li key={t}><span className="num">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol></div>
+          <ol className="stages">{['The gap today', 'One system, four materials', 'Where it goes next'].map((t, i) => <li key={t}><span className="num">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol></div>
         <div className="cover-meta"><span>Jake Rayner</span><span>16 December 2026</span></div>
       </div>
     </>),
@@ -54,20 +55,27 @@ const SLIDES = [
     </>),
   },
   {
-    tone: 'dark', section: 'One system, two expressions', eyebrow: 'Beat two, Task 1', title: 'One system, two expressions', time: '2:00',
-    notes: ['The fix, in order: align the app to the car, formalise the car, then the brand book learns from it.', 'One foundation: tokens, type, colour, icons and tone from the brand book.', 'Two expressions: Brand, light and flat, for app and web. Glass, dark, for the car.', 'Live, 45 seconds: open the site, step through Brand, In-car and Crystal on the Button page (G), then light and dark (L).'],
+    tone: 'light', sm: true, section: 'One system, four materials', eyebrow: 'Beat two, the system', title: 'One system, four materials', time: '2:00',
+    notes: ['The system is not light or dark. Tokens, type, spacing, icons and behaviour stay the same everywhere.', 'On top sits one switch: the material. Components never change structure, only material.', 'Current row is Task 1: flat paper for web and app, black and glass for the car. Next row is Task 2: flat becomes embossed, frosted becomes cut.', 'Live, 45 seconds: open Materials on the site, then the app prototype and press L.'],
     render: s => (<>
       <Head s={s} />
-      <div className="dk-body" style={{ gridTemplateColumns: '1fr 1.15fr', gap: 80 }}>
-        <div style={{ display: 'grid', gap: 36, alignContent: 'space-between' }}>
-          <Cols n={1} items={[['Align the app to the car first', 'Owners move between them every day.'], ['Formalise the in-car interface', 'Give it the brand book’s type, colour and tone.'], ['The brand book learns from the car', 'Dark mode and the Glass material flow back.']]} />
-          <Go href="#/components/button">Open the design system</Go>
+      <div className="dk-body" style={{ gridTemplateColumns: '1fr auto auto', gap: 56, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gap: 30, alignContent: 'start' }}>
+          <Cols n={1} items={[['Align the app to the car first', 'Owners move between them every day.'], ['Formalise the in-car interface', 'The brand book’s type, colour and tone.'], ['The brand book learns from the car', 'Dark mode and the material flow back.']]} />
+          <Go href="#/foundations/materials">Open the materials</Go>
         </div>
-        <div className="exprs">
-          <div className="found"><span className="lab">Shared foundation</span><span>Tokens, colour, type, logo, icons, tone</span></div>
-          <div className="ex" data-theme="daylight"><div className="ex-st"><span className="btn primary">Create your own</span><span className="switch" aria-hidden="true" aria-checked="true" /></div><div className="ex-cap"><b>Brand</b><span>App and web, light and dark</span></div></div>
-          <div className="ex" data-theme="bentley"><div className="ex-st hmi-stage glass-skin"><div className="streaks" /><span className="btn primary" style={{ position: 'relative' }}>Create your own</span><span className="switch" aria-hidden="true" aria-checked="true" style={{ position: 'relative' }} /></div><div className="ex-cap"><b>Glass</b><span>In-car, dark first</span></div></div>
-          <div className="stats four"><Stat v="4" l="Brand colours" /><Stat v="10" l="Themes, one file" /><Stat v="52" l="Library icons" /><Stat v="2" l="Expressions" /></div>
+        <div className="m22">
+          <span /><span className="m22-h">Light</span><span className="m22-h">Dark</span>
+          {['Current', 'Next'].map(g => (
+            <React.Fragment key={g}>
+              <span className="m22-r"><b>{g}</b><span>{g === 'Current' ? 'Task 1' : 'Task 2'}</span></span>
+              {MATERIALS.filter(m => m.gen === g).map(m => <figure key={m.id} className="m22-c"><Mat m={m.id}><MiniCar /></Mat><figcaption><b>{m.name}</b></figcaption></figure>)}
+            </React.Fragment>
+          ))}
+        </div>
+        <div className="m22 phones">
+          <span className="m22-h">Light</span><span className="m22-h">Dark</span>
+          {MATERIALS.map(m => <figure key={m.id} className="m22-c"><Mat m={m.id}><MiniApp light={m.light} /></Mat></figure>)}
         </div>
       </div>
     </>),

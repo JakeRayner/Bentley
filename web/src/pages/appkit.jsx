@@ -7,6 +7,8 @@ import { skinVars, dir } from '../directions.js'
 
 // One tile, four skins: 1 platform glass, 2 the car material unchanged, 3 crystal tuned for the app, flat.
 export function Tile({ opt, glass = true, seed = 3, as: Tag = 'div', children, ...rest }) {
+  if (glass && opt === 'glass') return <Tag className="tl tl-glass" {...rest}>{children}</Tag>
+  if (glass && opt === 'embossed') return <Tag className="tl tl-emb" {...rest}>{children}</Tag>
   if (!glass || opt === 'flat') return <Tag className="tl tl-solid" {...rest}>{children}</Tag>
   if (opt === 1) return <Tag className="tl tl-liquid" {...rest}>{children}</Tag>
   if (opt === 2) return <Tag className="tl tl-car" {...rest}><span className="tl-fac" aria-hidden="true"><Facets cols={5} rows={3} seed={seed} /></span><span className="tl-in">{children}</span></Tag>

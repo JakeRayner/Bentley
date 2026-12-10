@@ -87,7 +87,7 @@ function ModeSwitch({ mode, setMode, close, curated, setCurated }) {
       </div>
       <div className="modeinfo">
         <div className="swap" key={m.id}><h2>{m.name}</h2><p>{m.desc}</p></div>
-        <div className="px-cell curated"><span>Curated Experience</span><button className="px-switch" role="switch" aria-checked={curated} aria-label="Curated Experience" onClick={() => setCurated(!curated)} /></div>
+        <div className="px-cell curated"><span>Curated Experiences</span><button className="px-switch" role="switch" aria-checked={curated} aria-label="Curated Experiences" onClick={() => setCurated(!curated)} /></div>
       </div>
     </div>
   )
@@ -96,7 +96,10 @@ function ModeSwitch({ mode, setMode, close, curated, setCurated }) {
 const wantsDemo = () => /[?&]demo=1/.test(window.location.hash) || /[?&]demo=1/.test(window.location.search)
 
 export default function InCar() {
-  const [mode, setMode] = useState('bentley'), [light, setLight] = useState(false), [screen, setScreen] = useState('home')
+  const [mode, setMode] = useState('bentley'), [mat, setMat] = useState('glass'), [screen, setScreen] = useState('home')
+  // the material is one switch: flat and embossed are light, glass and crystal are dark
+  const light = mat === 'flat' || mat === 'embossed'
+  const setLight = f => setMat(m => { const cur = m === 'flat' || m === 'embossed', next = typeof f === 'function' ? f(cur) : f, nx = m === 'embossed' || m === 'crystal'; return next ? (nx ? 'embossed' : 'flat') : (nx ? 'crystal' : 'glass') })
   const [crease, setCrease] = useState(false), [fit, setFit] = useState(true), [curated, setCurated] = useState(true), [playing, setPlaying] = useState(true)
   const [presenter, setPresenter] = useState(wantsDemo), [scale, setScale] = useState(0.5), [glass, setGlass] = useState(true)
   useEffect(() => {
@@ -134,6 +137,10 @@ export default function InCar() {
           <span>Keys: M or arrows change the drive mode. S mode switch. L light or dark. G glass layer. P presenter view.</span>
         </div>
         <div className="px-bar">
+          <span className="lab">Material</span>
+          <div className="px-seg" role="group" aria-label="Material">{[['flat', 'Flat paper'], ['glass', 'Black and glass'], ['embossed', 'Embossed white'], ['crystal', 'Cut crystal']].map(([k, n]) => <button key={k} aria-pressed={mat === k} onClick={() => setMat(k)}>{n}</button>)}</div>
+        </div>
+        <div className="px-bar">
           <span className="lab">Drive mode</span>
           {MODES.map(x => <button key={x.id} className="px-chip" aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={18} />{x.name}</button>)}
           <div className="px-seg" role="group" aria-label="Theme"><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button><button aria-pressed={light} onClick={() => setLight(true)}>Light</button></div>
@@ -142,7 +149,7 @@ export default function InCar() {
       </div>
       {presenter && <button className="px-exit" onClick={() => setPresenter(false)}>Exit presenter view (P)</button>}
       <div className="px-stagewrap" style={{ width: W * s, height: H * s, overflow: fit || presenter ? 'hidden' : 'visible' }}>
-        <div className={'pxi' + (glass ? '' : ' noglass')} data-theme={theme} style={{ transform: `scale(${s})` }}>
+        <div className={'pxi mat-' + mat + (glass ? '' : ' noglass')} data-material={mat} data-theme={theme} style={{ transform: `scale(${s})` }}>
           <div key={theme} className="px-lightfade">{isLight ? <div className="px-paper" /> : <div className="px-streaks" />}</div>
           {screen !== 'mode' && <Status open={setScreen} goHome={home} />}
           {screen === 'home' && <Home mode={mode} curated={curated} playing={playing} setPlaying={setPlaying} open={setScreen} openMode={() => setScreen('mode')} />}

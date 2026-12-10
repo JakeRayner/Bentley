@@ -5,14 +5,20 @@ import { MODES, themeFor } from '../data.js'
 import { Icon } from '../icons.jsx'
 import { DIRS, dir, skinVars } from '../directions.js'
 import { Tile, carSrc } from './appkit.jsx'
+import { MATERIALS, material } from '../materials.jsx'
 
 const TIMES = ['07:00', '07:30', '08:00']
 const TABS = [['b', 'Home'], ['apps', 'Controls'], ['nav', 'Navigate'], ['bell', 'Alerts'], ['user', 'Profile']]
 const CONTROLS = [['lock', 'Doors', 'Locked', 'Unlocked'], ['thermo', 'Cabin', 'Pre-conditioning', 'Off'], ['charge', 'Charging', 'Charging', 'Paused'], ['seatHeat', 'Seat heat', 'On', 'Off']]
-const startOpt = () => { const m = window.location.search.match(/[?&]opt=([123])/); return m ? +m[1] : 3 }
+const startSkin = () => { const m = window.location.search.match(/[?&]opt=([123])/); return m ? ['liquid', 'carcopy', 'crystal'][+m[1] - 1] : 'crystal' }
+const COMPARE = { liquid: 1, carcopy: 2 }
+const PAIR = { flat: 'glass', glass: 'flat', embossed: 'crystal', crystal: 'embossed' }
 
 export default function AppProto() {
-  const [opt, setOpt] = useState(startOpt), [light, setLight] = useState(false), [glass, setGlass] = useState(true)
+  const [skin, setSkin] = useState(startSkin), [cmpLight, setCmpLight] = useState(false), [glass, setGlass] = useState(true)
+  const isMat = !COMPARE[skin]
+  const opt = COMPARE[skin] || (skin === 'crystal' ? 3 : skin)
+  const light = isMat ? material(skin).light : cmpLight
   const [tab, setTab] = useState(0)
   const [sheet, setSheet] = useState(false), [closing, setClosing] = useState(false)
   const [temp, setTemp] = useState(21.5), [mode, setMode] = useState('comfort'), [time, setTime] = useState('07:30')
@@ -36,8 +42,8 @@ export default function AppProto() {
   useEffect(() => {
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.key === '1' || e.key === '2' || e.key === '3') setOpt(+e.key)
-      else if (e.key === 'l' || e.key === 'L') setLight(v => !v)
+      if (e.key === '1' || e.key === '2' || e.key === '3') setSkin(['liquid', 'carcopy', 'crystal'][+e.key - 1])
+      else if (e.key === 'l' || e.key === 'L') setSkin(k => { if (PAIR[k]) return PAIR[k]; setCmpLight(v => !v); return k })
       else if (e.key === 'g' || e.key === 'G') setGlass(v => !v)
     }
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
@@ -46,7 +52,7 @@ export default function AppProto() {
   const confirm = () => { setSet({ mode, temp, time }); close(); setTab(0) }
   const reset = () => { setSet(null); setSheet(false); setTab(0); setMode('comfort'); setTemp(21.5); setTime('07:30'); setSent(false); setRead(false); setCtl([true, false, true, false]) }
   const cabinNow = set ? (19 + (set.temp - 19) * warm / 100).toFixed(1) : '19.0'
-  const theme = themeFor(active.id, light), d = dir(opt)
+  const theme = themeFor(active.id, light), d = isMat ? null : dir(opt), mm = isMat ? material(skin) : null
 
   const phone = platform => {
     const o = platform === 'android' && opt === 1 ? 'flat' : opt
@@ -140,17 +146,18 @@ export default function AppProto() {
     <div className="px" data-theme="daylight">
       <div className="px-bars">
         <div className="px-bar">
-          <span className="lab">Direction</span>
-          <div className="px-seg" role="group" aria-label="Direction">{DIRS.map(x => <button key={x.id} aria-pressed={opt === x.id} onClick={() => setOpt(x.id)}>{x.id}. {x.name}</button>)}</div>
-          <div className="px-seg" role="group" aria-label="Theme"><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button><button aria-pressed={light} onClick={() => setLight(true)}>Light</button></div>
+          <span className="lab">Material</span>
+          <div className="px-seg" role="group" aria-label="Material">{MATERIALS.map(x => <button key={x.id} aria-pressed={skin === x.id} onClick={() => setSkin(x.id)}>{x.name}</button>)}</div>
+          <span className="lab" style={{ minWidth: 0 }}>Compare</span>
+          <div className="px-seg" role="group" aria-label="Compare">{[['liquid', '1. Liquid Glass'], ['carcopy', '2. Car glass, copied']].map(([k, n]) => <button key={k} aria-pressed={skin === k} onClick={() => setSkin(k)}>{n}</button>)}</div>
           <button className="px-chip" aria-pressed={glass} onClick={() => setGlass(!glass)}>Glass layer</button>
           <button className="px-chip" onClick={reset}>Start again</button>
-          <span>Keys: 1, 2, 3 direction. L light or dark. G glass layer.</span>
+          <span>Keys: 1, 2, 3 compare. L light or dark. G glass layer.</span>
         </div>
-        <div className="px-bar verdict" role="status"><span className={'px-badge' + (d.pick ? ' pick' : '')}>{d.pick ? 'Recommended' : 'Option ' + d.id}</span><span>{d.verdict}</span></div>
+        <div className="px-bar verdict" role="status">{d ? <><span className="px-badge">Option {d.id}</span><span>{d.verdict}</span></> : <><span className={'px-badge' + (mm.gen === 'Next' ? ' pick' : '')}>{mm.gen}, {mm.light ? 'light' : 'dark'}</span><span>{mm.name}</span></>}</div>
       </div>
       <div className="pxa-row">
-        {[['ios', 'iOS'], ['android', opt === 1 ? 'Android: Material stays flat' : 'Android: the same material']].map(([p, label]) => (
+        {[['ios', 'iOS'], ['android', opt === 1 ? 'Android: stays flat' : 'Android']].map(([p, label]) => (
           <div key={p} className="pxa-col"><span className="px-up">{label}</span><div className="pxa-fit" style={{ width: 402 * scale, height: 874 * scale }}>{phone(p)}</div></div>
         ))}
       </div>

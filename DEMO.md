@@ -2,7 +2,7 @@
 
 Everything is on one site: **https://jakerayner.github.io/Bentley/**
 
-Checked at a 1920 x 1080 browser size: 48 pages, three prototypes and eight slides, with no console errors and no dead clicks.
+Checked at a 1920 x 1080 browser size: 31 pages, three prototypes and eight slides, with no console errors and no dead clicks.
 
 ## Before the call (5 minutes)
 1. Open the presenter page: https://jakerayner.github.io/Bentley/#/presenter . It links every screen of the talk, in order.
@@ -16,13 +16,13 @@ Checked at a 1920 x 1080 browser size: 48 pages, three prototypes and eight slid
 |---|---|---|---|
 | 0:00 | Slide 1. Say the opening line | `?slide=1#/deck` | Right arrow for next |
 | 1:00 | Slide 2. The gap today | | |
-| 3:00 | Slide 3. One system, two expressions | | |
-| 4:15 | **Live: design system** (45 s) | Button "Open the design system" on slide 3 | G: Brand, In-car, Crystal. L: light and dark. Browser Back to return |
+| 3:00 | Slide 3. One system, four materials | | |
+| 4:15 | **Live: materials** (45 s) | Button "Open the materials" on slide 3 | Scroll the 2 by 2. Then Controls in the menu, G for Brand and In-Car. Browser Back to return |
 | 5:00 | Slide 4. In-car home | `?slide=4#/deck` | |
 | 6:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
 | 7:30 | Slide 5. App and web | `?slide=5#/deck` | |
 | 9:00 | Slide 6. Three directions (30 s on the options) | | |
-| 10:00 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: directions. L: light. Tap Prepare for departure, choose Sport, tap Set. Browser Back |
+| 10:00 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: the three options. Click Embossed white, then Cut crystal. Tap Prepare for departure, choose Sport, tap Set. Browser Back |
 | 11:15 | Slide 7. Cut, not frosted | `?slide=7#/deck` | |
 | 13:00 | Slide 8. How it ships, and what I would improve | | |
 | 15:00 | Questions | Presenter page backups | Today, Directions, Glass capture, Glass accessibility, Website |
@@ -36,10 +36,10 @@ The deck remembers its slide in the address, so browser Back returns to the slid
 | Deck | N | Speaker notes |
 | In-car | M (or arrows) | Next drive mode |
 | In-car | S | Mode switch screen |
-| In-car | L, G, P | Light or dark, glass layer, presenter view |
-| App | 1, 2, 3 | Direction |
-| App | L, G | Light or dark, glass layer |
-| Design system | G, L, / | Next theme (Brand, In-car, Crystal), light or dark, search |
+| In-car | L, G, P | Light or dark material, glass layer, presenter view |
+| App | 1, 2, 3 | Compare the three options |
+| App | L, G | Light or dark material, glass layer |
+| Design system | G, L, / | Brand or In-Car, light or dark, search |
 
 ## Live links
 - Design system: https://jakerayner.github.io/Bentley/
@@ -67,9 +67,9 @@ The deck remembers its slide in the address, so browser Back returns to the slid
 ## Five backup videos to record tonight
 Record at 1920 x 1080, browser full screen, 60 to 90 seconds each, no sound.
 
-1. **Design system, three themes.** Open `#/components/button`. Wait 2 s. Press G (In-car). Press G (Crystal). Press G (Brand). Click the Configurator tab and change Variant to secondary. Click the Usage tab. Click Input in the navigation and press G twice.
+1. **Design system and materials.** Open `#/foundations/materials`. Scroll slowly through Components, In-Car Home and App Landing. Click Controls in the menu. Press G (In-Car), then G (Brand). Click Drive Modes.
 2. **In-car, drive modes.** Open `?demo=1#/prototype/in-car`. Wait 2 s. Press S. Press M five times, 2 s apart. Press Esc. Press L. Press M twice. Press L.
-3. **App, three directions.** Open `?opt=3#/prototype/app`. Wait 2 s. Press 1, wait 3 s. Press 2, wait 3 s. Press 3, wait 3 s. Press L, wait 2 s. Press 2 (the muddy light case), wait 3 s. Press 3. Press L.
+3. **App, materials and the three options.** Open `?opt=3#/prototype/app`. Wait 2 s. Click Flat paper, Black and glass, Embossed white, Cut crystal, 3 s apart. Press 1, wait 3 s. Press 2, wait 3 s. Press 3.
 4. **App, set a departure.** Open `?opt=3#/prototype/app`. Tap Prepare for departure. Tap Warmer twice. Tap Sport. Tap 08:00. Tap Set Sport for 08:00. Wait 6 s for the cabin to warm. Tap the second tab, then the first.
 5. **Website.** Open `#/prototype/web`. Scroll slowly to the bottom. Click the Ownership tab in the page. Open two of the accordion rows. Scroll back to the top.
 

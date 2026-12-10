@@ -1,6 +1,6 @@
 # Deck outline: 8 slides, 15 minutes, Teams, Wed 16 Dec
 
-Three beats: the gap today, one system with two expressions, where it goes next.
+Three beats: the gap today, one system with four materials, where it goes next.
 One point per slide. The headline is the point. Notes are prompts, not a script.
 
 The browser deck is at `#/deck` on the site and follows this outline. Slide images are in `deck/images/slide-01.png` to `slide-08.png`. The run sheet is in `DEMO.md`.
@@ -11,7 +11,7 @@ Opening line: "When I was here in 2019, the playbook and the in-car UI were alwa
 |---|---|---|---|---|---|
 | 1 | 1:00 | Open | Closing the gap | The opening line, the three beats | |
 | 2 | 2:00 | 1 | Two visual languages that do not talk to each other | Web, app and in-car side by side, with what differs | |
-| 3 | 2:00 | 2 | One system, two expressions | The three-step fix, shared foundation, Brand and Glass | Design system, 45 s |
+| 3 | 2:00 | 2 | One system, four materials | The three-step fix and the 2 by 2: Current row is Task 1, Next row is Task 2 | Materials page, 45 s |
 | 4 | 2:30 | 2 | In the car: a live home on dark glass | Task 1 hero, drive mode re-theme, the brand book forced into the car | In-car demo, 1:15 |
 | 5 | 1:30 | 2 | On phone and web: the brand book, with a dark mode | App landing light and dark, web page | |
 | 6 | 2:15 | 3 | Three ways to bring the car's material to the app | Options 1, 2 and 3 with outdoor contrast, 3 marked as the pick | App demo, 1:15 |
@@ -25,7 +25,7 @@ Total: 15:00, with 3:15 of live demo inside it.
 ### 1. Closing the gap (1:00)
 - Say the opening line. It is the whole talk in one sentence.
 - The brief: a global system, three screens, one free concept.
-- Three beats: the gap, one system with two expressions, where it goes next.
+- Three beats: the gap, one system with four materials, where it goes next.
 - One hero per task. The rest is further exploration.
 
 ### 2. Two visual languages that do not talk to each other (2:00)
@@ -34,11 +34,14 @@ Total: 15:00, with 3:15 of live demo inside it.
 - Forcing the brand book into the cabin looks wrong. That is why I built a separate in-car system.
 - These are my Figma rebuilds of the live site, the app and the production display.
 
-### 3. One system, two expressions (2:00)
-- The fix, in order: align the app to the car first, formalise the car, then the brand book learns from it.
-- One shared foundation: tokens, type, colour, icons and tone from the brand book.
-- Two expressions: Brand (light and flat, app and web) and Glass (dark, in-car).
-- Live, 45 s: Button page, press G to step through Brand, In-car and Crystal, L for light and dark.
+### 3. One system, four materials (2:00)
+- The system is not light or dark. Tokens, type, spacing, icons, grid and behaviour are the same everywhere.
+- On top sits one switch, the material: flat, glass, embossed, crystal. Components never change structure.
+- Current row is Task 1: flat paper for web and app, black and glass for the car and app dark mode.
+- Next row is Task 2: flat becomes embossed, frosted glass becomes cut crystal.
+- Dark text is Heritage White, not pure white, and Bentley Green stays the accent, so dark is never a plain inversion.
+- The car only ever ships dark. Web and app use both.
+- Live, 45 s: the Materials page, then the app prototype with L.
 
 ### 4. In the car: a live home on dark glass (2:30)
 - Range, cabin, next destination and route above the crease. Touch below it.

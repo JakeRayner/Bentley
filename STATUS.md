@@ -1,3 +1,47 @@
+# Update, 10 December (fifth pass): Figma parity, four materials, fewer words
+
+## What changed
+1. **Every design system board in Figma is now on the site.** 37 boards, 109 sections, exported at full size from the "Brand design system" and "HMI design system" pages and shown section by section, laid out exactly as in the file. Click any section to see it at full size.
+   - Foundations: Colour, Typography, Layout, Icons and Telltales, Logos, Imagery, Device Frames.
+   - Components: Controls, Inputs, App Components, Web Components, Configurator Components, In-Car Components, Kombi Cluster, Alerts and Controls, Detox Dials.
+   - Examples: Templates, Screens and the three working prototypes.
+   - All inputs are on one page; all 35 telltales and the whole icon library are on one page, laid out as in Figma with no boxes.
+2. **Words stripped.** Every page is a title and its content. No sublines, no rules lists, no do and do not. Colour reads "Primary Colours" and "Shades".
+3. **Squared off.** No rounded corners in the site chrome. Boxes use a light shadow, not an outline or a divider.
+4. **Top switch:** Brand, In-Car, Crystal. Crystal is disabled for now. Light and dark sit beside it. G switches Brand and In-Car, L switches light and dark.
+5. **One system, materials on top.** `material` is one prop: flat, glass, embossed, crystal.
+   - New Materials page: the same components, the in-car home and the app landing in all four, as a 2 by 2 (Current and Next by Light and Dark), ready to screenshot.
+   - Both prototypes have the four-material switch. L flips light and dark within the same row.
+   - Dark text is Heritage White (#DCD8C0), not pure white. Bentley Green is the action colour in brand dark.
+   - Embossed white keeps a visible edge on every control, not only a shadow.
+6. **Drive modes, refined from your photographs of the car.** Sport is a clear blue, Comfort amber to red, Refresh a fresher green, Dirt and Trail orange with a dusk purple, Snow and Grass cool white, Bentley silver with a lilac cast. The Drive Modes page shows each as a tile with the real crystal artwork, tinted, the circle outline and Curated Experiences, which is on and switchable in every mode, in amber.
+7. **Light in-car is quieter.** Warm paper instead of pure white, soft shadows, and deeper, less saturated mode colours.
+8. **Deck slide 3 is now "One system, four materials"** (it replaces "two expressions", so the deck stays at eight). `deck/outline.md`, `DEMO.md` and the slide images are updated.
+
+Checked at 1920 x 1080: 31 pages, three prototypes in every material, eight slides. No console errors.
+
+## Decisions I made that you may want different
+- **The top switch follows what you typed** (Brand, In-Car, Crystal disabled), not the four-material switcher in the pasted brief. The four materials are on the Materials page and in the prototypes.
+- **Component pages are pictures of the Figma boards, not live code.** That is how every component and frame got in, exactly as drawn, in one pass. The live code is the Materials page and the three prototypes. The earlier live component pages (configurator, 14 extra components) are out of the menu; their old addresses redirect.
+- **Figma's purple component outlines** were painted out of the exports. Faint traces may remain on a few sections.
+
+## Skipped for safety (edits, not additions, to Figma)
+1. **Figma variables are unchanged.** Heritage White dark text, the refined drive mode colours and the quieter light in-car colours are in the web only (`web/src/materials.css`). The values are there to copy into the Theme collection when you are happy with them.
+2. **Section names in Figma are unchanged** ("Brand colours", "Core palette"). The site shows "Primary Colours" and "Shades" over a crop.
+3. **The Figma deck page still has the old slide 3.**
+4. **Embossed and Crystal do not exist in Figma yet.**
+
+## Seen in the Figma boards, not fixed
+- **Inputs, dark:** the fields render as white boxes on black. It looks like a fill that is not bound to the theme.
+- **Device Frames and Templates** are very wide boards, so they are small until clicked.
+
+## Top 5 to check tonight
+1. The Drive Modes page against your photographs: are the six colours right, and is amber right for Curated Experiences in every mode?
+2. The Materials page: is Embossed white subtle enough, and does Cut crystal read as "cut, not frosted" before the photographs are in?
+3. Slide 3 and whether the 2 by 2 is the screenshot you wanted.
+4. Whether component pages as Figma pictures is acceptable, or which pages you want as live code first.
+5. The white input fields on the dark Inputs board in Figma.
+
 # Update, 10 December (fourth pass): the site is now the design system
 
 Jake's steer: the site must be the design system itself, not a write-up of the project.

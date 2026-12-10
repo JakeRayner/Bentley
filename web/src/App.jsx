@@ -1,12 +1,12 @@
 import React, { useEffect, useState, Suspense, lazy } from 'react'
 import { GlassProvider } from './glass/CutGlass.jsx'
 import { Icon } from './icons.jsx'
-import { NAV, REDIRECTS, FLAT } from './docs/nav.js'
+import { NAV, REDIRECTS, FLAT, FIG } from './docs/nav.js'
 import Overview from './pages/Overview.jsx'
-import { Colour, Typography, Logo, Imagery, Tone, IconsPage, Tokens } from './docs/BrandPages.jsx'
-import BrandComponent, { COMPONENT_KEYS } from './docs/Components.jsx'
-import { DriveModes, Materials, Layout, Telltales, HmiComponent, HMI_COMPONENT_KEYS } from './docs/HmiPages.jsx'
-import { Accessibility } from './pages/Rules.jsx'
+import FigmaPage from './docs/FigmaPage.jsx'
+import { Tokens, Accessibility } from './pages/Tokens.jsx'
+import DriveModes from './pages/DriveModes.jsx'
+import Materials from './pages/Materials.jsx'
 import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
@@ -19,18 +19,15 @@ const Website = lazy(() => import('./pages/Website.jsx'))
 const Deck = lazy(() => import('./pages/Deck.jsx'))
 
 const PAGES = {
-  '/': Overview, '/tokens': Tokens,
-  '/brand/colour': Colour, '/brand/typography': Typography, '/brand/logo': Logo, '/brand/imagery': Imagery, '/brand/tone': Tone, '/brand/icons': IconsPage,
-  '/hmi/drive-modes': DriveModes, '/hmi/materials': Materials, '/hmi/layout': Layout, '/hmi/telltales': Telltales,
-  '/accessibility': Accessibility, '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter, '/examples': Examples,
+  '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes, '/foundations/materials': Materials,
+  '/examples': Examples, '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
   '/prototype/in-car': InCar, '/prototype/app': AppProto, '/prototype/web': Website, '/deck': Deck,
 }
-COMPONENT_KEYS.forEach(k => { PAGES['/components/' + k] = p => <BrandComponent name={k} {...p} /> })
-HMI_COMPONENT_KEYS.forEach(k => { PAGES['/hmi/' + k] = p => <HmiComponent name={k} {...p} /> })
+Object.entries(FIG).forEach(([p, [title, v, heads]]) => { PAGES[p] = props => <FigmaPage key={p} title={title} v={v} heads={heads} {...props} /> })
 const FULL = p => p.startsWith('/prototype/') || p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-const EXPS = [['brand', 'Brand', 'App and web'], ['car', 'In-car', 'Glass'], ['crystal', 'Crystal', 'Future']]
+const EXPS = [['brand', 'Brand'], ['car', 'In-Car'], ['crystal', 'Crystal', true]]
 export default function App() {
   const [path, setPath] = useState(read())
   const [light, setLight] = useState(true)
@@ -56,13 +53,13 @@ export default function App() {
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
       if (e.key === 'l' || e.key === 'L') setLight(v => !v)
-      else if (e.key === 'g' || e.key === 'G') setExpRaw(v => { const n = EXPS[(EXPS.findIndex(x => x[0] === v) + 1) % EXPS.length][0]; setLight(n === 'brand'); return n })
+      else if (e.key === 'g' || e.key === 'G') setExpRaw(v => { const n = v === 'brand' ? 'car' : 'brand'; setLight(n === 'brand'); return n })
       else if (e.key === '/') { const el = document.getElementById('navsearch'); if (el) { e.preventDefault(); el.focus() } }
     }
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
   }, [known])
   const theme = light ? 'daylight' : 'bentley'
-  const props = { shellLight: light, reduce, setReduce, exp, setExp }
+  const props = { shellLight: light, setLight, reduce, setReduce, exp, setExp }
   const idx = FLAT.findIndex(f => f.p === known), prev = FLAT[idx - 1], next = FLAT[idx + 1]
   const loading = <div className="loading" role="status">Loading</div>
   if (FULL(known)) return (
@@ -73,7 +70,7 @@ export default function App() {
       </div>
     </GlassProvider>
   )
-  const isOpen = g => groups[g] !== undefined ? groups[g] : (meta ? meta.g === g : g === 'Foundations')
+  const isOpen = g => groups[g] !== undefined ? groups[g] : true
   const link = ([p, l]) => <li key={p}><a href={'#' + p} aria-current={p === known ? 'page' : undefined}>{l}</a></li>
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
@@ -101,7 +98,7 @@ export default function App() {
           <header className="ds-top">
             <div className="ds-tools l"><button className="ds-ib" aria-label={side ? 'Hide navigation' : 'Show navigation'} aria-controls="sidenav" onClick={() => { if (window.innerWidth <= 900) setOpen(!open); else setSide(!side) }}><Icon name="menu" size={20} /></button></div>
             <div className="ds-exp" role="group" aria-label="Theme">
-              {EXPS.map(([id, n, d]) => <button key={id} aria-pressed={exp === id} onClick={() => setExp(id)}>{n}<small>{d}</small></button>)}
+              {EXPS.map(([id, n, off]) => <button key={id} aria-pressed={exp === id} disabled={!!off} title={off ? 'Not available yet' : undefined} onClick={() => setExp(id)}>{n}</button>)}
             </div>
             <div className="ds-tools">
               <button className="ds-ib" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={20} /></button>
