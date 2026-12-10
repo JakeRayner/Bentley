@@ -13,7 +13,7 @@ export function GlassCapture() {
   const { images } = useGlass()
   const n = Object.keys(images).length
   return (
-    <Doc group="Glass expression" title="Glass capture" lead="The material is photographed, not generated. Real cut crystal, one hard light, and three images taken from the shoot.">
+    <Doc group="Foundations" title="Glass capture" lead="The material is photographed, not generated. Real cut crystal, one hard light, and three images taken from the shoot.">
       <Sec title="The process">
         <ol className="steps">
           <li><b>Shoot</b><span>Cut crystal on black card in a dark room, with one hard light. Move the light, not the glass.</span></li>
@@ -50,7 +50,7 @@ export function GlassA11y() {
   let fails = 0, total = 0
   const rows = PAIRS.map(([f, on, bg]) => ({ f, on, cells: themes.map(t => { const T = tokens.theme[t]; const r = ratio(T[f].value.slice(0, 7), bg(T)); total++; if (r < 4.5) fails++; return r }) }))
   return (
-    <Doc group="Glass expression" title="Glass accessibility" lead="Every pairing of text on glass, calculated live from the token file. Nothing here is typed in by hand.">
+    <Doc group="Foundations" title="Glass accessibility" lead="Every pairing of text on glass, calculated live from the token file. Nothing here is typed in by hand.">
       <Sec title="In-car, all ten themes">
         <p style={{ fontWeight: 400 }}>{fails === 0 ? `All ${total} pairings pass WCAG AA.` : `${fails} of ${total} pairings fall below 4.5 to 1 and are marked.`}</p>
         <div className="scroll"><table><thead><tr><th>Text</th><th>On</th>{themes.map(t => <th key={t}>{t}</th>)}</tr></thead>

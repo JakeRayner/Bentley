@@ -3,7 +3,7 @@ import tokens from '../../../tokens/tokens.json'
 import { Icon, ICON_NAMES } from '../icons.jsx'
 import { Doc, Sec, Rules, DoDont } from './DocKit.jsx'
 
-const G = 'Shared foundation'
+const G = 'Foundations'
 const BRAND = [['Bentley Green', '#183319', '24, 51, 25'], ['Heritage White', '#DCD8C0', '220, 216, 192'], ['White', '#FFFFFF', '255, 255, 255'], ['Black', '#040404', '4, 4, 4']]
 const ramp = p => Object.entries(tokens.colours).filter(([k]) => k.startsWith(p)).map(([k, v]) => [k.replace(p, ''), v.value])
 function LightDark({ children, shellLight }) {

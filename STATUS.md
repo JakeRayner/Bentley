@@ -1,3 +1,18 @@
+# Update, 10 December (fourth pass): the site is now the design system
+
+Jake's steer: the site must be the design system itself, not a write-up of the project.
+
+- **Structure, after Apple's design kit:** Foundations, Components, Examples. Nothing else is in the navigation.
+- **Components:** 22 shared components (was 8) plus 5 in-car only. New: icon button, link, search field, text area, select, checkbox, radio, slider, stepper, badge, banner, progress, dialog, navigation bar.
+- **Every component page has four tabs:** Variants (every variant and state on one board), Configurator, Usage (in situ examples from the screens, then do and do not), Accessibility.
+- **Three themes, switched at the top of every page (key G):** Brand (app and web), In-car (glass), Crystal (the future direction). Every shared component is drawn in all three, in light and dark (key L). Crystal is a drawn stand-in until the photographs are in.
+- **Navigation:** search (key /), three collapsible sections with counts, a solid marker on the current page.
+- **Examples:** a Screens page (in-car, app, website, every drive mode) and the three working prototypes.
+- **Moved out of the navigation, still live by address:** Today (`#/today`), Directions (`#/directions`), the presenter page (`#/presenter`) and the deck (`#/deck`). The deck and `DEMO.md` are unchanged apart from the key names.
+- Checked at 1920 x 1080: 48 pages, every tab and theme on every component page, three prototypes, eight slides. No console errors.
+
+Not done in this pass: the Figma file has not been restructured to match (the Crystal theme and the 14 new components exist in code only), and the in situ images are crops of whole screens, not annotated.
+
 # Status, 10 December (third pass)
 
 Presenting on Teams, Wed 16 Dec. Everything below is on the branch `presentation-16-dec` and live at https://jakerayner.github.io/Bentley/ .

@@ -38,7 +38,7 @@ Total: 15:00, with 3:15 of live demo inside it.
 - The fix, in order: align the app to the car first, formalise the car, then the brand book learns from it.
 - One shared foundation: tokens, type, colour, icons and tone from the brand book.
 - Two expressions: Brand (light and flat, app and web) and Glass (dark, in-car).
-- Live, 45 s: Button page, press G for Brand and Glass, L for light and dark.
+- Live, 45 s: Button page, press G to step through Brand, In-car and Crystal, L for light and dark.
 
 ### 4. In the car: a live home on dark glass (2:30)
 - Range, cabin, next destination and route above the crease. Touch below it.

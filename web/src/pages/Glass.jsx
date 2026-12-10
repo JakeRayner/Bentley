@@ -10,9 +10,9 @@ export default function Glass({ reduce, setReduce }) {
     <div data-theme={mode}>
       <div className="page">
         <header>
-          <span className="upper">Stage three, Task 2</span>
-          <h1>Cut, not frosted</h1>
-          <p>Frosted glass blurs whatever is behind it. Everyone has it now. Bentley has something else: light filmed through hand-cut crystal for the Torcal display. Glass takes that from one moment to a whole material. Sharp facets, bright cut lines and refraction, with no blur.</p>
+          <span className="upper">Foundations</span>
+          <h1>Glass material</h1>
+          <p>Cut, not frosted. The material is taken from hand-cut crystal: sharp facets, bright cut lines and refraction, with no blur. Text always sits on a solid plate.</p>
           <div className="row" role="group" aria-label="Drive mode">{MODES.map(x => <button key={x.id} className="chip" aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={18} />{x.name}</button>)}</div>
           <div className="row"><button className="switch" role="switch" aria-checked={reduce} aria-label="Reduce transparency" onClick={() => setReduce(!reduce)} /><span>Reduce transparency, {reduce ? 'on' : 'off'}</span></div>
         </header>

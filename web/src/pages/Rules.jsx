@@ -10,7 +10,7 @@ export function Accessibility({ reduce, setReduce }) {
   const rows = PAIRS.map(([f, b, min]) => ({ f, b, min, cells: themes.map(t => { const r = ratio(tokens.theme[t][f].value.slice(0, 7), tokens.theme[t][b].value.slice(0, 7)); if (r < min) fails++; return r }) }))
   return (
     <article className="doc">
-      <header className="doc-head"><span className="upper">Shared foundation</span><h1>Accessibility</h1><p className="lead">Contrast is calculated here, live, from the same token file the prototypes use. Nothing in this table is typed in by hand.</p></header>
+      <header className="doc-head"><span className="upper">Foundations</span><h1>Accessibility</h1><p className="lead">Contrast is calculated here, live, from the same token file the prototypes use. Nothing in this table is typed in by hand.</p></header>
       <section className="sec"><h2>Contrast in all ten themes</h2>
         <p style={{ fontWeight: 400 }}>{fails === 0 ? 'Every pair passes in every theme.' : `${fails} of ${rows.length * themes.length} checks fall below their target and are marked below.`}</p>
         <div className="scroll"><table><thead><tr><th>Text or graphic</th><th>On</th><th>Target</th>{themes.map(t => <th key={t}>{t}</th>)}</tr></thead>

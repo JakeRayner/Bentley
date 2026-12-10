@@ -1,8 +1,10 @@
 import React from 'react'
 import { Icon } from '../icons.jsx'
 import { ComponentPage } from './DocKit.jsx'
+import { MORE, GALLERY, ORDER } from './MoreComponents.jsx'
+import { SITU } from './situ.js'
 
-const G = 'Brand expression'
+const G = 'Components'
 const PAGES = {
   button: {
     title: 'Button', lead: 'Starts an action. One primary button per view.',
@@ -109,8 +111,9 @@ const PAGES = {
     a11y: ['Each tab has a spoken name, as the icons carry no text.', 'Targets are 48 by 44 px.', 'The selected tab is marked for screen readers, not by colour alone.'],
   },
 }
-export const COMPONENT_KEYS = Object.keys(PAGES)
+const ALL = { ...PAGES, ...MORE }
+export const COMPONENT_KEYS = ORDER
 export default function BrandComponent({ name, shellLight, exp, setExp }) {
-  const p = PAGES[name]
-  return <ComponentPage key={name} group={G} {...p} shellLight={shellLight} exp={exp} setExp={setExp} />
+  const p = ALL[name]
+  return <ComponentPage key={name} group={G} {...p} gallery={GALLERY[name]} situ={SITU[name]} shellLight={shellLight} exp={exp} setExp={setExp} />
 }

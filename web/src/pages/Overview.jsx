@@ -1,20 +1,19 @@
 import React from 'react'
 import { Icon } from '../icons.jsx'
+import { NAV } from '../docs/nav.js'
 const TILES = [
-  ['Shared foundation', 'Tokens, colour, type, logo, icons and tone. One source for both expressions.', '#/tokens', null],
-  ['Brand expression', 'The app and the web, in light and dark, on the brand book.', '#/components/button', './img/web-torcal.jpg'],
-  ['Glass expression', 'The in-car interface: dark glass that carries the same type, colour and tone.', '#/hmi/drive-modes', './deck/s/01.jpg'],
-  ['Today', 'Two visual languages that do not talk to each other.', '#/today', './img/today-car.jpg'],
-  ['Directions', 'Three ways the app could take on the car’s material, and the one to choose.', '#/directions', './deck/s/05.jpg'],
-  ['Prototypes', 'In-car, app and website, with the presentation.', '#/prototype/in-car', './deck/s/10.jpg'],
+  ['Foundations', 'Colour, typography, logo, icons, tone, drive modes and materials.', '#/brand/colour', null],
+  ['Components', 'Every button, input and control, in three themes.', '#/components/button', './img/web-torcal.jpg'],
+  ['Examples', 'Whole screens for the car, the app and the web.', '#/examples', './deck/s/01.jpg'],
 ]
+const THEMES = [['brand', 'Brand', 'App and web. Flat, light first, Bentley Green for action.', 'daylight', ''], ['car', 'In-car', 'The centre display. Dark glass, lit from above, one accent per drive mode.', 'bentley', ' hmi-stage glass-skin'], ['crystal', 'Crystal', 'The future direction. Cut, not frosted, with text on a solid plate.', 'bentley', ' crystal-skin']]
 export default function Overview({ exp, setExp }) {
   return (
     <div className="home">
       <div className="home-hero" role="img" aria-label="The Bentley Torcal in light green, driving" style={{ backgroundImage: 'url(./img/web-hero.jpg)' }} />
       <section className="home-band">
         <h1>Bentley Design System</h1>
-        <p>One system, two expressions. A shared foundation, a Brand expression for the app and the web, and a Glass expression for the car.</p>
+        <p>One system for the car, the app and the web. Foundations, components and examples, in three themes.</p>
       </section>
       <div className="home-tiles">
         {TILES.map(([t, d, h, im]) => (
@@ -24,31 +23,27 @@ export default function Overview({ exp, setExp }) {
           </a>
         ))}
       </div>
-      <article className="doc">
-        <section className="sec"><h2>One system, two expressions</h2>
-          <p className="lead">The same button, input and toggle, drawn from the same tokens. Switch the whole site between the two with the control at the top, or press G.</p>
-          <div className="duo">
-            {[['brand', 'Brand', 'App and web. Flat, light first, Bentley Green for action.', 'daylight', ''], ['glass', 'Glass', 'In-car. Dark glass, lit from above, one accent per drive mode.', 'bentley', ' hmi-stage glass-skin']].map(([id, n, d, th, cls]) => (
+      <article className="doc wide">
+        <section className="sec"><h2>Three themes</h2>
+          <p className="lead">The same components, drawn from the same tokens. Switch the whole site with the control at the top, or press G. Press L for light and dark.</p>
+          <div className="duo three">
+            {THEMES.map(([id, n, d, th, cls]) => (
               <div key={id} className={'duo-c' + (exp === id ? ' on' : '')}>
-                <div className={'duo-stage' + cls} data-theme={th}>{id === 'glass' && <div className="streaks" />}
+                <div className={'duo-stage' + cls} data-theme={th}>{id === 'car' && <div className="streaks" />}
                   <div className="duo-in"><label className="field"><span>Find a retailer</span><input placeholder="Town, postcode or city" readOnly /></label>
                     <div className="row"><span className="switch" role="img" aria-label="Toggle, on" aria-checked="true" /><span>Pre-condition the cabin</span></div>
                     <div className="row"><span className="btn primary">Create your own</span><span className="btn secondary">Compare</span></div></div>
                 </div>
-                <div className="duo-cap"><span><b>{n}</b><span>{d}</span></span><button className="ds-tb" aria-pressed={exp === id} onClick={() => setExp(id)}>{exp === id ? 'Showing' : 'Switch to ' + n}</button></div>
+                <div className="duo-cap"><span><b>{n}</b><span>{d}</span></span><button className="ds-tb" aria-pressed={exp === id} onClick={() => setExp(id)}>{exp === id ? 'Showing' : 'Show'}</button></div>
               </div>
             ))}
           </div>
         </section>
-        <section className="sec"><h2>What is real and what is a proposal</h2>
-          <div className="scroll"><table><thead><tr><th>Part</th><th>Source</th></tr></thead><tbody>
-            <tr><td>Four primary colours, typeface, logo, imagery and tone rules</td><td>Public Bentley brand book</td></tr>
-            <tr><td>Drive modes, mode names and the centre display size</td><td>The production car and the brief</td></tr>
-            <tr><td>Extended colour ramps, light themes, components and layouts</td><td>Proposal</td></tr>
-            <tr><td>Glass, cut from photographed crystal</td><td>Proposal, future direction</td></tr>
-          </tbody></table></div>
-        </section>
-        <a className="ds-card flat" href="#/deck"><span><b>Presentation</b><span>Eight slides, fifteen minutes</span></span><Icon name="arrowRight" size={24} /></a>
+        {NAV.slice(0, 2).map(([sec, gs]) => (
+          <section className="sec" key={sec}><h2>{sec}</h2>
+            <div className="idx">{gs.map(([g, items], k) => <div key={k}><h3>{g || 'Brand'}</h3><ul>{items.map(([p, l]) => <li key={p}><a href={'#' + p}>{l}<Icon name="arrowRight" size={16} /></a></li>)}</ul></div>)}</div>
+          </section>
+        ))}
       </article>
     </div>
   )

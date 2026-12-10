@@ -2,7 +2,7 @@
 
 Everything is on one site: **https://jakerayner.github.io/Bentley/**
 
-Checked at a 1920 x 1080 browser size: 33 pages, three prototypes and eight slides, with no console errors and no dead clicks.
+Checked at a 1920 x 1080 browser size: 48 pages, three prototypes and eight slides, with no console errors and no dead clicks.
 
 ## Before the call (5 minutes)
 1. Open the presenter page: https://jakerayner.github.io/Bentley/#/presenter . It links every screen of the talk, in order.
@@ -17,7 +17,7 @@ Checked at a 1920 x 1080 browser size: 33 pages, three prototypes and eight slid
 | 0:00 | Slide 1. Say the opening line | `?slide=1#/deck` | Right arrow for next |
 | 1:00 | Slide 2. The gap today | | |
 | 3:00 | Slide 3. One system, two expressions | | |
-| 4:15 | **Live: design system** (45 s) | Button "Open the design system" on slide 3 | G: Brand and Glass. L: light and dark. Browser Back to return |
+| 4:15 | **Live: design system** (45 s) | Button "Open the design system" on slide 3 | G: Brand, In-car, Crystal. L: light and dark. Browser Back to return |
 | 5:00 | Slide 4. In-car home | `?slide=4#/deck` | |
 | 6:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
 | 7:30 | Slide 5. App and web | `?slide=5#/deck` | |
@@ -39,12 +39,13 @@ The deck remembers its slide in the address, so browser Back returns to the slid
 | In-car | L, G, P | Light or dark, glass layer, presenter view |
 | App | 1, 2, 3 | Direction |
 | App | L, G | Light or dark, glass layer |
-| Design system | G, L | Brand or Glass, light or dark |
+| Design system | G, L, / | Next theme (Brand, In-car, Crystal), light or dark, search |
 
 ## Live links
 - Design system: https://jakerayner.github.io/Bentley/
-- Today: https://jakerayner.github.io/Bentley/#/today
-- Directions: https://jakerayner.github.io/Bentley/#/directions
+- Example screens: https://jakerayner.github.io/Bentley/#/examples
+- Today (not in the navigation): https://jakerayner.github.io/Bentley/#/today
+- Directions (not in the navigation): https://jakerayner.github.io/Bentley/#/directions
 - Glass capture: https://jakerayner.github.io/Bentley/#/glass/capture
 - Glass accessibility: https://jakerayner.github.io/Bentley/#/glass/accessibility
 - In-car prototype, presenter view: https://jakerayner.github.io/Bentley/?demo=1#/prototype/in-car
@@ -66,7 +67,7 @@ The deck remembers its slide in the address, so browser Back returns to the slid
 ## Five backup videos to record tonight
 Record at 1920 x 1080, browser full screen, 60 to 90 seconds each, no sound.
 
-1. **Design system, two expressions.** Open `#/components/button`. Wait 2 s. Press G (Glass). Press L (light). Press L. Press G. Change Variant to secondary in the right panel. Click Toggle in the navigation. Press G, then G.
+1. **Design system, three themes.** Open `#/components/button`. Wait 2 s. Press G (In-car). Press G (Crystal). Press G (Brand). Click the Configurator tab and change Variant to secondary. Click the Usage tab. Click Input in the navigation and press G twice.
 2. **In-car, drive modes.** Open `?demo=1#/prototype/in-car`. Wait 2 s. Press S. Press M five times, 2 s apart. Press Esc. Press L. Press M twice. Press L.
 3. **App, three directions.** Open `?opt=3#/prototype/app`. Wait 2 s. Press 1, wait 3 s. Press 2, wait 3 s. Press 3, wait 3 s. Press L, wait 2 s. Press 2 (the muddy light case), wait 3 s. Press 3. Press L.
 4. **App, set a departure.** Open `?opt=3#/prototype/app`. Tap Prepare for departure. Tap Warmer twice. Tap Sport. Tap 08:00. Tap Set Sport for 08:00. Wait 6 s for the cabin to warm. Tap the second tab, then the first.

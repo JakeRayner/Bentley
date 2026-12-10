@@ -7,7 +7,7 @@ const RUN = [
   ['0:00', 'Slide 1. Opening line', './?slide=1#/deck'],
   ['1:00', 'Slide 2. The gap today', './?slide=2#/deck'],
   ['3:00', 'Slide 3. One system, two expressions', './?slide=3#/deck'],
-  ['4:15', 'Live: design system, Brand and Glass (G), light and dark (L)', '#/components/button'],
+  ['4:15', 'Live: design system, three themes (G), light and dark (L)', '#/components/button'],
   ['5:00', 'Slide 4. In-car home', './?slide=4#/deck'],
   ['6:15', 'Live: in-car demo (S, then M, then L)', './?demo=1#/prototype/in-car'],
   ['7:30', 'Slide 5. App and web', './?slide=5#/deck'],
@@ -21,7 +21,7 @@ const RUN = [
   ['Q&A', 'Backup: glass accessibility', '#/glass/accessibility'],
   ['Q&A', 'Backup: website prototype', '#/prototype/web'],
 ]
-const KEYS = [['Deck', [['→ or Space', 'Next slide'], ['←', 'Previous slide'], ['N', 'Speaker notes']]], ['In-car', [['M', 'Next drive mode'], ['S', 'Mode switch screen'], ['L', 'Light or dark'], ['G', 'Glass layer on or off'], ['P', 'Presenter view']]], ['App', [['1 2 3', 'Direction'], ['L', 'Light or dark'], ['G', 'Glass layer on or off']]], ['Design system', [['G', 'Brand or Glass'], ['L', 'Light or dark']]]]
+const KEYS = [['Deck', [['→ or Space', 'Next slide'], ['←', 'Previous slide'], ['N', 'Speaker notes']]], ['In-car', [['M', 'Next drive mode'], ['S', 'Mode switch screen'], ['L', 'Light or dark'], ['G', 'Glass layer on or off'], ['P', 'Presenter view']]], ['App', [['1 2 3', 'Direction'], ['L', 'Light or dark'], ['G', 'Glass layer on or off']]], ['Design system', [['G', 'Brand, In-car, Crystal'], ['L', 'Light or dark'], ['/', 'Search']]]]
 export default function Presenter() {
   return (
     <Doc group="Presenter" title="Run of show" lead="Every screen of the talk, in order. Open this before the call and work down the list.">

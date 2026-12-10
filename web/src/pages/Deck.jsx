@@ -55,7 +55,7 @@ const SLIDES = [
   },
   {
     tone: 'dark', section: 'One system, two expressions', eyebrow: 'Beat two, Task 1', title: 'One system, two expressions', time: '2:00',
-    notes: ['The fix, in order: align the app to the car, formalise the car, then the brand book learns from it.', 'One foundation: tokens, type, colour, icons and tone from the brand book.', 'Two expressions: Brand, light and flat, for app and web. Glass, dark, for the car.', 'Live, 45 seconds: open the site, switch Brand and Glass on the Button page (G), then light and dark (L).'],
+    notes: ['The fix, in order: align the app to the car, formalise the car, then the brand book learns from it.', 'One foundation: tokens, type, colour, icons and tone from the brand book.', 'Two expressions: Brand, light and flat, for app and web. Glass, dark, for the car.', 'Live, 45 seconds: open the site, step through Brand, In-car and Crystal on the Button page (G), then light and dark (L).'],
     render: s => (<>
       <Head s={s} />
       <div className="dk-body" style={{ gridTemplateColumns: '1fr 1.15fr', gap: 80 }}>

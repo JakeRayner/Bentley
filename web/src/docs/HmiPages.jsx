@@ -4,8 +4,9 @@ import { MODES, themeFor } from '../data.js'
 import { Icon, Telltale, TELLTALES, telltaleLabel } from '../icons.jsx'
 import { ClimateBar, Gauge } from '../pages/parts.jsx'
 import { Doc, Sec, Rules, ComponentPage, ThemeBar } from './DocKit.jsx'
+import { SITU } from './situ.js'
 
-const G = 'Glass expression'
+const G = 'Foundations'
 function Stage({ children, style }) {
   const [mode, setMode] = useState('bentley'), [light, setLight] = useState(false)
   const theme = themeFor(mode, light)
@@ -64,7 +65,7 @@ export function Telltales() {
   )
 }
 const MENU = [['mode', 'General'], ['music', 'Sound'], ['bell', 'Notifications']]
-const C = 'Glass expression'
+const C = 'Components'
 const PAGES = {
   'menu-row': {
     title: 'Menu row', lead: 'One line in a split view menu.',
@@ -109,5 +110,5 @@ const PAGES = {
     a11y: ['Read as one status line.', 'Figures are the largest text on the bar so they can be read at a glance.'],
   },
 }
-export function HmiComponent({ name }) { const p = PAGES[name]; return <ComponentPage key={name} group={C} {...p} /> }
+export function HmiComponent({ name }) { const p = PAGES[name]; return <ComponentPage key={name} group={C} {...p} situ={SITU[name]} /> }
 export const HMI_COMPONENT_KEYS = Object.keys(PAGES)
