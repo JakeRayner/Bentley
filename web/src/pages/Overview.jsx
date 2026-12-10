@@ -15,7 +15,7 @@ const TILES = [
   { t: 'Colour', i: 'sun', h: '#/foundations/colour' },
   { t: 'Typography', i: 'menu', h: '#/foundations/typography' },
   { t: 'Icon Library', i: 'bell', h: '#/foundations/icons' },
-  { t: 'Layout and Frames', i: 'sliders', h: '#/foundations/layout' },
+  { t: 'Layout', i: 'sliders', h: '#/foundations/layout' },
   { t: 'Templates', i: 'home', h: '#/examples/templates' },
 ]
 const PLATFORMS = [

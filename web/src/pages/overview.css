@@ -3,7 +3,7 @@
 .ov-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .ov-car{position:absolute;inset:-40px;background:#040404 60% 35%/cover no-repeat;filter:blur(16px) saturate(110%) brightness(.72);transform:scale(1.04)}
 .ov-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,4,.45) 0,rgba(4,4,4,0) 60%),linear-gradient(180deg,rgba(4,4,4,0) 0,rgba(4,4,4,.2) 45%,rgba(4,4,4,.88) 80%,#040404 100%)}
-.ov-in{display:grid;gap:24px;max-width:880px;padding:clamp(96px,12vh,140px) clamp(24px,5vw,72px) clamp(72px,9vw,120px)}
+.ov-in{display:grid;gap:24px;max-width:1744px;padding:clamp(96px,12vh,140px) clamp(24px,5vw,72px) clamp(72px,9vw,120px)}
 .ov-head{margin:0 0 40px;padding-left:clamp(20px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.6);display:grid;gap:16px}
 .ov-head h1{margin:0;font-size:clamp(44px,5.4vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em}
 .ov-ver{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.16em;text-transform:uppercase}
@@ -15,17 +15,32 @@
 .ov-g h2,.ov-g h3{margin:0;flex:1;font-size:18px;line-height:1.2;font-weight:300}
 .ov-go{display:grid;place-items:center;flex:none;width:32px;height:32px;background:rgba(255,255,255,.1)}
 .ov-go svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ov-in{container-type:inline-size}
+/* six on a row when there is the width, otherwise three, then two: rows are always full */
+.ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1600px}
+@container (min-width:560px){.ov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:960px){.ov-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ov-tile{padding:16px;gap:8px}.ov-tile h2{font-size:15px;white-space:nowrap}.ov-tile .ov-go{width:28px;height:28px}.ov-tile .ov-art{padding-bottom:24px}.ov-tile .ov-art svg{width:48px;height:48px}}
 .ov-tile{aspect-ratio:1;align-items:flex-end;padding:20px}
 .ov-art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:32px;pointer-events:none}
 .ov-h{margin:56px 0 16px;font-size:32px;line-height:40px;font-weight:300}
-.ov-rows{display:grid;gap:16px}
+.ov-rows{display:grid;gap:16px;max-width:880px}
 .ov-row{min-height:96px;padding:20px 24px;gap:24px}
 .ov-ri{display:grid;place-items:center;width:56px;flex:none}
-.ov-res{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+.ov-res{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;max-width:880px}
 .ov-res ul{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:4px}
 .ov-res a{display:flex;align-items:center;gap:8px;padding:8px 0;color:#fff;text-decoration:none;font-size:18px;font-weight:300}
 .ov-res a:hover{text-decoration:underline;text-underline-offset:4px}
 .ov-res a svg{transform:rotate(-45deg)}
 @media (max-width:600px){.ov-grid{grid-template-columns:1fr 1fr;gap:12px}.ov-tile{padding:14px}.ov-tile .ov-art svg{width:40px;height:40px}.ov-g h2,.ov-g h3{font-size:16px}.ov-res{grid-template-columns:1fr}.ov-res ul{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.ov *{transition:none!important}}
+
+/* Light (the default): the blurred Torcal under a white overlay, black text, white frosted glass with a soft shadow */
+[data-theme=daylight] .ov{background:#fff;color:#040404}
+[data-theme=daylight] .ov-car{filter:blur(16px) saturate(105%) brightness(1.02)}
+[data-theme=daylight] .ov-shade{background:linear-gradient(90deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.25) 60%),linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(255,255,255,.45) 45%,rgba(255,255,255,.92) 80%,#fff 100%)}
+[data-theme=daylight] .ov-head{border-left-color:rgba(4,4,4,.5)}
+[data-theme=daylight] .ov-g{color:#040404;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.7),0 24px 48px -28px rgba(4,4,4,.35)}
+[data-theme=daylight] .ov-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.55))}
+[data-theme=daylight] .ov-g:focus-visible{outline-color:#040404}
+[data-theme=daylight] .ov-go{background:rgba(4,4,4,.07)}
+[data-theme=daylight] .ov-res a{color:#040404}
