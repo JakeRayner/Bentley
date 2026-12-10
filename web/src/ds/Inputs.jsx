@@ -71,12 +71,31 @@ const ROWS = [
 
 const TRAIL = { select: 'chevronDown', date: 'calendar' }
 
+// The raw component: placeholder words in place of real copy, by kind of field.
+const RAW = {
+  text: { label: 'Label', value: 'Text', error: 'Error message' },
+  password: { label: 'Label', value: '0123456789', error: 'Error message' },
+  select: { label: 'Label', value: 'Option', error: 'Error message' },
+  area: { label: 'Label', value: 'Text', error: 'Error message' },
+  date: { label: 'Label', value: 'DD / MM / YYYY', error: 'Error message' },
+  search: { label: 'Label', value: 'Text', error: 'Error message' },
+}
+// The example: each field in a short form, Brand and In-Car. field = [kind, label, value, options]
+const EX = {
+  standard: { brand: { h: 'Your details', fields: [['text', 'First name'], ['text', 'Last name']], action: 'Continue' }, car: { h: 'Navigation', fields: [['text', 'Destination', 'Pyms Lane, Crewe']], action: 'Start route' } },
+  password: { brand: { h: 'Sign in', fields: [['text', 'Email address'], ['password', 'Password']], action: 'Sign in' }, car: { h: 'Wi-Fi', fields: [['password', 'Password']], action: 'Connect' } },
+  dropdown: { brand: { h: 'Book a test drive', fields: [['select', 'Model', '', ['Torcal', 'Bentayga', 'Continental GT', 'Flying Spur']]], action: 'Continue' }, car: { h: 'Units', fields: [['select', 'Distance', 'Miles', ['Miles', 'Kilometres']]] } },
+  'long-text': { brand: { h: 'Tell us about your visit', fields: [['area', 'Message']], action: 'Send' }, car: { h: 'Send a message', fields: [['area', 'Message']], action: 'Send' } },
+  'date-of-birth': { brand: { h: 'Your details', fields: [['date', 'Date of birth']], action: 'Continue' }, car: { h: 'Driver profile', fields: [['date', 'Date of birth']], action: 'Save' } },
+  search: { brand: { h: 'Find a retailer', fields: [['search', 'Search by town, postcode or city']] }, car: { h: 'Navigation', fields: [['search', 'Search by town or postcode']] } },
+}
+
 // The helper reads "400 characters left" in every state, as on the board, and counts for real once the field is edited.
 // One field in one state. Default, Filled and Inactive are the control at rest; Active is the focused look,
 // held still; Error shows its message. Every one is a real control: type in it, focus it, tab through it.
-function Field({ row, state, car }) {
+function Field({ row, state, car, data }) {
   const id = useId()
-  const d = row[car ? 'car' : 'brand']
+  const d = data || row[car ? 'car' : 'brand']
   const holds = state === 'active' || state === 'filled' || state === 'error-filled' || state === 'inactive'
   const [val, setVal] = useState(holds ? d.value : '')
   const [show, setShow] = useState(false)
@@ -98,7 +117,7 @@ function Field({ row, state, car }) {
         {kind === 'select' && (
           <select {...common}>
             <option value="" disabled hidden />
-            {OPTIONS.map(o => <option key={o}>{o}</option>)}
+            {(d.options || OPTIONS).map(o => <option key={o}>{o}</option>)}
           </select>
         )}
         {kind === 'text' && <input type="text" {...common} {...typed} />}
@@ -139,14 +158,50 @@ const VOICE_LABEL = 'Voice search, HMI only'
 
 // The matrix: one row per input type, one column per state. rows picks which types to show.
 const BY_ID = Object.fromEntries(ROWS.map(r => [r.id, r]))
-function Matrix({ exp, shellLight, rows = ROWS, voice }) {
+function Matrix({ exp, shellLight, rows = ROWS, voice, raw }) {
   const car = isCar(exp)
   return (
     <Mx exp={exp} shellLight={shellLight} cls="inp" label="Input field, by type and state" top labelTop={car ? 36 : 24}
       cols={STATES} rows={rows.map(r => [r.id, r.title])} colW={car ? 420 : 400}
-      cell={(r, k) => <Field key={(car ? 'c' : 'b') + k} row={BY_ID[r]} state={k} car={car} />}>
+      cell={(r, k) => <Field key={(car ? 'c' : 'b') + (raw ? 'r' : 'e') + k} row={BY_ID[r]} state={k} car={car} data={raw ? RAW[BY_ID[r].kind] : undefined} />}>
       {voice && car && <Var name={VOICE_LABEL}><Voice /></Var>}
     </Mx>
+  )
+}
+
+// Code for the two views. Component: the field with placeholder words. Example: the form on the page.
+const TYPE = { password: 'password', select: 'dropdown', area: 'long-text', date: 'date-of-birth', search: 'search' }
+const tag = (kind, label, extra = '') => `<Input${TYPE[kind] ? ` type="${TYPE[kind]}"` : ''} label="${label}"${extra}`
+const rawCode = row => [
+  tag(row.kind, 'Label', ' value={value} onChange={setValue}') + (row.kind === 'select' ? '>\n  <Option>Option</Option>\n  <Option>Option 2</Option>\n</Input>' : ' />'),
+  tag(row.kind, 'Label', ' error="Error message"') + (row.kind === 'select' ? '>\n  <Option>Option</Option>\n</Input>' : ' />'),
+  tag(row.kind, 'Label', ' inactive') + (row.kind === 'select' ? '>\n  <Option>Option</Option>\n</Input>' : ' />'),
+].join('\n')
+const exCode = row => {
+  const ex = EX[row.id].brand
+  const lines = ex.fields.map(([kind, label, , options]) => tag(kind, label, ' value={value} onChange={setValue}') + (options ? '>\n' + options.map(o => `  <Option>${o}</Option>`).join('\n') + '\n</Input>' : ' />'))
+  if (ex.action) lines.push(`<Button hierarchy="primary" fullWidth>${ex.action}</Button>`)
+  return lines.join('\n')
+}
+
+// One field in a short form: a heading, the field or fields, and the action that sends it.
+function FormEx({ exp, shellLight, row }) {
+  const car = isCar(exp)
+  const ex = EX[row.id][car ? 'car' : 'brand']
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="inp-ex">
+        <h3 className="inp-ex-h">{ex.h}</h3>
+        {ex.fields.map(([kind, label, value, options]) => (
+          <Field key={(car ? 'c' : 'b') + label} row={{ kind }} state={value ? 'filled' : 'default'} car={car} data={{ label, value: value || '', error: '', options }} />
+        ))}
+        {ex.action && (
+          <div className={'ctl-stage ' + (car ? 'ctl-car' : 'ctl-brand')} data-theme={shellLight ? 'daylight' : 'bentley'}>
+            <button type="button" className="ctl-btn primary lg"><span>{ex.action}</span></button>
+          </div>
+        )}
+      </div>
+    </St>
   )
 }
 
@@ -168,7 +223,7 @@ export const PARTS = [
 <Input label="Label" error="This field is required" />
 <Input label="Label" value="Text" inactive />`,
   },
-  ...ROWS.map(row => ({ id: row.id, title: row.title, onBoard: false, Render: props => <Matrix {...props} rows={[row]} />, code: row.code })),
+  ...ROWS.map(row => ({ id: row.id, title: row.title, onBoard: false, raw: true, Render: props => <Matrix {...props} rows={[row]} />, Example: props => <FormEx {...props} row={row} />, code: rawCode(row), exCode: exCode(row) })),
   {
     id: 'voice-search', title: 'Voice Search', onBoard: false, Render: VoiceSearch,
     code: `<VoiceSearch

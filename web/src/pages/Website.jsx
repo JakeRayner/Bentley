@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import '../proto.css'
-import { Icon } from '../icons.jsx'
+import { Icon, PlusMinus } from '../icons.jsx'
 
 // Task 1 web page: the Torcal range. Wording and photographs come from the Figma design (Brand design system, Web A, Torcal range).
 const NAV_L = ['Models', 'Culture', 'Collaborations', 'Your Bentley', 'About']
@@ -109,7 +109,7 @@ export default function Website() {
       </section>
       <div className="acc">{OWN.map(([q, a], i) => (
         <div key={q}>
-          <button aria-expanded={open === i} aria-controls={'w-a' + i} onClick={() => setOpen(open === i ? -1 : i)}><span>{q}</span><Icon name="plus" /></button>
+          <button aria-expanded={open === i} aria-controls={'w-a' + i} onClick={() => setOpen(open === i ? -1 : i)}><span>{q}</span><PlusMinus open={open === i} /></button>
           <div className={'ans' + (open === i ? ' open' : '')} id={'w-a' + i} role="region" aria-hidden={open !== i}><div><p>{a}</p></div></div>
         </div>
       ))}</div>

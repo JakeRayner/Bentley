@@ -245,7 +245,13 @@ function Accordion({ title, children }) {
     </div>
   )
 }
-const AccordionPart = ({ shellLight }) => <Stage shellLight={shellLight}><Accordion title="Charging made easy"><p>Start, stop and schedule charging from your phone, and set the charge limit you want.</p></Accordion></Stage>
+const AccordionPart = ({ shellLight }) => <Stage shellLight={shellLight}><Accordion title="Title"><p>Body text</p></Accordion></Stage>
+const ACC_EX = [
+  ['Connected at all times', 'See where your Torcal is, how much charge it has and whether it is locked, wherever you are.'],
+  ['Charging made easy', 'Start, stop and schedule charging from your phone, and set the charge limit you want.'],
+  ['Parking made easy', 'Let the car measure the space and steer itself in while you watch.'],
+]
+const AccordionExample = ({ shellLight }) => <Stage shellLight={shellLight}><div className="wc-acc-list">{ACC_EX.map(([q, a]) => <Accordion key={q} title={q}><p>{a}</p></Accordion>)}</div></Stage>
 
 // One entry per component on the board, in board order. label is the name as written on the Figma board.
 export const PARTS = [
@@ -316,9 +322,18 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'accordion', title: 'Accordion', label: 'Accordion', group: 'Cards and Lists', Render: AccordionPart,
-    code: `<Accordion title="Charging made easy">
-  Start, stop and schedule charging from your phone.
+    id: 'accordion', title: 'Accordion', label: 'Accordion', group: 'Cards and Lists', raw: true, Render: AccordionPart, Example: AccordionExample,
+    code: `<Accordion title="Title">
+  Body text
+</Accordion>`,
+    exCode: `<Accordion title="Connected at all times">
+  See where your Torcal is, how much charge it has and whether it is locked, wherever you are.
+</Accordion>
+<Accordion title="Charging made easy">
+  Start, stop and schedule charging from your phone, and set the charge limit you want.
+</Accordion>
+<Accordion title="Parking made easy">
+  Let the car measure the space and steer itself in while you watch.
 </Accordion>`,
   },
 ]

@@ -78,7 +78,7 @@ export default function App() {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (open ? ' nav-open' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">
@@ -106,7 +106,8 @@ export default function App() {
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">
-          <button className="bb-ic" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={18} /></button>
+          <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
+          <button className="bb-ic" aria-pressed={!light} aria-label="Dark" title="Dark (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>

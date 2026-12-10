@@ -144,3 +144,4 @@
 .wc-acc-ans>div{overflow:hidden}
 .wc-acc-ans p{margin:0;padding:0 0 24px;font-size:16px;line-height:1.6;color:var(--text-primary)}
 @media (prefers-reduced-motion:reduce){.wc-acc-ans,.wc-acc .pm path,.wc-btn{transition:none!important}}
+.wc-acc-list{display:grid;width:560px;max-width:100%}

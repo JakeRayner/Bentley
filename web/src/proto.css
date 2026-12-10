@@ -195,13 +195,12 @@
 .pxw table.spec td{text-align:right;font-weight:400}
 .pxw table.spec caption{text-align:left;padding-bottom:10px}
 .pxw .acc{max-width:560px;margin:0 80px 120px auto;padding:0 24px}
-.pxw .acc button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;text-align:left;font-size:17px;border-bottom:1px solid var(--stroke-hairline)}
-.pxw .acc button svg{transition:transform .3s}
-.pxw .acc button[aria-expanded=true] svg{transform:rotate(45deg)}
+.pxw .acc button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;text-align:left;font-size:17px}
+.pxw .acc>div{border-bottom:1px solid var(--stroke-hairline)}
 .pxw .acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .pxw .acc .ans.open{grid-template-rows:1fr}
 .pxw .acc .ans>div{overflow:hidden}
-.pxw .acc .ans p{padding:16px 0 20px;line-height:1.7}
+.pxw .acc .ans p{margin:0;padding:0 0 24px;line-height:1.7}
 .pxw .band{background:#040404;color:#fff;padding:200px 24px;display:grid;justify-items:center;gap:20px;text-align:center;scroll-margin-top:72px}
 .pxw footer{background:var(--c-core-heritage-50);padding:64px 24px 40px}
 .pxw footer .row1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 56px;padding-bottom:48px;border-bottom:1px solid var(--stroke-hairline);max-width:1200px;margin:0 auto}

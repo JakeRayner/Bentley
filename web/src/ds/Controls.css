@@ -168,3 +168,20 @@
 .ctl-full{display:grid;gap:24px;width:720px;max-width:100%}
 .ctl-full .ctl-btn.full,.ctl-car .ctl-full .ctl-btn.full{width:100%}
 .ctl-full .bd-var{width:100%}
+/* ---------- examples: each control in a use case ---------- */
+.ctl-ex{display:grid;gap:16px;justify-items:start;min-width:0;max-width:100%}
+.ctl-ex-k{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.ctl-ex-h{margin:0;font-size:28px;line-height:36px;font-weight:300}
+.ctl-ex-p{margin:0 0 8px;max-width:40ch;font-size:16px;line-height:1.6;font-weight:300}
+.ctl-ex-list{display:grid;justify-items:start;min-width:0;max-width:100%}
+.ctl-ex-inline{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.ctl-ex-row{display:flex;align-items:center;justify-content:space-between;gap:24px;width:400px;max-width:100%;min-height:64px;font-size:18px;line-height:25px;box-shadow:inset 0 -1px 0 var(--stroke-hairline)}
+.ctl-ex-card{width:400px}
+.ctl-ex-card .ctl-btn,.ctl-car .ctl-ex-card .ctl-btn{width:100%}
+.ctl-car .ctl-ex{gap:24px}
+.ctl-car .ctl-ex-k{font-size:14px;line-height:20px}
+.ctl-car .ctl-ex-h{font-size:40px;line-height:48px}
+.ctl-car .ctl-ex-p{font-size:26px;line-height:35px}
+.ctl-car .ctl-ex-inline{gap:24px}
+.ctl-car .ctl-ex-row{width:720px;min-height:88px;font-size:30px;line-height:41px;box-shadow:none}
+.ctl-car .ctl-ex-card{width:520px}

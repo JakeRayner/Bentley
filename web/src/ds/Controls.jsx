@@ -30,14 +30,14 @@ function IconButtons({ exp, shellLight }) {
 }
 
 /* Switches: Off, On */
-function Switches({ exp, shellLight }) {
+function Switches({ exp, shellLight, raw }) {
   const [on, setOn] = useState([false, true])
   return (
     <St exp={exp} shellLight={shellLight}>
       <Vars>
         {on.map((v, i) => (
           <Var key={i} name={['Off', 'On'][i]}>
-            <button type="button" role="switch" className="ctl-swbtn" aria-label="Speed warning" aria-checked={v} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}>
+            <button type="button" role="switch" className="ctl-swbtn" aria-label={raw ? 'Label' : 'Speed warning'} aria-checked={v} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}>
               <span className="ctl-sw" data-on={v} />
             </button>
           </Var>
@@ -48,18 +48,18 @@ function Switches({ exp, shellLight }) {
 }
 
 /* Radios: Default, Selected. One group, so choosing one clears the other. */
-function Radios({ exp, shellLight }) {
+function Radios({ exp, shellLight, raw }) {
   const name = useId()
   const [sel, setSel] = useState(1)
   return (
     <St exp={exp} shellLight={shellLight}>
-      <Vars role="radiogroup" aria-label="Climate">
+      <Vars role="radiogroup" aria-label={raw ? 'Label' : 'Climate'}>
         {[0, 1].map(i => (
           <Var key={i} name={['Default', 'Selected'][i]}>
             <label className="ctl-radio">
               <input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} />
               <i aria-hidden="true" />
-              <span>Automatic</span>
+              <span>{raw ? 'Label' : ['Manual', 'Automatic'][i]}</span>
             </label>
           </Var>
         ))}
@@ -69,9 +69,11 @@ function Radios({ exp, shellLight }) {
 }
 
 /* Tabs: the three bars on the board, with tab 1, 2 and 3 selected */
-const TABS = ['Driving', 'Comfort', 'Lighting']
-function TabBar({ start }) {
-  const [sel, setSel] = useState(start)
+const TABS_EX = ['Driving', 'Comfort', 'Lighting'], TABS_RAW = ['Tab 1', 'Tab 2', 'Tab 3']
+function TabBar({ start, raw, onSel }) {
+  const TABS = raw ? TABS_RAW : TABS_EX
+  const [sel, setSelRaw] = useState(start)
+  const setSel = n => { setSelRaw(n); if (onSel) onSel(n) }
   const refs = useRef([])
   const key = e => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
@@ -91,29 +93,30 @@ function TabBar({ start }) {
     </div>
   )
 }
-function Tabs({ exp, shellLight }) {
+function Tabs({ exp, shellLight, raw }) {
   return (
     <St exp={exp} shellLight={shellLight}>
       <Vars col>
-        {[0, 1, 2].map(i => <TabBar key={i} start={i} />)}
+        {[0, 1, 2].map(i => <TabBar key={i} start={i} raw={raw} />)}
       </Vars>
     </St>
   )
 }
 
 /* Segmented control: the single segment (Default, Selected), then the three segment control */
-const SEGS = ['Off', 'On', 'Automatic']
-function Segmented({ exp, shellLight }) {
+const SEGS_EX = ['Off', 'On', 'Automatic'], SEGS_RAW = ['Option 1', 'Option 2', 'Option 3']
+function Segmented({ exp, shellLight, raw }) {
+  const SEGS = raw ? SEGS_RAW : SEGS_EX
   const [one, setOne] = useState([false, true])
   const [sel, setSel] = useState(1)
   const singles = one.map((v, i) => (
     <Var key={i} name={['Segment, Default', 'Segment, Selected'][i]}>
-      <button type="button" className="ctl-seg" aria-pressed={v} onClick={() => setOne(s => s.map((x, k) => (k === i ? !x : x)))}><span>On</span></button>
+      <button type="button" className="ctl-seg" aria-pressed={v} onClick={() => setOne(s => s.map((x, k) => (k === i ? !x : x)))}><span>{raw ? 'Option' : 'On'}</span></button>
     </Var>
   ))
   const control = (
     <Var name="Segmented Control">
-      <div className="ctl-segs" role="group" aria-label="Headlights">
+      <div className="ctl-segs" role="group" aria-label={raw ? 'Label' : 'Headlights'}>
         {SEGS.map((t, i) => <button key={t} type="button" className="ctl-seg" aria-pressed={sel === i} onClick={() => setSel(i)}><span>{t}</span></button>)}
       </div>
     </Var>
@@ -127,7 +130,7 @@ function Segmented({ exp, shellLight }) {
 }
 
 /* Cells: Default, Selected */
-function Cells({ exp, shellLight }) {
+function Cells({ exp, shellLight, raw }) {
   const [sel, setSel] = useState(1)
   return (
     <St exp={exp} shellLight={shellLight}>
@@ -135,8 +138,8 @@ function Cells({ exp, shellLight }) {
         {[0, 1].map(i => (
           <Var key={i} name={['Default', 'Selected'][i]}>
             <button type="button" className="ctl-cell" aria-current={sel === i ? 'true' : undefined} onClick={() => setSel(i)}>
-              <b>Ambient lighting</b>
-              <span>Bentley</span>
+              <b>{raw ? 'Title' : 'Ambient lighting'}</b>
+              <span>{raw ? 'Value' : 'Bentley'}</span>
               <Icon name="chevron" size={isCar(exp) ? 28 : 20} />
             </button>
           </Var>
@@ -151,7 +154,7 @@ const CARDS = {
   brand: [['centred', false, false], ['centred', true, false], ['centred', false, true]],
   car: [['stacked', false, false], ['centred', false, false], ['stacked', true, false], ['stacked', false, true], ['centred', true, false], ['centred', false, true]],
 }
-function ToggleCards({ exp, shellLight }) {
+function ToggleCards({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const list = CARDS[car ? 'car' : 'brand']
   const [on, setOn] = useState(() => ({ brand: CARDS.brand.map(c => c[1]), car: CARDS.car.map(c => c[1]) }))
@@ -164,7 +167,7 @@ function ToggleCards({ exp, shellLight }) {
             <button type="button" role="switch" className={'ctl-card ' + layout} aria-checked={on[k][i]} disabled={off} onClick={() => setOn(s => ({ ...s, [k]: s[k].map((x, n) => (n === i ? !x : x)) }))}>
               <span className="ctl-card-i"><Icon name="gauge" size={car ? 44 : 32} /></span>
               <span className="ctl-sw" data-on={on[k][i]} />
-              <span className="ctl-card-l">Speed warning</span>
+              <span className="ctl-card-l">{raw ? 'Label' : 'Speed warning'}</span>
             </button>
           </Var>
         ))}
@@ -176,8 +179,8 @@ function ToggleCards({ exp, shellLight }) {
 /* Button: hierarchy and size down the side, state across the top */
 const B_ROWS = [['Primary', 'primary', 'lg'], ['Primary small', 'primary', 'sm'], ['Secondary', 'secondary', 'lg'], ['Secondary small', 'secondary', 'sm'], ['Tertiary', 'tertiary', 'lg'], ['Tertiary small', 'tertiary', 'sm'], ['Text', 'text', 'lg'], ['Icon only', 'primary', 'icon'], ['Icon only secondary', 'secondary', 'icon'], ['Icon only tertiary', 'tertiary', 'icon']]
 const B_COLS = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
-function Btn({ kind, size, state, car }) {
-  const label = car ? 'Detox' : 'Create your own'
+function Btn({ kind, size, state, car, raw }) {
+  const label = raw ? 'Action' : car ? 'Detox' : 'Create your own'
   const cls = `ctl-btn ${kind} ${size}` + (state === 'Pressed' ? ' is-pressed' : '')
   // icon only: the same button, square, the label kept for screen readers
   if (size === 'icon') {
@@ -186,23 +189,23 @@ function Btn({ kind, size, state, car }) {
     return <button type="button" className={cls} aria-label={state === 'Success' ? 'Saved' : label} disabled={state === 'Disabled'}><Icon name={state === 'Success' ? 'check' : 'arrowRight'} size={is} /></button>
   }
   if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner size={car ? 28 : 22} /></button>
-  if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={car ? (size === 'sm' ? 22 : 28) : 20} /><span>Saved</span></button>
+  if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={car ? (size === 'sm' ? 22 : 28) : 20} /><span>{raw ? 'Done' : 'Saved'}</span></button>
   return <button type="button" className={cls} disabled={state === 'Disabled'}><span>{label}</span></button>
 }
 const B_KIND = Object.fromEntries(B_ROWS.map(([name, kind, size]) => [name, [kind, size]]))
-function ButtonMatrix({ exp, shellLight }) {
+function ButtonMatrix({ exp, shellLight, raw }) {
   const car = isCar(exp)
   return (
     <Matrix exp={exp} shellLight={shellLight} cls="ctl" label="Button, by hierarchy, size and state"
       cols={B_COLS.map(c => [c, c])} rows={B_ROWS.map(([name]) => [name, name])} colW={car ? 520 : 320}
-      cell={(r, c) => <Btn kind={B_KIND[r][0]} size={B_KIND[r][1]} state={c} car={car} />} />
+      cell={(r, c) => <Btn kind={B_KIND[r][0]} size={B_KIND[r][1]} state={c} car={car} raw={raw} />} />
   )
 }
 
 /* Full width: the button fills its container, as at the foot of a mobile screen or a sheet */
-function FullWidth({ exp, shellLight }) {
+function FullWidth({ exp, shellLight, raw }) {
   const car = isCar(exp)
-  const label = car ? 'Detox' : 'Create your own'
+  const label = raw ? 'Action' : car ? 'Detox' : 'Create your own'
   return (
     <St exp={exp} shellLight={shellLight}>
       <div className="ctl-full">
@@ -216,64 +219,209 @@ function FullWidth({ exp, shellLight }) {
   )
 }
 
+/* ---------- Examples: each control in a use case. The Component view is the raw control with placeholder words. ---------- */
+function ExIconButtons({ exp, shellLight }) {
+  const [playing, setPlaying] = useState(false)
+  const s = isCar(exp) ? 36 : 24
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex">
+        <p className="ctl-ex-k">Now playing</p>
+        <div className="ctl-ex-inline" role="group" aria-label="Playback">
+          <button type="button" className="ctl-ibtn" aria-label="Previous track"><Icon name="prev" size={s} /></button>
+          <button type="button" className="ctl-ibtn" aria-label={playing ? 'Pause' : 'Play'} aria-pressed={playing} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} size={s} /></button>
+          <button type="button" className="ctl-ibtn" aria-label="Next track"><Icon name="next" size={s} /></button>
+        </div>
+      </div>
+    </St>
+  )
+}
+function ExSwitches({ exp, shellLight }) {
+  const [on, setOn] = useState([true, false])
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex-list">
+        {['Speed warning', 'Lane assist'].map((l, i) => (
+          <div key={l} className="ctl-ex-row">
+            <span>{l}</span>
+            <button type="button" role="switch" className="ctl-swbtn" aria-label={l} aria-checked={on[i]} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}><span className="ctl-sw" data-on={on[i]} /></button>
+          </div>
+        ))}
+      </div>
+    </St>
+  )
+}
+function ExRadios({ exp, shellLight }) {
+  const name = useId()
+  const [sel, setSel] = useState(0)
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex" role="radiogroup" aria-label="Climate">
+        <p className="ctl-ex-k">Climate</p>
+        {['Automatic', 'Manual', 'Off'].map((t, i) => (
+          <label key={t} className="ctl-radio"><input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} /><i aria-hidden="true" /><span>{t}</span></label>
+        ))}
+      </div>
+    </St>
+  )
+}
+const TAB_ROWS = [[['Drive mode', 'Bentley'], ['Speed warning', 'On']], [['Seat heating', 'Level 2'], ['Massage', 'Off']], [['Ambient lighting', 'Bentley'], ['Headlights', 'Automatic']]]
+function ExTabs({ exp, shellLight }) {
+  const [t, setT] = useState(0)
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex">
+        <TabBar start={0} onSel={setT} />
+        <div className="ctl-ex-list" role="tabpanel" aria-label={TABS_EX[t]}>
+          {TAB_ROWS[t].map(([a, b]) => <button key={a} type="button" className="ctl-cell"><b>{a}</b><span>{b}</span><Icon name="chevron" size={isCar(exp) ? 28 : 20} /></button>)}
+        </div>
+      </div>
+    </St>
+  )
+}
+function ExSegmented({ exp, shellLight }) {
+  const [sel, setSel] = useState(2)
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex">
+        <p className="ctl-ex-k">Headlights</p>
+        <div className="ctl-segs" role="group" aria-label="Headlights">
+          {SEGS_EX.map((t, i) => <button key={t} type="button" className="ctl-seg" aria-pressed={sel === i} onClick={() => setSel(i)}><span>{t}</span></button>)}
+        </div>
+      </div>
+    </St>
+  )
+}
+function ExCells({ exp, shellLight }) {
+  const [sel, setSel] = useState(0)
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex-list">
+        {[['Ambient lighting', 'Bentley'], ['Display brightness', 'Automatic'], ['Units', 'Miles']].map(([a, b], i) => (
+          <button key={a} type="button" className="ctl-cell" aria-current={sel === i ? 'true' : undefined} onClick={() => setSel(i)}><b>{a}</b><span>{b}</span><Icon name="chevron" size={isCar(exp) ? 28 : 20} /></button>
+        ))}
+      </div>
+    </St>
+  )
+}
+const EX_CARDS = [['gauge', 'Speed warning', true], ['wifi', 'Wi-Fi hotspot', false], ['seatHeat', 'Seat heating', false]]
+function ExToggleCards({ exp, shellLight }) {
+  const car = isCar(exp)
+  const [on, setOn] = useState(EX_CARDS.map(c => c[2]))
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex-inline">
+        {EX_CARDS.map(([icon, label], i) => (
+          <button key={label} type="button" role="switch" className={'ctl-card ' + (car ? 'stacked' : 'centred')} aria-checked={on[i]} onClick={() => setOn(s => s.map((x, n) => (n === i ? !x : x)))}>
+            <span className="ctl-card-i"><Icon name={icon} size={car ? 44 : 32} /></span>
+            <span className="ctl-sw" data-on={on[i]} />
+            <span className="ctl-card-l">{label}</span>
+          </button>
+        ))}
+      </div>
+    </St>
+  )
+}
+function ExButtons({ exp, shellLight }) {
+  const car = isCar(exp)
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-ex ctl-ex-card">
+        <h3 className="ctl-ex-h">{car ? 'Detox' : 'Torcal'}</h3>
+        <p className="ctl-ex-p">{car ? 'Dim the screens and quiet the cabin.' : 'Design yours, from the paint to the stitching.'}</p>
+        <button type="button" className="ctl-btn primary lg"><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
+        <button type="button" className={'ctl-btn lg ' + (car ? 'tertiary' : 'secondary')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
+      </div>
+    </St>
+  )
+}
+
 // Brand and In-Car are different components, so each starts from the states drawn on its own board.
-const perExp = C => function Part(props) { return <C key={isCar(props.exp) ? 'car' : 'brand'} {...props} /> }
+const perExp = C => function Part(props) { return <C key={(isCar(props.exp) ? 'car' : 'brand') + (props.raw ? 'r' : 'e')} {...props} /> }
 
 export const PARTS = [
   {
-    id: 'icon-buttons', title: 'Icon Buttons', sec: 'overview', Render: perExp(IconButtons),
-    code: `<IconButton icon="chevron-up" label="Up" />
-<IconButton icon="chevron-up" label="Up" selected />`,
+    id: 'icon-buttons', title: 'Icon Buttons', sec: 'overview', raw: true, Example: perExp(ExIconButtons), Render: perExp(IconButtons),
+    code: `<IconButton icon="chevron-up" label="Label" />
+<IconButton icon="chevron-up" label="Label" selected />`,
+    exCode: `<IconButton icon="previous" label="Previous track" onClick={previous} />
+<IconButton icon="play" label="Play" selected={playing} onClick={toggle} />
+<IconButton icon="next" label="Next track" onClick={next} />`,
   },
   {
-    id: 'switches', title: 'Switches', sec: 'overview', Render: perExp(Switches),
+    id: 'switches', title: 'Switches', sec: 'overview', raw: true, Example: perExp(ExSwitches), Render: perExp(Switches),
     code: `<Switch
-  label="Speed warning"
+  label="Label"
   checked={on}
   onChange={setOn}
 />`,
+    exCode: `<Switch label="Speed warning" checked={speedWarning} onChange={setSpeedWarning} />
+<Switch label="Lane assist" checked={laneAssist} onChange={setLaneAssist} />`,
   },
   {
-    id: 'radios', title: 'Radios', sec: 'overview', Render: perExp(Radios),
-    code: `<RadioGroup label="Climate" value={mode} onChange={setMode}>
+    id: 'radios', title: 'Radios', sec: 'overview', raw: true, Example: perExp(ExRadios), Render: perExp(Radios),
+    code: `<RadioGroup label="Label" value={value} onChange={setValue}>
+  <Radio value="1">Label</Radio>
+  <Radio value="2">Label</Radio>
+</RadioGroup>`,
+    exCode: `<RadioGroup label="Climate" value={mode} onChange={setMode}>
   <Radio value="automatic">Automatic</Radio>
   <Radio value="manual">Manual</Radio>
+  <Radio value="off">Off</Radio>
 </RadioGroup>`,
   },
   {
-    id: 'tabs', title: 'Tabs', sec: 'overview', Render: perExp(Tabs),
-    code: `<Tabs label="Settings" value={tab} onChange={setTab}>
+    id: 'tabs', title: 'Tabs', sec: 'overview', raw: true, Example: perExp(ExTabs), Render: perExp(Tabs),
+    code: `<Tabs label="Label" value={tab} onChange={setTab}>
+  <Tab value="1">Tab 1</Tab>
+  <Tab value="2">Tab 2</Tab>
+  <Tab value="3">Tab 3</Tab>
+</Tabs>`,
+    exCode: `<Tabs label="Settings" value={tab} onChange={setTab}>
   <Tab value="driving">Driving</Tab>
   <Tab value="comfort">Comfort</Tab>
   <Tab value="lighting">Lighting</Tab>
 </Tabs>`,
   },
   {
-    id: 'segmented-control', title: 'Segmented Control', sec: 'overview', Render: perExp(Segmented),
-    code: `<SegmentedControl label="Headlights" value={mode} onChange={setMode}>
+    id: 'segmented-control', title: 'Segmented Control', sec: 'overview', raw: true, Example: perExp(ExSegmented), Render: perExp(Segmented),
+    code: `<SegmentedControl label="Label" value={value} onChange={setValue}>
+  <Segment value="1">Option 1</Segment>
+  <Segment value="2">Option 2</Segment>
+  <Segment value="3">Option 3</Segment>
+</SegmentedControl>`,
+    exCode: `<SegmentedControl label="Headlights" value={mode} onChange={setMode}>
   <Segment value="off">Off</Segment>
   <Segment value="on">On</Segment>
   <Segment value="automatic">Automatic</Segment>
 </SegmentedControl>`,
   },
   {
-    id: 'cells', title: 'Cells', sec: 'overview', Render: perExp(Cells),
-    code: `<Cell label="Ambient lighting" value="Bentley" onClick={openLighting} />
-<Cell label="Ambient lighting" value="Bentley" selected />`,
+    id: 'cells', title: 'Cells', sec: 'overview', raw: true, Example: perExp(ExCells), Render: perExp(Cells),
+    code: `<Cell label="Title" value="Value" onClick={open} />
+<Cell label="Title" value="Value" selected />`,
+    exCode: `<Cell label="Ambient lighting" value="Bentley" onClick={openLighting} selected />
+<Cell label="Display brightness" value="Automatic" onClick={openBrightness} />
+<Cell label="Units" value="Miles" onClick={openUnits} />`,
   },
   {
-    id: 'toggle-cards', title: 'Toggle Cards', sec: 'overview', Render: perExp(ToggleCards),
-    code: `<ToggleCard icon="gauge" label="Speed warning" checked={on} onChange={setOn} />
-<ToggleCard icon="gauge" label="Speed warning" disabled />`,
+    id: 'toggle-cards', title: 'Toggle Cards', sec: 'overview', raw: true, Example: perExp(ExToggleCards), Render: perExp(ToggleCards),
+    code: `<ToggleCard icon="gauge" label="Label" checked={on} onChange={setOn} />
+<ToggleCard icon="gauge" label="Label" disabled />`,
+    exCode: `<ToggleCard icon="gauge" label="Speed warning" checked={speedWarning} onChange={setSpeedWarning} />
+<ToggleCard icon="wifi" label="Wi-Fi hotspot" checked={hotspot} onChange={setHotspot} />
+<ToggleCard icon="seat-heat" label="Seat heating" checked={seatHeat} onChange={setSeatHeat} />`,
   },
   {
-    id: 'button', title: 'Button', sec: 'button', Render: perExp(props => <><ButtonMatrix {...props} /><FullWidth {...props} /></>),
-    code: `<Button hierarchy="primary" onClick={start}>Create your own</Button>
-<Button hierarchy="secondary" size="small">Create your own</Button>
-<Button hierarchy="tertiary" loading>Create your own</Button>
-<Button hierarchy="text" disabled>Create your own</Button>
-<Button hierarchy="primary" icon="arrow-right" label="Create your own" />
-<Button hierarchy="primary" fullWidth>Create your own</Button>`,
+    id: 'button', title: 'Button', sec: 'button', raw: true, Example: perExp(ExButtons), Render: perExp(props => <><ButtonMatrix {...props} /><FullWidth {...props} /></>),
+    code: `<Button hierarchy="primary" onClick={action}>Action</Button>
+<Button hierarchy="secondary" size="small">Action</Button>
+<Button hierarchy="tertiary" loading>Action</Button>
+<Button hierarchy="text" disabled>Action</Button>
+<Button hierarchy="primary" icon="arrow-right" label="Action" />
+<Button hierarchy="primary" fullWidth>Action</Button>`,
+    exCode: `<Button hierarchy="primary" fullWidth onClick={create}>Create your own</Button>
+<Button hierarchy="secondary" fullWidth onClick={book}>Book a test drive</Button>`,
   },
 ]
 

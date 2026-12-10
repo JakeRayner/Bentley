@@ -33,7 +33,9 @@
 .bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
 .bb-switch button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
 .bb-switch button:disabled{color:#767676;cursor:not-allowed}
-.bb-switch .bb-ic{width:40px;padding:0;display:grid;place-items:center;border-left:1px solid var(--stroke-hairline)}
+.bb-switch .bb-ic{width:44px;padding:0;display:grid;place-items:center}
+/* component pages carry the same switch in the page, under the description */
+.bb.on-part .bb-switch{display:none}
 .bb-menu{display:none}
 .bb main{min-width:0;outline:none;background:var(--surface-canvas)}
 /* pages: a small uppercase page label at the top, then 40 px Light section titles, as in the Brand Book */
@@ -68,8 +70,8 @@
 .bb ol.rules{gap:8px}
 .bb ol.rules li{padding:0;border:0;font-size:14px;line-height:22px;font-weight:300}
 /* Component pages: a big title, a line on what it is for, the component, then the code with a tab per language */
-.bb .bd.pp{display:grid;gap:48px;align-content:start}
-.bb .pp>.pp-head{display:grid;gap:24px;padding:0;min-height:0}
+.bb .bd.pp{display:grid;gap:40px;align-content:start;padding-top:136px}
+.bb .pp>.pp-head{display:grid;gap:12px;padding:0;min-height:0}
 .bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.01em;text-transform:none}
 .bb .pp-desc{margin:0;max-width:62ch;font-size:18px;line-height:1.6;font-weight:300}
 .bb .pp-ex{gap:40px}
@@ -81,8 +83,15 @@
 /* the menu: a filled row for the page you are on, no underline */
 .bb .bb-l2 a[aria-current=page]{text-decoration:none;background:var(--pill);font-weight:400}
 .bb .bb-l2 a{padding-left:12px;margin-left:0}
-@media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px}}
+@media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px;padding-top:96px}}
 /* Components sit on the page itself: no shadow box behind them (Jake, 10 Dec) */
 .bb .bd-stage,.bb [data-theme] .bd-stage,.bb .bd-stage[data-theme]{padding:0;background:transparent;box-shadow:none}
 .bb .bd-stage.hmi-stage{background:transparent}
 .bb .bd-stage>*{margin:2px}
+/* the switches under the description: light or dark (sun, moon), then Component or Example. The selected one is filled. */
+.bb .pp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:-8px}
+.bb .pp-seg{display:inline-flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb[data-theme=bentley] .pp-seg{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 40%,transparent),0 2px 14px rgba(0,0,0,.5)}
+.bb .pp-seg button{display:grid;place-items:center;min-width:44px;height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.bb .pp-seg button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.bb .pp-seg button:focus-visible{position:relative;z-index:1}
