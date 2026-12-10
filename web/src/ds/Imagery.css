@@ -10,3 +10,10 @@
 @media (max-width:900px){
   .imy-rules{font-size:20px;line-height:30px}
 }
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.imy-principles{gap:24px 16px}
+.imy-principle{width:268px;gap:8px}
+.imy-principle h3{font-size:18px;line-height:26px;font-weight:400}
+.imy-principle p{font-size:14px;line-height:21px}
+.imy-rules{max-width:720px;padding:24px 28px;gap:8px;font-size:14px;line-height:22px;background:var(--surface-raised);box-shadow:0 8px 30px rgba(4,4,4,.08)}

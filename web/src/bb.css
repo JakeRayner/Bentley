@@ -57,3 +57,5 @@
   .bb-switch button{padding:0 10px}
   .bb .pager{padding:24px 16px 48px}
 }
+/* Materials page: cut crystal is parked for now */
+.m22-c.off{opacity:.32;filter:grayscale(1);pointer-events:none}

@@ -58,7 +58,7 @@ function CarRender({ shellLight }) {
       <Scroll>
         <div className="icc-set icc-cars">
           <img src={CAR_FRONT} width="640" height="302" alt="Torcal, front three-quarter view" />
-          <img src={CAR_TOP} width="480" height="1016" alt="Torcal, seen from above" />
+          <img src={CAR_TOP} width="143" height="302" alt="Torcal, seen from above" />
         </div>
       </Scroll>
     </Stage>

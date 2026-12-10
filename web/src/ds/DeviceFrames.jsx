@@ -219,28 +219,6 @@ export default function DeviceFrames({ shellLight, embedded }) {
         </div>
       </section>
 
-      <section className="bd-sec df-sec df-car">
-        <h2>In-Car</h2>
-        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Head unit layouts, scrolls sideways">
-          <ul className="df-row">
-            {HEAD_UNIT.map(([name, zones]) => (
-              <Item key={name} name={name} caption="1668 × 1592 px">
-                <HeadUnit name={name} zones={zones} />
-              </Item>
-            ))}
-          </ul>
-        </div>
-        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Kombi layouts, scrolls sideways">
-          <ul className="df-row">
-            {KOMBI.map(([name, zones]) => (
-              <Item key={name} name={name} caption="1920 × 506 px">
-                <Kombi name={name} zones={zones} />
-              </Item>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className="bd-sec df-parts">
         <h2>App OS Components</h2>
         <div className="df-grid">
@@ -270,6 +248,28 @@ export default function DeviceFrames({ shellLight, embedded }) {
             <h3>Android / Gesture bar</h3>
             <span className="df-and-gesture df-gesture-solo" role="img" aria-label="Android gesture bar, 412 by 24"><span className="df-and-handle" /></span>
           </div>
+        </div>
+      </section>
+
+      <section className="bd-sec df-sec df-car">
+        <h2>In-Car</h2>
+        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Head unit layouts, scrolls sideways">
+          <ul className="df-row">
+            {HEAD_UNIT.map(([name, zones]) => (
+              <Item key={name} name={name} caption="1668 × 1592 px">
+                <HeadUnit name={name} zones={zones} />
+              </Item>
+            ))}
+          </ul>
+        </div>
+        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Kombi layouts, scrolls sideways">
+          <ul className="df-row">
+            {KOMBI.map(([name, zones]) => (
+              <Item key={name} name={name} caption="1920 × 506 px">
+                <Kombi name={name} zones={zones} />
+              </Item>
+            ))}
+          </ul>
         </div>
       </section>
     </Tag>

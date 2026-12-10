@@ -48,3 +48,25 @@
   .col-panel{padding:24px}
   .col-primary .col-item{width:calc(50% - 12px)}
 }
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.col-primary{flex-wrap:nowrap;gap:16px}
+.col-primary .col-item{flex:1 1 0;width:auto;max-width:220px}
+.col-primary .col-cap{padding:10px 0 0}
+.col-primary .col-name{font-size:15px;line-height:20px}
+.col-primary .col-hex{font-size:13px;line-height:18px}
+.col-group{gap:8px;padding:12px 0}
+.col-shade{gap:8px}
+.col-shade .col-item{width:88px}
+.col-shade .col-sw{height:64px}
+.col-shade .col-cap,.col-tell .col-cap{padding-top:8px;gap:0}
+.col-shade .col-name,.col-tell .col-name{font-size:13px;line-height:18px}
+.col-shade .col-hex,.col-tell .col-hex{font-size:12px;line-height:16px}
+.col-tag{left:6px;top:6px;font-size:11px;line-height:14px}
+.col-lab{font-size:11px;line-height:16px}
+.col-status{gap:16px}
+.col-panel{gap:16px;padding:24px}
+.col-tell{gap:12px}
+.col-tell .col-item{width:112px}
+.col-tell .col-sw{height:72px}
+@media (max-width:900px){.col-primary{flex-wrap:wrap}.col-primary .col-item{flex:0 0 calc(50% - 8px);max-width:none}}

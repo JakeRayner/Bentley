@@ -23,7 +23,7 @@ for (const p of BOARDS.filter(has)) {
 }
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/icons', '/foundations/logos', '/foundations/imagery', '/foundations/device-frames'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes'], ['/foundations/materials', 'Materials'], ['/foundations/tokens', 'Tokens'], ['/foundations/accessibility', 'Accessibility']]],
+    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/icons', '/foundations/logos', '/foundations/imagery', '/foundations/device-frames'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes'], ['/foundations/materials', 'Materials']]],
   ]],
   ['Components', compGroups],
   ['Examples', [

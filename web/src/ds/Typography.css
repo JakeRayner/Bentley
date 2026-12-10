@@ -26,3 +26,12 @@
 @media (max-width:900px){
   .typ-card{padding:24px}
 }
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.typ-spec{gap:16px}
+.typ-card{flex:1 1 320px;max-width:520px;padding:28px 32px;gap:12px}
+.typ-glyph{font-size:96px;line-height:96px;letter-spacing:-3px}
+.typ-name{font-size:22px;line-height:28px;letter-spacing:-.2px}
+.typ-chars{font-size:15px;line-height:24px}
+.typ-table tbody th{padding:14px 24px 14px 0;font-size:15px;line-height:22px}
+.typ-table td{padding:14px 24px 14px 0;font-size:14px;line-height:20px}
