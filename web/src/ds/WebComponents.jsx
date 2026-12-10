@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { Icon } from '../icons.jsx'
+import { Icon, PlusMinus } from '../icons.jsx'
 import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './WebComponents.css'
@@ -240,7 +240,7 @@ function Accordion({ title, children }) {
   const id = useId()
   return (
     <div className="wc-acc">
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><span>{title}</span><Icon name="plus" /></button>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><span>{title}</span><PlusMinus open={open} /></button>
       <div className={'wc-acc-ans' + (open ? ' open' : '')} id={id} role="region" aria-label={title} aria-hidden={!open}><div>{children}</div></div>
     </div>
   )

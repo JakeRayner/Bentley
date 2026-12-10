@@ -82,3 +82,7 @@
 .bb .bb-l2 a[aria-current=page]{text-decoration:none;background:var(--pill);font-weight:400}
 .bb .bb-l2 a{padding-left:12px;margin-left:0}
 @media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px}}
+/* Components sit on the page itself: no shadow box behind them (Jake, 10 Dec) */
+.bb .bd-stage,.bb [data-theme] .bd-stage,.bb .bd-stage[data-theme]{padding:0;background:transparent;box-shadow:none}
+.bb .bd-stage.hmi-stage{background:transparent}
+.bb .bd-stage>*{margin:2px}

@@ -137,12 +137,10 @@
 .wc-card-b{font-size:16px;font-weight:300;line-height:1.5;color:var(--text-secondary)}
 
 /* ---- Accordion (Web / Feature list item) ---- */
-.wc-acc{width:560px;max-width:100%;color:var(--text-primary)}
-.wc-acc>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px 0;border-bottom:1px solid var(--stroke-hairline);font-size:20px;font-weight:300;line-height:27px;text-align:left}
-.wc-acc>button svg{transition:transform .3s}
-.wc-acc>button[aria-expanded=true] svg{transform:rotate(45deg)}
+.wc-acc{width:560px;max-width:100%;color:var(--text-primary);border-bottom:1px solid var(--stroke-hairline)}
+.wc-acc>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px 0;font-size:20px;font-weight:300;line-height:27px;text-align:left}
 .wc-acc-ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .wc-acc-ans.open{grid-template-rows:1fr}
 .wc-acc-ans>div{overflow:hidden}
-.wc-acc-ans p{padding:16px 0 20px;font-size:16px;line-height:1.6;color:var(--text-secondary)}
-@media (prefers-reduced-motion:reduce){.wc-acc-ans,.wc-acc>button svg,.wc-btn{transition:none}}
+.wc-acc-ans p{margin:0;padding:0 0 24px;font-size:16px;line-height:1.6;color:var(--text-primary)}
+@media (prefers-reduced-motion:reduce){.wc-acc-ans,.wc-acc .pm path,.wc-btn{transition:none!important}}

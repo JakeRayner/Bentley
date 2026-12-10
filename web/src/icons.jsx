@@ -37,3 +37,18 @@ export function Telltale({ name, size = 28 }) {
   )
 }
 export const telltaleLabel = n => T[n].label
+// Plus that folds into a minus: the library plus split into its two strokes. open: the vertical stroke turns
+// 90 degrees onto the horizontal one, which is exactly the library minus. 1 px line, the colour of its label.
+export function PlusMinus({ open, size = 24 }) {
+  const [d, x, y] = LIB[ALIAS.plus][0]
+  const [v, h] = d.split(/(?=M)/)
+  const line = { stroke: 'currentColor', strokeWidth: 1, strokeLinecap: 'round', vectorEffect: 'non-scaling-stroke', fill: 'none' }
+  return (
+    <svg className="pm" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none', display: 'block' }}>
+      <g transform={`translate(${x} ${y})`}>
+        <path d={h} {...line} />
+        <path d={v} {...line} style={{ transformBox: 'fill-box', transformOrigin: 'center', transform: open ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform .35s cubic-bezier(.3,.7,.2,1)' }} />
+      </g>
+    </svg>
+  )
+}
