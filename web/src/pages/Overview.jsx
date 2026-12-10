@@ -56,6 +56,59 @@ export default function Overview() {
           </nav>
         </div>
       </section>
+      <More />
     </div>
+  )
+}
+
+// Under the film: the entry points, as frosted glass over the crystal and a shaft of light.
+const FIGMA = 'https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26'
+const BOOK = 'https://brand.bentley.co.uk/hub/516'
+const START = [
+  { t: 'Start Designing', i: 'comfort', h: FIGMA, ext: true },
+  { t: 'Start Building', i: 'key', h: '#/foundations/tokens' },
+]
+const TILES = [
+  { t: 'Components', i: 'grid', h: '#' + first('Components') },
+  { t: 'Tokens', i: 'sliders', h: '#/foundations/tokens' },
+  { t: 'Drive Modes', i: 'gauge', h: '#/foundations/drive-modes' },
+  { t: 'Materials', i: 'sun', h: '#/foundations/materials' },
+  { t: 'Templates', i: 'menu', h: '#/examples/templates' },
+  { t: 'Icon Library', i: 'bell', h: '#/foundations/icons' },
+]
+const PLATFORMS = [
+  { t: 'In-Car', i: 'car', h: '#/prototype/in-car' },
+  { t: 'App', i: 'smartphone', h: '#/prototype/app' },
+  { t: 'Website', i: 'wifi', h: '#/prototype/web' },
+]
+const RES = [
+  { t: 'Figma Library', h: FIGMA },
+  { t: 'Brand Book', h: BOOK },
+  { t: 'Presentation', h: '#/deck', own: true },
+]
+const CRYS = { WebkitMask: 'url(./img/crystal-alpha.png) 0 0 / 100% 100% no-repeat', mask: 'url(./img/crystal-alpha.png) 0 0 / 100% 100% no-repeat' }
+const ext = x => x.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+const Go = () => <span className="ov-go" aria-hidden="true"><Icon name="arrowRight" size={16} /></span>
+
+function More() {
+  return (
+    <section className="ov-more" aria-label="Get started">
+      <div className="ov-light" aria-hidden="true"><span className="ov-crys" style={CRYS} /><span className="ov-shaft a" /><span className="ov-shaft b" /></div>
+      <div className="ov-in">
+        <p className="ov-lede">One design system for web, app and in-car, built on the Bentley Brand Book.</p>
+        <div className="ov-two">{START.map(x => <a key={x.t} className="ov-g ov-start" href={x.h} {...ext(x)}><Icon name={x.i} size={32} /><h2>{x.t}</h2><Go /></a>)}</div>
+        <div className="ov-grid">{TILES.map(x => <a key={x.t} className="ov-g ov-tile" href={x.h}><span className="ov-art"><Icon name={x.i} size={72} /></span><h2>{x.t}</h2><Go /></a>)}</div>
+        <a className="ov-g ov-tile ov-wide" href="#/foundations/accessibility">
+          <span className="ov-art ov-aa">{['#183319', '#dcd8c0', '#ffffff', '#040404'].map(c => <i key={c} style={{ background: c, color: c === '#183319' || c === '#040404' ? '#fff' : '#040404' }}>Aa</i>)}</span>
+          <h2>Accessibility</h2><Go />
+        </a>
+        <h2 className="ov-h">Platforms</h2>
+        <div className="ov-rows">{PLATFORMS.map(x => <a key={x.t} className="ov-g ov-row" href={x.h}><span className="ov-art"><Icon name={x.i} size={56} /></span><h3>{x.t}</h3><Go /></a>)}</div>
+        <div className="ov-res">
+          <h2 className="ov-h">Resources</h2>
+          <ul>{RES.map(x => <li key={x.t}><a href={x.h} {...(x.own ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{x.t}<Icon name="arrowRight" size={14} /></a></li>)}</ul>
+        </div>
+      </div>
+    </section>
   )
 }
