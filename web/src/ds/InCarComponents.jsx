@@ -1,0 +1,725 @@
+// In-Car Components: the Figma board "12 In-car components" (42:2) built as live parts.
+// PARTS holds one entry per component on the board, in board order. The page below is only the
+// title plus every part under its section title, so the board page and the parts cannot drift apart.
+import React, { useLayoutEffect, useRef, useState } from 'react'
+import './board.css'
+import './InCarComponents.css'
+import { MODES } from '../data.js'
+import { Icon } from '../icons.jsx'
+import { EXTRA } from './InCarComponents.icons.js'
+import { streamPaths, gaugeCuts, gaugeGlitter } from './InCarComponents.art.js'
+
+const themeOf = light => (light ? 'daylight' : 'bentley')
+// A drive mode is a theme. On light it takes its light pair; two modes have no light pair yet and keep the page theme.
+const modeTheme = (m, light) => (light ? m.light || undefined : m.id)
+
+// Library icon by name, or one of the board icons the library does not hold yet. Always a 1 px line.
+function Ic({ name, size = 24 }) {
+  const parts = EXTRA[name]
+  if (!parts) return <Icon name={name} size={size} />
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flex: 'none', display: 'block' }}>
+      {parts.map(([d, x, y], i) => <path key={i} d={d} transform={`translate(${x} ${y})`} stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
+    </svg>
+  )
+}
+
+// Every part renders inside its own in-car stage, so it works on its own page too.
+function Stage({ light, className = '', children }) {
+  return <div className={'hmi-stage icc-stage ' + className} data-theme={themeOf(light)}>{children}</div>
+}
+// A whole figure at its real size, scaled down to the width it is given. Everything inside stays live DOM.
+// min stops it shrinking past the point where it can be read; below that it scrolls sideways instead.
+function Fit({ w, h, min = 0, children }) {
+  const ref = useRef(null)
+  const [fit, setFit] = useState(1)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const calc = () => setFit(Math.min(1, el.clientWidth / w))
+    calc()
+    const ro = new ResizeObserver(calc)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [w])
+  const s = Math.max(min, fit)
+  return (
+    <div ref={ref} className={'icc-fit' + (s > fit ? ' icc-fit-scroll' : '')} style={{ maxWidth: w }}>
+      <div style={{ width: w * s, height: h * s }}><div style={{ width: w, height: h, transform: `scale(${s})` }}>{children}</div></div>
+    </div>
+  )
+}
+const Scroll = ({ pad, children }) => <div className={'icc-scroll' + (pad ? ' icc-pad' : '')}>{children}</div>
+
+/* ---------- Car assets ---------- */
+const CAR_FRONT = './ds/incar/car-front.webp', CAR_TOP = './ds/incar/car-top.webp'
+function CarRender({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Scroll>
+        <div className="icc-set icc-cars">
+          <img src={CAR_FRONT} width="640" height="302" alt="Torcal, front three-quarter view" />
+          <img src={CAR_TOP} width="480" height="1016" alt="Torcal, seen from above" />
+        </div>
+      </Scroll>
+    </Stage>
+  )
+}
+
+/* ---------- Backgrounds ---------- */
+// Nine rays fan out from one point above the display (834, -260). [left, width, clip polygon]
+const RAYS = [
+  [0, 1520, '1520px 0,0 1760px,180px 1760px'], [472, 1048, '1048px 0,0 1760px,120px 1760px'], [838, 682, '682px 0,0 1760px,220px 1760px'],
+  [1242, 278, '278px 0,0 1760px,140px 1760px'], [1520, 260, '0 0,0 1760px,260px 1760px'], [1520, 548, '0 0,388px 1760px,548px 1760px'],
+  [1520, 906, '0 0,706px 1760px,906px 1760px'], [1520, 1230, '0 0,1110px 1760px,1230px 1760px'], [1520, 1650, '0 0,1470px 1760px,1650px 1760px'],
+]
+const Rays = () => <div className="icc-rays">{RAYS.map(([left, width, pts], i) => <i key={i} style={{ left, width, clipPath: `polygon(${pts})` }} />)}</div>
+
+function AmbientLight({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={1592}>
+        <div className="icc-bg icc-amb" role="img" aria-label="Ambient light background">
+          <span className="icc-glow icc-l1" /><span className="icc-glow icc-l2" /><span className="icc-sweep" /><Rays /><span className="icc-vig" />
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function LightBackground({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={1592}>
+        <div className="icc-bg icc-lbg" role="img" aria-label="Light background"><span className="icc-glow icc-l1" /><Rays /></div>
+      </Fit>
+    </Stage>
+  )
+}
+function KombiAmbient({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1920} h={506}>
+        <div className="icc-bg icc-kom" role="img" aria-label="Kombi ambient background">
+          <span className="icc-glow icc-l1" /><span className="icc-glow icc-l2" /><span className="icc-glow icc-l3" /><span className="icc-vig" />
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function LightStream({ shellLight }) {
+  const [p1, p2, p3, p4] = streamPaths()
+  return (
+    <Stage light={shellLight}>
+      <Fit w={640} h={120}>
+        <div className="icc-stream" role="img" aria-label="Light stream">
+          <span className="icc-sglow" />
+          <svg width="640" height="120" viewBox="0 0 640 120" aria-hidden="true"><path className="icc-p1" d={p1} /><path className="icc-p2" d={p2} /><path className="icc-p3" d={p3} /><path className="icc-p4" d={p4} /></svg>
+          <span className="icc-edge" />
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+// The wings are the Bentley mark already in the site, used as a mask so the silver is drawn live.
+const WINGS_MASK = { WebkitMask: 'url(./assets/wings-negative.svg) -100px -77px / 560px 315px no-repeat', mask: 'url(./assets/wings-negative.svg) -100px -77px / 560px 315px no-repeat' }
+function DetoxWings({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1280} h={840}>
+        <div className="icc-detox" role="img" aria-label="Bentley wings in a pool of white light">
+          <span className="icc-spot" />
+          <span className="icc-wglow"><span className="icc-wings" style={WINGS_MASK} /></span>
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+
+/* ---------- Stage ---------- */
+function StagePart({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={948} h={420}>
+        <div className="icc-stg">
+          <span className="icc-cast" /><span className="icc-floor" />
+          <img src={CAR_FRONT} width="640" height="302" alt="Torcal on the stage, lit from the left" />
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+
+/* ---------- Buttons ---------- */
+function ModeButton({ m, light, ...rest }) {
+  return <button className={'icc-mode' + (m.id === 'bentley' ? ' icc-mode-b' : '')} data-theme={modeTheme(m, light)} {...rest}><Ic name={m.icon} size={40} /></button>
+}
+function Mode({ shellLight }) {
+  // top row off, bottom row on, one column per drive mode; each button still toggles
+  const [on, setOn] = useState(() => Object.fromEntries(MODES.flatMap(m => [[m.id + 0, false], [m.id + 1, true]])))
+  const cell = (m, row) => { const k = m.id + row; return <ModeButton key={k} m={m} light={shellLight} aria-pressed={on[k]} aria-label={m.name} onClick={() => setOn(s => ({ ...s, [k]: !s[k] }))} /> }
+  return (
+    <Stage light={shellLight}>
+      <Scroll><div className="icc-set icc-modes">{MODES.map(m => cell(m, 0))}{MODES.map(m => cell(m, 1))}</div></Scroll>
+    </Stage>
+  )
+}
+function SelectorRow({ start, light }) {
+  // the selected mode stays in the centre with two neighbours either side
+  const [sel, setSel] = useState(start)
+  const n = MODES.length
+  return (
+    <div className="icc-selector" role="radiogroup" aria-label="Drive mode">
+      {[-2, -1, 0, 1, 2].map(off => { const i = (sel + off + n) % n, m = MODES[i]; return <ModeButton key={m.id} m={m} light={light} role="radio" aria-checked={off === 0} aria-label={m.name} onClick={() => setSel(i)} /> })}
+    </div>
+  )
+}
+function ModeSelector({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Scroll><div className="icc-set icc-col">{MODES.map((m, i) => <SelectorRow key={m.id} start={i} light={shellLight} />)}</div></Scroll>
+    </Stage>
+  )
+}
+function Switch({ label }) {
+  const [on, setOn] = useState(true)
+  return <button className="icc-switch" role="switch" aria-checked={on} aria-label={label} onClick={() => setOn(!on)} />
+}
+function PillToggle({ shellLight }) {
+  return <Stage light={shellLight}><Fit w={420} h={80}><div className="icc-pill icc-glass"><span>Curated Experience</span><Switch label="Curated Experience" /></div></Fit></Stage>
+}
+function GlassTile({ shellLight }) {
+  return <Stage light={shellLight}><button className="icc-tile icc-glass"><Ic name="nav" size={84} /><span>Navigation</span></button></Stage>
+}
+
+/* ---------- Cells ---------- */
+const Lit = ({ on }) => on ? <><span className="icc-sg" aria-hidden="true" /><span className="icc-sh" aria-hidden="true" /></> : null
+function MenuRowCell({ icon, label, active, rail }) {
+  return (
+    <button className={'icc-row' + (rail ? ' icc-rail' : '')} aria-current={active ? 'true' : undefined}>
+      {active && <span className="icc-ug" aria-hidden="true" />}
+      <Ic name={icon} size={36} /><span>{label}</span>
+      <Lit on={active} />
+    </button>
+  )
+}
+function MenuRow({ shellLight }) {
+  return <Stage light={shellLight}><Scroll><div className="icc-set"><MenuRowCell icon="steering" label="Driving" /><MenuRowCell icon="steering" label="Driving" active /></div></Scroll></Stage>
+}
+function SettingsRailItem({ shellLight }) {
+  return <Stage light={shellLight}><Scroll><div className="icc-set"><MenuRowCell icon="gear" label="General" rail /><MenuRowCell icon="gear" label="General" rail active /></div></Scroll></Stage>
+}
+function SettingsRowCell({ label, selected }) {
+  return (
+    <button className="icc-srow" aria-current={selected ? 'true' : undefined}>
+      {selected && <span className="icc-ug" aria-hidden="true" />}
+      <span className="icc-grow">{label}</span><Ic name="chevron" size={32} />
+      <Lit on={selected} />
+    </button>
+  )
+}
+function SettingsRow({ shellLight }) {
+  return <Stage light={shellLight}><Scroll><div className="icc-set icc-col"><SettingsRowCell label="Language" /><SettingsRowCell label="Language" selected /></div></Scroll></Stage>
+}
+
+/* ---------- Controls ---------- */
+function Dots({ start }) {
+  const [at, setAt] = useState(start)
+  return <div className="icc-dots" role="group" aria-label="Pages">{[0, 1, 2].map(i => <button key={i} aria-label={`Page ${i + 1}`} aria-current={at === i ? 'true' : undefined} onClick={() => setAt(i)} />)}</div>
+}
+function PageDots({ shellLight }) {
+  return <Stage light={shellLight}><div className="icc-set"><Dots start={0} /><Dots start={1} /><Dots start={2} /></div></Stage>
+}
+
+/* ---------- Structure and messages ---------- */
+function StatusBar({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={96} min={0.5}>
+        <div className="icc-status">
+          <button aria-label="Home"><Ic name="home" size={40} /></button>
+          <div className="icc-mid">{[['nav', 'Navigation'], ['play', 'Media'], ['phone', 'Phone'], ['car', 'Car']].map(([i, l]) => <button key={i} aria-label={l}><Ic name={i} size={40} /></button>)}</div>
+          <div className="icc-sys">
+            <Icon name="wifi" size={34} title="Wi-Fi connected" />
+            <span className="icc-signal" role="img" aria-label="Signal, four bars">{[8, 14, 20, 26].map(h => <i key={h} style={{ height: h }} />)}</span>
+            <span>19:19</span>
+          </div>
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function ClimateStrip({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={140} min={0.5}>
+        <div className="icc-climate" role="group" aria-label="Climate">
+          <span className="icc-u icc-dim">MAX</span><span className="icc-t">22.5</span><span className="icc-u">AUTO</span><Ic name="seatHeat" size={48} />
+          <span className="icc-u">SMART</span><span className="icc-fanc"><Ic name="fan" size={48} /></span><span className="icc-u">SMART</span>
+          <Ic name="seatHeat" size={48} /><span className="icc-u">AUTO</span><span className="icc-t">22.5</span><span className="icc-u">SYNC</span>
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function OverlayHeader({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={120} min={0.5}>
+        <div className="icc-ovh">
+          <button aria-label="Mode settings"><Ic name="sliders" size={40} /></button>
+          <span className="icc-ovt">Active Mode: Bentley</span>
+          <button aria-label="Close"><Ic name="close" size={40} /></button>
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function Heading({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Scroll>
+        <div className="icc-set icc-heads">
+          {['title', 'sub', 'acc', 'mode', 'desc'].map(k => <span key={k} className={'icc-hd icc-hd-' + k}>Ride height</span>)}
+        </div>
+      </Scroll>
+    </Stage>
+  )
+}
+function AccentDivider({ shellLight }) {
+  return <Stage light={shellLight}><div className="icc-divider" role="separator" aria-orientation="vertical" /></Stage>
+}
+function CurvedZone({ shellLight }) {
+  return <Stage light={shellLight}><Fit w={1668} h={24} min={0.5}><div className="icc-crease"><span>Crease: curved touch area below</span></div></Fit></Stage>
+}
+const DOCK = [['nav', 'Navigation'], ['music', 'Media'], ['phone', 'Phone'], ['car', 'Car'], ['fan', 'Climate'], ['seat', 'Seats'], ['charge', 'Charging'], ['appStudio', 'Apps']]
+function AppDock({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Scroll pad><div className="icc-dock">{DOCK.map(([i, l]) => <button key={l} className="icc-glass"><Ic name={i} size={52} /><span>{l}</span></button>)}</div></Scroll>
+    </Stage>
+  )
+}
+function KombiCard({ type }) {
+  return (
+    <div className="icc-kmsg" role="group" aria-label={`${type}: Vehicle lighting fault`}>
+      <div className="icc-ktop"><button aria-label="Back"><Ic name="arrowLeft" size={24} /></button><Ic name="sun" size={28} /></div>
+      <span className="icc-kt">Vehicle lighting fault</span>
+      <span className="icc-kb">Service required</span>
+    </div>
+  )
+}
+function KombiMessage({ shellLight }) {
+  // Type=Info and Type=Warning are drawn the same on the Figma board
+  return <Stage light={shellLight}><Scroll><div className="icc-set"><KombiCard type="Info" /><KombiCard type="Warning" /></div></Scroll></Stage>
+}
+
+/* ---------- Crystal ---------- */
+// The sculpture is rendered artwork: white with alpha, used as a mask so each drive mode tints it live.
+const CRYSTAL_MASK = { WebkitMask: 'url(./img/crystal-alpha.png) 0 0 / 100% 100% no-repeat', mask: 'url(./img/crystal-alpha.png) 0 0 / 100% 100% no-repeat' }
+function CrystalSculpture({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={1668} h={960}><div className="icc-cx" role="img" aria-label="Crystal sculpture"><i style={CRYSTAL_MASK} /></div></Fit>
+    </Stage>
+  )
+}
+function CrystalGauge({ shellLight }) {
+  return (
+    <Stage light={shellLight}>
+      <Fit w={560} h={560}>
+        <div className="icc-gauge" role="img" aria-label="0 mph">
+          <span className="icc-gout" /><span className="icc-gcentre" /><span className="icc-gring" />
+          <svg width="560" height="560" viewBox="0 0 560 560" aria-hidden="true">
+            <path className="icc-gcuts" d={gaugeCuts()} />
+            <path className="icc-gspec" d="M346.6 79.8A211 211 0 0 1 478.3 207.8" />
+          </svg>
+          <span className="icc-gedge" /><span className="icc-gclip"><span className="icc-gshade" /></span>
+          <svg width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><path className="icc-gglit" d={gaugeGlitter()} /></svg>
+          <span className="icc-gtick" />
+          <span className="icc-gval" aria-hidden="true">0</span>
+          <span className="icc-gunit" aria-hidden="true">mph</span>
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+function RingSpark({ shellLight }) {
+  return <Stage light={shellLight}><div className="icc-spark" role="img" aria-label="Ring spark" /></Stage>
+}
+
+/* ---------- Widgets ---------- */
+// Roads and route of Torcal / Map, 960 x 600. Scaled to any box; lines keep their weight, as the Figma instance does.
+const ROADS = [
+  ['M-20 120C200 140 380 60 980 90', 2], ['M-20 300C240 280 520 340 980 300', 3], ['M-20 470C300 430 600 520 980 450', 2],
+  ['M160 -20C180 200 120 420 200 620', 2], ['M420 -20C440 180 520 380 470 620', 3], ['M720 -20C700 220 780 400 760 620', 2],
+  ['M0 40L960 560', 1.5], ['M560 -20C600 120 860 200 980 220', 1.5], ['M-20 560C120 520 260 600 330 620', 1.5],
+]
+function MapArt({ width = 960, height = 600 }) {
+  return (
+    <svg className="icc-map" width={width} height={height} viewBox="0 0 960 600" preserveAspectRatio="none" role="img" aria-label="Map with the route ahead">
+      {ROADS.map(([d, w], i) => <path key={i} className="icc-road" d={d} strokeWidth={w} vectorEffect="non-scaling-stroke" />)}
+      <path className="icc-route" d="M300 520C330 420 410 360 470 300C530 240 640 170 760 110" vectorEffect="non-scaling-stroke" />
+      <circle className="icc-dot" cx="300" cy="520" r="15" /><circle className="icc-dot-in" cx="300" cy="520" r="9" />
+      <circle className="icc-dot" cx="760" cy="110" r="11" />
+    </svg>
+  )
+}
+function MapPart({ shellLight }) {
+  return <Stage light={shellLight}><Fit w={960} h={600}><MapArt /></Fit></Stage>
+}
+
+function Widget({ light, label, icon, head, h, clip, wide, children }) {
+  return (
+    <Stage light={light} className={wide ? 'icc-clipx' : ''}>
+      <Fit w={520} h={h}>
+        <div className={'icc-w icc-glass' + (clip ? ' icc-clipw' : '')} style={{ height: h }} role="group" aria-label={label}>
+          <div className="icc-wh"><Ic name={icon} size={36} /><span>{head}</span></div>
+          {children}
+        </div>
+      </Fit>
+    </Stage>
+  )
+}
+const Chip = ({ icon, children }) => <span className="icc-chip"><Ic name={icon} size={32} />{children}</span>
+const Track = ({ h, fill, label }) => <div className="icc-track" style={{ height: h }} role="img" aria-label={label}><i style={{ width: fill }} /></div>
+
+function MediaWidget({ shellLight }) {
+  const [playing, setPlaying] = useState(true)
+  return (
+    <Widget light={shellLight} label="Media" icon="music" head="Naim for Bentley" h={440}>
+      <div className="icc-media"><span className="icc-art" aria-hidden="true" /><div><span className="icc-m">Clair de lune</span><span className="icc-c">Claude Debussy</span></div></div>
+      <Track h={8} fill={168} label="Track position" />
+      <div className="icc-play">
+        <button aria-label="Previous track"><Ic name="prev" size={44} /></button>
+        <button aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)}><Ic name={playing ? 'pause' : 'play'} size={56} /></button>
+        <button aria-label="Next track"><Ic name="next" size={44} /></button>
+      </div>
+    </Widget>
+  )
+}
+function NavigationWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Navigation" icon="nav" head="Navigation" h={560} clip>
+      <MapArt width={448} height={334} />
+      <div className="icc-turn"><Ic name="arrowRight" size={40} /><div><span className="icc-m">{'400 yd  Turn right'}</span><span className="icc-c">Pyms Lane, arrive 09:52</span></div></div>
+    </Widget>
+  )
+}
+function RangeWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Range" icon="range" head="Range" h={360}>
+      <span className="icc-xl">312 mi</span>
+      <Track h={12} fill={312} label="Battery, 78%" />
+      <span className="icc-c">78%, charging to 90% by 07:00</span>
+    </Widget>
+  )
+}
+function CarWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Car" icon="car" head="Torcal" h={440}>
+      <img className="icc-carimg" src={CAR_FRONT} width="448" height="268" alt="Torcal" />
+      <div className="icc-chips"><Chip icon="lock">Locked</Chip><Chip icon="thermo">19° inside</Chip><Chip icon="range">312 mi</Chip></div>
+    </Widget>
+  )
+}
+function ClimateWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Climate" icon="fan" head="Cabin" h={360}>
+      <span className="icc-xl">21.5°</span>
+      <div className="icc-chips"><Chip icon="airflow">Auto</Chip><Chip icon="seatHeat">Seat 2</Chip><Chip icon="snowflake">Off</Chip></div>
+    </Widget>
+  )
+}
+function AgendaWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Agenda" icon="calendar" head="Next" h={360}>
+      <span className="icc-l">Lunch in Bray</span>
+      <div className="icc-chips"><Chip icon="clock">12:30</Chip><Chip icon="route">46 min, 38 mi</Chip></div>
+    </Widget>
+  )
+}
+function WeatherWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Weather" icon="sun" head="Crewe" h={360}>
+      <span className="icc-xl">11°</span>
+      <span className="icc-c">Clear until 16:00, then light rain</span>
+    </Widget>
+  )
+}
+const CALLS = [['Emma', 'Mobile'], ['Crewe office', 'Work'], ['Home', 'Landline']]
+function CallsWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Calls" icon="phone" head="Favourites" h={440}>
+      {CALLS.map(([n, k]) => <div key={n} className="icc-call"><i aria-hidden="true" /><div><span className="icc-s">{n}</span><span className="icc-c">{k}</span></div></div>)}
+    </Widget>
+  )
+}
+function ChargingWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Charging" icon="charge" head="Charging stop" h={360}>
+      <span className="icc-l">Knutsford</span>
+      <Track h={10} fill={88} label="Charge on arrival, 22%" />
+      <span className="icc-c">Arrive with 22%, 350 kW, 18 min to 80%</span>
+    </Widget>
+  )
+}
+function DriveModeWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Drive mode" icon="diamond" head="Drive mode" h={360}>
+      <span className="icc-l">Bentley</span>
+      <div className="icc-between"><span className="icc-s">Curated Experience</span><Switch label="Curated Experience" /></div>
+    </Widget>
+  )
+}
+const ENERGY = [40, 64, 52, 88, 72, 96, 60, 80, 44, 70]
+function EnergyWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Energy" icon="bolt" head="Energy" h={360}>
+      <span className="icc-l">3.1 mi/kWh</span>
+      <div className="icc-bars" role="img" aria-label="Energy use over the last ten trips">{ENERGY.map((v, i) => <i key={i} style={{ height: v }} />)}</div>
+    </Widget>
+  )
+}
+function AssistantWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Assistant" icon="mic" head="Assistant" h={360} wide>
+      {/* on the board this line is wider than the widget and runs past its right edge */}
+      <span className="icc-l">Good morning, Jake</span>
+      <span className="icc-c">Try “Warm my seat” or “Take me home”</span>
+    </Widget>
+  )
+}
+function DriverAssistanceWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Driver assistance" icon="driverAssist" head="Driver assistance" h={440} clip>
+      <div className="icc-lanes" role="img" aria-label="Lane view, one car ahead">
+        <svg width="448" height="268" viewBox="0 0 448 268" aria-hidden="true">
+          <path className="icc-ln" d="M200 0L40 268M248 0L408 268" strokeWidth="3" />
+          <path className="icc-ln" d="M224 0L224 268" strokeWidth="2" strokeDasharray="14 16" />
+          <path className="icc-lead" d="M196 93.800L252 93.800" />
+        </svg>
+        <span className="icc-ego"><Ic name="car" size={64} /></span>
+      </div>
+      <div className="icc-chips"><Chip icon="gauge">70 mph</Chip><Chip icon="driverAssist">Gap 3</Chip><Chip icon="steering">Lanes</Chip></div>
+    </Widget>
+  )
+}
+function SeatsWidget({ shellLight }) {
+  return (
+    <Widget light={shellLight} label="Seats" icon="seat" head="Seats" h={360}>
+      <span className="icc-l">Wave massage</span>
+      <Track h={10} fill={240} label="Intensity 3 of 5" />
+      <span className="icc-c">Intensity 3 of 5, 12 min left</span>
+    </Widget>
+  )
+}
+
+// One entry per component on the board, in board order. title is the name in Title Case, label is the
+// wording on the Figma board, code is how the component would be used.
+const part = (id, title, label, group, Render, code) => ({ id, title, label, group, Render, code })
+export const PARTS = [
+  part('car-render', 'Car Render', 'Car / Render', 'Car Assets', CarRender, `<CarRender view="front-three-quarter" />
+<CarRender view="top-down" />`),
+
+  part('ambient-light', 'Ambient Light', 'Ambient light', 'Backgrounds', AmbientLight, `<AmbientLight mode="bentley">
+  <Home />
+</AmbientLight>`),
+  part('light-background', 'Light Background', 'Light background', 'Backgrounds', LightBackground, `<LightBackground mode="bentley">
+  <ModeSwitch />
+</LightBackground>`),
+  part('kombi-ambient', 'Kombi Ambient', 'Kombi ambient', 'Backgrounds', KombiAmbient, `<KombiAmbient mode="bentley">
+  <Cluster />
+</KombiAmbient>`),
+  part('light-stream', 'Light Stream', 'Light stream', 'Backgrounds', LightStream, `<LightStream
+  mode="bentley"
+  width={640}
+/>`),
+  part('detox-wings', 'Detox Wings', 'Detox wings', 'Backgrounds', DetoxWings, `<DetoxWings
+  spotlight
+  onWake={leaveDetox}
+/>`),
+
+  part('stage', 'Stage', 'Stage = Material Stage + Car / Render', 'Stage', StagePart, `<Stage>
+  <CarRender view="front-three-quarter" />
+</Stage>`),
+
+  part('mode', 'Mode', 'Mode', 'Buttons', Mode, `<Mode mode="comfort" />
+<Mode mode="comfort" on />`),
+  part('mode-selector', 'Mode Selector', 'Mode selector', 'Buttons', ModeSelector, `<ModeSelector
+  selected="bentley"
+  onChange={setMode}
+/>`),
+  part('pill-toggle', 'Pill Toggle', 'Pill toggle', 'Buttons', PillToggle, `<PillToggle
+  label="Curated Experience"
+  checked={curated}
+  onChange={setCurated}
+/>`),
+  part('glass-tile', 'Glass Tile', 'Glass tile', 'Buttons', GlassTile, `<GlassTile
+  icon="navigate"
+  label="Navigation"
+  onPress={openNavigation}
+/>`),
+
+  part('menu-row', 'Menu Row', 'Menu row (icon + text)', 'Cells', MenuRow, `<MenuRow icon="steering" label="Driving" />
+<MenuRow icon="steering" label="Driving" active />`),
+  part('settings-rail-item', 'Settings Rail Item', 'Settings rail item', 'Cells', SettingsRailItem, `<SettingsRailItem icon="gear" label="General" />
+<SettingsRailItem icon="gear" label="General" active />`),
+  part('settings-row', 'Settings Row', 'Settings row', 'Cells', SettingsRow, `<SettingsRow label="Language" />
+<SettingsRow label="Language" selected />`),
+
+  part('page-dots', 'Page Dots', 'Page dots', 'Controls', PageDots, `<PageDots
+  count={3}
+  active={1}
+  onChange={setPage}
+/>`),
+
+  part('status-bar', 'Status Bar', 'Status bar', 'Structure and Messages', StatusBar, `<StatusBar
+  time="19:19"
+  shortcuts={['navigate', 'play', 'phone', 'car']}
+/>`),
+  part('climate-strip', 'Climate Strip', 'Climate strip', 'Structure and Messages', ClimateStrip, `<ClimateStrip
+  left={22.5}
+  right={22.5}
+  sync
+/>`),
+  part('overlay-header', 'Overlay Header', 'Overlay header', 'Structure and Messages', OverlayHeader, `<OverlayHeader
+  title="Active Mode: Bentley"
+  onClose={close}
+/>`),
+  part('heading', 'Heading', 'Heading', 'Structure and Messages', Heading, `<Heading style="title">Ride height</Heading>
+<Heading style="mode-name">Ride height</Heading>`),
+  part('accent-divider', 'Accent Divider', 'Accent divider', 'Structure and Messages', AccentDivider, `<Row>
+  <SettingsRail />
+  <AccentDivider />
+  <SettingsList />
+</Row>`),
+  part('curved-zone', 'Curved Zone', 'Curved zone', 'Structure and Messages', CurvedZone, `<Display>
+  <Home />
+  <CurvedZone />
+  <AppDock />
+</Display>`),
+  part('app-dock', 'App Dock', 'App dock', 'Structure and Messages', AppDock, `<AppDock>
+  <Shortcut icon="navigate" label="Navigation" />
+  <Shortcut icon="music" label="Media" />
+  <Shortcut icon="phone" label="Phone" />
+</AppDock>`),
+  part('kombi-message', 'Kombi Message', 'Kombi message', 'Structure and Messages', KombiMessage, `<KombiMessage
+  type="warning"
+  icon="sun"
+  title="Vehicle lighting fault"
+  body="Service required"
+/>`),
+
+  part('crystal-sculpture', 'Crystal Sculpture', 'Crystal sculpture', 'Crystal', CrystalSculpture, `<CrystalSculpture
+  mode="bentley"
+  sparkle
+/>`),
+  part('crystal-gauge', 'Crystal Gauge', 'Crystal gauge', 'Crystal', CrystalGauge, `<CrystalGauge
+  value={0}
+  unit="mph"
+/>`),
+  part('ring-spark', 'Ring Spark', 'Ring spark', 'Crystal', RingSpark, `<CrystalGauge value={64} unit="mph">
+  <RingSpark at={64} />
+</CrystalGauge>`),
+
+  part('map', 'Map', 'Map', 'Widgets', MapPart, `<Map
+  route={route}
+  car={position}
+  destination={destination}
+/>`),
+  part('widget-media', 'Media', 'Media', 'Widgets', MediaWidget, `<MediaWidget
+  source="Naim for Bentley"
+  title="Clair de lune"
+  artist="Claude Debussy"
+  progress={0.38}
+/>`),
+  part('widget-navigation', 'Navigation', 'Navigation', 'Widgets', NavigationWidget, `<NavigationWidget
+  distance="400 yd"
+  turn="Turn right"
+  road="Pyms Lane"
+  arrive="09:52"
+/>`),
+  part('widget-range', 'Range', 'Range', 'Widgets', RangeWidget, `<RangeWidget
+  miles={312}
+  charge={0.78}
+  note="78%, charging to 90% by 07:00"
+/>`),
+  part('widget-car', 'Car', 'Car', 'Widgets', CarWidget, `<CarWidget
+  name="Torcal"
+  locked
+  inside="19°"
+  range="312 mi"
+/>`),
+  part('widget-climate', 'Climate', 'Climate', 'Widgets', ClimateWidget, `<ClimateWidget
+  cabin="21.5°"
+  airflow="Auto"
+  seat="Seat 2"
+  cooling="Off"
+/>`),
+  part('widget-agenda', 'Agenda', 'Agenda', 'Widgets', AgendaWidget, `<AgendaWidget
+  title="Lunch in Bray"
+  time="12:30"
+  journey="46 min, 38 mi"
+/>`),
+  part('widget-weather', 'Weather', 'Weather', 'Widgets', WeatherWidget, `<WeatherWidget
+  place="Crewe"
+  temperature="11°"
+  note="Clear until 16:00, then light rain"
+/>`),
+  part('widget-calls', 'Calls', 'Calls', 'Widgets', CallsWidget, `<CallsWidget
+  favourites={[
+    { name: 'Emma', kind: 'Mobile' },
+    { name: 'Crewe office', kind: 'Work' },
+  ]}
+/>`),
+  part('widget-charging', 'Charging', 'Charging', 'Widgets', ChargingWidget, `<ChargingWidget
+  stop="Knutsford"
+  arrive={0.22}
+  note="Arrive with 22%, 350 kW, 18 min to 80%"
+/>`),
+  part('widget-drive-mode', 'Drive Mode', 'Drive mode', 'Widgets', DriveModeWidget, `<DriveModeWidget
+  mode="bentley"
+  curated={curated}
+  onCurated={setCurated}
+/>`),
+  part('widget-energy', 'Energy', 'Energy', 'Widgets', EnergyWidget, `<EnergyWidget
+  average="3.1 mi/kWh"
+  trips={[40, 64, 52, 88, 72, 96, 60, 80, 44, 70]}
+/>`),
+  part('widget-assistant', 'Assistant', 'Assistant', 'Widgets', AssistantWidget, `<AssistantWidget
+  greeting="Good morning, Jake"
+  hint="Try “Warm my seat” or “Take me home”"
+/>`),
+  part('widget-driver-assistance', 'Driver Assistance', 'Driver assistance', 'Widgets', DriverAssistanceWidget, `<DriverAssistanceWidget
+  speed="70 mph"
+  gap={3}
+  lanes
+/>`),
+  part('widget-seats', 'Seats', 'Seats', 'Widgets', SeatsWidget, `<SeatsWidget
+  programme="Wave massage"
+  intensity={3}
+  of={5}
+  left="12 min"
+/>`),
+]
+
+export default function InCarComponents(props) {
+  const groups = PARTS.reduce((a, p) => (a.includes(p.group) ? a : [...a, p.group]), [])
+  return (
+    <article className="bd icc">
+      <header><h1>In-Car Components</h1></header>
+      {groups.map(g => (
+        <section key={g} className="bd-sec icc-sec">
+          <h2>{g}</h2>
+          <div className="icc-items">
+            {PARTS.filter(p => p.group === g).map(p => (
+              <div key={p.id} className="icc-item">
+                <h3 className="icc-lab">{p.label}</h3>
+                <p.Render {...props} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </article>
+  )
+}

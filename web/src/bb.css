@@ -33,7 +33,7 @@
 .bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
 .bb-switch button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
 .bb-switch button:disabled{color:#767676;cursor:not-allowed}
-.bb-switch .ic{width:40px;padding:0;display:grid;place-items:center;border-left:1px solid var(--stroke-hairline)}
+.bb-switch .bb-ic{width:40px;padding:0;display:grid;place-items:center;border-left:1px solid var(--stroke-hairline)}
 .bb-menu{display:none}
 .bb main{min-width:0;outline:none;background:var(--surface-canvas)}
 /* pages: a small uppercase page label at the top, then 40 px Light section titles, as in the Brand Book */

@@ -47,6 +47,11 @@ export default function App() {
   const Page = PAGES[known]
   const meta = FLAT.find(f => f.p === known)
   useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Design System' }, [known])
+  // pages that exist in one theme only open in that theme
+  useEffect(() => {
+    if (/^\/(components\/(in-car|kombi|alerts|detox)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
+    else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLight(true); return 'brand' })
+  }, [known])
   // L switches light and dark, G steps through the three themes, on every documentation page
   useEffect(() => {
     if (FULL(known)) return
@@ -104,7 +109,7 @@ export default function App() {
         </aside>
         <div className="bb-switch">
           <div role="group" aria-label="Theme">{EXPS.map(([id, n, off]) => <button key={id} aria-pressed={exp === id} disabled={!!off} title={off ? 'Not available yet' : undefined} onClick={() => setExp(id)}>{n}</button>)}</div>
-          <button className="ic" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={18} /></button>
+          <button className="bb-ic" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={18} /></button>
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>

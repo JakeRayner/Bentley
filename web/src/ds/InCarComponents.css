@@ -1,0 +1,239 @@
+/* In-Car Components. Sizes, gaps, type and effects from the Figma board "12 In-car components" (42:2).
+   Every class is page scoped (icc-). Colours are tokens; glow strengths are the Figma accent/glow steps. */
+
+/* board layout: section title, then items 72 apart, each a 20 px label 20 above its part */
+.icc-sec{gap:48px}
+.icc-items{display:grid;gap:72px;min-width:0}
+.icc-item{display:grid;gap:20px;min-width:0}
+.icc-lab{font-size:20px;line-height:27px;font-weight:400;letter-spacing:0;margin:0}
+
+/* each part sits in its own in-car stage; glows and soft shadows may spill past it, as on the board */
+.hmi-stage.icc-stage{overflow:visible;min-width:0;max-width:100%}
+.icc-stage,.icc-stage [data-theme]{
+  --icc-g70:color-mix(in srgb,var(--accent-glow) 70%,transparent);
+  --icc-g40:color-mix(in srgb,var(--accent-glow) 40%,transparent);
+  --icc-g24:color-mix(in srgb,var(--accent-glow) 24%,transparent);
+  --icc-g12:color-mix(in srgb,var(--accent-glow) 12%,transparent);
+  --icc-line:color-mix(in srgb,var(--text-primary) 16%,transparent);
+  --icc-sheen:color-mix(in srgb,var(--c-core-white) 14%,transparent);
+}
+.icc-stage [data-theme]{background:none}
+.hmi-stage.icc-clipx{overflow-x:clip}
+.icc-stage button{-webkit-tap-highlight-color:transparent}
+.icc-stage button:active{opacity:.7}
+
+/* a component set: variants side by side, 24 in from the edge as the Figma set frame */
+.icc-set{display:flex;align-items:flex-start;gap:40px;padding:24px;width:max-content}
+.icc-set.icc-col{flex-direction:column;gap:24px}
+.icc-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.icc-scroll.icc-pad{padding-bottom:64px;margin-bottom:-64px}
+/* a whole figure, drawn at its real size and scaled to the page width */
+.icc-fit{width:100%}
+.icc-fit>div>div{transform-origin:0 0}
+.icc-fit-scroll{overflow-x:auto;overflow-y:hidden}
+
+/* glass surface: tiles, the pill toggle and widgets */
+.icc-glass{background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));box-shadow:inset 0 1px 0 var(--icc-sheen),0 20px 60px -15px var(--glass-shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+
+/* ---------- Car assets ---------- */
+.icc-cars{gap:48px}
+.icc-cars img{display:block}
+
+/* ---------- Backgrounds ---------- */
+.icc-bg{position:relative;overflow:hidden;background:var(--surface-canvas)}
+.icc-bg>*{position:absolute;pointer-events:none}
+.icc-glow{border-radius:50%;opacity:calc(var(--light-glow) / 100)}
+.icc-vig{inset:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 70%,var(--light-vignette))}
+.icc-rays{left:-686px;top:-260px;width:3170px;height:1760px;filter:blur(70px);opacity:calc(var(--light-streaks) / 100)}
+.icc-rays i{position:absolute;top:0;height:1760px;background:linear-gradient(180deg,var(--icc-g40),transparent 75%)}
+
+.icc-amb{width:1668px;height:1592px}
+.icc-amb .icc-l1{left:420px;top:-320px;width:1500px;height:1100px;background:radial-gradient(closest-side,var(--icc-g70),var(--icc-g24) 50%,transparent)}
+.icc-amb .icc-l2{left:-420px;top:820px;width:1100px;height:900px;background:radial-gradient(closest-side,var(--icc-g12),transparent)}
+.icc-amb .icc-sweep{left:-500px;top:820px;width:2800px;height:300px;transform-origin:0 0;transform:rotate(24deg);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c-core-white) 5%,transparent) 50%,transparent);filter:blur(60px);opacity:calc(var(--light-glow) / 100)}
+
+.icc-lbg{width:1668px;height:1592px}
+.icc-lbg .icc-l1{left:-366px;top:-760px;width:2400px;height:1400px;background:radial-gradient(closest-side,var(--icc-g70),var(--icc-g24) 45%,transparent)}
+
+.icc-kom{width:1920px;height:506px}
+.icc-kom .icc-l1{left:360px;top:-200px;width:1200px;height:900px;background:radial-gradient(closest-side,var(--icc-g70),var(--icc-g24) 50%,transparent);filter:blur(24px);opacity:calc(.28 * var(--light-glow) / 100)}
+.icc-kom .icc-l2,.icc-kom .icc-l3{top:-100px;width:900px;height:700px;background:radial-gradient(closest-side,var(--icc-g12),transparent)}
+.icc-kom .icc-l2{left:-300px}
+.icc-kom .icc-l3{left:1320px}
+.icc-kom .icc-vig{background:radial-gradient(ellipse 50% 50% at 50% 50%,transparent,color-mix(in srgb,var(--light-vignette) 25%,transparent) 70%,var(--light-vignette))}
+
+.icc-stream{position:relative;width:640px;height:120px}
+.icc-stream .icc-sglow{position:absolute;left:90px;top:15px;width:560px;height:90px;border-radius:50%;background:var(--icc-g24);filter:blur(14px)}
+.icc-stream svg{position:absolute;left:0;top:0;overflow:visible}
+.icc-stream path{stroke:var(--c-extended-hmi-pure-black);stroke-width:1}
+.icc-stream .icc-p1{fill:var(--icc-g40)}
+.icc-stream .icc-p2{fill:var(--icc-g70)}
+.icc-stream .icc-p3{fill:var(--accent)}
+.icc-stream .icc-p4{fill:var(--text-primary)}
+.icc-stream .icc-edge{position:absolute;left:80px;top:100px;width:560px;height:1.5px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text-primary) 35%,transparent))}
+
+/* the pool of light is 1000 x 560 and blurs 140 past its edge, so the figure keeps 140 clear on every side */
+.icc-detox{position:relative;width:1280px;height:840px}
+.icc-detox .icc-spot{position:absolute;left:140px;top:140px;width:1000px;height:560px;border-radius:50%;background:var(--c-core-white);filter:blur(70px)}
+.icc-detox .icc-wglow{position:absolute;left:460px;top:312px;width:360px;height:96px;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c-core-white) 28%,transparent))}
+.icc-detox .icc-wings{display:block;width:100%;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--c-core-grey-500),var(--c-core-grey-300)),var(--c-core-white) 35%,var(--c-core-grey-300) 55%,var(--c-core-grey-50))}
+
+/* ---------- Stage ---------- */
+.icc-stg{position:relative;width:948px;height:420px}
+.icc-stg .icc-cast{position:absolute;left:0;top:-2.45px;width:400px;height:228.57px;border-radius:50%;background:radial-gradient(closest-side,var(--icc-g70),var(--icc-g24) 45%,transparent);filter:blur(24px);opacity:calc(var(--light-glow) / 100)}
+.icc-stg .icc-floor{position:absolute;left:58.78px;top:162.75px;width:285.71px;height:36.73px;border-radius:50%;background:radial-gradient(closest-side,var(--icc-g70),transparent);filter:blur(12px);opacity:calc(var(--light-glow) / 100)}
+.icc-stg img{position:absolute;left:159px;top:45px;width:640px;height:302px}
+
+/* ---------- Buttons ---------- */
+.icc-modes{display:grid;grid-template-columns:repeat(6,104px);gap:24px}
+.icc-mode{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;color:var(--text-primary)}
+/* selected: a 2.5 px cut-glass ring. The Bentley B never sits in a ring. */
+.icc-mode:is([aria-pressed=true],[aria-checked=true]):not(.icc-mode-b)::before{content:'';position:absolute;inset:0;border-radius:50%;padding:2.5px;
+  background:conic-gradient(from 135deg,color-mix(in srgb,var(--text-primary) 25%,transparent),var(--text-primary) 14%,color-mix(in srgb,var(--text-primary) 35%,transparent) 30%,color-mix(in srgb,var(--text-primary) 15%,transparent) 50%,var(--text-primary) 64%,color-mix(in srgb,var(--text-primary) 30%,transparent) 82%,color-mix(in srgb,var(--text-primary) 25%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.icc-selector{display:flex;justify-content:center;align-items:center;gap:40px;width:824px;height:104px}
+
+.icc-pill{display:flex;align-items:center;gap:40px;width:420px;height:80px;padding:0 24px 0 32px;font-size:28px;font-weight:300;white-space:nowrap}
+.icc-switch{position:relative;flex:none;width:64px;height:36px;border-radius:18px;background:var(--accent-subtle);box-shadow:inset 0 2px 5px color-mix(in srgb,var(--c-extended-hmi-pure-black) 55%,transparent);transition:background-color .25s}
+.icc-switch::before{content:'';position:absolute;inset:-12px -8px}
+.icc-switch::after{content:'';position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)));box-shadow:0 2px 6px var(--glass-shadow);opacity:.9;transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+/* Curated Experience is amber in every drive mode */
+.icc-switch[aria-checked=true]{background:linear-gradient(180deg,var(--icc-sheen),transparent 45%),var(--curated);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 18%,transparent)}
+.icc-switch[aria-checked=true]::after{transform:translateX(28px);opacity:1}
+
+.icc-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:290px;height:290px;font-size:30px;line-height:41px;font-weight:300}
+.icc-tile::before{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,var(--icc-sheen),transparent);pointer-events:none}
+.icc-tile>*{position:relative}
+
+/* ---------- Cells ---------- */
+.icc-row{position:relative;display:flex;align-items:center;gap:28px;width:560px;height:96px;padding-left:28px;font-size:32px;line-height:44px;font-weight:300;text-align:left}
+.icc-row.icc-rail{width:520px}
+.icc-srow{position:relative;display:flex;align-items:center;gap:24px;width:980px;height:88px;padding:0 8px;font-size:30px;line-height:41px;font-weight:300;text-align:left}
+.icc-srow .icc-grow{flex:1}
+.icc-row>*,.icc-srow>*{position:relative}
+/* active: a soft underglow and a line of light along the bottom edge */
+.icc-row>.icc-ug,.icc-srow>.icc-ug{position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--icc-g24) 65%,transparent);opacity:.45;filter:blur(7.5px);pointer-events:none}
+.icc-row>.icc-sg,.icc-srow>.icc-sg{position:absolute;left:0;right:0;bottom:-6px;height:22px;background:linear-gradient(90deg,transparent,var(--icc-g70) 20%,var(--icc-g40) 60%,transparent);opacity:.5;filter:blur(6px);pointer-events:none}
+.icc-row>.icc-sh,.icc-srow>.icc-sh{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent) 12%,var(--accent) 62%,transparent);pointer-events:none}
+
+/* ---------- Controls ---------- */
+.icc-dots{display:flex;align-items:center;gap:20px;height:10px}
+.icc-dots button{position:relative;width:10px;height:10px;border-radius:50%;background:var(--text-primary)}
+.icc-dots button::before{content:'';position:absolute;inset:-14px -10px}
+
+/* ---------- Structure and messages ---------- */
+.icc-status{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:1668px;height:96px;padding:0 56px}
+.icc-status button{display:grid;place-items:center;width:40px;height:40px}
+.icc-status .icc-mid{display:flex;gap:56px}
+.icc-status .icc-sys{justify-self:end;display:flex;align-items:center;gap:20px;font-size:32px;line-height:44px;font-weight:400}
+.icc-signal{display:flex;align-items:flex-end;gap:4px;width:34px;height:26px}
+.icc-signal i{display:block;width:5px;background:currentColor}
+
+.icc-climate{position:relative;display:flex;align-items:center;justify-content:space-between;width:1668px;height:140px;padding:0 56px}
+.icc-climate::before{content:'';position:absolute;left:56px;right:56px;top:0;height:1px;background:var(--stroke-hairline)}
+.icc-climate .icc-u{font-size:28px;line-height:38px;font-weight:400;letter-spacing:.06em}
+.icc-climate .icc-u.icc-dim{font-size:26px;line-height:35px;color:var(--text-secondary)}
+.icc-climate .icc-t{font-size:64px;line-height:87px;font-weight:300}
+.icc-climate svg{color:var(--text-secondary)}
+/* the fan sits on the centre line of the display; the other ten items share the space between them */
+.icc-climate .icc-fanc{position:absolute;left:810px;top:46px}
+
+.icc-ovh{position:relative;display:flex;align-items:center;justify-content:space-between;width:1668px;height:120px;padding:0 56px;font-size:28px;line-height:38px;font-weight:300}
+.icc-ovh button{display:grid;place-items:center;width:40px;height:40px}
+.icc-ovh .icc-ovt{position:absolute;left:384px;width:900px;text-align:center}
+
+.icc-heads{align-items:flex-start}
+.icc-hd{white-space:nowrap}
+.icc-hd-title{font-size:40px;line-height:55px;font-weight:300}
+.icc-hd-sub{font-size:32px;line-height:44px;font-weight:300}
+.icc-hd-acc{font-size:28px;line-height:38px;font-weight:400;color:var(--accent)}
+.icc-hd-mode{font-size:44px;line-height:60px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.icc-hd-desc{font-size:30px;line-height:41px;font-weight:300}
+
+.icc-divider{position:relative;width:12px;height:1180px}
+.icc-divider::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--icc-g40) 6%,var(--icc-g24) 50%,transparent);filter:blur(4px)}
+.icc-divider::after{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--accent) 5%,color-mix(in srgb,var(--accent) 70%,transparent) 45%,transparent)}
+
+.icc-crease{position:relative;width:1668px;height:2px;top:22px;background:repeating-linear-gradient(90deg,var(--telltale-red) 0 12px,transparent 12px 20px)}
+.icc-crease span{position:absolute;left:1408px;top:-22px;font-size:14px;line-height:19px;font-weight:400;letter-spacing:.06em;color:var(--telltale-red);white-space:nowrap}
+
+.icc-dock{display:flex;gap:24px;width:max-content}
+.icc-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:168px;height:168px;font-size:24px;line-height:32px;font-weight:400}
+
+/* the cluster is always dark, so a Kombi message keeps white on black in both themes */
+.icc-kmsg{display:flex;flex-direction:column;align-items:center;gap:10px;width:400px;height:146px;padding:16px 20px 24px;border:1.5px solid var(--c-core-white);border-radius:8px;background:var(--c-extended-dial-face);color:var(--c-core-white);font-weight:300;text-align:center;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.icc-kmsg .icc-ktop{position:relative;align-self:stretch;height:28px}
+.icc-kmsg .icc-ktop button{position:absolute;left:0;top:2px;width:24px;height:24px;color:inherit}
+.icc-kmsg .icc-ktop button::before{content:'';position:absolute;inset:-10px}
+.icc-kmsg .icc-ktop>svg{position:absolute;left:166px;top:0}
+.icc-kmsg .icc-kt{font-size:22px;line-height:30px}
+.icc-kmsg .icc-kb{font-size:18px;line-height:25px}
+
+/* ---------- Crystal ---------- */
+.icc-cx{position:relative;width:1668px;height:960px;overflow:hidden;background:var(--surface-canvas)}
+.icc-cx i{position:absolute;left:0;right:0;bottom:0;height:886px;background:linear-gradient(250deg,var(--accent) 8%,var(--accent-strong) 46%,var(--accent-neon-end) 68%,var(--accent-deep))}
+
+.icc-gauge{position:relative;width:560px;height:560px}
+.icc-gauge>*{position:absolute}
+.icc-gauge .icc-gout{inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--text-primary) 5%,transparent) 55%,transparent);filter:blur(20px)}
+.icc-gauge .icc-gcentre{left:98px;top:98px;width:364px;height:364px;border-radius:50%;background:var(--surface-canvas);box-shadow:inset 0 6px 30px color-mix(in srgb,var(--surface-canvas) 90%,transparent)}
+.icc-gauge .icc-gring{left:70px;top:70px;width:420px;height:420px;border-radius:50%;border:27.3px solid color-mix(in srgb,var(--accent-strong) 9%,transparent)}
+.icc-gauge svg{left:0;top:0;overflow:visible}
+.icc-gauge .icc-gcuts{fill:none;stroke:color-mix(in srgb,var(--text-primary) 40%,transparent);stroke-width:.5;opacity:.42}
+.icc-gauge .icc-gspec{fill:none;stroke:var(--text-primary);stroke-width:2;opacity:.25;filter:blur(.75px)}
+.icc-gauge .icc-gglit{fill:var(--text-primary)}
+.icc-gauge .icc-gedge{left:98px;top:98px;width:364px;height:364px;border-radius:50%;padding:1px;opacity:.5;
+  background:conic-gradient(from 90deg,color-mix(in srgb,var(--text-primary) 10%,transparent),color-mix(in srgb,var(--text-primary) 55%,transparent) 12%,color-mix(in srgb,var(--text-primary) 6%,transparent) 30%,color-mix(in srgb,var(--text-primary) 8%,transparent) 55%,color-mix(in srgb,var(--text-primary) 38%,transparent) 66%,color-mix(in srgb,var(--text-primary) 5%,transparent) 85%,color-mix(in srgb,var(--text-primary) 10%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.icc-gauge .icc-gclip{inset:0;overflow:hidden}
+.icc-gauge .icc-gshade{position:absolute;left:300px;top:-70px;width:560px;height:700px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--surface-canvas) 50%,transparent),color-mix(in srgb,var(--surface-canvas) 25%,transparent) 60%,transparent);filter:blur(20px)}
+.icc-gauge .icc-gtick{left:279px;top:102px;width:2px;height:12px;background:var(--text-primary)}
+.icc-gauge .icc-gval{left:0;right:0;top:170px;height:170px;font-size:150px;line-height:170px;font-weight:300;letter-spacing:-.015em;text-align:center}
+.icc-gauge .icc-gunit{left:0;right:0;top:342px;height:34px;font-size:26px;line-height:34px;font-weight:400;text-align:center}
+
+.icc-spark{position:relative;width:60px;height:60px}
+.icc-spark::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--text-primary) 90%,transparent),color-mix(in srgb,var(--text-primary) 50%,transparent) 25%,transparent);filter:blur(3px)}
+.icc-spark::after{content:'';position:absolute;left:25px;top:25px;width:10px;height:10px;border-radius:50%;background:var(--text-primary)}
+
+/* ---------- Widgets ---------- */
+.icc-map{display:block;background:var(--surface-sunken)}
+.icc-map .icc-road{fill:none;stroke:var(--icc-line)}
+.icc-map .icc-route{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--c-core-white) 35%,transparent))}
+.icc-map .icc-dot{fill:var(--accent)}
+.icc-map .icc-dot-in{fill:var(--text-primary)}
+
+.icc-w{display:flex;flex-direction:column;gap:20px;width:520px;padding:32px 36px}
+.icc-w.icc-clipw{overflow:hidden}
+.icc-wh{display:flex;align-items:center;gap:14px;height:36px;font-size:24px;line-height:32px;font-weight:400;color:var(--text-secondary);white-space:nowrap}
+.icc-xl{font-size:112px;line-height:120px;font-weight:300;letter-spacing:-.015em;white-space:nowrap}
+.icc-l{font-size:64px;line-height:72px;font-weight:300;letter-spacing:-.015em;white-space:nowrap}
+.icc-m{font-size:44px;line-height:52px;font-weight:400;letter-spacing:-.015em;white-space:pre}
+.icc-s{font-size:32px;line-height:44px;font-weight:400;white-space:nowrap}
+.icc-c{font-size:24px;line-height:32px;font-weight:400;color:var(--text-secondary);white-space:nowrap}
+.icc-chips{display:flex;gap:24px;height:32px}
+.icc-chip{display:flex;align-items:center;gap:10px;font-size:24px;line-height:32px;font-weight:400;white-space:nowrap}
+.icc-track{width:448px;border-radius:9999px;background:var(--frosted-strong);overflow:hidden}
+.icc-track i,.icc-bars i{display:block;background:linear-gradient(180deg,var(--icc-sheen),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end))}
+.icc-track i{height:100%;border-radius:9999px}
+.icc-bars{display:flex;align-items:flex-end;gap:14px;height:96px}
+.icc-bars i{width:30px}
+
+.icc-media{display:flex;align-items:center;gap:24px;height:150px}
+.icc-art{flex:none;width:150px;height:150px;background:linear-gradient(135deg,var(--icc-g70),color-mix(in srgb,var(--c-core-white) 92%,transparent) 38%,var(--accent) 55%,var(--icc-g24))}
+.icc-media>div{display:flex;flex-direction:column;gap:6px}
+.icc-play{display:flex;justify-content:center;align-items:center;gap:56px;height:56px}
+.icc-play button{display:grid;place-items:center}
+.icc-turn{display:flex;align-items:center;gap:16px;height:86px}
+.icc-turn>div{display:flex;flex-direction:column;gap:2px}
+.icc-carimg{display:block;width:448px;height:268px;object-fit:contain}
+.icc-call{display:flex;align-items:center;gap:20px;height:78px}
+.icc-call i{flex:none;width:64px;height:64px;border-radius:50%;background:var(--frosted-strong)}
+.icc-call>div{display:flex;flex-direction:column;gap:2px}
+.icc-between{display:flex;align-items:center;justify-content:space-between;gap:20px;height:44px}
+.icc-lanes{position:relative;width:448px;height:268px;overflow:hidden}
+.icc-lanes svg{position:absolute;left:0;top:0}
+.icc-lanes .icc-ln{stroke:var(--icc-line);fill:none}
+.icc-lanes .icc-lead{stroke:var(--accent);stroke-width:4}
+.icc-lanes .icc-ego{position:absolute;left:192px;top:198px}
+
+@media (prefers-reduced-motion:reduce){.icc-switch,.icc-switch::after{transition:none}}

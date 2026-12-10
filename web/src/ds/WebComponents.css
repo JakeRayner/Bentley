@@ -1,0 +1,145 @@
+/* Web components, after the Figma board "10 Web components" (118:1615 light, 408:24928 dark).
+   Every size is the Figma size: 1 Figma px = 1 CSS px. Colours are tokens only. Prefix: wc- */
+
+/* ---- board layout shared with the Configurator page ---- */
+.wc-grid{display:grid;gap:var(--wc-gap,96px);min-width:0}
+.wc-part{min-width:0}
+.wc-name{font-size:22px;font-weight:400;line-height:30px;letter-spacing:0;margin:0 0 38px}
+/* a set of variants laid out as the Figma component set: columns side by side, 48 px apart */
+.wc-set{display:grid;grid-template-columns:repeat(var(--wc-cols,2),max-content);gap:48px;align-items:start;width:max-content;padding:25px}
+/* every part's root: resets that the parts need wherever they are shown */
+/* the 6 px of padding leaves room for focus rings, which the scrolling edge would otherwise cut off */
+.wc-r,.wc-r[data-theme]{min-width:0;overflow-x:auto;margin:-6px;padding:6px;background:transparent;color:var(--text-primary)}
+.wc-r.bd-scroll{padding-bottom:14px}
+.wc-r p{margin:0;max-width:none;text-wrap:wrap}
+.wc-r h4{margin:0;font-weight:300;letter-spacing:0;text-wrap:wrap}
+.wc-r img{display:block}
+.wc-r ul{list-style:none;margin:0;padding:0}
+
+/* ---- Web / Button ---- */
+/* Figma leaves out the letter spacing after the last letter, so it is taken off the right-hand side wherever letters are spaced */
+.wc-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;height:48px;padding:0 calc(36px - .15em) 0 36px;border:1px solid transparent;font-size:13px;font-weight:400;line-height:18px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.wc-btn.sm{font-size:12px;line-height:16px}
+.wc-btn.block{display:flex;width:100%}
+.wc-btn.primary{border:0;background:var(--action-primary);color:var(--text-on-action)}
+.wc-btn.primary:hover{background:color-mix(in srgb,var(--action-primary) 84%,var(--text-on-action))}
+.wc-btn.secondary{border-color:var(--text-primary);color:var(--text-primary)}
+.wc-btn.secondary:hover{background:var(--text-primary);color:var(--surface-canvas)}
+.wc-btn.ondark{border-color:var(--c-core-white);color:var(--c-core-white)}
+.wc-btn.ondark:hover{background:var(--c-core-white);color:var(--c-core-black)}
+.wc-btn.link{border:0;padding:0;margin-right:-.15em;color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
+.wc-btn.link:hover{text-decoration-thickness:2px}
+
+/* ---- text links in navigation ---- */
+.wc-lnk{display:inline-flex;align-items:center;gap:8px;margin-right:-.12em;font-size:12px;font-weight:400;line-height:16px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:inherit}
+.wc-lnk.end{gap:calc(8px - .12em);margin-right:0}
+.wc-lnk:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* on photographs and black, the focus ring is white */
+.wc-hero,.wc-banner,.wc-hdr.transparent{--focus-ring:var(--c-core-white)}
+
+/* ---- Web / Header ---- */
+.wc-hdr{position:relative;display:flex;align-items:center;justify-content:space-between;width:1440px;height:96px;padding:0 48px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-hdr.tablet{width:1024px;padding:0 32px}
+.wc-hdr.transparent{background:linear-gradient(180deg,color-mix(in srgb,var(--c-extended-hmi-pure-black) 55%,transparent),transparent);color:var(--c-core-white)}
+.wc-hdr-l{display:flex;align-items:center;gap:32px}
+.wc-hdr.tablet .wc-hdr-l{gap:40px}
+.wc-hdr-r{display:flex;align-items:center;gap:24px}
+.wc-hdr-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.wc-hdr.mobile{display:block;width:390px;height:136px;padding:16px 16px 0}
+.wc-hdr.mobile .wc-hdr-row{position:relative;display:flex;align-items:center;justify-content:space-between;height:38px;margin-top:21px}
+
+/* ---- Web / Menu ---- */
+.wc-menu{width:390px;padding:24px 16px 48px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-menu-close{display:flex;justify-content:flex-end;padding-bottom:24px}
+.wc-menu-close button{display:block}
+.wc-menu ul{list-style:none;margin:0;padding:0}
+.wc-menu-item{display:flex;align-items:center;gap:16px;width:100%;padding:20px 0;font-size:16px;font-weight:400;line-height:22px;letter-spacing:.1em;text-transform:uppercase;text-align:left;white-space:nowrap}
+.wc-menu-item.wc-ic{line-height:24px}
+.wc-menu-item:hover{text-decoration:underline;text-underline-offset:5px}
+.wc-menu-rule{height:1px;background:var(--stroke-hairline)}
+
+/* ---- Web / Anchor nav ---- */
+.wc-anchor{display:flex;align-items:center;justify-content:center;gap:48px;width:1440px;height:72px;background:var(--surface-canvas);box-shadow:inset 0 1px 0 var(--stroke-hairline),inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.wc-anchor button{flex:none;height:40px;padding:8px 0 10px;font-size:16px;font-weight:300;line-height:22px;white-space:nowrap}
+.wc-anchor button[aria-current=true]{box-shadow:inset 0 -2px 0 var(--accent)}
+.wc-anchor.mobile{justify-content:flex-start;gap:24px;width:390px;height:56px;padding-left:16px;overflow-x:auto;scrollbar-width:none}
+.wc-anchor.mobile::-webkit-scrollbar{display:none}
+
+/* ---- Web / Footer ---- */
+.wc-foot{display:flex;flex-direction:column;align-items:center;gap:56px;width:1440px;padding:72px 120px 48px;background:var(--surface-raised);color:var(--text-primary)}
+.wc-foot-util{display:flex;align-items:center;gap:56px}
+.wc-foot-rule{align-self:stretch;height:1px;background:var(--stroke-hairline)}
+.wc-foot-cols{align-self:stretch;display:grid;grid-template-columns:repeat(5,240px)}
+.wc-foot-col h4{font-size:20px;line-height:27px}
+.wc-foot-col ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;justify-items:start}
+.wc-foot-col li button{display:block;font-size:13px;font-weight:300;line-height:18px;color:var(--text-secondary);text-align:left}
+.wc-foot-col li button:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
+.wc-foot-legal{font-size:12px;font-weight:300;line-height:16px;color:var(--text-secondary)}
+.wc-foot.mobile{gap:40px;width:390px;padding:48px 24px 32px}
+.wc-foot.mobile .wc-foot-util{flex-direction:column;gap:16px}
+.wc-foot.mobile .wc-foot-cols{grid-template-columns:1fr;gap:32px}
+.wc-foot.mobile .wc-foot-col h4{line-height:24.6px}
+.wc-foot.mobile .wc-foot-col h4 button{display:block;width:100%;font-weight:300;text-align:left}
+.wc-foot.mobile .wc-foot-col ul{margin-top:14px}
+
+/* ---- shared type for page sections ---- */
+.wc-eyebrow{margin-right:-.15em;font-size:13px;font-weight:400;line-height:18px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.wc-r .wc-h{font-size:44px;line-height:60px}
+.wc-body{font-size:18px;font-weight:300;line-height:1.6;color:var(--text-secondary)}
+
+/* ---- Web / Hero ---- */
+.wc-hero{position:relative;width:1440px;height:760px;overflow:hidden;background:var(--c-core-black);color:var(--c-core-white)}
+.wc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wc-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--c-extended-hmi-pure-black) 60%,transparent))}
+.wc-hero-txt{position:absolute;left:0;right:0;bottom:96px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.wc-r .wc-hero-t{font-size:80px;line-height:109px}
+.wc-hero-s{font-size:36px;font-weight:300;line-height:49px}
+.wc-hero.mobile{width:390px;height:640px}
+.wc-hero.mobile .wc-hero-txt{left:24px;right:24px;bottom:64px}
+.wc-hero.mobile .wc-hero-t{font-size:44px;line-height:60px}
+.wc-hero.mobile .wc-hero-s{font-size:20px;line-height:27px}
+
+/* ---- Web / Section intro ---- */
+.wc-intro{display:flex;flex-direction:column;align-items:center;gap:24px;width:1440px;padding:120px 240px;background:var(--surface-canvas);color:var(--text-primary);text-align:center}
+.wc-actions{display:flex;gap:16px}
+.wc-intro.mobile{width:390px;padding:64px 24px}
+.wc-intro.mobile .wc-h{font-size:28px;line-height:38px}
+.wc-intro.mobile .wc-actions{align-self:stretch;flex-direction:column;gap:12px}
+
+/* ---- Web / Feature split ---- */
+.wc-split{display:flex;align-items:center;width:1440px;height:700px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-split img{flex:none;width:840px;height:700px;object-fit:cover}
+.wc-split-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px;width:440px;margin:0 80px}
+.wc-split.right{flex-direction:row-reverse}
+.wc-split.mobile{flex-direction:column;align-items:stretch;width:390px;height:auto;padding-bottom:48px}
+.wc-split.mobile img{width:390px;height:325px}
+.wc-split.mobile .wc-split-txt{width:auto;margin:40px 24px 0}
+.wc-split.mobile .wc-h{font-size:28px;line-height:38px}
+
+/* ---- Web / Banner ---- */
+.wc-banner{display:flex;align-items:center;justify-content:center;width:1440px;height:700px;background:var(--c-core-black);color:var(--c-core-white)}
+.wc-banner-txt{display:flex;flex-direction:column;align-items:center;gap:16px;width:640px;text-align:center}
+.wc-banner .wc-eyebrow,.wc-banner .wc-body{color:inherit}
+.wc-banner.mobile{width:390px;height:520px}
+.wc-banner.mobile .wc-banner-txt{width:342px}
+.wc-banner.mobile .wc-h{font-size:28px;line-height:38px}
+.wc-banner.mobile .wc-body{line-height:25px}
+
+/* ---- Web / Card ---- */
+.wc-card{display:flex;flex-direction:column;gap:16px;width:320px;color:var(--text-primary)}
+.wc-card img{width:320px;height:440px;object-fit:cover}
+.wc-r .wc-card-t{font-size:24px;line-height:33px}
+.wc-card-txt{display:flex;flex-direction:column;gap:4px}
+.wc-card-b{font-size:16px;font-weight:300;line-height:1.5;color:var(--text-secondary)}
+
+/* ---- Accordion (Web / Feature list item) ---- */
+.wc-acc{width:560px;max-width:100%;color:var(--text-primary)}
+.wc-acc>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px 0;border-bottom:1px solid var(--stroke-hairline);font-size:20px;font-weight:300;line-height:27px;text-align:left}
+.wc-acc>button svg{transition:transform .3s}
+.wc-acc>button[aria-expanded=true] svg{transform:rotate(45deg)}
+.wc-acc-ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.wc-acc-ans.open{grid-template-rows:1fr}
+.wc-acc-ans>div{overflow:hidden}
+.wc-acc-ans p{padding:16px 0 20px;font-size:16px;line-height:1.6;color:var(--text-secondary)}
+@media (prefers-reduced-motion:reduce){.wc-acc-ans,.wc-acc>button svg,.wc-btn{transition:none}}

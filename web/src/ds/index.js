@@ -7,7 +7,12 @@ import * as Icons from './Icons.jsx'
 import * as Logos from './Logos.jsx'
 import * as Imagery from './Imagery.jsx'
 import * as DeviceFrames from './DeviceFrames.jsx'
+import * as Controls from './Controls.jsx'
+import * as Inputs from './Inputs.jsx'
 import * as AppComponents from './AppComponents.jsx'
+import * as WebComponents from './WebComponents.jsx'
+import * as Configurator from './Configurator.jsx'
+import * as InCarComponents from './InCarComponents.jsx'
 export const MODS = {
   '/foundations/colour': Colour,
   '/foundations/typography': Typography,
@@ -16,6 +21,11 @@ export const MODS = {
   '/foundations/logos': Logos,
   '/foundations/imagery': Imagery,
   '/foundations/device-frames': DeviceFrames,
+  '/components/controls': Controls,
+  '/components/inputs': Inputs,
   '/components/app': AppComponents,
+  '/components/web': WebComponents,
+  '/components/configurator': Configurator,
+  '/components/in-car': InCarComponents,
 }
 export const DS = Object.fromEntries(Object.entries(MODS).map(([p, m]) => [p, m.default]))

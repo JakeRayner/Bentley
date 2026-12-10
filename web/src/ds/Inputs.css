@@ -1,0 +1,94 @@
+/* Inputs page. Sizes, gaps, type and colour bindings from the Figma boards "08 Inputs"
+   (Brand light 51:220, Brand dark 313:25694, HMI dark 315:26321, HMI light 381:27540). 1 Figma px = 1 CSS px. */
+
+.inp-stage{
+  min-width:0;font-weight:300;
+  --inp-line:var(--action-primary);
+  --inp-u8:color-mix(in srgb,var(--text-primary) 8%,transparent);
+  --inp-u35:color-mix(in srgb,var(--text-primary) 35%,transparent);
+}
+/* On dark the action colour is a fill, so the active outline and caret use the text colour (Figma dark: white). */
+.inp-stage[data-theme=bentley]{--inp-line:var(--text-primary)}
+.inp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- the matrix: a 260 label column, then six states, 400 wide and 80 apart ---------- */
+.inp-mx{display:grid;grid-template-columns:260px repeat(6,400px);column-gap:80px;row-gap:80px;align-items:start;width:max-content;padding:20px 40px 24px 0}
+.inp-r{display:contents}
+.inp-ch,.inp-rh{font-size:20px;line-height:27px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.inp-ch{height:20px}
+.inp-rh{align-self:stretch;padding-top:20px;position:sticky;left:0;z-index:3;background:var(--surface-canvas)}
+.inp-c{min-height:91px}
+.inp-car .inp-mx{grid-template-columns:260px repeat(6,420px);row-gap:40px}
+.inp-car .inp-ch{height:60px}
+.inp-car .inp-rh{padding-top:30px}
+.inp-car .inp-c{min-height:125px}
+.inp-car .inp-wrap.inp-area{min-height:245px}
+
+/* ---------- field, Brand: a hairline box, the label inside ---------- */
+.inp-wrap{width:400px}
+.inp-field{position:relative;height:64px;background:var(--surface-canvas);box-shadow:inset 0 0 0 1px var(--stroke-hairline);transition:box-shadow .15s}
+.inp-area .inp-field{height:160px}
+.inp-ctl{display:block;width:100%;height:100%;margin:0;padding:30px 20px 9px;border:0;border-radius:0;outline:0;background:none;color:var(--text-primary);font:inherit;font-size:18px;line-height:25px;font-weight:300;-webkit-appearance:none;appearance:none;resize:none}
+.inp-password .inp-ctl,.inp-select .inp-ctl,.inp-date .inp-ctl,.inp-search .inp-ctl{padding-right:56px}
+.inp-select .inp-ctl{cursor:pointer}
+.inp-ctl::-webkit-search-cancel-button,.inp-ctl::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.inp-ctl:disabled{color:var(--text-tertiary);-webkit-text-fill-color:var(--text-tertiary);opacity:1;cursor:not-allowed}
+.inp-label{position:absolute;left:20px;top:12px;font-size:13px;line-height:18px;color:var(--text-secondary);white-space:nowrap;pointer-events:none;transition:top .15s,font-size .15s,line-height .15s}
+.inp-field[data-empty=true]:not(:has(.inp-ctl:focus)) .inp-label{top:21px;font-size:18px;line-height:25px}
+.inp-area .inp-field[data-empty=true]:not(:has(.inp-ctl:focus)) .inp-label{top:20px}
+.inp-l-short,.inp-field:not([data-empty=true]) .inp-l-long,.inp-field:has(.inp-ctl:focus) .inp-l-long{display:none}
+.inp-field:not([data-empty=true]) .inp-l-short,.inp-field:has(.inp-ctl:focus) .inp-l-short{display:inline}
+.inp-field.is-active,.inp-field:has(.inp-ctl:focus){box-shadow:inset 0 0 0 1px var(--inp-line)}
+.inp-field.is-error{box-shadow:inset 0 0 0 1px var(--status-error)}
+.inp-field.is-off{background:var(--surface-sunken)}
+.inp-trail,.inp-eye{position:absolute;color:var(--text-secondary)}
+.inp-trail{right:20px;top:20px;pointer-events:none}
+.inp-eye{right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center}
+.inp-eye:disabled{cursor:not-allowed}
+/* Active, held still: a caret after the value. It steps aside the moment the field is really focused. */
+.inp-ghost{position:absolute;left:20px;right:20px;top:30px;overflow:hidden;font-size:18px;line-height:25px;white-space:pre;color:transparent;pointer-events:none}
+.inp-area .inp-ghost{white-space:pre-wrap}
+.inp-ghost i{display:inline-block;width:1.5px;height:22px;margin-left:2px;vertical-align:top;background:var(--inp-line)}
+.inp-field:has(.inp-ctl:focus) .inp-ghost{display:none}
+.inp-dots{-webkit-text-security:disc}
+.inp-msg,.inp-help{margin:8px 0 0;max-width:none;font-size:14px;line-height:19px}
+.inp-msg{color:var(--status-error)}
+.inp-help{text-align:right;color:var(--text-secondary)}
+
+/* ---------- field, in-car: no box, a line underneath, larger type ---------- */
+.inp-car .inp-wrap{width:420px}
+.inp-car .inp-field{height:88px}
+.inp-car .inp-field,.inp-car .inp-field.is-off,.inp-car .inp-field.is-active,.inp-car .inp-field.is-error,.inp-car .inp-field:has(.inp-ctl:focus){background:none;box-shadow:none}
+.inp-car .inp-area .inp-field{height:200px}
+.inp-car .inp-field::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--inp-u8),var(--inp-u35) 50%,var(--inp-u8))}
+.inp-car .inp-field.is-active::after,.inp-car .inp-field:has(.inp-ctl:focus)::after{height:2px;background:var(--accent)}
+.inp-car .inp-field.is-error::after{height:2px;background:var(--status-error)}
+.inp-car .inp-ctl{padding:36px 28px 14px;font-size:28px;line-height:38px}
+.inp-car .inp-password .inp-ctl,.inp-car .inp-select .inp-ctl,.inp-car .inp-date .inp-ctl,.inp-car .inp-search .inp-ctl{padding-right:60px}
+.inp-car .inp-ctl:disabled{color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)}
+.inp-car .inp-label{left:28px;top:12px;font-size:18px;line-height:25px;color:var(--text-primary)}
+.inp-car .inp-field[data-empty=true]:not(:has(.inp-ctl:focus)) .inp-label{top:26px;font-size:28px;line-height:38px}
+.inp-car .inp-trail{right:16px;top:30px;color:var(--text-primary)}
+.inp-car .inp-eye{right:8px;top:22px;color:var(--text-primary)}
+.inp-car .is-off .inp-trail,.inp-car .inp-eye:disabled{opacity:.4}
+.inp-car .inp-msg,.inp-car .inp-help{margin-top:10px;font-size:20px;line-height:27px}
+.inp-car .inp-help{text-align:left;color:var(--text-primary);opacity:.6}
+
+/* ---------- voice search, in-car only ---------- */
+.inp-vrow{display:grid;grid-template-columns:260px 1100px;column-gap:80px;align-items:start;width:max-content;margin-top:96px;padding-bottom:24px}
+.inp-vrow.inp-vrow-solo{margin-top:0;padding-top:20px}
+.inp-voice{position:relative;display:flex;align-items:center;gap:24px;width:1100px;height:88px;padding:0 32px;color:var(--text-primary);background:var(--frosted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.inp-voice::after{content:'';position:absolute;left:32px;right:32px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--inp-u8),var(--inp-u35) 50%,var(--inp-u8))}
+.inp-voice:has(input:focus)::after{height:2px;background:var(--accent)}
+.inp-voice input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:inherit;font:inherit;font-size:30px;line-height:41px;font-weight:300;-webkit-appearance:none;appearance:none}
+.inp-voice input::placeholder{color:var(--text-primary);opacity:1}
+.inp-voice input::-webkit-search-cancel-button,.inp-voice input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.inp-voice button{flex:none;width:44px;height:44px;margin:-4px;display:grid;place-items:center}
+
+/* small screens: the matrix scrolls freely, the type column moves with it */
+@media (max-width:900px){
+  .inp-rh{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  .inp-field,.inp-label{transition:none}
+}
