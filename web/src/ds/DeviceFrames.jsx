@@ -27,7 +27,8 @@ const IPHONE = [
   ['iPhone Air', 420, 912, true],
   ['iPhone 17 Pro Max, 18 Pro Max', 440, 956, true],
   ['iPhone Duo, closed', 466, 678, false],
-  ['iPhone Duo, open', 626, 890, false],
+  ['iPhone Duo, open, portrait', 626, 890, false],
+  ['iPhone Duo, open, landscape', 890, 626, false],
 ]
 
 // [name, width, height]
