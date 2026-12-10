@@ -19,7 +19,7 @@ Bentley has two visual languages that do not talk to each other: the brand book 
 5. **Deck.** Rebuilt to three beats in eight slides, with the opening line on slide 1 and the three options on slide 6. `deck/outline.md` is rewritten. Slide images are in `deck/images/slide-01.png` to `slide-08.png` (1920 x 1080).
 6. **Glass capture assets.** Swapping in the photographs is one step: drop `facet.jpg`, `edge.jpg` and `caustic.jpg` into `web/public/assets/glass-capture/`. The manifest is written automatically. See the README in that folder.
 7. **Demo-proofing.** A hidden presenter page (`#/presenter`) links every screen in talk order. `DEMO.md` is a minute-by-minute run sheet with keys, a local fallback and five backup clips to record. Checked at 1920 x 1080: 33 pages, three prototypes and eight slides, no console errors, every button clicked.
-8. **Deck in Figma.** FIGMA_DECK_LINE
+8. **Deck in Figma.** A new page, "Presentation deck", holds the eight slides as editable 1920 x 1080 frames in the Bentley typeface: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=449-3 . The product screens inside them are scaled duplicates of the existing frames. Two differences from the web deck: the cover screens are flat, not tilted in 3D, and the contrast figures on slide 6 are typed, not calculated.
 
 ## Links
 - Site: https://jakerayner.github.io/Bentley/
