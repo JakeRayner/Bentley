@@ -1,0 +1,85 @@
+/* Device Frames page. Sizes, fills and type from the Figma board "05 Device frames".
+   Frames are built at their true pixel size inside .df-real and shown at a fixed scale by .df-scaled. */
+.df{
+  /* Wireframe greys. These are the neutral fills of the Figma wireframes, the same in light and dark; they are not theme tokens. */
+  --df-wire-bg:#e0e0e0;--df-wire-bar:#cdcdcd;--df-wire-content:#ececec;--df-wire-curve:#d6d6d6;--df-wire-panel:#f6f6f6;
+  --df-wire-tell:#b0b0b0;--df-wire-dial:#969696;--df-wire-map:#d0d0d0;--df-wire-notch:#4a4a4a;--df-wire-line:#b4b4b4;
+  --df-ink:#3c3c3c;--df-ink-panel:#464646;--df-ink-tell:#282828;--df-ink-dial:#fafafa;
+}
+.df ul{list-style:none;margin:0;padding:0}
+.bd-sec.df-sec{gap:40px}
+
+/* A row of frames: name, caption, frame */
+.df-row{display:flex;align-items:flex-start;gap:32px;width:max-content}
+.df-item{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.df-car .df-item{gap:12px}
+.df-name{display:flex;gap:.4em;margin:0;max-width:none;font-size:20px;line-height:27px;font-weight:400;white-space:nowrap}
+.df-cap{margin:0;max-width:none;font-size:14px;line-height:19px;font-weight:300;white-space:nowrap;color:var(--text-secondary)}
+.df-car .df-cap{color:inherit}
+
+.df-scaled{position:relative;flex:none;overflow:hidden}
+.df-real{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* Web breakpoints: a hairline outline round a white page */
+.df-web{box-sizing:border-box;flex:none;border:1px solid var(--c-core-heritage-300);background:var(--c-core-white)}
+
+/* Phones: a 7 px outline, rounded, round a white screen */
+.df-phone{box-sizing:border-box;width:100%;height:100%;border:7px solid var(--c-core-off-black-100);background:var(--c-core-off-black-100)}
+.df-screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--c-core-white)}
+.df-phone-ios{border-radius:59px}
+.df-phone-ios .df-screen{border-radius:52px}
+.df-phone-android{border-radius:43px}
+.df-phone-android .df-screen{border-radius:36px}
+
+/* iOS status bar, 62 high: time, island, levels */
+.df-ios-bar{position:relative;height:62px;color:var(--c-core-black)}
+.df-ios-bar.df-dark{color:var(--c-core-white)}
+.df-ios-time{position:absolute;left:9px;top:21.2px;width:128px;height:22px;text-align:center;font:600 17px/22px system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
+.df-island{position:absolute;left:50%;top:11px;width:125px;height:37px;margin-left:-62.5px;border-radius:18.5px;background:var(--c-core-black)}
+.df-ios-levels{position:absolute;top:25.67px;left:calc((100% - 18px) * .83333 - 34.165px);display:block}
+.df-ios-home{position:absolute;left:50%;bottom:8px;width:144px;height:5px;margin-left:-72px;border-radius:100px;background:var(--c-core-black)}
+
+/* Android status bar, 52 high: time, camera cutout, levels */
+.df-and-bar{position:relative;height:52px;color:var(--c-core-black)}
+.df-and-bar.df-dark{color:var(--c-core-white)}
+.df-and-time{position:absolute;left:24px;top:17px;font:500 14px/16px Roboto,system-ui,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
+.df-and-cam{position:absolute;left:50%;top:18px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--c-core-black)}
+.df-and-levels{position:absolute;right:24.5px;top:19px;display:block;overflow:visible;fill:var(--c-core-grey-900);stroke:var(--c-core-black);stroke-width:1}
+.df-dark .df-and-levels{fill:var(--c-core-white)}
+.df-dark .df-and-cam{box-shadow:inset 0 0 0 1px var(--c-core-white)}
+.df-and-home{position:absolute;left:50%;bottom:7px;width:108px;height:5px;margin-left:-54px;border-radius:2.5px;background:var(--c-core-black)}
+.df-and-gesture{position:absolute;left:0;right:0;bottom:0;height:24px}
+.df-and-handle{position:absolute;left:50%;top:10px;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--c-core-grey-900)}
+
+/* In-car wireframes: labelled zones */
+.df-wire{position:relative;width:100%;height:100%;overflow:hidden;background:var(--df-wire-bg);color:var(--df-ink);font-size:16px;line-height:22px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.df-zone{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line}
+.df-zone-bar{background:var(--df-wire-bar)}
+.df-zone-content{background:var(--df-wire-content);align-items:flex-start;justify-content:flex-start;padding:10px 12px}
+.df-zone-curve{background:var(--df-wire-curve);align-items:flex-start;justify-content:flex-start;padding:50px 12px}
+.df-zone-map{background:var(--df-wire-map);align-items:flex-start;justify-content:flex-start;padding:10px 12px}
+.df-zone-panel{background:var(--df-wire-panel);border-radius:16px;color:var(--df-ink-panel)}
+.df-zone-chip{background:var(--df-wire-panel);border-radius:6px;color:var(--df-ink-panel);font-size:12px;line-height:16px}
+.df-zone-tell{background:var(--df-wire-tell);border-radius:8px;color:var(--df-ink-tell)}
+.df-zone-dial{background:var(--df-wire-dial);border-radius:50%;color:var(--df-ink-dial)}
+.df-crease{position:absolute;left:0;top:1069px;width:100%;height:2px;background:var(--df-wire-line)}
+.df-notch{position:absolute;left:637.5px;top:414px;display:block;fill:var(--df-wire-notch)}
+.df-notch-lab{position:absolute;left:0;right:0;top:456px;text-align:center;color:var(--c-core-black)}
+
+/* App OS components, 1:1 */
+.bd-sec.df-parts{gap:48px}
+.df-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:72px;justify-items:start;min-width:0}
+.df-part{display:grid;grid-template-columns:minmax(0,1fr);gap:38px;justify-items:start;min-width:0;width:100%}
+.df-part-tight{gap:14px}
+.df-part>h3{font-size:22px;line-height:30px;font-weight:400}
+.df-part>.bd-scroll{justify-self:stretch}
+.df-set{display:flex;width:max-content}
+.df-set-ios{gap:32px;padding:25px}
+.df-set-and{gap:24px;padding:21px}
+.df-tile{flex:none;background:var(--c-core-white)}
+.df-tile.df-dark{background:var(--c-core-black)}
+.df-set-ios .df-tile{width:402px}
+.df-set-and .df-tile{width:412px}
+.df-island-solo{display:block;width:126px;height:37px;border-radius:18.5px;background:var(--c-core-black)}
+.df-night .df-island-solo{box-shadow:inset 0 0 0 1px var(--stroke-strong)}
+.df-gesture-solo{position:relative;display:block;width:412px;max-width:100%}

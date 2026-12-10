@@ -1,0 +1,60 @@
+/* Icons and Telltales page. Sizes, gaps and type from the Figma board "04 Icons and telltales". */
+.ico ul,.ico ol{list-style:none;margin:0;padding:0}
+.ico-svg{display:block;flex:none;overflow:visible}
+
+/* Sizes: five locks standing on one line, 16 to 48, label under each */
+.ico-sizes{position:relative;width:554px;height:118px}
+.ico-size{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.ico-size-box{height:48px;display:flex;align-items:flex-end}
+.ico-size-lab{display:grid;justify-items:center;font-size:13px;line-height:20.8px;font-weight:400;white-space:nowrap}
+
+/* Library: a title per group, then plain rows of icons with the name under each */
+.bd-sec.ico-lib{gap:64px}
+.ico-group{display:grid;gap:24px;min-width:0}
+.ico-group>h3,.ico-place>h3{font-size:20px;font-weight:300;line-height:1.36}
+.ico-grid{display:flex;flex-wrap:wrap;gap:32px 16px}
+.ico-cell{width:140px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:13px;line-height:18px;font-weight:400;text-align:center;white-space:nowrap}
+
+/* Telltales: a second title, colour rules, the full set, placement */
+.ico-tt{display:grid;gap:64px;min-width:0;margin-top:56px}
+.ico-tt-head{display:grid;gap:24px}
+.ico-tt-head h2{font-size:clamp(40px,5vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.bd-sec.ico-rules-sec{gap:40px}
+.ico-rules-sec>h3{font-size:30px;font-weight:300;letter-spacing:-.01em}
+.ico-rules{display:flex;gap:24px;width:max-content}
+.ico-rule{width:364px;height:230px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--c-core-black);color:var(--c-core-white)}
+.ico-rule-sw{width:64px;height:64px;flex:none}
+.ico-rule-name{font-size:28px;line-height:38px;font-weight:300}
+.ico-rule-text{display:grid;font-size:15px;line-height:20px;font-weight:300;color:var(--c-core-heritage-300)}
+.ico-rule-token{display:flex;gap:8px}
+
+.ico-tiles{display:flex;flex-wrap:wrap;gap:16px}
+.ico-tile{width:180px;height:129px;padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--c-core-black);color:var(--c-core-white);text-align:center}
+.ico-tile-name{font-size:13px;line-height:18px;font-weight:400;white-space:nowrap}
+.ico-tile-text{font-size:11px;line-height:15px;font-weight:300;white-space:nowrap}
+
+.ico-place{display:grid;gap:12px;max-width:1400px}
+.ico-place ol{counter-reset:ico-place}
+.ico-place li{counter-increment:ico-place;display:grid;grid-template-columns:30px minmax(0,1fr);font-size:20px;line-height:36px;font-weight:300}
+.ico-place li::before{content:counter(ico-place) '.';text-align:right;padding-right:8px}
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.bd-sec.ico-lib{gap:28px}
+.ico-group{gap:8px}
+.ico-group>h3,.ico-place>h3{font-size:16px;font-weight:400}
+.ico-grid{gap:0}
+.ico-cell{width:104px;height:76px;gap:10px;font-size:12px;line-height:16px}
+.ico-tt{gap:28px;margin-top:16px}
+.ico-tt-head{gap:8px}
+.ico-tt-head h2{font-size:30px;letter-spacing:-.01em}
+.bd-sec.ico-rules-sec{gap:16px}
+.ico-rules-sec>h3{font-size:16px;font-weight:400;letter-spacing:0}
+.ico-rules{gap:12px}
+.ico-rule{width:232px;height:auto;padding:20px;gap:6px}
+.ico-rule-sw{width:36px;height:36px}
+.ico-rule-name{font-size:18px;line-height:26px}
+.ico-rule-text{font-size:13px;line-height:18px}
+.ico-tiles{gap:8px}
+.ico-tile{width:148px;height:108px;padding:16px 8px;gap:8px}
+.ico-tile-name{font-size:12px;line-height:16px}
+.ico-place li{font-size:14px;line-height:24px}

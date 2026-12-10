@@ -1,0 +1,41 @@
+/* Typography page. Sizes, gaps and type from the Figma board "02 Typography". */
+.typ{--typ-rule:var(--c-core-off-black-300)}
+[data-theme^=daylight] .typ{--typ-rule:var(--c-core-heritage-300)}
+
+/* Specimen: two soft shadow boxes, no outline */
+.typ-spec{display:flex;flex-wrap:wrap;gap:32px;min-width:0}
+.typ-card{flex:1 1 520px;max-width:1012px;min-width:0;padding:56px;display:flex;flex-direction:column;gap:24px}
+.typ-card p{margin:0;max-width:none}
+.typ-glyph{font-size:240px;line-height:240px;letter-spacing:-9.6px;font-weight:inherit}
+.typ-name{font-size:40px;line-height:46px;letter-spacing:-.6px;font-weight:inherit;margin:0}
+.typ-chars{font-size:24px;line-height:40px;font-weight:inherit;overflow-wrap:anywhere}
+.typ-chars span{display:block}
+
+/* Type scale: one platform at a time, a row per style with a hairline under it */
+/* platform tabs: the same segmented switch as the theme switch in the top right corner, no rule across the page */
+.typ .pp-tabs{display:inline-flex;gap:0;width:max-content;max-width:100%;margin-bottom:8px;border:0;background:var(--surface-canvas);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.typ .pp-tabs button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.typ .pp-tabs button[aria-selected=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.typ .pp-tabs button[aria-selected=true]::after{content:none}
+.typ-table th,.typ-table td{border:0}
+.typ-table thead{border:0}
+.typ-table{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
+.typ-table thead th{padding:20px 24px 12px 0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.typ-table tbody tr{border-top:1px solid var(--typ-rule)}
+.typ-table tbody tr:last-child{border-bottom:1px solid var(--typ-rule)}
+.typ-table tbody th{width:140px;padding:24px 24px 24px 0;font-size:18px;line-height:28px;font-weight:400;vertical-align:middle}
+.typ-table td{padding:24px 24px 24px 0;font-size:16px;line-height:24px;font-weight:300;vertical-align:middle;white-space:nowrap}
+.typ-table td.typ-sample{width:100%;padding-right:48px}
+
+@media (max-width:900px){
+  .typ-card{padding:24px}
+}
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.typ-spec{gap:16px}
+.typ-card{flex:1 1 320px;max-width:520px;padding:28px 32px;gap:12px}
+.typ-glyph{font-size:96px;line-height:96px;letter-spacing:-3px}
+.typ-name{font-size:22px;line-height:28px;letter-spacing:-.2px}
+.typ-chars{font-size:15px;line-height:24px}
+.typ-table tbody th{padding:14px 24px 14px 0;font-size:15px;line-height:22px}
+.typ-table td{padding:14px 24px 14px 0;font-size:14px;line-height:20px}

@@ -1,0 +1,108 @@
+/* Site chrome measured from the Bentley Brand Book (brand.bentley.co.uk) at 1440 wide, so the two feel the same:
+   280 px white sidebar; logo 150 x 84 at 57, 48; search at 181; menu from 216; rows 38 px with Heritage White hairlines. */
+.shell.ds.bb{--shell-bg:#f7f6f1;--pill:rgba(4,4,4,.06);--pill-h:rgba(4,4,4,.12);--stroke-hairline:#dcd8c0;display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;background:var(--surface-canvas)}
+.shell.ds.bb[data-theme=bentley]{--shell-bg:#141414;--pill:rgba(255,255,255,.09);--pill-h:rgba(255,255,255,.18);--stroke-hairline:#3a392f}
+.bb-side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface-canvas);display:flex;flex-direction:column}
+.bb-logo{display:block;margin:48px 0 0 57px;width:150px;height:84px;flex:none}
+.bb-logo img{display:block;width:150px;height:84px}
+.bb-search{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;margin:35px 28px 0 32px;flex:none;font-size:14px;color:#767676}
+.bb-search label{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.bb-search input{flex:1;min-width:0;font:inherit;font-weight:300;color:var(--text-primary);background:none;border:0;outline:0;padding:0;-webkit-appearance:none;appearance:none}
+.bb-search input::placeholder{color:#767676}
+.bb-search input::-webkit-search-cancel-button{display:none}
+.bb-book{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text-primary);font-weight:300;white-space:nowrap;flex:none}
+.bb-book:hover{text-decoration:underline}
+.bb-book svg{transform:rotate(-45deg)}
+.bb-nav{margin:21px 28px 0;flex:none}
+.bb-nav ul{list-style:none;margin:0;padding:0}
+.bb-top{display:flex;align-items:center;justify-content:space-between;width:100%;height:37px;padding:0 9px 0 4px;font-size:16px;font-weight:300;line-height:24px;text-decoration:none;text-align:left;color:var(--text-primary)}
+.bb-l1>li.line{border-top:1px solid var(--stroke-hairline)}
+.bb-top.cur,.bb-top[aria-expanded=true] span{font-weight:600}
+.bb-top svg{transition:transform .2s}
+.bb-top[aria-expanded=true] svg{transform:rotate(90deg)}
+.bb-top:hover span,.bb-l2 a:hover{text-decoration:underline}
+.bb-l2{padding:0 0 9px}
+.bb-l2 a{display:block;padding:9px 0 9px 12px;font-size:14px;font-weight:300;line-height:16px;text-decoration:none;color:var(--text-primary)}
+.bb-l2 a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}
+.bb-l3 a{padding-left:28px}
+.bb-l2.hits{border-top:1px solid var(--stroke-hairline);padding-top:9px}
+.bb-l2 .none{padding:9px 12px;font-size:14px}
+.bb-note{margin:auto 28px 24px 32px;padding-top:32px;font-size:12px;line-height:1.5;color:#767676;max-width:none}
+.bb-switch{position:fixed;top:24px;left:336px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb-switch>div{display:flex}
+.bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.bb-switch button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.bb-switch button:disabled{color:#767676;cursor:not-allowed}
+.bb-switch .bb-ic{width:44px;padding:0;display:grid;place-items:center}
+/* component pages carry the same switch in the page, under the description */
+.bb.on-part .bb-switch{display:none}
+.bb-menu{display:none}
+.bb main{min-width:0;outline:none;background:var(--surface-canvas)}
+/* pages: a small uppercase page label at the top, then 40 px Light section titles, as in the Brand Book */
+.bb .bd,.bb .doc,.bb .fig{padding:96px 56px 72px;margin:0;max-width:none}
+.bb .doc{gap:48px}
+.bb .bd>header h1,.bb .doc-head h1{font-size:14px;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;line-height:18.2px}
+.bb .bd>header,.bb .doc-head{min-height:40px}
+.bb .bd-sec>h2,.bb .sec>h2{font-size:40px;line-height:44px;font-weight:300;letter-spacing:0}
+.bb .bd-sec>h3{font-size:36px;line-height:39.6px;font-weight:300}
+.bb .pager{max-width:none;margin:0;padding:28px 56px 56px;border-top:1px solid var(--stroke-hairline)}
+.bb .ov-hero{min-height:min(820px,100vh)}
+.bb .ov-rh{top:32px}
+@media (max-width:900px){
+  .shell.ds.bb{grid-template-columns:minmax(0,1fr)}
+  .bb-side{display:none;position:fixed;inset:0;z-index:40;height:auto}
+  .bb.nav-open .bb-side{display:flex}
+  .bb-menu{display:grid;place-items:center;position:fixed;left:12px;top:16px;z-index:41;width:40px;height:40px;background:var(--surface-canvas);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+  .bb .bd,.bb .doc,.bb .fig{padding:88px 16px 56px}
+  .bb .bd>header,.bb .doc-head,.bb .pp-tabs{padding-right:0;margin-right:0}
+  .bb-switch{top:16px;left:64px}
+  .bb-switch button{padding:0 10px}
+  .bb .pager{padding:24px 16px 48px}
+}
+/* Materials page: cut crystal is parked for now */
+.m22-c.off{opacity:.32;filter:grayscale(1);pointer-events:none}
+/* Rules box, one style everywhere (Placement and Behaviour, Logo Rules, Imagery Rules, every rules list):
+   a white surface (the dark raised surface in dark), a soft shadow, no outline, the small title inside. */
+.bb .rules-box,.bb ol.rules{box-sizing:border-box;max-width:720px;margin:0;padding:24px 28px;background:#fff;box-shadow:0 8px 30px rgba(4,4,4,.08);display:grid;gap:12px}
+.bb[data-theme=bentley] .rules-box,.bb[data-theme=bentley] ol.rules{background:var(--surface-raised);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bb .rules-box>h3{margin:0;font-size:16px;line-height:1.36;font-weight:400}
+.bb .rules-box ol{list-style:decimal inside;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:22px;font-weight:300}
+.bb ol.rules{gap:8px}
+.bb ol.rules li{padding:0;border:0;font-size:14px;line-height:22px;font-weight:300}
+/* Component pages: a big title, a line on what it is for, the component, then the code with a tab per language */
+.bb .bd.pp{display:grid;gap:40px;align-content:start;padding-top:136px}
+.bb .pp>.pp-head{display:grid;gap:12px;padding:0;min-height:0}
+.bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.01em;text-transform:none}
+.bb .pp-desc{margin:0;max-width:62ch;font-size:18px;line-height:1.6;font-weight:300}
+.bb .pp-ex{gap:40px}
+.bb .pp-v{display:grid;gap:16px;min-width:0}
+.bb .pp-vh{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.bb .pp-codebox{display:grid;gap:0;min-width:0}
+.bb .pp-codebox .pp-tabs{box-shadow:none;background:var(--surface-sunken)}
+.bb .pp-codebox .pp-code{width:auto;min-width:0;background:var(--surface-sunken);box-shadow:none;padding:24px 28px;max-height:560px;overflow:auto}
+/* the menu: a filled row for the page you are on, no underline */
+.bb .bb-l2 a[aria-current=page]{text-decoration:none;background:var(--pill);font-weight:400}
+.bb .bb-l2 a{padding-left:12px;margin-left:0}
+@media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px;padding-top:96px}}
+/* Components sit on the page itself: no shadow box behind them (Jake, 10 Dec) */
+.bb .bd-stage,.bb [data-theme] .bd-stage,.bb .bd-stage[data-theme]{padding:0;background:transparent;box-shadow:none}
+.bb .bd-stage.hmi-stage{background:transparent}
+.bb .bd-stage>*{margin:2px}
+/* the switches under the description: light or dark (sun, moon), then Component or Example. The selected one is filled. */
+.bb .pp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:-8px}
+.bb .pp-seg{display:inline-flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb[data-theme=bentley] .pp-seg{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 40%,transparent),0 2px 14px rgba(0,0,0,.5)}
+.bb .pp-seg button{display:grid;place-items:center;min-width:44px;height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.bb .pp-seg button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.bb .pp-seg button:focus-visible{position:relative;z-index:1}
+/* Materials: the surfaces side by side */
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.m3.phones{grid-template-columns:repeat(3,minmax(0,280px));justify-content:start}
+@media (max-width:1100px){.m3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.m3,.m3.phones{grid-template-columns:1fr}}
+.bb .bd-stage.back{background:transparent}
+/* the code box never pushes the page wider than the screen: long lines scroll inside it */
+.bb .pp-codebox{grid-template-columns:minmax(0,1fr)}
+.bb .pp-codebox>*{min-width:0;max-width:100%}
+.bb .pp-codebox .pp-code pre{padding-right:0;padding-top:40px}
+@media (min-width:901px){.bb .pp-codebox .pp-code pre{padding-top:0;padding-right:96px}}

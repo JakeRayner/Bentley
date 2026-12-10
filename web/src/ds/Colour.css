@@ -1,0 +1,72 @@
+/* Colour page. Sizes, gaps and type from the Figma board "01 Colour". */
+.col{--col-black-edge:var(--c-core-heritage-500)}
+[data-theme^=daylight] .col{--col-black-edge:transparent}
+
+.col-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-start;min-width:0}
+.col-item{display:flex;flex-direction:column;min-width:0}
+.col-sw{position:relative}
+/* White keeps its black edge on both boards; Black gains an edge on the dark board */
+.col-sw.col-white{box-shadow:inset 0 0 0 1px var(--c-core-black)}
+.col-sw.col-black{box-shadow:inset 0 0 0 1px var(--col-black-edge)}
+.col-cap{display:flex;flex-direction:column;gap:4px;margin:0;max-width:none}
+.col-name{font-weight:400}
+.col-hex{font-weight:300}
+.col-tag{position:absolute;left:10px;top:10px;font-size:14px;line-height:19px;font-weight:300}
+.col-lab{font-family:Bentley,sans-serif;font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:0}
+
+/* Primary Colours: 320 square swatches, 24 apart */
+.col-primary{gap:24px}
+.col-primary .col-item{width:320px;max-width:100%}
+.col-primary .col-sw{width:100%;aspect-ratio:1}
+.col-primary .col-cap{padding:14px 0 6px}
+.col-primary .col-name{font-size:16px;line-height:22px}
+.col-primary .col-hex{font-size:15px;line-height:20px}
+
+/* Shades: 140 x 110 swatches, 16 apart, one labelled group per scale */
+.col-groups{display:grid}
+.col-group{display:grid;gap:12px;padding:20px 0;min-width:0}
+.col-group:first-child{padding-top:0}
+.col-shade{gap:16px}
+.col-shade .col-item{width:140px}
+.col-shade .col-sw{height:110px}
+.col-shade .col-cap,.col-tell .col-cap{padding-top:12px}
+.col-shade .col-name,.col-tell .col-name{font-size:15px;line-height:20px}
+.col-shade .col-hex,.col-tell .col-hex{font-size:14px;line-height:19px}
+
+/* Status and Telltales: one panel per surface, colours fixed whatever the page theme */
+.col-status{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;min-width:0}
+.col-panel{display:grid;gap:28px;padding:48px;max-width:100%;min-width:0}
+.col-panel-dark{background:var(--c-core-black);color:var(--c-core-heritage-white)}
+.col-panel-light{background:var(--c-core-white);color:var(--c-core-black);box-shadow:0 8px 30px rgba(4,4,4,.08)}
+.col-tell{gap:20px}
+.col-tell .col-item{width:170px}
+.col-tell .col-sw{height:120px}
+.col-panel-dark .col-sw{box-shadow:inset 0 0 0 1px var(--c-core-white)}
+.col-panel-light .col-sw{box-shadow:inset 0 0 0 1px var(--c-core-black)}
+
+@media (max-width:900px){
+  .col-panel{padding:24px}
+  .col-primary .col-item{width:calc(50% - 12px)}
+}
+
+/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
+.col-primary{flex-wrap:nowrap;gap:16px}
+.col-primary .col-item{flex:1 1 0;width:auto;max-width:220px}
+.col-primary .col-cap{padding:10px 0 0}
+.col-primary .col-name{font-size:15px;line-height:20px}
+.col-primary .col-hex{font-size:13px;line-height:18px}
+.col-group{gap:8px;padding:12px 0}
+.col-shade{gap:8px}
+.col-shade .col-item{width:88px}
+.col-shade .col-sw{height:64px}
+.col-shade .col-cap,.col-tell .col-cap{padding-top:8px;gap:0}
+.col-shade .col-name,.col-tell .col-name{font-size:13px;line-height:18px}
+.col-shade .col-hex,.col-tell .col-hex{font-size:12px;line-height:16px}
+.col-tag{left:6px;top:6px;font-size:11px;line-height:14px}
+.col-lab{font-size:11px;line-height:16px}
+.col-status{gap:16px}
+.col-panel{gap:16px;padding:24px}
+.col-tell{gap:12px}
+.col-tell .col-item{width:112px}
+.col-tell .col-sw{height:72px}
+@media (max-width:900px){.col-primary{flex-wrap:wrap}.col-primary .col-item{flex:0 0 calc(50% - 8px);max-width:none}}

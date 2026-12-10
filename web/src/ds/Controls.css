@@ -1,0 +1,187 @@
+/* Controls page. Sizes, gaps, type and colour bindings from the Figma boards "07 Controls"
+   (Brand light 38:2, Brand dark 350:27664, HMI dark 351:27545, HMI light 381:27070). 1 Figma px = 1 CSS px. */
+
+/* Page layout (specimens, stages, variants, captions, the matrix) is shared: board.css. This file is the components. */
+
+/* ---------- stage: one component with its variants, on its own theme ---------- */
+.ctl-stage{
+  min-width:0;font-weight:300;
+  --ctl-line:var(--action-primary);
+  --ctl-pressed:color-mix(in srgb,var(--action-primary) 62%,var(--c-core-black));
+  --ctl-line-pressed:var(--ctl-pressed);
+  --ctl-w14:color-mix(in srgb,var(--c-core-white) 14%,transparent);
+  --ctl-w18:color-mix(in srgb,var(--c-core-white) 18%,transparent);
+  --ctl-w32:color-mix(in srgb,var(--c-core-white) 32%,transparent);
+  --ctl-w42:color-mix(in srgb,var(--c-core-white) 42%,transparent);
+  --ctl-k25:color-mix(in srgb,var(--c-extended-hmi-pure-black) 25%,transparent);
+  --ctl-k45:color-mix(in srgb,var(--c-extended-hmi-pure-black) 45%,transparent);
+  --ctl-k55:color-mix(in srgb,var(--c-extended-hmi-pure-black) 55%,transparent);
+  --ctl-glow24:color-mix(in srgb,var(--accent-glow) 24%,transparent);
+  --ctl-glow40:color-mix(in srgb,var(--accent-glow) 40%,transparent);
+  --ctl-glow70:color-mix(in srgb,var(--accent-glow) 70%,transparent);
+  --ctl-neon:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));
+  --ctl-sw-on:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));
+  --ctl-glass:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));
+  --ctl-glass-sh:inset 0 1px 0 var(--ctl-w14),0 20px 60px -15px var(--glass-shadow),0 1px 4px var(--glass-shadow-soft);
+}
+/* On dark the action colour is a fill, so lines and text that carry it use the text colour (Figma dark: white). */
+.ctl-stage[data-theme=bentley]{
+  --ctl-line:var(--text-primary);
+  --ctl-line-pressed:var(--text-secondary);
+  --ctl-sw-on:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--c-core-grey-500),color-mix(in srgb,var(--c-core-grey-500) 84%,var(--c-core-black)));
+}
+.ctl-stage button{-webkit-tap-highlight-color:transparent}
+
+/* ---------- icon button ---------- */
+.ctl-ibtn{width:56px;height:56px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px var(--text-primary)}
+.ctl-ibtn[aria-pressed=true]{background:var(--action-primary);color:var(--text-on-action);box-shadow:none}
+.ctl-car .ctl-ibtn{width:88px;height:88px;background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ctl-car .ctl-ibtn[aria-pressed=true]{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 10px 30px -4px var(--ctl-glow40);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- switch ---------- */
+.ctl-swbtn{display:block;flex:none;border-radius:18px}
+.ctl-sw{position:relative;display:block;flex:none;width:52px;height:32px;border-radius:16px;background:var(--gauge-track);transition:background-color .2s}
+.ctl-sw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c-core-white);box-shadow:0 1px 3px var(--ctl-k25);transition:transform .2s}
+.ctl-sw[data-on=true]{background:var(--action-primary)}
+.ctl-sw[data-on=true]::after{transform:translateX(20px);background:var(--text-on-action)}
+.ctl-car .ctl-sw{width:64px;height:36px;border-radius:18px;background:var(--accent-subtle);box-shadow:inset 0 2px 5px var(--ctl-k55)}
+.ctl-car .ctl-sw::after{width:28px;height:28px;opacity:.9;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)));box-shadow:0 2px 6px var(--ctl-k45)}
+.ctl-car .ctl-sw[data-on=true]{background:var(--ctl-sw-on);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+.ctl-car .ctl-sw[data-on=true]::after{transform:translateX(28px);opacity:1;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)))}
+
+/* ---------- radio ---------- */
+.ctl-radio{position:relative;display:inline-flex;align-items:center;gap:12px;font-size:18px;line-height:25px;cursor:pointer}
+.ctl-radio input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.ctl-radio i{position:relative;display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--stroke-strong)}
+.ctl-radio input:checked+i{box-shadow:inset 0 0 0 2px var(--ctl-line)}
+.ctl-radio input:checked+i::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--ctl-line)}
+.ctl-radio input:focus-visible+i{outline:2px solid var(--focus-ring);outline-offset:3px}
+.ctl-car .ctl-radio{gap:20px;height:72px;padding:0 16px 0 8px;font-size:30px;line-height:41px}
+.ctl-car .ctl-radio input{left:8px;top:18px;width:36px;height:36px}
+.ctl-car .ctl-radio i{width:36px;height:36px;background:linear-gradient(180deg,var(--glass-tint-strong),var(--glass-tint-top));box-shadow:inset 0 2px 5px var(--ctl-k55)}
+.ctl-car .ctl-radio i::before{content:'';position:absolute;inset:0;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from 90deg,color-mix(in srgb,var(--c-core-white) 10%,transparent),color-mix(in srgb,var(--c-core-white) 55%,transparent) 12%,color-mix(in srgb,var(--c-core-white) 6%,transparent) 30%,color-mix(in srgb,var(--c-core-white) 8%,transparent) 55%,color-mix(in srgb,var(--c-core-white) 38%,transparent) 66%,color-mix(in srgb,var(--c-core-white) 5%,transparent) 85%,color-mix(in srgb,var(--c-core-white) 10%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ctl-car .ctl-radio input:checked+i{background:none;box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
+.ctl-car .ctl-radio input:checked+i::before{padding:2px;background:conic-gradient(from 90deg,var(--ctl-glow40),color-mix(in srgb,var(--c-core-white) 95%,transparent) 12%,var(--accent) 30%,var(--ctl-glow24) 55%,color-mix(in srgb,var(--c-core-white) 70%,transparent) 66%,var(--ctl-glow70) 85%,var(--ctl-glow40))}
+.ctl-car .ctl-radio input:checked+i::after{width:16px;height:16px;background:var(--ctl-neon)}
+
+/* Figma blur values are halved here: a Figma blur of 24 is a CSS blur of 12. */
+/* ---------- selected glow, in-car: a soft light from below and a bright line (tabs, cells) ---------- */
+.ctl-car .ctl-tab[aria-selected=true]::before,.ctl-car .ctl-cell[aria-current=true]::before{content:'';position:absolute;inset:0;opacity:.45;filter:blur(7.5px);pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--ctl-glow24) 65%,transparent)}
+.ctl-car .ctl-tab[aria-selected=true]::after,.ctl-car .ctl-cell[aria-current=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--accent) 12%,var(--accent) 62%,transparent)}
+/* the faint shine along the bottom edge of in-car glass (selected segment, quick setting) */
+.ctl-car .ctl-seg[aria-pressed=true]::before,.ctl-car .ctl-card::before{content:'';position:absolute;left:0;right:0;bottom:-1px;height:16px;opacity:.5;filter:blur(6px);pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--ctl-w14),transparent)}
+.ctl-car .ctl-seg[aria-pressed=true]::after,.ctl-car .ctl-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--ctl-w42),transparent)}
+
+/* ---------- tabs ---------- */
+.ctl-tabs{display:flex;align-items:flex-start}
+.ctl-tab{position:relative;padding:16px 28px;font-size:18px;line-height:25px;font-weight:300;color:var(--text-secondary);border-bottom:2px solid transparent}
+.ctl-tab[aria-selected=true]{color:var(--text-primary);border-bottom-color:var(--ctl-line)}
+.ctl-tab>span{position:relative}
+.ctl-car .ctl-tab{width:240px;height:62px;padding:0;border:0;display:grid;place-items:center;font-size:28px;line-height:38px;color:var(--text-primary)}
+
+/* ---------- segment and segmented control ---------- */
+.ctl-seg{position:relative;display:grid;place-items:center;flex:none;width:180px;height:52px;font-size:16px;line-height:22px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;background:var(--surface-canvas);box-shadow:inset 0 0 0 1px var(--stroke-strong)}
+.ctl-seg>span{position:relative}
+.ctl-seg[aria-pressed=true]{z-index:1;background:var(--action-primary);color:var(--text-on-action);box-shadow:inset 0 0 0 1px var(--action-primary)}
+.ctl-segs{display:flex;flex:none}
+.ctl-segs .ctl-seg+.ctl-seg{margin-left:-1px}
+.ctl-car .ctl-seg{width:316px;height:62px;font-size:26px;line-height:35px;font-weight:300;letter-spacing:0;text-transform:none;background:none;box-shadow:none}
+.ctl-car .ctl-seg[aria-pressed=true]{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+.ctl-car .ctl-segs{background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ctl-car .ctl-segs .ctl-seg+.ctl-seg{margin-left:0}
+
+/* ---------- cell ---------- */
+.ctl-cell{position:relative;display:flex;align-items:center;gap:16px;width:560px;height:42px;padding:0 20px 0 24px;text-align:left;font-size:18px;line-height:25px;font-weight:300;background:var(--surface-canvas);box-shadow:inset 0 -1px 0 var(--stroke-hairline)}
+.ctl-cell>*{position:relative}
+.ctl-cell>b{flex:1;font-weight:300}
+.ctl-cell>span{font-size:16px;line-height:22px;color:var(--text-secondary)}
+.ctl-cell[aria-current=true]{background:var(--surface-sunken);box-shadow:inset 0 -1px 0 var(--ctl-line)}
+.ctl-car .ctl-cell,.ctl-car .ctl-cell[aria-current=true]{width:948px;height:88px;gap:20px;padding:0 24px 0 28px;font-size:30px;line-height:41px;background:none;box-shadow:none}
+.ctl-car .ctl-cell>span{font-size:26px;line-height:35px;color:var(--text-primary)}
+
+/* ---------- toggle card (Brand) and quick setting (in-car) ---------- */
+.ctl-card{position:relative;flex:none;width:220px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;font-size:18px;line-height:25px;font-weight:300;background:var(--surface-canvas);box-shadow:inset 0 0 0 1px var(--stroke-hairline)}
+.ctl-card-i,.ctl-card-l{display:block}
+.ctl-card:disabled{cursor:not-allowed}
+.ctl-brand .ctl-card:disabled{color:var(--text-tertiary)}
+.ctl-brand .ctl-card:disabled .ctl-sw{opacity:.4}
+.ctl-car .ctl-card{display:block;width:300px;height:230px;padding:0;font-size:30px;line-height:41px;color:var(--text-primary);background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ctl-car .ctl-card>span{position:absolute}
+.ctl-car .ctl-card.stacked .ctl-card-i{left:28px;top:28px}
+.ctl-car .ctl-card.stacked .ctl-sw{right:28px;top:34px}
+.ctl-car .ctl-card.stacked .ctl-card-l{left:28px;right:28px;bottom:28px;text-align:left}
+.ctl-car .ctl-card.centred .ctl-card-i{left:128px;top:36px}
+.ctl-car .ctl-card.centred .ctl-sw{left:118px;top:96px}
+.ctl-car .ctl-card.centred .ctl-card-l{left:28px;right:28px;top:146px;text-align:center}
+.ctl-car .ctl-card:disabled .ctl-card-i,.ctl-car .ctl-card:disabled .ctl-card-l{opacity:.38}
+.ctl-car .ctl-card:disabled .ctl-sw{opacity:.5}
+
+/* ---------- button ---------- */
+.ctl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:320px;height:56px;font-size:15px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ctl-btn.sm{width:240px;height:44px;font-size:13px;line-height:18px}
+.ctl-btn:disabled{cursor:not-allowed}
+.ctl-btn[aria-busy=true]{cursor:progress}
+.ctl-btn.tertiary,.ctl-btn.text{letter-spacing:0;text-transform:none}
+.ctl-btn.text{width:auto;height:32px}
+.ctl-btn.text>span{text-decoration:underline}
+/* Brand */
+.ctl-brand .ctl-btn.primary{background:var(--action-primary);color:var(--text-on-action)}
+.ctl-brand .ctl-btn.primary.is-pressed,.ctl-brand .ctl-btn.primary:active{background:var(--ctl-pressed)}
+.ctl-brand .ctl-btn.primary:disabled{background:var(--surface-sunken);color:var(--text-tertiary)}
+.ctl-brand .ctl-btn.secondary{box-shadow:inset 0 0 0 1px var(--text-primary)}
+.ctl-brand .ctl-btn.secondary.is-pressed,.ctl-brand .ctl-btn.secondary:active{background:var(--surface-sunken)}
+.ctl-brand .ctl-btn.secondary:disabled{background:none;color:var(--text-tertiary);box-shadow:inset 0 0 0 1px var(--stroke-hairline)}
+.ctl-brand .ctl-btn.tertiary{background:var(--surface-sunken)}
+.ctl-brand .ctl-btn.tertiary.is-pressed,.ctl-brand .ctl-btn.tertiary:active{background:var(--stroke-hairline)}
+.ctl-brand .ctl-btn.tertiary:disabled{background:var(--surface-sunken);color:var(--text-tertiary)}
+.ctl-brand .ctl-btn.text{color:var(--ctl-line)}
+.ctl-brand .ctl-btn.text.is-pressed,.ctl-brand .ctl-btn.text:active{color:var(--ctl-line-pressed)}
+.ctl-brand .ctl-btn.text:disabled{color:var(--text-tertiary)}
+/* In-car: glass, a glow under the primary, pressed goes to pure black */
+.ctl-car .ctl-btn{width:520px;height:84px;gap:12px;font-size:30px;line-height:41px;font-weight:300;letter-spacing:0;text-transform:none}
+.ctl-car .ctl-btn.sm{width:380px;height:64px;font-size:24px;line-height:33px}
+.ctl-car .ctl-btn.primary{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 10px 30px -4px var(--ctl-glow40)}
+.ctl-car .ctl-btn.secondary{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+.ctl-car .ctl-btn.tertiary{background:var(--ctl-glass);color:var(--text-primary);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ctl-car .ctl-btn.text{width:auto;height:41px;color:var(--text-primary)}
+.ctl-car .ctl-btn:not(.text).is-pressed,.ctl-car .ctl-btn:not(.text):active:not(:disabled){background:var(--c-extended-hmi-pure-black);color:var(--c-core-white);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ctl-car .ctl-btn.text.is-pressed,.ctl-car .ctl-btn.text:active:not(:disabled){opacity:.6}
+.ctl-car .ctl-btn:disabled{opacity:.4}
+
+/* ---------- spinner ---------- */
+.ctl-spin{animation:ctl-spin 1s linear infinite}
+@keyframes ctl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .ctl-spin{animation:none}
+  .ctl-sw,.ctl-sw::after{transition:none}
+}
+/* Icon only: square, same hierarchy colours as the labelled button */
+.ctl-btn.icon{width:56px;height:56px;padding:0;gap:0}
+.ctl-car .ctl-btn.icon{width:84px;height:84px}
+/* Full width: fills its container */
+.ctl-full{display:grid;gap:24px;width:720px;max-width:100%}
+.ctl-full .ctl-btn.full,.ctl-car .ctl-full .ctl-btn.full{width:100%}
+.ctl-full .bd-var{width:100%}
+/* ---------- examples: each control in a use case ---------- */
+.ctl-ex{display:grid;gap:16px;justify-items:start;min-width:0;max-width:100%}
+.ctl-ex-k{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.ctl-ex-h{margin:0;font-size:28px;line-height:36px;font-weight:300}
+.ctl-ex-p{margin:0 0 8px;max-width:40ch;font-size:16px;line-height:1.6;font-weight:300}
+.ctl-ex-list{display:grid;justify-items:start;min-width:0;max-width:100%}
+.ctl-ex-inline{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.ctl-ex-row{display:flex;align-items:center;justify-content:space-between;gap:24px;width:400px;max-width:100%;min-height:64px;font-size:18px;line-height:25px;box-shadow:inset 0 -1px 0 var(--stroke-hairline)}
+.ctl-ex-card{width:400px}
+.ctl-ex-card .ctl-btn,.ctl-car .ctl-ex-card .ctl-btn{width:100%}
+.ctl-car .ctl-ex{gap:24px}
+.ctl-car .ctl-ex-k{font-size:14px;line-height:20px}
+.ctl-car .ctl-ex-h{font-size:40px;line-height:48px}
+.ctl-car .ctl-ex-p{font-size:26px;line-height:35px}
+.ctl-car .ctl-ex-inline{gap:24px}
+.ctl-car .ctl-ex-row{width:720px;min-height:88px;font-size:30px;line-height:41px;box-shadow:none}
+.ctl-car .ctl-ex-card{width:520px}
