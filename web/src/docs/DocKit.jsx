@@ -1,10 +1,10 @@
-import React, { useState, useId } from 'react'
+import React, { useState, useId, useEffect } from 'react'
 import { MODES, themeFor } from '../data.js'
 import { Icon } from '../icons.jsx'
 
-export function Doc({ group, title, lead, children }) {
+export function Doc({ group, title, lead, children, wide }) {
   return (
-    <article className="doc">
+    <article className={'doc' + (wide ? ' wide' : '')}>
       <header className="doc-head"><span className="upper">{group}</span><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</header>
       {children}
     </article>
@@ -48,16 +48,19 @@ export function ThemeBar({ kind, mode, setMode, light, setLight }) {
   )
 }
 /* controls: [{ k, label, type: 'select' | 'text' | 'bool' | 'range', options, min, max }] */
-export function Configurator({ kind = 'brand', defaults, controls = [], render, code, tokens = [], shellLight = true, stageStyle }) {
+export function Configurator({ kind = 'brand', defaults, controls = [], render, code, tokens = [], shellLight = true, stageStyle, exp = 'brand', setExp }) {
   const [v, setV] = useState(defaults)
   const [mode, setMode] = useState('bentley'), [light, setLight] = useState(kind === 'brand' ? shellLight : false)
+  const glass = kind === 'brand' && exp === 'glass'
+  useEffect(() => { if (kind === 'brand') setLight(shellLight) }, [exp, shellLight])
   const theme = kind === 'hmi' ? themeFor(mode, light) : (light ? 'daylight' : 'bentley')
   const set = (k, x) => setV(s => ({ ...s, [k]: x }))
   const src = code(v)
   return (
     <div className="cfg-wrap">
       <div className="cfg">
-        <div className={'cfg-stage' + (kind === 'hmi' ? ' hmi-stage' : '')} data-theme={theme} style={stageStyle}>
+        <div className={'cfg-stage' + (kind === 'hmi' ? ' hmi-stage' : '') + (glass ? ' hmi-stage glass-skin' : '')} data-theme={theme} style={stageStyle}>
+          {glass && (light ? <div className="paperhint" /> : <div className="streaks" />)}
           {kind === 'hmi' && (theme.startsWith('daylight') ? <div className="paperhint" /> : <div className="streaks" />)}
           <div className="cfg-inner">{render(v, { theme, mode, setMode, set })}</div>
         </div>
@@ -65,7 +68,7 @@ export function Configurator({ kind = 'brand', defaults, controls = [], render, 
           {tokens.length > 0 && <p className="cap">Tokens used: {tokens.join(', ')}</p>}</div>
       </div>
       <aside className="cfg-side" aria-label="Configure">
-        <section><h2>Global settings</h2><ThemeBar kind={kind} mode={mode} setMode={setMode} light={light} setLight={setLight} /></section>
+        <section><h2>Global settings</h2>{kind === 'brand' && setExp && <div className="ctl"><span>Expression</span><div className="seg sm" role="group" aria-label="Expression"><button aria-pressed={exp === 'brand'} onClick={() => setExp('brand')}>Brand</button><button aria-pressed={exp === 'glass'} onClick={() => setExp('glass')}>Glass</button></div></div>}<ThemeBar kind={kind} mode={mode} setMode={setMode} light={light} setLight={setLight} /></section>
         {controls.length > 0 && <section><h2>Properties</h2><div className="cfg-controls">
           {controls.map(c => <label key={c.k} className={'ctl' + (c.type === 'bool' ? ' bool' : '')}><span>{c.label}</span>
             {c.type === 'select' && <select value={v[c.k]} onChange={e => set(c.k, e.target.value)}>{c.options.map(o => <option key={o}>{o}</option>)}</select>}
@@ -78,11 +81,11 @@ export function Configurator({ kind = 'brand', defaults, controls = [], render, 
     </div>
   )
 }
-export function ComponentPage({ group, title, lead, cfg, dos, donts, a11y, shellLight }) {
+export function ComponentPage({ group, title, lead, cfg, dos, donts, a11y, shellLight, exp, setExp }) {
   return (
     <Doc group={group} title={title} lead={lead}>
       <Tabs tabs={[
-        ['Configurator', <Configurator {...cfg} shellLight={shellLight} />],
+        ['Configurator', <Configurator {...cfg} shellLight={shellLight} exp={exp} setExp={setExp} />],
         ['Usage', <DoDont dos={dos} donts={donts} />],
         ['Accessibility', <Rules items={a11y} />],
       ]} />

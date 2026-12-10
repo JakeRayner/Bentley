@@ -3,7 +3,7 @@ import tokens from '../../../tokens/tokens.json'
 import { Icon, ICON_NAMES } from '../icons.jsx'
 import { Doc, Sec, Rules, DoDont } from './DocKit.jsx'
 
-const G = 'Brand design system'
+const G = 'Shared foundation'
 const BRAND = [['Bentley Green', '#183319', '24, 51, 25'], ['Heritage White', '#DCD8C0', '220, 216, 192'], ['White', '#FFFFFF', '255, 255, 255'], ['Black', '#040404', '4, 4, 4']]
 const ramp = p => Object.entries(tokens.colours).filter(([k]) => k.startsWith(p)).map(([k, v]) => [k.replace(p, ''), v.value])
 function LightDark({ children, shellLight }) {
@@ -96,7 +96,7 @@ export function Tokens() {
   const themes = [...tokens.modes.dark, ...tokens.modes.light]
   const t = n => tokens.theme[n]
   return (
-    <Doc group="Introduction" title="Tokens and themes" lead="One token file drives this site and every prototype. It is exported from the Figma variables.">
+    <Doc group={G} title="Tokens and themes" lead="One token file drives this site and every prototype. It is exported from the Figma variables.">
       <Sec title="How a colour reaches the screen">
         <ol className="flow"><li><b>Figma variables</b><span>Colours, then one automatic Theme collection</span></li><li><b>tokens.json</b><span>Exported by one script, never edited by hand</span></li><li><b>tokens.css</b><span>CSS custom properties per theme</span></li><li><b>Components</b><span>Use roles such as text/primary, never a hex code</span></li></ol>
       </Sec>

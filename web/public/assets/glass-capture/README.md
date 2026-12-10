@@ -1,41 +1,37 @@
 # Glass capture: swapping in the cut crystal photographs
 
-The Glass material (`web/src/glass/CutGlass.jsx`) draws its facets as a stand-in. As soon as this folder holds real photographs and `manifest.json` lists them, every Glass surface on the site and in both prototypes uses the photographs instead. No code changes.
+One step: **drop the photographs into this folder with these names.** Nothing else to edit.
 
-**Photographs only. No AI-generated or AI-edited imagery, in line with the brand book.**
+| File name | What it is | Where it shows |
+|---|---|---|
+| `facet.jpg` | The cut pattern, straight on, filling the frame, on black | Fills every Glass frame behind the text plate, and the large panel behind the mode switch |
+| `edge.jpg` | Highlight map: a bevelled rim or one cut line catching the light | The thin bright line round every Glass surface |
+| `caustic.jpg` | Refraction map: light thrown through the crystal onto a dark surface | Laid over the facets with a screen blend, so black disappears and light stays |
 
-## Steps
-1. Export each photograph as a JPG (or WebP) and copy it into this folder.
-2. Open `manifest.json` in this folder and list the files, one entry per role:
+`.jpg`, `.jpeg`, `.png` and `.webp` all work. All three are optional: add only the ones you have.
 
-```json
-{
-  "images": [
-    { "role": "facet",   "file": "crystal-facet.jpg" },
-    { "role": "edge",    "file": "crystal-edge.jpg" },
-    { "role": "caustic", "file": "crystal-caustic.jpg" }
-  ]
-}
-```
+The site picks the files up by itself. `manifest.json` in this folder is written automatically when the site is started (`npm run dev`) or built (`sh build-public.sh`), so do not edit it by hand. To go back to the drawn stand-in for a layer, remove its file.
 
-3. Reload the site. To go back to the drawn facets, set `"images": []`.
+To check: open `#/glass/capture` on the site. It shows which of the three photographs are in use.
 
-All three roles are optional. Add only the ones you have.
+To publish: build and push the `gh-pages` branch as described in `DEMO.md`.
 
-## The three roles
-| Role | What to shoot | Where it shows | Size | Notes |
-|---|---|---|---|---|
-| `facet` | The cut pattern itself, straight on, filling the frame, on a black background | Fills the Glass frame behind the text plate, and the large panel behind the mode switch | 2400 px on the long edge, JPG quality 80, under 600 KB | Keep it dark overall with a few hard highlights. It replaces the drawn facets. |
-| `edge` | A bevelled rim or a single cut line catching the light | The 1 px bright line round every Glass surface | 1200 px, under 200 KB | Only the brightest parts read, so high contrast works best. |
-| `caustic` | Light thrown through the crystal onto a dark surface | Laid over the facets with a screen blend, so black disappears and light stays | 2400 px, under 600 KB | Must have a true black background or it will fog the surface. |
+## Sizes
+- `facet` and `caustic`: 2400 px on the long edge, JPG quality 80, under 600 KB.
+- `edge`: 1200 px, under 200 KB.
 
 ## Shooting notes
 - Dark room, one hard light (a torch), cut glass on black card. Move the light, not the glass.
-- Shoot straight on for `facet` so the pattern tiles cleanly at any card size. The image is scaled to cover the surface and centred.
-- Leave the colour neutral. The drive mode tints the crystal in code, so a colour cast in the photograph would fight it.
-- Edit for exposure and crop only.
+- Shoot straight on for `facet`, so the pattern tiles cleanly at any size.
+- Keep the colour neutral. The drive mode tints the crystal in code.
+- `caustic` needs a true black background, or it will fog the surface.
+- Photographs only. No generated or AI-edited imagery. Edit for exposure and crop only.
+
+## Two tunings from the same photographs
+- **Car:** the photograph covers the surface at full size. Large facets for a large, dark screen.
+- **App:** the same photograph is tiled smaller and the refraction layer is turned down (`.cg-fine` in `web/src/proto.css`). Finer facets, less refraction, and contrast that holds outdoors.
 
 ## What stays the same whatever you drop in
-- Text sits on a near-solid plate, so contrast stays at AA with any photograph.
+- Text sits on a solid plate, so contrast stays at AA with any photograph.
 - With reduced motion on, the light does not move.
-- With reduced transparency on (system setting, or the switch on the Glass and Accessibility pages), the photographs are not shown at all and surfaces are solid.
+- With reduced transparency on, Glass becomes a solid surface with a hairline.

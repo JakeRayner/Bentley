@@ -5,7 +5,7 @@ import { Icon, Telltale, TELLTALES, telltaleLabel } from '../icons.jsx'
 import { ClimateBar, Gauge } from '../pages/parts.jsx'
 import { Doc, Sec, Rules, ComponentPage, ThemeBar } from './DocKit.jsx'
 
-const G = 'In-car design system'
+const G = 'Glass expression'
 function Stage({ children, style }) {
   const [mode, setMode] = useState('bentley'), [light, setLight] = useState(false)
   const theme = themeFor(mode, light)
@@ -64,7 +64,7 @@ export function Telltales() {
   )
 }
 const MENU = [['mode', 'General'], ['music', 'Sound'], ['bell', 'Notifications']]
-const C = 'In-car components'
+const C = 'Glass expression'
 const PAGES = {
   'menu-row': {
     title: 'Menu row', lead: 'One line in a split view menu.',

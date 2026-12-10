@@ -1,78 +1,79 @@
-# Demo guide, Wed 16 Dec (Teams)
+# Demo run sheet: Teams, Wed 16 Dec, 15 minutes
 
-Base URL: **https://jakerayner.github.io/Bentley/**
-It goes live once GitHub Pages is switched on: repo Settings, Pages, Source "Deploy from a branch", Branch `gh-pages`, folder `/ (root)`, Save. About one minute. The build on `gh-pages` was tested from a `/Bentley/` sub-path with no errors and no missing files.
+Everything is on one site: **https://jakerayner.github.io/Bentley/**
 
-| What | Link |
-|---|---|
-| Design system, overview | https://jakerayner.github.io/Bentley/#/ |
-| Brand design system, colour (light and dark switch top right) | https://jakerayner.github.io/Bentley/#/brand/colour |
-| Brand component, Button configurator | https://jakerayner.github.io/Bentley/#/components/button |
-| In-car design system, drive modes | https://jakerayner.github.io/Bentley/#/hmi/drive-modes |
-| In-car component, Mode selector | https://jakerayner.github.io/Bentley/#/hmi/mode-selector |
-| Accessibility | https://jakerayner.github.io/Bentley/#/accessibility |
-| Glass | https://jakerayner.github.io/Bentley/#/glass |
-| Presentation (browser deck) | https://jakerayner.github.io/Bentley/#/deck |
-| Prototype, in-car | https://jakerayner.github.io/Bentley/#/prototype/in-car |
-| Prototype, in-car, presenter view (screen only) | https://jakerayner.github.io/Bentley/?demo=1#/prototype/in-car |
-| Prototype, app (Task 2) | https://jakerayner.github.io/Bentley/#/prototype/app |
-| Prototype, website | https://jakerayner.github.io/Bentley/#/prototype/web |
+Checked at a 1920 x 1080 browser size: 33 pages, three prototypes and eight slides, with no console errors and no dead clicks.
 
-**Local fallback:**
-`cd web && npm install && npm run dev`, then open the address it prints and add the same `#/...` paths.
+## Before the call (5 minutes)
+1. Open the presenter page: https://jakerayner.github.io/Bentley/#/presenter . It links every screen of the talk, in order.
+2. Open the deck in a second tab: https://jakerayner.github.io/Bentley/?slide=1#/deck
+3. Set the browser window to full screen and share that window in Teams, not the whole screen.
+4. Click once inside the page before using keys, so the page has keyboard focus.
+5. Have the five backup clips open in a folder.
 
-The public site and the local version are identical: both use the Bentley typeface and the Wings.
+## Minute by minute
+| Time | What | Where | Keys or clicks |
+|---|---|---|---|
+| 0:00 | Slide 1. Say the opening line | `?slide=1#/deck` | Right arrow for next |
+| 1:00 | Slide 2. The gap today | | |
+| 3:00 | Slide 3. One system, two expressions | | |
+| 4:15 | **Live: design system** (45 s) | Button "Open the design system" on slide 3 | G: Brand and Glass. L: light and dark. Browser Back to return |
+| 5:00 | Slide 4. In-car home | `?slide=4#/deck` | |
+| 6:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
+| 7:30 | Slide 5. App and web | `?slide=5#/deck` | |
+| 9:00 | Slide 6. Three directions (30 s on the options) | | |
+| 10:00 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: directions. L: light. Tap Prepare for departure, choose Sport, tap Set. Browser Back |
+| 11:15 | Slide 7. Cut, not frosted | `?slide=7#/deck` | |
+| 13:00 | Slide 8. How it ships, and what I would improve | | |
+| 15:00 | Questions | Presenter page backups | Today, Directions, Glass capture, Glass accessibility, Website |
 
-## Before the call
-1. Open four tabs in this order: `#/deck`, `#/brand/colour`, `#/prototype/in-car`, `#/prototype/app`.
-2. Browser at 100% zoom, bookmarks bar hidden, full screen. Share the browser window, not the whole screen.
-3. In-car tab: Home, Bentley mode, Dark, Fit. Press P for presenter view.
-4. App tab: press Start again.
-5. Backup videos open in a player, paused at 0:00.
+The deck remembers its slide in the address, so browser Back returns to the slide you left.
 
-## The deck (`#/deck`)
-- Right arrow, space or click moves on. Left arrow goes back. N shows the speaker notes. `#/deck/4` opens slide 4.
-- Slides 3 to 6 each have a button that opens the matching demo. "Back to design system" (top left) or the browser Back button returns.
-- Print to PDF from the browser for a static copy (one slide per page).
+## Keys
+| Where | Key | Does |
+|---|---|---|
+| Deck | Right arrow or Space, Left arrow | Next, previous |
+| Deck | N | Speaker notes |
+| In-car | M (or arrows) | Next drive mode |
+| In-car | S | Mode switch screen |
+| In-car | L, G, P | Light or dark, glass layer, presenter view |
+| App | 1, 2, 3 | Direction |
+| App | L, G | Light or dark, glass layer |
+| Design system | G, L | Brand or Glass, light or dark |
 
-## Demo 0, the system (slide 3, 30 seconds)
-1. `#/brand/colour`. Point at the four brand colours and codes.
-2. Press Dark, then Light (top right).
-3. Open Button in the sidebar. Change Variant, then the theme in the configurator.
-4. Say: one token file from the Figma variables drives this site and every prototype.
+## Live links
+- Design system: https://jakerayner.github.io/Bentley/
+- Today: https://jakerayner.github.io/Bentley/#/today
+- Directions: https://jakerayner.github.io/Bentley/#/directions
+- Glass capture: https://jakerayner.github.io/Bentley/#/glass/capture
+- Glass accessibility: https://jakerayner.github.io/Bentley/#/glass/accessibility
+- In-car prototype, presenter view: https://jakerayner.github.io/Bentley/?demo=1#/prototype/in-car
+- App prototype, option 3: https://jakerayner.github.io/Bentley/?opt=3#/prototype/app
+- Website prototype: https://jakerayner.github.io/Bentley/#/prototype/web
+- Deck: https://jakerayner.github.io/Bentley/?slide=1#/deck
+- Presenter page (not in the navigation): https://jakerayner.github.io/Bentley/#/presenter
 
-## Demo 1, in-car home (slide 4, 1 minute 15)
-1. `#/prototype/in-car`. Name the live widgets. Point at the cabin widget and the climate bar: status only, the controls are physical.
-2. Tap Navigation in the shortcut row. A panel opens. Tap Back.
-3. Press M (or tap the Drive mode widget). The Mode switch opens.
-4. Press the right arrow three times: Comfort, Sport, Refresh. The selected mode stays in the centre, the others rotate, the whole screen re-themes.
-5. Toggle Curated Experience.
-6. Press Esc. Home is in the last mode chosen.
-7. Press L for light, L again for dark. Dirt and Trail and Snow and Grass have no light theme and say so.
-8. Optional: turn on Crease guide to show that nothing crosses the line.
+## If the URL fails
+1. **Run it locally** (about 1 minute, works offline once installed):
+   ```
+   git clone -b presentation-16-dec https://github.com/JakeRayner/Bentley.git
+   cd Bentley/web && npm install && npm run dev
+   ```
+   Open the address it prints. Every link above works with that address in place of `https://jakerayner.github.io/Bentley/`.
+2. **Slides as images:** `deck/images/slide-01.png` to `slide-08.png`, 1920 x 1080. Share the folder in a viewer.
+3. **Clips:** play the backup video for the demo that failed and talk over it.
 
-## Demo 2, Task 2 app (slide 6, 1 minute)
-1. `#/prototype/app`. Home: greeting, lock state, range, cabin, drive mode on the cut glass cards.
-2. Tap PREPARE FOR DEPARTURE. The sheet slides up.
-3. Tap Warmer once, choose Comfort, choose 07:30.
-4. Tap "Set Comfort for 07:30". Home confirms and the cabin tile shows warming progress.
-5. Optional: tap the Navigate tab and "Send to Torcal".
+## Five backup videos to record tonight
+Record at 1920 x 1080, browser full screen, 60 to 90 seconds each, no sound.
 
-## Demo 3, website (slide 5, only if there is time, 30 seconds)
-1. `#/prototype/web`. Scroll the hero, then use the sub-navigation to jump to Torcal S.
-2. Open one row of the ownership accordion.
+1. **Design system, two expressions.** Open `#/components/button`. Wait 2 s. Press G (Glass). Press L (light). Press L. Press G. Change Variant to secondary in the right panel. Click Toggle in the navigation. Press G, then G.
+2. **In-car, drive modes.** Open `?demo=1#/prototype/in-car`. Wait 2 s. Press S. Press M five times, 2 s apart. Press Esc. Press L. Press M twice. Press L.
+3. **App, three directions.** Open `?opt=3#/prototype/app`. Wait 2 s. Press 1, wait 3 s. Press 2, wait 3 s. Press 3, wait 3 s. Press L, wait 2 s. Press 2 (the muddy light case), wait 3 s. Press 3. Press L.
+4. **App, set a departure.** Open `?opt=3#/prototype/app`. Tap Prepare for departure. Tap Warmer twice. Tap Sport. Tap 08:00. Tap Set Sport for 08:00. Wait 6 s for the cabin to warm. Tap the second tab, then the first.
+5. **Website.** Open `#/prototype/web`. Scroll slowly to the bottom. Click the Ownership tab in the page. Open two of the accordion rows. Scroll back to the top.
 
-## Backup videos to record (1080p, no audio)
-1. `backup-1-brand-light-dark.mp4`, 20 s: Demo 0.
-2. `backup-2-in-car-mode-switch.mp4`, 60 s: Demo 1, steps 1 to 6.
-3. `backup-3-in-car-light-dark.mp4`, 15 s: Demo 1, step 7.
-4. `backup-4-app-prepare-for-departure.mp4`, 45 s: Demo 2.
-5. `backup-5-website.mp4`, 30 s: Demo 3.
-
-## If something breaks
-- Page will not load: switch to the local tab, or play the backup video and talk over it.
-- Teams lags on animation: use the videos for demos 1 and 2.
-- Asked to see Figma: file BY-26, page "Shortlist" first, then "HMI design system - Screens".
-
-## Republishing after a change
-`cd web && ./build-public.sh`, then copy the contents of `web/dist` onto the `gh-pages` branch as a new commit and push (no force push).
+## Publishing a change
+```
+cd web && sh build-public.sh
+```
+Then copy `web/dist` over the `gh-pages` branch and push it with a normal commit. Pages updates in about a minute.

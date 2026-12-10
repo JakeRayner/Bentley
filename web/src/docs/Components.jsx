@@ -2,7 +2,7 @@ import React from 'react'
 import { Icon } from '../icons.jsx'
 import { ComponentPage } from './DocKit.jsx'
 
-const G = 'Components'
+const G = 'Brand expression'
 const PAGES = {
   button: {
     title: 'Button', lead: 'Starts an action. One primary button per view.',
@@ -110,7 +110,7 @@ const PAGES = {
   },
 }
 export const COMPONENT_KEYS = Object.keys(PAGES)
-export default function BrandComponent({ name, shellLight }) {
+export default function BrandComponent({ name, shellLight, exp, setExp }) {
   const p = PAGES[name]
-  return <ComponentPage key={name} group={G} {...p} shellLight={shellLight} />
+  return <ComponentPage key={name} group={G} {...p} shellLight={shellLight} exp={exp} setExp={setExp} />
 }

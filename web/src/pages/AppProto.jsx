@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import '../proto.css'
 import '../glass/glass.css'
-import { MODES } from '../data.js'
+import { MODES, themeFor } from '../data.js'
 import { Icon } from '../icons.jsx'
-import CutGlass from '../glass/CutGlass.jsx'
+import { DIRS, dir, skinVars } from '../directions.js'
+import { Tile, carSrc } from './appkit.jsx'
 
 const TIMES = ['07:00', '07:30', '08:00']
 const TABS = [['b', 'Home'], ['apps', 'Controls'], ['nav', 'Navigate'], ['bell', 'Alerts'], ['user', 'Profile']]
 const CONTROLS = [['lock', 'Doors', 'Locked', 'Unlocked'], ['thermo', 'Cabin', 'Pre-conditioning', 'Off'], ['charge', 'Charging', 'Charging', 'Paused'], ['seatHeat', 'Seat heat', 'On', 'Off']]
+const startOpt = () => { const m = window.location.search.match(/[?&]opt=([123])/); return m ? +m[1] : 3 }
 
 export default function AppProto() {
+  const [opt, setOpt] = useState(startOpt), [light, setLight] = useState(false), [glass, setGlass] = useState(true)
   const [tab, setTab] = useState(0)
   const [sheet, setSheet] = useState(false), [closing, setClosing] = useState(false)
   const [temp, setTemp] = useState(21.5), [mode, setMode] = useState('comfort'), [time, setTime] = useState('07:30')
   const [set, setSet] = useState(null), [warm, setWarm] = useState(0)
   const [ctl, setCtl] = useState([true, false, true, false]), [sent, setSent] = useState(false), [read, setRead] = useState(false)
+  const [scale, setScale] = useState(1)
   const active = set ? MODES.find(x => x.id === set.mode) : MODES[0]
   const pick = MODES.find(x => x.id === mode)
   // the cabin warms up after a departure is set, so the confirmation is visible, not just stated
@@ -24,23 +28,32 @@ export default function AppProto() {
     const t = setInterval(() => setWarm(w => (w >= 100 ? 100 : w + 4)), 500)
     return () => clearInterval(t)
   }, [set])
+  useEffect(() => {
+    const calc = () => setScale(Math.max(0.5, Math.min(1, (window.innerHeight - 268) / 874, (window.innerWidth - 120) / 880)))
+    calc(); window.addEventListener('resize', calc); return () => window.removeEventListener('resize', calc)
+  }, [])
+  // 1, 2, 3 switch the direction, L light or dark, G the glass layer
+  useEffect(() => {
+    const key = e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === '1' || e.key === '2' || e.key === '3') setOpt(+e.key)
+      else if (e.key === 'l' || e.key === 'L') setLight(v => !v)
+      else if (e.key === 'g' || e.key === 'G') setGlass(v => !v)
+    }
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
+  }, [])
   const close = () => { setClosing(true); setTimeout(() => { setSheet(false); setClosing(false) }, 240) }
   const confirm = () => { setSet({ mode, temp, time }); close(); setTab(0) }
   const reset = () => { setSet(null); setSheet(false); setTab(0); setMode('comfort'); setTemp(21.5); setTime('07:30'); setSent(false); setRead(false); setCtl([true, false, true, false]) }
   const cabinNow = set ? (19 + (set.temp - 19) * warm / 100).toFixed(1) : '19.0'
-  return (
-    <div className="px" data-theme="daylight">
-      <div className="px-bars">
-        <div className="px-bar">
-          <span className="lab" style={{ minWidth: 0 }}>Task 2 concept</span>
-          <span>Tap Prepare for departure, choose the cabin, the mode and the time, then confirm. Every tab works.</span>
-          <button className="px-chip" onClick={reset}>Start again</button>
-        </div>
-      </div>
-      <div className="pxa-wrap">
-        <div className="pxa" data-theme={active.id}>
-          <div key={active.id} className="px-lightfade"><div className="px-streaks" style={{ top: '-18%', height: '55%' }} /></div>
-          <div className="sb"><span>9:41</span><span>5G</span></div>
+  const theme = themeFor(active.id, light), d = dir(opt)
+
+  const phone = platform => {
+    const o = platform === 'android' && opt === 1 ? 'flat' : opt
+    return (
+        <div className={'pxa ' + platform} data-opt={o} data-theme={theme} style={{ ...skinVars(o, light), transform: `scale(${scale})` }}>
+          {o === 1 ? <div className="wall" /> : !light && <div key={active.id} className="px-lightfade"><div className="px-streaks" style={{ top: '-18%', height: '55%' }} /></div>}
+          <div className="sb"><span>9:41</span><i className="cut" aria-hidden="true" /><span>5G</span></div>
 
           {tab === 0 && (
             <div className="body" key="home">
@@ -48,12 +61,12 @@ export default function AppProto() {
               {set && (
                 <div className="abanner" role="status"><Icon name="check" /><span><span style={{ fontWeight: 400 }}>{active.name} is set for {set.time}</span><br />Your Torcal will be ready when you get in.</span></div>
               )}
-              <img className="carimg" src="./img/app-car.jpg" alt="Bentley Torcal in light green, front three-quarter view" />
+              <img className="carimg" src={carSrc(light)} alt="Bentley Torcal in light green, front three-quarter view" />
               <div className="tiles">
-                <CutGlass edge={6} seed={2}><div className="tile"><span className="k"><Icon name="lock" size={16} />Doors</span><span className="v">{ctl[0] ? 'Locked' : 'Unlocked'}</span><span className="s">All doors and boot</span></div></CutGlass>
-                <CutGlass edge={6} seed={3}><div className="tile"><span className="k"><Icon name="range" size={16} />Range</span><span className="v">312 mi</span><span className="s">84%, ready to drive</span></div></CutGlass>
-                <CutGlass edge={6} seed={4}><div className="tile"><span className="k"><Icon name="thermo" size={16} />Cabin</span><span className="v">{cabinNow}°</span><span className="s">{set ? (warm >= 100 ? `Ready at ${set.temp.toFixed(1)}°` : `Warming to ${set.temp.toFixed(1)}° by ${set.time}`) : 'Off'}</span>{set && <div className="warm" role="progressbar" aria-label="Cabin warming" aria-valuenow={warm} aria-valuemin="0" aria-valuemax="100"><i style={{ width: warm + '%' }} /></div>}</div></CutGlass>
-                <CutGlass edge={6} seed={5} as="button" onClick={() => setSheet(true)} aria-label={`Drive mode, ${active.name}. Change`}><div className="tile"><span className="k"><Icon name={active.icon} size={16} />Drive mode</span><span className="v">{active.name}</span><span className="s">{set ? `Set for ${set.time}` : 'Curated Experience on'}</span></div></CutGlass>
+                <Tile opt={o} glass={glass} seed={2}><div className="tile"><span className="k"><Icon name="lock" size={16} />Doors</span><span className="v">{ctl[0] ? 'Locked' : 'Unlocked'}</span><span className="s">All doors and boot</span></div></Tile>
+                <Tile opt={o} glass={glass} seed={3}><div className="tile"><span className="k"><Icon name="range" size={16} />Range</span><span className="v">312 mi</span><span className="s">84%, ready to drive</span></div></Tile>
+                <Tile opt={o} glass={glass} seed={4}><div className="tile"><span className="k"><Icon name="thermo" size={16} />Cabin</span><span className="v">{cabinNow}°</span><span className="s">{set ? (warm >= 100 ? `Ready at ${set.temp.toFixed(1)}°` : `Warming to ${set.temp.toFixed(1)}° by ${set.time}`) : 'Off'}</span>{set && <div className="warm" role="progressbar" aria-label="Cabin warming" aria-valuenow={warm} aria-valuemin="0" aria-valuemax="100"><i style={{ width: warm + '%' }} /></div>}</div></Tile>
+                <Tile opt={o} glass={glass} seed={5} as="button" onClick={() => setSheet(true)} aria-label={`Drive mode, ${active.name}. Change`}><div className="tile"><span className="k"><Icon name={active.icon} size={16} />Drive mode</span><span className="v">{active.name}</span><span className="s">{set ? `Set for ${set.time}` : 'Curated Experience on'}</span></div></Tile>
               </div>
               <button className="abtn" onClick={() => setSheet(true)}>{set ? 'Change departure' : 'Prepare for departure'}</button>
             </div>
@@ -100,7 +113,8 @@ export default function AppProto() {
             </div>
           )}
 
-          <div className="tabwrap"><div className="atabs" role="tablist" aria-label="App sections">{TABS.map(([i, label], n) => <button key={i} role="tab" aria-selected={tab === n} aria-label={label} onClick={() => setTab(n)}><Icon name={i} /></button>)}</div></div>
+          <div className="tabwrap"><div className="atabs" role="tablist" aria-label={`App sections, ${platform === 'ios' ? 'iOS' : 'Android'}`}>{TABS.map(([i, label], n) => <button key={i} role="tab" aria-selected={tab === n} aria-label={label} onClick={() => setTab(n)}><Icon name={i} /></button>)}</div></div>
+          <div className="gest" aria-hidden="true" />
 
           {sheet && (
             <>
@@ -119,6 +133,26 @@ export default function AppProto() {
             </>
           )}
         </div>
+    )
+  }
+
+  return (
+    <div className="px" data-theme="daylight">
+      <div className="px-bars">
+        <div className="px-bar">
+          <span className="lab">Direction</span>
+          <div className="px-seg" role="group" aria-label="Direction">{DIRS.map(x => <button key={x.id} aria-pressed={opt === x.id} onClick={() => setOpt(x.id)}>{x.id}. {x.name}</button>)}</div>
+          <div className="px-seg" role="group" aria-label="Theme"><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button><button aria-pressed={light} onClick={() => setLight(true)}>Light</button></div>
+          <button className="px-chip" aria-pressed={glass} onClick={() => setGlass(!glass)}>Glass layer</button>
+          <button className="px-chip" onClick={reset}>Start again</button>
+          <span>Keys: 1, 2, 3 direction. L light or dark. G glass layer.</span>
+        </div>
+        <div className="px-bar verdict" role="status"><span className={'px-badge' + (d.pick ? ' pick' : '')}>{d.pick ? 'Recommended' : 'Option ' + d.id}</span><span>{d.verdict}</span></div>
+      </div>
+      <div className="pxa-row">
+        {[['ios', 'iOS'], ['android', opt === 1 ? 'Android: Material stays flat' : 'Android: the same material']].map(([p, label]) => (
+          <div key={p} className="pxa-col"><span className="px-up">{label}</span><div className="pxa-fit" style={{ width: 402 * scale, height: 874 * scale }}>{phone(p)}</div></div>
+        ))}
       </div>
     </div>
   )

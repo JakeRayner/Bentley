@@ -1,69 +1,79 @@
 # Deck outline: 8 slides, 15 minutes, Teams, Wed 16 Dec
 
+Three beats: the gap today, one system with two expressions, where it goes next.
 One point per slide. The headline is the point. Notes are prompts, not a script.
-The browser deck is at `#/deck` on the site and follows this outline. Images are in `deck/images/`. Click paths are in `DEMO.md`.
 
-| # | Time | Headline (the one point) | On the slide | Frame or demo |
-|---|---|---|---|---|
-| 1 | 1:00 | One system, three stages | The three stages, one hero thumbnail per task | `01`, `03`, `04`, `05` |
-| 2 | 1:30 | Today's home screen is a launcher | Production HMI rebuilt as components, three findings | `08`, `07` |
-| 3 | 2:00 | One brand book, one token file, light and dark | Four colours, token flow, breaches fixed | Live site, `#/brand/colour` (30 s) |
-| 4 | 2:30 | A live home, with climate status | HMI glass hero, Comfort re-theme, brand-flat as support | `01`, `10`, `02`, then demo 1 (1:15) |
-| 5 | 1:45 | The same system on phone and web | App light and dark, web page | `03`, `06`, `04`, web prototype if time |
-| 6 | 2:30 | Cut, not frosted | The material, crystal photos, app concept | Your photos, `05`, then demo 2 (1:00) |
-| 7 | 2:00 | Who signs off what | Four layers, four gates, the customisation rule | Diagram on the slide |
-| 8 | 1:45 | What works, what does not, what is next | Three columns and the AI line | Text only |
+The browser deck is at `#/deck` on the site and follows this outline. Slide images are in `deck/images/slide-01.png` to `slide-08.png`. The run sheet is in `DEMO.md`.
 
-Total: 15:00, with 2:45 of live demo inside it.
+Opening line: "When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I'd close that gap."
+
+| # | Time | Beat | Headline (the one point) | On the slide | Live |
+|---|---|---|---|---|---|
+| 1 | 1:00 | Open | Closing the gap | The opening line, the three beats | |
+| 2 | 2:00 | 1 | Two visual languages that do not talk to each other | Web, app and in-car side by side, with what differs | |
+| 3 | 2:00 | 2 | One system, two expressions | The three-step fix, shared foundation, Brand and Glass | Design system, 45 s |
+| 4 | 2:30 | 2 | In the car: a live home on dark glass | Task 1 hero, drive mode re-theme, the brand book forced into the car | In-car demo, 1:15 |
+| 5 | 1:30 | 2 | On phone and web: the brand book, with a dark mode | App landing light and dark, web page | |
+| 6 | 2:15 | 3 | Three ways to bring the car's material to the app | Options 1, 2 and 3 with outdoor contrast, 3 marked as the pick | App demo, 1:15 |
+| 7 | 1:45 | 3 | Cut, not frosted | Glass capture in four steps, two tunings, the thesis | |
+| 8 | 2:00 | Close | How it ships, and what I would improve | Sign-off, customisation, AI, more time | |
+
+Total: 15:00, with 3:15 of live demo inside it.
 
 ## Speaker notes
 
-### 1. One system, three stages (1:00)
-- Today, the brand system, then where it could go.
-- One hero per task. Everything else is further exploration.
-- I went wider than the brief on purpose, and I will say where I stopped.
+### 1. Closing the gap (1:00)
+- Say the opening line. It is the whole talk in one sentence.
+- The brief: a global system, three screens, one free concept.
+- Three beats: the gap, one system with two expressions, where it goes next.
+- One hero per task. The rest is further exploration.
 
-### 2. Today's home screen is a launcher (1:30)
-- I rebuilt production as components so I could change it, not just critique it.
-- Nothing live on the home screen. Service is buried in the app. Status colours are off brand.
-- The cluster reference is petrol and the brief is electric: one system has to span both.
+### 2. Two visual languages that do not talk to each other (2:00)
+- Web and app follow the brand book. The app only loosely, and there is no dark mode.
+- The car is a different language: dark glass, no Bentley Green.
+- Forcing the brand book into the cabin looks wrong. That is why I built a separate in-car system.
+- These are my Figma rebuilds of the live site, the app and the production display.
 
-### 3. One brand book, one token file, light and dark (2:00)
-- Four colours, one typeface, Wings always with the wordmark. Nothing invented at the brand layer.
-- One token file from the Figma variables drives the site and every prototype (show light and dark).
-- I audited my own first pass and fixed five breaches. Name two.
-- The digital palette is behind a login, so my ramps are labelled as a proposal.
+### 3. One system, two expressions (2:00)
+- The fix, in order: align the app to the car first, formalise the car, then the brand book learns from it.
+- One shared foundation: tokens, type, colour, icons and tone from the brand book.
+- Two expressions: Brand (light and flat, app and web) and Glass (dark, in-car).
+- Live, 45 s: Button page, press G for Brand and Glass, L for light and dark.
 
-### 4. A live home, with climate status (2:30)
-- Range, cabin, next destination and route above the crease. Touch below it. Nothing across it.
+### 4. In the car: a live home on dark glass (2:30)
+- Range, cabin, next destination and route above the crease. Touch below it.
+- Brand book type, colour and tone, on the car's own material.
 - Climate is status only, because the controls are physical.
-- Demo: change the mode. Colour changes, structure does not.
-- Shared VW Group apps sit in the same frame and take the tokens.
+- Demo, 1:15: S for the mode switch, M to change mode, L for light. Colour changes, structure does not.
 
-### 5. The same system on phone and web (1:45)
-- App: the car, lock state, range and cabin in one view, on iOS conventions.
-- Web: photography, story and specifications from the same components.
-- The link: plan on the phone, send to the car.
+### 5. On phone and web: the brand book, with a dark mode (1:30)
+- App: the car, lock state, range and cabin in one view.
+- The dark mode is black and white, on the same tokens. The brand book does not have one yet.
+- Web: photography, story and specification from the same components.
+- Platform conventions are kept on iOS and Android.
 
-### 6. Cut, not frosted (2:30)
-- Everyone has frosted glass. Bentley already has hand cut crystal.
-- Facets and sharp highlights, no blur. Photographed, not generated.
-- Text sits on a solid plate, so contrast holds at AA.
-- Demo: set the Curation mode from the app before getting in.
+### 6. Three ways to bring the car's material to the app (2:15)
+- 30 seconds on the options, then the demo.
+- 1, Liquid Glass: native and cheap, but generic, and iOS only. Android stays flat, so Android owners get a different Bentley.
+- 2, the car's glass copied across: consistent, but tuned for a dark cabin, so it goes muddy outdoors.
+- 3, the pick: the same crystal, tuned for small screens. Same on iOS and Android.
+- Key line: "A Bentley-owned material works the same on iOS and Android. Platform glass doesn't."
+- Demo, 1:15: press 1, 2, 3, then L, then set a departure.
 
-### 7. Who signs off what (2:00)
-- Brand layer: Brand Communications. Semantic: UX/UI Forum. Platform: platform lead. Components: contribution model.
-- Four gates: direction, foundations, components and screens, vehicle validation.
-- VW Group shared apps get tokens and a frame, and keep their flows.
-- Customers customise content, never brand.
+### 7. Cut, not frosted (1:45)
+- Everyone has frosted glass. Bentley already has hand-cut crystal.
+- I photograph real crystal myself: facets, a highlight map, a refraction map. Nothing generated.
+- Text sits on a solid plate, so it passes AA in light mode outdoors, the hardest case.
+- Land the thesis: this is the brand book learning from the car.
 
-### 8. What works, what does not, what is next (1:45)
-- Works: one source of truth, mode re-theming, light and dark.
-- Does not yet: two modes have no light theme, nothing is validated in a vehicle.
-- AI: assets, batch work, automation and pace. Not ideas. Give one example of each.
-- Next: simulator testing, motion principles, the cluster for both powertrains.
+### 8. How it ships, and what I would improve (2:00)
+- Sign-off: Brand Communications for the brand layer, the UX/UI Forum then vehicle validation for the car, the platform lead for engineering.
+- Volkswagen Group shared apps take our tokens and frame, and keep their flows.
+- Customisation: content yes, brand no. Risks are distraction, inconsistency and dilution.
+- AI: assets, batch work and pace. Not ideation.
+- With more time: a driving simulator, contrast measured on devices outdoors, light themes for the last two drive modes.
 
 ## Still needed from you
-- Crystal photos for slide 6 (see `web/public/assets/glass-capture/README.md`).
-- One testing quote and one change made because of it, if the guerrilla test happens.
-- The source of the "necessary but insufficient" line before quoting it. Otherwise paraphrase and do not attribute.
+- Crystal photographs for slide 7 and the Glass surfaces (see `web/public/assets/glass-capture/README.md`: drop in `facet.jpg`, `edge.jpg`, `caustic.jpg`).
+- Check every claim on slide 2 against what you know of the live site and app. They are read from my rebuilds.
+- The contrast figures on slide 6 are calculated, not measured on a phone. Say so if asked.

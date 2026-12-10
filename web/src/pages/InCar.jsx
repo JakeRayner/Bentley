@@ -98,7 +98,7 @@ const wantsDemo = () => /[?&]demo=1/.test(window.location.hash) || /[?&]demo=1/.
 export default function InCar() {
   const [mode, setMode] = useState('bentley'), [light, setLight] = useState(false), [screen, setScreen] = useState('home')
   const [crease, setCrease] = useState(false), [fit, setFit] = useState(true), [curated, setCurated] = useState(true), [playing, setPlaying] = useState(true)
-  const [presenter, setPresenter] = useState(wantsDemo), [scale, setScale] = useState(0.5)
+  const [presenter, setPresenter] = useState(wantsDemo), [scale, setScale] = useState(0.5), [glass, setGlass] = useState(true)
   useEffect(() => {
     const calc = () => setScale(Math.min(1, (window.innerWidth - (presenter ? 0 : 48)) / W, (window.innerHeight - (presenter ? 0 : 215)) / H))
     calc(); window.addEventListener('resize', calc); return () => window.removeEventListener('resize', calc)
@@ -110,7 +110,9 @@ export default function InCar() {
       if (e.key === 'ArrowRight') setMode(MODES[(i + 1) % MODES.length].id)
       else if (e.key === 'ArrowLeft') setMode(MODES[(i + MODES.length - 1) % MODES.length].id)
       else if (e.key === 'Escape') setScreen('home')
-      else if (e.key === 'm' || e.key === 'M') setScreen(s => (s === 'mode' ? 'home' : 'mode'))
+      else if (e.key === 'm' || e.key === 'M') setMode(MODES[(i + 1) % MODES.length].id)
+      else if (e.key === 's' || e.key === 'S') setScreen(s => (s === 'mode' ? 'home' : 'mode'))
+      else if (e.key === 'g' || e.key === 'G') setGlass(v => !v)
       else if (e.key === 'l' || e.key === 'L') setLight(v => !v)
       else if (e.key === 'p' || e.key === 'P') setPresenter(v => !v)
     }
@@ -128,7 +130,8 @@ export default function InCar() {
           <div className="px-seg" role="group" aria-label="Size"><button aria-pressed={fit} onClick={() => setFit(true)}>Fit</button><button aria-pressed={!fit} onClick={() => setFit(false)}>1:1</button></div>
           <button className="px-chip" aria-pressed={crease} onClick={() => setCrease(!crease)}>Crease guide</button>
           <button className="px-chip" aria-pressed={presenter} onClick={() => setPresenter(true)}>Presenter view</button>
-          <span>Centre display, 1668 by 1592. Arrow keys change mode, M opens the mode switch, L light or dark, P presenter view.</span>
+          <button className="px-chip" aria-pressed={glass} onClick={() => setGlass(!glass)}>Glass layer</button>
+          <span>Keys: M or arrows change the drive mode. S mode switch. L light or dark. G glass layer. P presenter view.</span>
         </div>
         <div className="px-bar">
           <span className="lab">Drive mode</span>
@@ -139,7 +142,7 @@ export default function InCar() {
       </div>
       {presenter && <button className="px-exit" onClick={() => setPresenter(false)}>Exit presenter view (P)</button>}
       <div className="px-stagewrap" style={{ width: W * s, height: H * s, overflow: fit || presenter ? 'hidden' : 'visible' }}>
-        <div className="pxi" data-theme={theme} style={{ transform: `scale(${s})` }}>
+        <div className={'pxi' + (glass ? '' : ' noglass')} data-theme={theme} style={{ transform: `scale(${s})` }}>
           <div key={theme} className="px-lightfade">{isLight ? <div className="px-paper" /> : <div className="px-streaks" />}</div>
           {screen !== 'mode' && <Status open={setScreen} goHome={home} />}
           {screen === 'home' && <Home mode={mode} curated={curated} playing={playing} setPlaying={setPlaying} open={setScreen} openMode={() => setScreen('mode')} />}
