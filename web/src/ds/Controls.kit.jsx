@@ -97,7 +97,8 @@ export function Matrix({ exp, shellLight, cls, label, cols, rows, colW, labelW =
   const named = rows.length > 1
   const fitAbove = fit(room, colW, GAP, cols.length)
   const fitLeft = fit(room, colW, GAP, cols.length, labelW + GAP)
-  const left = named && fitLeft >= fitAbove
+  // row names go on the left only when a whole component still fits beside them; on a phone they sit above
+  const left = named && fitLeft >= fitAbove && labelW + GAP + colW <= (room || 1e5)
   const n = left ? fitLeft : fitAbove
   const cuts = []
   for (let i = 0; i < cols.length; i += n) cuts.push(cols.slice(i, i + n))

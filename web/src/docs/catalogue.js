@@ -36,7 +36,6 @@ export const CATALOGUE = [
     '/components/app/info-cell': { t: 'Info Cell', d: 'One fact about the car.' },
     '/components/app/doors-diagram': { t: 'Doors Diagram', d: 'Shows which doors, windows and boot are open.' },
     '/components/app/remote-card': { t: 'Remote Card', d: 'A remote control for the car.' },
-    '/components/app/button': { t: 'App Button', d: 'Buttons as drawn for the app screens.' },
     '/components/app/banner': { t: 'Banner', d: 'A message across the screen.' },
     '/components/app/notification-row': { t: 'Notification Row', d: 'One notification in the list.' },
     '/components/app/section-gap': { t: 'Section Gap', d: 'The space between sections on a screen.' },

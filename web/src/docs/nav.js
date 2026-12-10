@@ -45,13 +45,13 @@ const RAW = {
   '/components': SH, '/components/controls': SH, '/components/inputs': route('Components', 'Input Text'),
   '/components/app': firstOf('App Components'), '/components/web': firstOf('Web Components'), '/components/configurator': firstOf('Configurator Components'),
   '/components/in-car': firstOf('In-Car Components'), '/components/kombi': route('In-Car Components', 'Speed Dial'), '/components/alerts': route('In-Car Components', 'Alert'), '/components/detox': route('In-Car Components', 'Analogue Dial'),
-  '/components/controls/full-width': '/components/controls/button', '/components/inputs/input': route('Components', 'Input Text'),
+  '/components/controls/full-width': '/components/controls/button', '/components/app/button': '/components/controls/button', '/components/inputs/input': route('Components', 'Input Text'),
   '/components/button': route('Components', 'Button'), '/components/icon-button': route('Components', 'Icon Button'), '/components/toggle': route('Components', 'Switch'), '/components/segmented-control': route('Components', 'Segmented Control'), '/components/radio': route('Components', 'Radio'),
   '/components/link': SH, '/components/chip': SH, '/components/slider': route('In-Car Components', 'Slider'), '/components/stepper': SH, '/components/checkbox': SH,
   '/components/input': route('Components', 'Input Text'), '/components/search-field': route('Components', 'Input Search'), '/components/text-area': route('Components', 'Text Area'), '/components/select': route('Components', 'Select'),
   '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': route('App Components', 'iOS Tab Bar'), '/components/navigation-bar': route('App Components', 'Android Navigation Bar'),
 }
 // any part route that is no longer catalogued (the crystal parts) opens its section's first page
-for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p]) RAW[p] = SH
+for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p] && !RAW[p]) RAW[p] = SH
 export const REDIRECTS = Object.fromEntries(Object.keys(RAW).map(k => { let v = RAW[k], n = 0; while (RAW[v] && RAW[v] !== v && n++ < 5) v = RAW[v]; return [k, v] }))
 export const FLAT = NAV.flatMap(([s, groups]) => groups.flatMap(([g, items]) => items.map(([p, l]) => ({ p, l, g: s, sub: g }))))

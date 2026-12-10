@@ -28,10 +28,7 @@ function Nav({ theme = 'light', shellLight }) {
 }
 const NavPart = ({ shellLight }) => (
   <Stage fill shellLight={shellLight}>
-    <Vars col>
-      <Var name="Light"><Nav theme="light" shellLight={shellLight} /></Var>
-      <Var name="Dark"><Nav theme="dark" shellLight={shellLight} /></Var>
-    </Vars>
+    <Nav theme={shellLight ? 'light' : 'dark'} shellLight={shellLight} />
   </Stage>
 )
 
@@ -203,10 +200,7 @@ function CommissionBar({ theme = 'light' }) {
 }
 const CommissionBarPart = ({ shellLight }) => (
   <Stage fill min={1280} shellLight={shellLight}>
-    <Vars col>
-      <Var name="Light"><CommissionBar theme="light" /></Var>
-      <Var name="Dark"><CommissionBar theme="dark" /></Var>
-    </Vars>
+    <CommissionBar theme={shellLight ? 'light' : 'dark'} />
   </Stage>
 )
 

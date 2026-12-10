@@ -307,15 +307,11 @@ export const PARTS = [
   },
   {
     id: 'tab-bar', title: 'iOS / Tab Bar, Glass', label: 'iOS / Tab bar, Glass', group: 'Navigation, iOS',
-    Render: () => (
-      <Back>
-        {['light', 'dark'].map(a => (
-          <Var key={a} name={cap(a)}>
-            <div className={'app-itab-set ' + a}>{TABS.map(([n]) => <IosTabBar key={n} appearance={a} selected={n} />)}</div>
-          </Var>
-        ))}
-      </Back>
-    ),
+    // light or dark follows the page switch
+    Render: ({ shellLight }) => {
+      const a = shellLight ? 'light' : 'dark'
+      return <Back><div className={'app-itab-set ' + a}>{TABS.map(([n]) => <IosTabBar key={n} appearance={a} selected={n} />)}</div></Back>
+    },
     code: `<IosTabBar
   appearance="light"
   selected="Home"
