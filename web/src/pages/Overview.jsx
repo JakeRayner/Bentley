@@ -71,9 +71,9 @@ const START = [
 const TILES = [
   { t: 'Components', i: 'grid', h: '#' + first('Components') },
   { t: 'Tokens', i: 'sliders', h: '#/foundations/tokens' },
-  { t: 'Drive Modes', i: 'gauge', h: '#/foundations/drive-modes' },
-  { t: 'Materials', i: 'sun', h: '#/foundations/materials' },
-  { t: 'Templates', i: 'menu', h: '#/examples/templates' },
+  { t: 'Colour', i: 'sun', h: '#/foundations/colour' },
+  { t: 'Typography', i: 'menu', h: '#/foundations/typography' },
+  { t: 'Templates', i: 'home', h: '#/examples/templates' },
   { t: 'Icon Library', i: 'bell', h: '#/foundations/icons' },
 ]
 const PLATFORMS = [

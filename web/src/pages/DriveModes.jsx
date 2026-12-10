@@ -26,7 +26,7 @@ export function ModeTile({ m }) {
 export default function DriveModes() {
   return (
     <article className="doc wide">
-      <header className="doc-head"><h1>Drive Modes</h1></header>
+      <header className="doc-head"><h1>Drive Modes / Themes</h1></header>
       <div className="dm">{MODES.map(m => <ModeTile key={m.id} m={m} />)}</div>
     </article>
   )

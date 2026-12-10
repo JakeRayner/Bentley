@@ -28,7 +28,6 @@ Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage k
 const FULL = p => p.startsWith('/prototype/') || p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-const EXPS = [['brand', 'Brand'], ['car', 'In-Car'], ['crystal', 'Crystal', true]]
 export default function App() {
   const [path, setPath] = useState(read())
   const [light, setLight] = useState(true)
@@ -52,13 +51,12 @@ export default function App() {
     if (/^\/(components\/(in-car|kombi|alerts|detox)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLight(true); return 'brand' })
   }, [known])
-  // L switches light and dark, G steps through the three themes, on every documentation page
+  // L switches light and dark on every documentation page
   useEffect(() => {
     if (FULL(known)) return
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
       if (e.key === 'l' || e.key === 'L') setLight(v => !v)
-      else if (e.key === 'g' || e.key === 'G') setExpRaw(v => { const n = v === 'brand' ? 'car' : 'brand'; setLight(n === 'brand'); return n })
       else if (e.key === '/') { const el = document.getElementById('navsearch'); if (el) { e.preventDefault(); el.focus() } }
     }
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
@@ -108,7 +106,6 @@ export default function App() {
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">
-          <div role="group" aria-label="Theme">{EXPS.map(([id, n, off]) => <button key={id} aria-pressed={exp === id} disabled={!!off} title={off ? 'Not available yet' : undefined} onClick={() => setExp(id)}>{n}</button>)}</div>
           <button className="bb-ic" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={18} /></button>
         </div>
         <main id="content" tabIndex={-1}>

@@ -174,11 +174,17 @@ function ToggleCards({ exp, shellLight }) {
 }
 
 /* Button: hierarchy and size down the side, state across the top */
-const B_ROWS = [['Primary', 'primary', 'lg'], ['Primary small', 'primary', 'sm'], ['Secondary', 'secondary', 'lg'], ['Secondary small', 'secondary', 'sm'], ['Tertiary', 'tertiary', 'lg'], ['Tertiary small', 'tertiary', 'sm'], ['Text', 'text', 'lg']]
+const B_ROWS = [['Primary', 'primary', 'lg'], ['Primary small', 'primary', 'sm'], ['Secondary', 'secondary', 'lg'], ['Secondary small', 'secondary', 'sm'], ['Tertiary', 'tertiary', 'lg'], ['Tertiary small', 'tertiary', 'sm'], ['Text', 'text', 'lg'], ['Icon only', 'primary', 'icon'], ['Icon only secondary', 'secondary', 'icon'], ['Icon only tertiary', 'tertiary', 'icon']]
 const B_COLS = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
 function Btn({ kind, size, state, car }) {
   const label = car ? 'Detox' : 'Create your own'
   const cls = `ctl-btn ${kind} ${size}` + (state === 'Pressed' ? ' is-pressed' : '')
+  // icon only: the same button, square, the label kept for screen readers
+  if (size === 'icon') {
+    const is = car ? 36 : 24
+    if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner size={car ? 28 : 22} /></button>
+    return <button type="button" className={cls} aria-label={state === 'Success' ? 'Saved' : label} disabled={state === 'Disabled'}><Icon name={state === 'Success' ? 'check' : 'arrowRight'} size={is} /></button>
+  }
   if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner size={car ? 28 : 22} /></button>
   if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={car ? (size === 'sm' ? 22 : 28) : 20} /><span>Saved</span></button>
   return <button type="button" className={cls} disabled={state === 'Disabled'}><span>{label}</span></button>
@@ -190,6 +196,23 @@ function ButtonMatrix({ exp, shellLight }) {
     <Matrix exp={exp} shellLight={shellLight} cls="ctl" label="Button, by hierarchy, size and state"
       cols={B_COLS.map(c => [c, c])} rows={B_ROWS.map(([name]) => [name, name])} colW={car ? 520 : 320}
       cell={(r, c) => <Btn kind={B_KIND[r][0]} size={B_KIND[r][1]} state={c} car={car} />} />
+  )
+}
+
+/* Full width: the button fills its container, as at the foot of a mobile screen or a sheet */
+function FullWidth({ exp, shellLight }) {
+  const car = isCar(exp)
+  const label = car ? 'Detox' : 'Create your own'
+  return (
+    <St exp={exp} shellLight={shellLight}>
+      <div className="ctl-full">
+        {['primary', 'secondary', 'tertiary'].map(k => (
+          <Var key={k} name={k[0].toUpperCase() + k.slice(1) + ', full width'}>
+            <button type="button" className={'ctl-btn full ' + k}><span>{label}</span></button>
+          </Var>
+        ))}
+      </div>
+    </St>
   )
 }
 
@@ -248,25 +271,34 @@ export const PARTS = [
     code: `<Button hierarchy="primary" onClick={start}>Create your own</Button>
 <Button hierarchy="secondary" size="small">Create your own</Button>
 <Button hierarchy="tertiary" loading>Create your own</Button>
-<Button hierarchy="text" disabled>Create your own</Button>`,
+<Button hierarchy="text" disabled>Create your own</Button>
+<Button hierarchy="primary" icon="arrow-right" label="Create your own" />`,
+  },
+  {
+    id: 'full-width', title: 'Full Width Buttons', sec: 'button', Render: perExp(FullWidth),
+    code: `<Button hierarchy="primary" fullWidth>Create your own</Button>
+<Button hierarchy="secondary" fullWidth>Create your own</Button>
+<Button hierarchy="tertiary" fullWidth>Create your own</Button>`,
   },
 ]
 
-export default function Controls({ exp, shellLight }) {
-  const head = (isCar(exp) ? 'HMI' : 'Brand') + ', on ' + (shellLight ? 'white' : 'black')
+// Both sets on one page, Brand then HMI; light and dark come from the shell.
+export default function Controls({ shellLight }) {
   return (
     <article className="bd ctl-page">
       <header><h1>Controls</h1></header>
-      <section className="bd-sec">
-        <h2 className="bd-h">{head}</h2>
-        <div className="bd-specs">
-          {PARTS.map(p => (
-            <Spec key={p.id} title={p.title} wide={p.sec === 'button'}>
-              <p.Render exp={exp} shellLight={shellLight} />
-            </Spec>
-          ))}
-        </div>
-      </section>
+      {['brand', 'car'].map(exp => (
+        <section className="bd-sec" key={exp}>
+          <h2 className="bd-h">{isCar(exp) ? 'HMI' : 'Brand'}</h2>
+          <div className="bd-specs">
+            {PARTS.map(p => (
+              <Spec key={p.id} title={p.title} wide={p.sec === 'button'}>
+                <p.Render exp={exp} shellLight={shellLight} />
+              </Spec>
+            ))}
+          </div>
+        </section>
+      ))}
     </article>
   )
 }

@@ -161,3 +161,10 @@
   .ctl-spin{animation:none}
   .ctl-sw,.ctl-sw::after{transition:none}
 }
+/* Icon only: square, same hierarchy colours as the labelled button */
+.ctl-btn.icon{width:56px;height:56px;padding:0;gap:0}
+.ctl-car .ctl-btn.icon{width:84px;height:84px}
+/* Full width: fills its container */
+.ctl-full{display:grid;gap:24px;width:720px;max-width:100%}
+.ctl-full .ctl-btn.full,.ctl-car .ctl-full .ctl-btn.full{width:100%}
+.ctl-full .bd-var{width:100%}

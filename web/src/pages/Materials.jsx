@@ -7,8 +7,8 @@ const Grid = ({ render, cls = '' }) => (
     {['Current', 'Next'].map(g => (
       <React.Fragment key={g}>
         <span className="m22-r"><b>{g}</b><span>{g === 'Current' ? 'Task 1' : 'Task 2'}</span></span>
-        {MATERIALS.filter(m => m.gen === g).map(m => (
-          <figure key={m.id} className={'m22-c' + (m.id === 'crystal' ? ' off' : '')} aria-disabled={m.id === 'crystal' || undefined}><Mat m={m.id}>{render(m)}</Mat><figcaption><b>{m.name}</b><span>{m.where}</span></figcaption></figure>
+        {MATERIALS.filter(m => m.gen === g && m.id !== 'crystal').map(m => (
+          <figure key={m.id} className="m22-c"><Mat m={m.id}>{render(m)}</Mat><figcaption><b>{m.name}</b><span>{m.where}</span></figcaption></figure>
         ))}
       </React.Fragment>
     ))}

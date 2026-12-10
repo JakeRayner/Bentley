@@ -59,3 +59,11 @@
 }
 /* Materials page: cut crystal is parked for now */
 .m22-c.off{opacity:.32;filter:grayscale(1);pointer-events:none}
+/* Rules box, one style everywhere (Placement and Behaviour, Logo Rules, Imagery Rules, every rules list):
+   a white surface (the dark raised surface in dark), a soft shadow, no outline, the small title inside. */
+.bb .rules-box,.bb ol.rules{box-sizing:border-box;max-width:720px;margin:0;padding:24px 28px;background:#fff;box-shadow:0 8px 30px rgba(4,4,4,.08);display:grid;gap:12px}
+.bb[data-theme=bentley] .rules-box,.bb[data-theme=bentley] ol.rules{background:var(--surface-raised);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bb .rules-box>h3{margin:0;font-size:16px;line-height:1.36;font-weight:400}
+.bb .rules-box ol{list-style:decimal inside;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:22px;font-weight:300}
+.bb ol.rules{gap:8px}
+.bb ol.rules li{padding:0;border:0;font-size:14px;line-height:22px;font-weight:300}

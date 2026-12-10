@@ -1,6 +1,7 @@
 // Icons and Telltales: the Figma board "04 Icons and telltales" (light 37:2, dark 381:21614) drawn live.
 // Every glyph is inline SVG built from the vector paths exported from Figma (Icons.data.js).
 import React from 'react'
+import { RulesBox } from '../docs/DocKit.jsx'
 import './board.css'
 import './Icons.css'
 import { ICONS, ICON_GROUPS, TELLTALES } from './Icons.data.js'
@@ -145,12 +146,7 @@ export default function Icons() {
           </ul>
         </section>
 
-        <section className="ico-place">
-          <h3>Placement and Behaviour</h3>
-          <ol>
-            {PLACEMENT.map(line => <li key={line}>{line}</li>)}
-          </ol>
-        </section>
+        <RulesBox title="Placement and Behaviour" items={PLACEMENT} />
       </div>
     </article>
   )

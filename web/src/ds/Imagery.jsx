@@ -1,6 +1,7 @@
 // Imagery: the Figma board "Imagery" (light 406:1429, dark 406:1468).
 // The six examples are the photographs on the board, exported from Figma.
 import React from 'react'
+import { RulesBox } from '../docs/DocKit.jsx'
 import './board.css'
 import './Imagery.css'
 
@@ -38,12 +39,7 @@ export default function Imagery() {
         </ul>
       </section>
 
-      <section className="bd-sec">
-        <h2>Imagery Rules</h2>
-        <ol className="imy-rules">
-          {RULES.map(r => <li key={r}>{r}</li>)}
-        </ol>
-      </section>
+      <RulesBox title="Imagery Rules" items={RULES} />
     </article>
   )
 }

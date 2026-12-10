@@ -12,6 +12,8 @@ export function Doc({ group, title, lead, children, wide }) {
 }
 export const Sec = ({ title, children }) => <section className="sec">{title && <h2>{title}</h2>}{children}</section>
 export const Rules = ({ items }) => <ol className="rules">{items.map(t => <li key={t}>{t}</li>)}</ol>
+// One rules box everywhere: white surface, soft shadow, a small title inside, numbered lines.
+export const RulesBox = ({ title, items }) => <section className="rules-box"><h3>{title}</h3><ol>{items.map(t => <li key={t}>{t}</li>)}</ol></section>
 export function DoDont({ dos, donts }) {
   return (
     <div className="dodont">

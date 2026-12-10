@@ -1,6 +1,7 @@
 // Logos: the Figma board "06 Logos" (light 237:72363, dark 381:21458).
 // The Wings are the supplied brand artwork; the B mark and the app icon are drawn from the Figma vectors.
 import React from 'react'
+import { RulesBox } from '../docs/DocKit.jsx'
 import './board.css'
 import './Logos.css'
 
@@ -97,12 +98,7 @@ export default function Logos({ shellLight }) {
         </ul>
       </section>
 
-      <section className="bd-sec">
-        <h2>Logo Rules</h2>
-        <ol className="logo-rules">
-          {RULES.map(r => <li key={r}>{r}</li>)}
-        </ol>
-      </section>
+      <RulesBox title="Logo Rules" items={RULES} />
     </article>
   )
 }
