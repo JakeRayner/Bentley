@@ -10,12 +10,13 @@ const first = s => sec(s)[1][0][1][0][0]
 const FIGMA = 'https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26'
 const BOOK = 'https://brand.bentley.co.uk/hub/516'
 const TILES = [
+  // every tile opens a page that is in the menu
   { t: 'Components', i: 'grid', h: '#' + first('Components') },
-  { t: 'Tokens', i: 'sliders', h: '#/foundations/tokens' },
   { t: 'Colour', i: 'sun', h: '#/foundations/colour' },
   { t: 'Typography', i: 'menu', h: '#/foundations/typography' },
-  { t: 'Templates', i: 'home', h: '#/examples/templates' },
   { t: 'Icon Library', i: 'bell', h: '#/foundations/icons' },
+  { t: 'Layout and Frames', i: 'sliders', h: '#/foundations/layout' },
+  { t: 'Templates', i: 'home', h: '#/examples/templates' },
 ]
 const PLATFORMS = [
   { t: 'In-Car', i: 'car', h: '#/prototype/in-car' },

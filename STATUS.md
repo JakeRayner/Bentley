@@ -1,3 +1,32 @@
+# Update, 10 December (sixth pass): one page per component, new home, light and dark only
+
+Site work from the second chat (the Figma chat carries on in the boards). Everything here is live.
+
+## What changed
+1. **Home.** No film. The title and "Version 0.1" over the green Torcal, blurred. Six frosted glass tiles (Components, Colour, Typography, Icon Library, Layout and Frames, Templates), then Platforms (In-Car, App, Website), then Resources. Every tile opens a page that is in the menu. Source: `web/src/pages/Overview.jsx`, `overview.css`. Figma: WHITEBOARD page, `516:2` (this version), `504:2` (the earlier one Jake edited).
+2. **Light and dark only.** The Brand, In-Car, Crystal switch is gone. A sun and moon switch sits top left of the content, selected one filled. L still flips it.
+3. **One page per component.** The whole-board pages (Controls, Inputs, App Components and so on) are out; old links open the first component. Menu: Components (the shared set, each shown as Brand then In-Car), then App, Web, Configurator and In-Car Components for what only that platform uses, each A to Z. The list, names and one-line descriptions are in `web/src/docs/catalogue.js`; the menu is built from it in `docs/nav.js`.
+4. **Component page layout** (`docs/PartPage.jsx`), top to bottom: a 64 px title, the description, the switches (sun and moon, then Component and Example), the component, then the code with React and HTML tabs. Component = the raw control with placeholder words (Title, Action, Label). Example = the control in a use case. The 16 shared components have both; platform parts are drawn with real content, so they show no Component and Example switch yet.
+5. **Components sit on the page.** No shadow box and no backing panel behind them.
+6. **Buttons.** Icon only rows (primary, secondary, tertiary) and full width buttons are on the Button page.
+7. **Accordion.** The line is always at the bottom and moves down as the text opens. The plus folds into a minus (`PlusMinus` in `icons.jsx`: the library plus split into its two strokes). Same in the Website prototype FAQ.
+8. **Rules box.** One style everywhere (`RulesBox` in `docs/DocKit.jsx`): white, soft shadow, small title inside. Logo Rules, Imagery Rules, Placement and Behaviour.
+9. **Imagery** is now imagery in designs: the crop each placement takes, how a landscape and a portrait master crop, text on images, six rules and a link to the Brand Book. The six photography principle pictures are off the page (files still in `web/public/ds/imagery`).
+10. **Materials** shows three surfaces in a row: Flat paper, Black and glass, Embossed white. No Crystal slot. Drive Modes is "Drive Modes / Themes". Crystal parts are out of the menu.
+11. **Device frames.** iPhone Duo, open, in portrait (626 x 890) and landscape (890 x 626).
+12. Light and dark follow the page switch on iOS Tab Bar, Config Nav and Commission Bar (they showed both at once). App Button is folded into Button.
+
+## For the Figma chat (not done in Figma)
+- Device frames board: add iPhone Duo, open, landscape (890 x 626) beside portrait.
+- Logos and Icons boards: Logo Rules and Placement and Behaviour as the same box, white, small title inside.
+- Imagery board: still the six photography principles.
+- Controls board: icon only buttons and full width buttons.
+- Accordion: line at the bottom when open, plus and minus.
+
+## Not touched
+- The deck (slide 3 is still four materials) and the two prototypes' material switch still name Cut crystal.
+- `/foundations/tokens` and `/foundations/accessibility` still exist but stay out of the menu.
+
 # Update, 10 December: dark is white on black
 
 Jake's call: Heritage White text on black is out. Dark text is white again (secondary text a neutral light grey), in the site, both prototypes and the deck. Bentley Green stays the action colour in brand dark.
