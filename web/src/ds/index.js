@@ -13,6 +13,10 @@ import * as AppComponents from './AppComponents.jsx'
 import * as WebComponents from './WebComponents.jsx'
 import * as Configurator from './Configurator.jsx'
 import * as InCarComponents from './InCarComponents.jsx'
+import * as Kombi from './Kombi.jsx'
+import * as Alerts from './Alerts.jsx'
+import * as Detox from './Detox.jsx'
+import * as Templates from './Templates.jsx'
 export const MODS = {
   '/foundations/colour': Colour,
   '/foundations/typography': Typography,
@@ -27,5 +31,9 @@ export const MODS = {
   '/components/web': WebComponents,
   '/components/configurator': Configurator,
   '/components/in-car': InCarComponents,
+  '/components/kombi': Kombi,
+  '/components/alerts': Alerts,
+  '/components/detox': Detox,
+  '/examples/templates': Templates,
 }
 export const DS = Object.fromEntries(Object.entries(MODS).map(([p, m]) => [p, m.default]))
