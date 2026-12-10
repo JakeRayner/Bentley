@@ -20,4 +20,4 @@ Concept work for the Bentley Motors Senior UX Designer assessment (December 2026
 The main body of work lives in Figma (file BY-26): design system boards, screens, Kombi cluster templates, concepts and benchmarking. See the handover for links and node IDs.
 
 ## Kept out of this public repo
-The licensed Bentley typeface and logo files, the assessment brief and handbook, wireframes shared by Bentley, the Brand Book PDF and third-party reference images. They stay on the original machine; the Figma file holds the visual references.
+The source font and logo packs (the web build carries its own copies), the assessment brief and handbook, wireframes shared by Bentley, the Brand Book PDF and third-party reference images. They stay on the original machine; the Figma file holds the visual references.

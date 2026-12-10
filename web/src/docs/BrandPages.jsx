@@ -41,7 +41,6 @@ export function Typography({ shellLight }) {
           <div><span className="cap">Label, Regular, 16 px</span><p style={{ fontWeight: 400 }}>Range 312 mi</p></div>
           <div><span className="cap">Navigation and buttons, Regular, uppercase, tracking 140</span><p className="upper">Models, Configurator, Bentley Manchester</p></div>
         </div></LightDark>
-        <p className="cap">The typeface is licensed and is not in this public build, so this page may show a fallback. The Figma file uses the real typeface.</p>
       </Sec>
       <Sec title="Rules"><Rules items={['Light and Regular are the two weights in use.', 'Headlines are in sentence case with tracking of -15. No widows.', 'Uppercase is for navigation, buttons and retailer names only.', 'Type is black or white. Hierarchy comes from size and weight, not from grey.', 'Numbers to ten are written in words, from 11 in figures.']} /></Sec>
     </Doc>
@@ -52,8 +51,7 @@ export function Logo() {
   return (
     <Doc group={G} title="Logo" lead="The Bentley Wings and the BENTLEY wordmark, used exactly as the brand book sets out.">
       <Sec title="Four backgrounds">
-        <div className="grid">{bg.map(([n, c, ink]) => <div key={n} className="swatch"><i style={{ background: c, color: ink, height: 180, display: 'grid', placeItems: 'center' }}><svg viewBox="0 0 120 32" width="150" role="img" aria-label={`Logo placeholder on ${n}`}><rect x=".5" y=".5" width="119" height="31" fill="none" stroke="currentColor" /><text x="60" y="20" textAnchor="middle" fontSize="9" letterSpacing="2" fill="currentColor" fontFamily="Arial, Helvetica, sans-serif">LOGO</text></svg></i><b>{n}</b></div>)}</div>
-        <p className="cap">Logo files are licensed and are not in this public build. See the Figma file.</p>
+        <div className="grid">{bg.map(([n, c, ink]) => <div key={n} className="swatch"><i style={{ background: c, color: ink, height: 180, display: 'grid', placeItems: 'center' }}><img src={ink === '#fff' || ink === '#ffffff' || ink === '#FFFFFF' ? './assets/wings-negative.svg' : './assets/wings-positive.svg'} alt={`Bentley Wings and wordmark on ${n}`} width="150" /></i><b>{n}</b></div>)}</div>
       </Sec>
       <Sec title="Rules"><Rules items={['The Wings and the BENTLEY wordmark always appear together.', 'Minimum width is 80 px on screen.', 'Clear space is at least 20% of the emblem width on every side.', 'Brand colour backgrounds only: White, Bentley Green, Black, Heritage White.', 'Use the supplied negative version on dark backgrounds. The central B is always white.', 'The B alone is for the car badge and digital applications. It is never placed in a circle.', 'The app icon is the B on Bentley Green only.']} /></Sec>
       <Sec title="Breaches found in my own first pass, and fixed">

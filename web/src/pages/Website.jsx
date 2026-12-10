@@ -34,7 +34,7 @@ export default function Website() {
     const io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setCurrent(v.target.id.slice(2)) }, { rootMargin: '-80px 0px -55% 0px' })
     els.forEach(e => io.observe(e)); return () => io.disconnect()
   }, [])
-  const Logo = () => <img className="logo" src="./assets/mark-placeholder.svg" alt="Logo placeholder" width="120" height="32" />
+  const Logo = () => <img className="logo" src="./assets/wings-positive.svg" alt="Bentley" width="71" height="40" />
   return (
     <div className="px pxw" data-theme="daylight" ref={root}>
       <header className="top">

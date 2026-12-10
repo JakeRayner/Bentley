@@ -41,8 +41,8 @@ export function ThemeBar({ kind, mode, setMode, light, setLight }) {
   const m = MODES.find(x => x.id === mode)
   return (
     <div className="cfg-theme">
-      {kind === 'hmi' && <div className="row" role="group" aria-label="Drive mode">{MODES.map(x => <button key={x.id} className="chip sm" aria-pressed={x.id === mode} onClick={() => setMode(x.id)}><Icon name={x.icon} size={16} />{x.name}</button>)}</div>}
-      <div className="seg sm" role="group" aria-label="Theme"><button aria-pressed={light} onClick={() => setLight(true)}>Light</button><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button></div>
+      <div className="ctl"><span>Theme</span><div className="seg sm" role="group" aria-label="Theme"><button aria-pressed={light} onClick={() => setLight(true)}>Light</button><button aria-pressed={!light} onClick={() => setLight(false)}>Dark</button></div></div>
+      {kind === 'hmi' && <label className="ctl"><span>Drive mode</span><select value={mode} onChange={e => setMode(e.target.value)}>{MODES.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}
       {kind === 'hmi' && light && !m.light && <span className="cap" role="status">{m.name} has no light theme, so it is shown in dark.</span>}
     </div>
   )
@@ -55,22 +55,26 @@ export function Configurator({ kind = 'brand', defaults, controls = [], render, 
   const set = (k, x) => setV(s => ({ ...s, [k]: x }))
   const src = code(v)
   return (
-    <div className="cfg">
-      <ThemeBar kind={kind} mode={mode} setMode={setMode} light={light} setLight={setLight} />
-      <div className={'cfg-stage' + (kind === 'hmi' ? ' hmi-stage' : '')} data-theme={theme} style={stageStyle}>
-        {kind === 'hmi' && (theme.startsWith('daylight') ? <div className="paperhint" /> : <div className="streaks" />)}
-        <div className="cfg-inner">{render(v, { theme, mode, setMode, set })}</div>
+    <div className="cfg-wrap">
+      <div className="cfg">
+        <div className={'cfg-stage' + (kind === 'hmi' ? ' hmi-stage' : '')} data-theme={theme} style={stageStyle}>
+          {kind === 'hmi' && (theme.startsWith('daylight') ? <div className="paperhint" /> : <div className="streaks" />)}
+          <div className="cfg-inner">{render(v, { theme, mode, setMode, set })}</div>
+        </div>
+        <div className="cfg-code"><div className="cfg-code-head"><span className="cfg-tab">React</span><Copy text={src} /></div><pre tabIndex={0}><code>{src}</code></pre>
+          {tokens.length > 0 && <p className="cap">Tokens used: {tokens.join(', ')}</p>}</div>
       </div>
-      {controls.length > 0 && <div className="cfg-controls">
-        {controls.map(c => <label key={c.k} className="ctl"><span>{c.label}</span>
-          {c.type === 'select' && <select value={v[c.k]} onChange={e => set(c.k, e.target.value)}>{c.options.map(o => <option key={o}>{o}</option>)}</select>}
-          {c.type === 'text' && <input type="text" value={v[c.k]} onChange={e => set(c.k, e.target.value)} />}
-          {c.type === 'range' && <input type="range" min={c.min} max={c.max} value={v[c.k]} onChange={e => set(c.k, +e.target.value)} />}
-          {c.type === 'bool' && <button className="switch" role="switch" aria-checked={!!v[c.k]} aria-label={c.label} onClick={() => set(c.k, !v[c.k])} />}
-        </label>)}
-      </div>}
-      <div className="cfg-code"><div className="cfg-code-head"><span className="upper">Code</span><Copy text={src} /></div><pre tabIndex={0}><code>{src}</code></pre>
-        {tokens.length > 0 && <p className="cap">Tokens used: {tokens.join(', ')}</p>}</div>
+      <aside className="cfg-side" aria-label="Configure">
+        <section><h2>Global settings</h2><ThemeBar kind={kind} mode={mode} setMode={setMode} light={light} setLight={setLight} /></section>
+        {controls.length > 0 && <section><h2>Properties</h2><div className="cfg-controls">
+          {controls.map(c => <label key={c.k} className={'ctl' + (c.type === 'bool' ? ' bool' : '')}><span>{c.label}</span>
+            {c.type === 'select' && <select value={v[c.k]} onChange={e => set(c.k, e.target.value)}>{c.options.map(o => <option key={o}>{o}</option>)}</select>}
+            {c.type === 'text' && <input type="text" value={v[c.k]} onChange={e => set(c.k, e.target.value)} />}
+            {c.type === 'range' && <input type="range" min={c.min} max={c.max} value={v[c.k]} onChange={e => set(c.k, +e.target.value)} />}
+            {c.type === 'bool' && <button className="switch" role="switch" aria-checked={!!v[c.k]} aria-label={c.label} onClick={() => set(c.k, !v[c.k])} />}
+          </label>)}
+        </div></section>}
+      </aside>
     </div>
   )
 }

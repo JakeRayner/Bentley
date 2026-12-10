@@ -7,14 +7,7 @@ node_modules/
 __pycache__/
 *.pyc
 .claude/settings.local.json
-# Licensed Bentley typeface and logo files: kept locally, never committed
+# Source font and logo packs stay outside the repo; the web build carries its own copies in web/src/fonts and web/public/assets
 Bentley Fonts/
 Bentley Logo/
 site/dist/
-web/public/fonts/
-web/public/assets/wings-*.svg
-*.otf
-*.ttf
-*.eot
-*.woff
-*.woff2

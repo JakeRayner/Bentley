@@ -48,7 +48,7 @@ export default function AppProto() {
               {set && (
                 <div className="abanner" role="status"><Icon name="check" /><span><span style={{ fontWeight: 400 }}>{active.name} is set for {set.time}</span><br />Your Torcal will be ready when you get in.</span></div>
               )}
-              <div className="carph" role="img" aria-label="Placeholder for a photograph of the Torcal"><span>Torcal photograph goes here<br />Press photography only, no generated imagery</span></div>
+              <img className="carimg" src="./img/app-car.jpg" alt="Bentley Torcal in light green, front three-quarter view" />
               <div className="tiles">
                 <CutGlass edge={6} seed={2}><div className="tile"><span className="k"><Icon name="lock" size={16} />Doors</span><span className="v">{ctl[0] ? 'Locked' : 'Unlocked'}</span><span className="s">All doors and boot</span></div></CutGlass>
                 <CutGlass edge={6} seed={3}><div className="tile"><span className="k"><Icon name="range" size={16} />Range</span><span className="v">312 mi</span><span className="s">84%, ready to drive</span></div></CutGlass>

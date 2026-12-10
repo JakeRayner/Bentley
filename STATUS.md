@@ -1,3 +1,12 @@
+# Update, 10 December
+
+Decided by Jake on 10 Dec: nothing in this project is secret, so the Bentley typeface and Wings ship with the site. This replaces decision 3 and the "public site look" note below.
+
+- **Typeface and logo:** the Bentley fonts (Light, Regular, SemiBold, Expanded Light and Regular) are in `web/src/fonts`, the Wings in `web/public/assets`. Every page, prototype and slide uses them. The live site and the local version are now identical.
+- **Design system site:** rebuilt in the Porsche Design System format: navigation on a tinted canvas with collapsible groups, content on a raised sheet with the Wings centred, a settings panel on the right of every component page (theme, drive mode, properties), and a full-height opening page.
+- **Presentation:** redesigned: diagonal cover with the in-car and app screens, alternating dark and light slides, numbered columns, large figures, a progress line and animated entrances. Same eight slides and speaker notes.
+- **Live:** GitHub Pages is on. https://jakerayner.github.io/Bentley/
+
 # Status, Wed 9 Dec 2026, second pass (for the presentation on Wed 16 Dec)
 
 Branch `presentation-16-dec`, pull request https://github.com/JakeRayner/Bentley/pull/1. Nothing was pushed to `main`. No force pushes, no history rewrites, no branches deleted, nothing deleted in Figma.

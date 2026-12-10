@@ -18,10 +18,10 @@ It goes live once GitHub Pages is switched on: repo Settings, Pages, Source "Dep
 | Prototype, app (Task 2) | https://jakerayner.github.io/Bentley/#/prototype/app |
 | Prototype, website | https://jakerayner.github.io/Bentley/#/prototype/web |
 
-**Local fallback (works today, and uses the real Bentley typeface if the font files are in `web/public/fonts/`):**
+**Local fallback:**
 `cd web && npm install && npm run dev`, then open the address it prints and add the same `#/...` paths.
 
-The public site uses a fallback typeface and a neutral logo placeholder, because the licensed files were removed. For the call itself, the local version looks more like Bentley. Decide which to share.
+The public site and the local version are identical: both use the Bentley typeface and the Wings.
 
 ## Before the call
 1. Open four tabs in this order: `#/deck`, `#/brand/colour`, `#/prototype/in-car`, `#/prototype/app`.

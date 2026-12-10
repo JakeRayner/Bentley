@@ -231,3 +231,4 @@
 
 /* presenter view: only the screen shows */
 .shell.full:has(.px.presenter) .backlink{display:none}
+.pxa .carimg{display:block;width:calc(100% + 40px);margin:-6px -20px;height:190px;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
