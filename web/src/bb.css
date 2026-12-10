@@ -95,3 +95,8 @@
 .bb .pp-seg button{display:grid;place-items:center;min-width:44px;height:40px;padding:0 16px;font-size:14px;font-weight:300}
 .bb .pp-seg button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
 .bb .pp-seg button:focus-visible{position:relative;z-index:1}
+/* Materials: the surfaces side by side */
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.m3.phones{grid-template-columns:repeat(3,minmax(0,280px));justify-content:start}
+@media (max-width:1100px){.m3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.m3,.m3.phones{grid-template-columns:1fr}}

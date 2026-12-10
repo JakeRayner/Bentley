@@ -1,19 +1,20 @@
-/* Imagery page. Sizes, gaps and type from the Figma board "Imagery". */
-.imy-principles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:40px 24px;align-items:flex-start;min-width:0}
-.imy-principle{width:400px;max-width:100%;display:grid;gap:16px}
-.imy-principle img{display:block;width:100%;height:auto;aspect-ratio:400/267;object-fit:cover}
-.imy-principle h3{font-size:28px;line-height:36px;font-weight:300;letter-spacing:0;margin:0}
-.imy-principle p{font-size:20px;line-height:28px;font-weight:300;margin:0;max-width:none;text-wrap:wrap}
-
-.imy-rules{list-style:decimal inside;margin:0;padding:0;display:grid;gap:16px;font-size:24px;line-height:34px;font-weight:300}
-
-@media (max-width:900px){
-  .imy-rules{font-size:20px;line-height:30px}
-}
-
-/* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
-.imy-principles{gap:24px 16px}
-.imy-principle{width:268px;gap:8px}
-.imy-principle h3{font-size:18px;line-height:26px;font-weight:400}
-.imy-principle p{font-size:14px;line-height:21px}
-.imy-rules{max-width:720px;padding:24px 28px;gap:8px;font-size:14px;line-height:22px;background:var(--surface-raised);box-shadow:0 8px 30px rgba(4,4,4,.08)}
+/* Imagery page: crops at each placement's real ratio, masters, text on images. */
+.imy-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;min-width:0}
+.imy-crop{margin:0;display:grid;gap:8px;min-width:0;max-width:100%}
+.imy-frame{position:relative;overflow:hidden;max-width:100%;background:var(--c-core-black)}
+.imy-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.imy-crop figcaption{display:grid;gap:2px;font-size:14px;line-height:21px;font-weight:300;color:var(--text-primary)}
+.imy-crop figcaption b{font-weight:400}
+.imy-k{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.bb .bd-sec>h3.imy-k{font-size:11px;line-height:16px;font-weight:400}
+/* the scrim of Web / Hero, and its text, to scale */
+.imy-scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--c-extended-hmi-pure-black) 60%,transparent))}
+.imy-txt{position:absolute;left:24px;right:24px;bottom:16px;display:grid;justify-items:start;gap:2px;text-align:left;color:var(--c-core-white)}
+.imy-txt b{font-size:24px;line-height:1.2;font-weight:300}
+.imy-txt span{font-size:13px;line-height:1.4;font-weight:300}
+.imy-txt.sm{left:12px;right:12px;bottom:14px}
+.imy-txt.sm b{font-size:18px}
+.imy-txt.sm span{font-size:10px}
+.imy-book{display:inline-flex;align-items:center;gap:6px;justify-self:start;width:max-content;font-size:14px;line-height:22px;font-weight:300;color:var(--text-primary);text-decoration:none}
+.imy-book:hover{text-decoration:underline;text-underline-offset:3px}
+.imy-book svg{transform:rotate(-45deg)}

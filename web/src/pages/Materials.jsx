@@ -1,16 +1,13 @@
 import React from 'react'
 import { MATERIALS, Mat, Kit, MiniCar, MiniApp } from '../materials.jsx'
 
+// Materials are surfaces: paper with a soft shadow on light, glass on black, and the embossed white that comes next.
+// The same components, the in-car home and the app landing on each one.
+const SHOW = MATERIALS.filter(m => m.id !== 'crystal')
 const Grid = ({ render, cls = '' }) => (
-  <div className={'m22 ' + cls}>
-    <span /><span className="m22-h">Light</span><span className="m22-h">Dark</span>
-    {['Current', 'Next'].map(g => (
-      <React.Fragment key={g}>
-        <span className="m22-r"><b>{g}</b><span>{g === 'Current' ? 'Task 1' : 'Task 2'}</span></span>
-        {MATERIALS.filter(m => m.gen === g && m.id !== 'crystal').map(m => (
-          <figure key={m.id} className="m22-c"><Mat m={m.id}>{render(m)}</Mat><figcaption><b>{m.name}</b><span>{m.where}</span></figcaption></figure>
-        ))}
-      </React.Fragment>
+  <div className={'m3 ' + cls}>
+    {SHOW.map(m => (
+      <figure key={m.id} className="m22-c"><Mat m={m.id}>{render(m)}</Mat><figcaption><b>{m.name}</b><span>{(m.light ? 'Light' : 'Dark') + (m.gen === 'Next' ? ', next' : '') + '. ' + m.where}</span></figcaption></figure>
     ))}
   </div>
 )
