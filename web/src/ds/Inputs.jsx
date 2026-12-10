@@ -1,11 +1,12 @@
 // Inputs: the Figma boards "08 Inputs" (Brand light 51:220, Brand dark 313:25694, HMI dark 315:26321,
 // HMI light 381:27540) built as one matrix of live fields: type down the side, state across the top.
-// PARTS is the whole matrix ("Input"), then each row on its own. The page is the title plus the matrix.
+// PARTS is the whole matrix ("Input"), then each row on its own. The page is the title plus the matrix,
+// cut into as many state columns as the page holds (Matrix in Controls.kit.jsx).
 import React, { useId, useState } from 'react'
 import './board.css'
 import './Inputs.css'
 import { Icon } from '../icons.jsx'
-import { XIcon, Stage } from './Controls.kit.jsx'
+import { XIcon, Stage, Var, Spec, Matrix as Mx } from './Controls.kit.jsx'
 
 const isCar = exp => exp === 'car'
 const St = props => <Stage cls="inp" {...props} />
@@ -137,29 +138,15 @@ function Voice() {
 const VOICE_LABEL = 'Voice search, HMI only'
 
 // The matrix: one row per input type, one column per state. rows picks which types to show.
+const BY_ID = Object.fromEntries(ROWS.map(r => [r.id, r]))
 function Matrix({ exp, shellLight, rows = ROWS, voice }) {
   const car = isCar(exp)
   return (
-    <St exp={exp} shellLight={shellLight}>
-      <div className="inp-mx" role="table" aria-label="Input field, by type and state">
-        <div className="inp-r" role="row">
-          <span className="inp-rh" role="columnheader"><span className="inp-sr">Type</span></span>
-          {STATES.map(([k, n]) => <span key={k} className="inp-ch" role="columnheader">{n}</span>)}
-        </div>
-        {rows.map(row => (
-          <div key={row.id} className="inp-r" role="row">
-            <span className="inp-rh" role="rowheader">{row.title}</span>
-            {STATES.map(([k]) => <div key={(car ? 'c' : 'b') + k} className="inp-c" role="cell"><Field row={row} state={k} car={car} /></div>)}
-          </div>
-        ))}
-      </div>
-      {voice && car && (
-        <div className="inp-vrow">
-          <span className="inp-rh">{VOICE_LABEL}</span>
-          <Voice />
-        </div>
-      )}
-    </St>
+    <Mx exp={exp} shellLight={shellLight} cls="inp" label="Input field, by type and state" top labelTop={car ? 36 : 24}
+      cols={STATES} rows={rows.map(r => [r.id, r.title])} colW={car ? 420 : 400}
+      cell={(r, k) => <Field key={(car ? 'c' : 'b') + k} row={BY_ID[r]} state={k} car={car} />}>
+      {voice && car && <Var name={VOICE_LABEL}><Voice /></Var>}
+    </Mx>
   )
 }
 
@@ -167,10 +154,7 @@ function Matrix({ exp, shellLight, rows = ROWS, voice }) {
 function VoiceSearch({ shellLight }) {
   return (
     <St exp="car" shellLight={shellLight}>
-      <div className="inp-vrow inp-vrow-solo">
-        <span className="inp-rh">{VOICE_LABEL}</span>
-        <Voice />
-      </div>
+      <Var name={VOICE_LABEL}><Voice /></Var>
     </St>
   )
 }
@@ -201,7 +185,11 @@ export default function Inputs({ exp, shellLight }) {
     <article className="bd inp-page">
       <header><h1>Inputs</h1></header>
       <section className="bd-sec" aria-label="Input field">
-        {PARTS.filter(p => p.onBoard !== false).map(p => <p.Render key={p.id} exp={exp} shellLight={shellLight} />)}
+        <div className="bd-specs">
+          {PARTS.filter(p => p.onBoard !== false).map(p => (
+            <Spec key={p.id} title={p.title} wide><p.Render exp={exp} shellLight={shellLight} /></Spec>
+          ))}
+        </div>
       </section>
     </article>
   )

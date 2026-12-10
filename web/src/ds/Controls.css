@@ -1,14 +1,7 @@
 /* Controls page. Sizes, gaps, type and colour bindings from the Figma boards "07 Controls"
    (Brand light 38:2, Brand dark 350:27664, HMI dark 351:27545, HMI light 381:27070). 1 Figma px = 1 CSS px. */
 
-/* ---------- board layout: a 280 label column, then the component ---------- */
-.ctl-over{gap:0}
-/* the column head is board text at Figma's size, not a site section title, so it out-ranks the shell's h2 style */
-.bd.ctl-page .ctl-over>.ctl-head{margin:0;padding:32px 0 32px 328px;font-size:34px;line-height:46px;font-weight:300;letter-spacing:0;text-transform:none}
-.ctl-row{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
-.bd.ctl-page .ctl-lab{margin:0;padding-top:40px;font-size:18px;line-height:25px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
-.ctl-btnsec{margin-top:56px}
-.ctl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Page layout (specimens, stages, variants, captions, the matrix) is shared: board.css. This file is the components. */
 
 /* ---------- stage: one component with its variants, on its own theme ---------- */
 .ctl-stage{
@@ -37,13 +30,6 @@
   --ctl-line-pressed:var(--text-secondary);
   --ctl-sw-on:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--c-core-grey-500),color-mix(in srgb,var(--c-core-grey-500) 84%,var(--c-core-black)));
 }
-/* Padding leaves room for focus rings and in-car glows. On the board the component starts 69 (Brand) or 72 (in-car) in from the label column. */
-.ctl-set{display:flex;align-items:flex-start;gap:24px;width:max-content;padding:45px 69px 37px 6px}
-.ctl-set.ctl-col{flex-direction:column}
-.ctl-car .ctl-set{gap:40px;padding:48px 72px 40px 32px}
-.ctl-row .ctl-set{padding-left:69px}
-.ctl-row .ctl-car .ctl-set{padding-left:72px}
-.ctl-car .ctl-set.ctl-g32{gap:32px}
 .ctl-stage button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- icon button ---------- */
@@ -103,11 +89,11 @@
 .ctl-seg{position:relative;display:grid;place-items:center;flex:none;width:180px;height:52px;font-size:16px;line-height:22px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;background:var(--surface-canvas);box-shadow:inset 0 0 0 1px var(--stroke-strong)}
 .ctl-seg>span{position:relative}
 .ctl-seg[aria-pressed=true]{z-index:1;background:var(--action-primary);color:var(--text-on-action);box-shadow:inset 0 0 0 1px var(--action-primary)}
-.ctl-segs{display:flex;flex:none;margin-left:45px}
+.ctl-segs{display:flex;flex:none}
 .ctl-segs .ctl-seg+.ctl-seg{margin-left:-1px}
 .ctl-car .ctl-seg{width:316px;height:62px;font-size:26px;line-height:35px;font-weight:300;letter-spacing:0;text-transform:none;background:none;box-shadow:none}
 .ctl-car .ctl-seg[aria-pressed=true]{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w18)}
-.ctl-car .ctl-segs{margin-left:32px;background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ctl-car .ctl-segs{background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ctl-car .ctl-segs .ctl-seg+.ctl-seg{margin-left:0}
 
 /* ---------- cell ---------- */
@@ -135,17 +121,6 @@
 .ctl-car .ctl-card.centred .ctl-card-l{left:28px;right:28px;top:146px;text-align:center}
 .ctl-car .ctl-card:disabled .ctl-card-i,.ctl-car .ctl-card:disabled .ctl-card-l{opacity:.38}
 .ctl-car .ctl-card:disabled .ctl-sw{opacity:.5}
-
-/* ---------- button matrix ---------- */
-.ctl-mx{display:grid;grid-template-columns:290px repeat(5,320px);column-gap:60px;row-gap:48px;justify-items:center;align-items:center;width:max-content;padding:20px 50px 40px 0}
-.ctl-mx-r{display:contents}
-.ctl-mx-ch,.ctl-mx-rh{font-size:20px;line-height:27px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.ctl-mx-ch{justify-self:start;align-self:start;height:52px;padding-left:10px}
-/* the row label stays put while the matrix scrolls; its surface also covers the gaps above and below it */
-.ctl-mx-rh{justify-self:stretch;align-self:stretch;display:flex;align-items:center;position:sticky;left:0;z-index:2;background:var(--surface-canvas);box-shadow:0 -24px 0 var(--surface-canvas),0 24px 0 var(--surface-canvas)}
-.ctl-mx-c{display:grid;place-items:center}
-.ctl-car .ctl-mx{grid-template-columns:290px repeat(5,520px);row-gap:40px;padding-bottom:32px}
-.ctl-car .ctl-mx-ch{height:60px}
 
 /* ---------- button ---------- */
 .ctl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:320px;height:56px;font-size:15px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
@@ -185,14 +160,4 @@
 @media (prefers-reduced-motion:reduce){
   .ctl-spin{animation:none}
   .ctl-sw,.ctl-sw::after{transition:none}
-}
-
-/* ---------- small screens: the label sits above its component, the matrix scrolls freely ---------- */
-@media (max-width:900px){
-  .bd.ctl-page .ctl-over>.ctl-head{padding-left:0}
-  .ctl-row{grid-template-columns:minmax(0,1fr)}
-  .bd.ctl-page .ctl-lab{padding-top:24px}
-  .ctl-set,.ctl-row .ctl-set{padding:24px 6px 16px}
-  .ctl-car .ctl-set,.ctl-row .ctl-car .ctl-set{padding:32px 24px}
-  .ctl-mx-rh{position:static}
 }

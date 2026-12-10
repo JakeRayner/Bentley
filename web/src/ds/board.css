@@ -1,14 +1,47 @@
-/* Shared layout for design system pages, after the Figma documentation boards:
-   a page title, section titles, and rows with a small uppercase label on the left. */
-.bd{padding:40px 32px 72px;display:grid;gap:64px;color:var(--text-primary);min-width:0}
+/* Shared layout for design system pages: a page title, section titles, and rows with a small uppercase label on the left.
+   Spacing scale: 8, 16, 24, 32, 48. */
+.bd{padding:40px 32px 72px;display:grid;gap:48px;color:var(--text-primary);min-width:0}
 .bd>header h1{font-size:clamp(40px,5vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
-.bd-sec{display:grid;gap:28px;min-width:0}
+.bd-sec{display:grid;gap:24px;min-width:0}
 .bd-sec>h2{font-size:30px;font-weight:300;letter-spacing:-.01em}
 .bd-sec>h3{font-size:20px;font-weight:300}
 .bd-lab{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
 .bd-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
 .bd-flow{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-.bd-cell{display:grid;gap:10px;justify-items:start;font-size:13px}
+.bd-cell{display:grid;gap:8px;justify-items:start;font-size:13px}
 .bd-scroll{overflow-x:auto;min-width:0;padding-bottom:8px}
 .bd-box{background:var(--surface-canvas);box-shadow:0 8px 30px rgba(4,4,4,.08)}
-@media (max-width:900px){.bd{padding:24px 16px 56px}.bd-row{grid-template-columns:1fr;gap:10px}}
+
+/* ---------- Component pages ----------
+   A board is group titles (h2.bd-h) over specimens (.bd-specs). A specimen (.bd-spec) is a title and a stage.
+   A stage (.bd-stage) is the soft shadow box a component sits in, as wide as its content, never wider than the page.
+   Inside it, variants (.bd-vars) sit in a row and wrap; same-width bars stack (.bd-vars.col). A variant (.bd-var)
+   is the component at its real size with a tiny caption (.bd-cap) under it. */
+.bd .bd-sec>h2.bd-h{font-size:24px;line-height:32px;font-weight:300;letter-spacing:0}
+.bd-specs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px 24px;min-width:0}
+.bd-spec{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;max-width:100%}
+.bd-spec.wide{flex:1 1 100%}
+.bd-spec>h3{margin:0;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0;text-transform:none}
+.bd-stage{box-sizing:border-box;width:fit-content;max-width:100%;min-width:0;padding:24px;overflow-x:auto;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.bd-stage.back{background:var(--surface-backing)}
+/* on black a dark shadow cannot show, so the same soft shadow is drawn in light */
+[data-theme=bentley] .bd-stage,.bd-stage[data-theme=bentley]{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 34%,transparent),0 8px 30px color-mix(in srgb,var(--c-core-white) 5%,transparent)}
+.bd-stage[data-theme=daylight]{box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.bd-vars{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;min-width:0}
+.bd-vars.col{flex-direction:column;flex-wrap:nowrap;gap:16px}
+.bd-vars.grid{display:grid;justify-content:start}
+.bd-var{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start;align-content:start;min-width:0;max-width:100%}
+.bd-cap{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--text-primary)}
+/* A matrix: states across the top, types down the side, cut into as many columns as the page holds (Matrix in Controls.kit.jsx). */
+.bd-mxs{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;justify-items:start}
+.bd-mx{display:grid;gap:16px 24px;align-items:center;justify-items:start;width:max-content}
+.bd-mx.top{align-items:start}
+.bd-mx-r{display:contents}
+.bd-mx-c{display:grid;justify-items:start;min-width:0}
+.bd-mx.above .bd-mx-l{grid-column:1/-1;margin-bottom:-8px}
+.bd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:900px){
+  .bd{padding:24px 16px 56px}.bd-row{grid-template-columns:1fr;gap:8px}
+  .bd-stage{padding:16px}.bd-specs{gap:24px 16px}
+}

@@ -9,19 +9,8 @@
 }
 /* On dark the action colour is a fill, so the active outline and caret use the text colour (Figma dark: white). */
 .inp-stage[data-theme=bentley]{--inp-line:var(--text-primary)}
-.inp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- the matrix: a 260 label column, then six states, 400 wide and 80 apart ---------- */
-.inp-mx{display:grid;grid-template-columns:260px repeat(6,400px);column-gap:80px;row-gap:80px;align-items:start;width:max-content;padding:20px 40px 24px 0}
-.inp-r{display:contents}
-.inp-ch,.inp-rh{font-size:20px;line-height:27px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.inp-ch{height:20px}
-.inp-rh{align-self:stretch;padding-top:20px;position:sticky;left:0;z-index:3;background:var(--surface-canvas)}
-.inp-c{min-height:91px}
-.inp-car .inp-mx{grid-template-columns:260px repeat(6,420px);row-gap:40px}
-.inp-car .inp-ch{height:60px}
-.inp-car .inp-rh{padding-top:30px}
-.inp-car .inp-c{min-height:125px}
+/* Page layout (stage, matrix, captions) is shared: board.css. The in-car long text row keeps Figma's height. */
 .inp-car .inp-wrap.inp-area{min-height:245px}
 
 /* ---------- field, Brand: a hairline box, the label inside ---------- */
@@ -75,9 +64,7 @@
 .inp-car .inp-help{text-align:left;color:var(--text-primary);opacity:.6}
 
 /* ---------- voice search, in-car only ---------- */
-.inp-vrow{display:grid;grid-template-columns:260px 1100px;column-gap:80px;align-items:start;width:max-content;margin-top:96px;padding-bottom:24px}
-.inp-vrow.inp-vrow-solo{margin-top:0;padding-top:20px}
-.inp-voice{position:relative;display:flex;align-items:center;gap:24px;width:1100px;height:88px;padding:0 32px;color:var(--text-primary);background:var(--frosted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.inp-voice{position:relative;display:flex;align-items:center;gap:24px;width:1100px;max-width:100%;height:88px;padding:0 32px;color:var(--text-primary);background:var(--frosted);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .inp-voice::after{content:'';position:absolute;left:32px;right:32px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--inp-u8),var(--inp-u35) 50%,var(--inp-u8))}
 .inp-voice:has(input:focus)::after{height:2px;background:var(--accent)}
 .inp-voice input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:inherit;font:inherit;font-size:30px;line-height:41px;font-weight:300;-webkit-appearance:none;appearance:none}
@@ -85,10 +72,6 @@
 .inp-voice input::-webkit-search-cancel-button,.inp-voice input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .inp-voice button{flex:none;width:44px;height:44px;margin:-4px;display:grid;place-items:center}
 
-/* small screens: the matrix scrolls freely, the type column moves with it */
-@media (max-width:900px){
-  .inp-rh{position:static}
-}
 @media (prefers-reduced-motion:reduce){
   .inp-field,.inp-label{transition:none}
 }

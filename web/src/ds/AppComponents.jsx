@@ -1,10 +1,13 @@
 // App components, built live after the Figma boards "09 App components" (light 110:1453, dark 408:24774).
 // Every component is real DOM at Figma's sizes: iOS parts are 402 px wide, Android parts 412 px.
 // PARTS lists each component once; the page below is PARTS in board order, so the two cannot drift apart.
+// Each part is a specimen: its title and a stage on the grey backing. Bars stack, cards and buttons sit in a row,
+// and the specimens flow side by side, so the phone templates sit two to a row.
 import React, { useState } from 'react'
 import './board.css'
 import './AppComponents.css'
 import { Icon } from '../icons.jsx'
+import { Vars, Var, Spec } from './Controls.kit.jsx'
 import { LIB, ALIAS } from '../icon-paths.js'
 
 const CAR = './ds/app/car.webp'
@@ -269,24 +272,25 @@ export function Screen({ platform = 'ios', children }) {
 }
 export const ScreenContent = ({ children = 'Content' }) => <div className="app-content"><span>{children}</span></div>
 
-/* ---------- The board: one backing per component, variants side by side as in Figma ---------- */
+/* ---------- The board: one stage per component, on the backing as in Figma ---------- */
 
-// set: a Figma component set (25 px inset), otherwise a single component on a backing (24 px inset). col: stacked.
-const Back = ({ set, col, children }) => (
-  <div className="bd-scroll app-x"><div className={'app-back' + (set ? ' set' : '') + (col ? ' col' : '')}>{children}</div></div>
+// col: bars that share a width stack. Otherwise the variants sit in a row and wrap.
+const Back = ({ col, w, children }) => (
+  <div className="bd-stage back app-x"><Vars col={col} w={w}>{children}</Vars></div>
 )
+const cap = s => s[0].toUpperCase() + s.slice(1)
 
 export const PARTS = [
   {
     id: 'header', title: 'App / Header', label: 'App / Header', group: 'Navigation, iOS',
-    Render: () => <Back set><AppHeader /><AppHeader action="Edit" /><AppHeader action="close" /></Back>,
+    Render: () => <Back col><AppHeader /><AppHeader action="Edit" /><AppHeader action="close" /></Back>,
     code: `<AppHeader title="Title" />
 <AppHeader title="Title" action="Edit" onAction={edit} />
 <AppHeader title="Title" action="close" onAction={close} />`,
   },
   {
     id: 'tabs', title: 'App / Tabs', label: 'App / Tabs', group: 'Navigation, iOS',
-    Render: () => <Back set><AppTabs selected="Actions" /><AppTabs selected="Alerts" /></Back>,
+    Render: () => <Back col><AppTabs selected="Actions" /><AppTabs selected="Alerts" /></Back>,
     code: `<AppTabs
   tabs={['Actions', 'Alerts']}
   selected="Actions"
@@ -295,7 +299,7 @@ export const PARTS = [
   },
   {
     id: 'nav-bar', title: 'iOS / Nav Bar', label: 'iOS / Nav bar', group: 'Navigation, iOS',
-    Render: () => <Back set col><IosNavBar type="large" /><IosNavBar type="standard" /></Back>,
+    Render: () => <Back col>{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}</Back>,
     code: `<IosNavBar type="large" title="Settings" onBack={back}>
   <NavAction icon="search" label="Search" />
   <NavAction icon="bell" label="Notifications" />
@@ -304,11 +308,13 @@ export const PARTS = [
   {
     id: 'tab-bar', title: 'iOS / Tab Bar, Glass', label: 'iOS / Tab bar, Glass', group: 'Navigation, iOS',
     Render: () => (
-      <div className="bd-scroll app-x">
-        <div className="app-itab-set">
-          {['light', 'dark'].map(a => TABS.map(([n]) => <IosTabBar key={a + n} appearance={a} selected={n} />))}
-        </div>
-      </div>
+      <Back>
+        {['light', 'dark'].map(a => (
+          <Var key={a} name={cap(a)}>
+            <div className={'app-itab-set ' + a}>{TABS.map(([n]) => <IosTabBar key={n} appearance={a} selected={n} />)}</div>
+          </Var>
+        ))}
+      </Back>
     ),
     code: `<IosTabBar
   appearance="light"
@@ -318,7 +324,7 @@ export const PARTS = [
   },
   {
     id: 'top-app-bar', title: 'Android / Top App Bar', label: 'Android / Top app bar', group: 'Navigation, Android',
-    Render: () => <Back set col><AndroidTopAppBar type="large" /><AndroidTopAppBar type="small" /></Back>,
+    Render: () => <Back col>{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Back>,
     code: `<AndroidTopAppBar type="large" title="Settings" onBack={back}>
   <BarAction icon="search" label="Search" />
   <BarAction icon="bell" label="Notifications" />
@@ -326,7 +332,7 @@ export const PARTS = [
   },
   {
     id: 'navigation-bar', title: 'Android / Navigation Bar', label: 'Android / Navigation bar', group: 'Navigation, Android',
-    Render: () => <Back set col>{TABS.map(([n]) => <AndroidNavigationBar key={n} selected={n} />)}</Back>,
+    Render: () => <Back col>{TABS.map(([n]) => <AndroidNavigationBar key={n} selected={n} />)}</Back>,
     code: `<AndroidNavigationBar
   selected="Home"
   onSelect={setTab}
@@ -370,7 +376,7 @@ export const PARTS = [
   },
   {
     id: 'info-cell', title: 'App / Info Cell', label: 'App / Info cell', group: 'Home Screen',
-    Render: () => <Back set><InfoCell width="half" /><InfoCell /><InfoCell chevron /></Back>,
+    Render: () => <Back col><Var name="Half"><InfoCell width="half" /></Var><Var name="Full"><InfoCell /></Var><Var name="Chevron"><InfoCell chevron /></Var></Back>,
     code: `<InfoCell icon="gauge" label="Mileage" value="4,041 mi" width="half" />
 <InfoCell icon="gauge" label="Mileage" value="4,041 mi" />
 <InfoCell icon="gauge" label="Mileage" value="4,041 mi" chevron onPress={open} />`,
@@ -386,7 +392,7 @@ export const PARTS = [
   },
   {
     id: 'remote-card', title: 'App / Remote Card', label: 'App / Remote card', group: 'Home Screen',
-    Render: () => <Back set><RemoteCard status="inactive" /><RemoteCard status="active" /><RemoteCard status="error" /></Back>,
+    Render: () => <Back w={402}>{['inactive', 'active', 'error'].map(t => <Var key={t} name={cap(t)}><RemoteCard status={t} /></Var>)}</Back>,
     code: `<RemoteCard
   title="Activate climate"
   image="./ds/app/interior.webp"
@@ -395,7 +401,7 @@ export const PARTS = [
   },
   {
     id: 'button', title: 'App / Button', label: 'App / Button', group: 'Actions and Messages',
-    Render: () => <Back set><AppButton /><AppButton variant="secondary" /></Back>,
+    Render: () => <Back>{['primary', 'secondary'].map(t => <Var key={t} name={cap(t)}><AppButton variant={t} /></Var>)}</Back>,
     code: `<AppButton icon="lock" label="Lock" onPress={lock} />
 <AppButton icon="lock" label="Lock" variant="secondary" onPress={lock} />`,
   },
@@ -469,13 +475,10 @@ export default function AppComponents(props) {
       <header><h1>App Components</h1></header>
       {GROUPS.map(g => (
         <section className="bd-sec" key={g}>
-          <h2>{g}</h2>
-          <div className="app-grid">
+          <h2 className="bd-h">{g}</h2>
+          <div className="bd-specs">
             {PARTS.filter(p => p.group === g).map(p => (
-              <div className="app-part" key={p.id} data-part={p.id}>
-                <h3 className="app-lab">{p.label}</h3>
-                <p.Render {...props} />
-              </div>
+              <Spec key={p.id} title={p.label} data-part={p.id}><p.Render {...props} /></Spec>
             ))}
           </div>
         </section>

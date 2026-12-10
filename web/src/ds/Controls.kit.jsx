@@ -1,6 +1,7 @@
-// Shared pieces for the Controls and Inputs pages: the stage a component sits on, the icons these
-// two boards use that icons.jsx does not carry yet, and the loading spinner.
-import React from 'react'
+// Shared pieces for component pages: the stage a component sits on, its variants and captions, the matrix,
+// the icons the Controls and Inputs boards use that icons.jsx does not carry yet, and the loading spinner.
+// Layout classes are in board.css (.bd-spec, .bd-stage, .bd-vars, .bd-var, .bd-cap, .bd-mx).
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../icons.jsx'
 
 // Path data read from the Figma icon library (Brand design system page), 24 x 24 box: [path, x, y].
@@ -33,13 +34,93 @@ export function Spinner({ size = 22 }) {
   )
 }
 
-// Where a component sits. It names its own theme, so a part works alone on any page:
-// Brand on the page surface, In-Car inside the in-car stage. Wide content scrolls sideways, never shrinks.
-export function Stage({ exp, shellLight, cls, children }) {
+// Where a component sits: the soft shadow box. It names its own theme, so a part works alone on any page:
+// Brand on the page surface, In-Car inside the in-car stage. back: the grey backing, for parts with their own white fill.
+export function Stage({ exp, shellLight, cls, back, children }) {
   const car = exp === 'car'
   return (
-    <div className={cls + '-stage ' + (car ? cls + '-car hmi-stage' : cls + '-brand')} data-theme={shellLight ? 'daylight' : 'bentley'}>
-      <div className="bd-scroll">{children}</div>
+    <div className={'bd-stage ' + (back ? 'back ' : '') + cls + '-stage ' + (car ? cls + '-car hmi-stage' : cls + '-brand')} data-theme={shellLight ? 'daylight' : 'bentley'}>
+      {children}
     </div>
+  )
+}
+
+// The room a stage has for its content: the width of the page column it sits in, less the stage's own padding.
+// Kept up to date, so layouts that count columns follow the window. on: false skips the measuring.
+export function useRoom(on = true) {
+  const ref = useRef(null)
+  const [room, setRoom] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || !on) return undefined
+    const host = el.closest('.bd-specs,.pp-ex') || el.closest('.bd') || el.parentNode
+    const stage = el.closest('.bd-stage')
+    const px = (node, a, b) => { const cs = getComputedStyle(node); return parseFloat(cs[a]) + parseFloat(cs[b]) }
+    const read = () => setRoom(Math.floor(host.clientWidth - px(host, 'paddingLeft', 'paddingRight') - (stage ? px(stage, 'paddingLeft', 'paddingRight') : 0)))
+    read()
+    if (typeof ResizeObserver === 'undefined') return undefined
+    const ro = new ResizeObserver(read)
+    ro.observe(host)
+    return () => ro.disconnect()
+  }, [on])
+  return [ref, room]
+}
+// How many columns of width w fit in the room, with the gap between them and lead px taken first.
+const fit = (room, w, gap, max, lead = 0) => Math.max(1, Math.min(max, Math.floor(((room || 1e5) - lead + gap) / (w + gap))))
+const GAP = 24
+
+// Variants inside a stage. Small pieces sit in a row and wrap; col stacks bars that share a width.
+// w: every variant is this wide, so they sit on a grid, as many to a row as the page holds, and the stage hugs them.
+export function Vars({ col, w, className, children, ...rest }) {
+  const [ref, room] = useRoom(!!w)
+  const n = w ? fit(room, w, GAP, React.Children.count(children)) : 0
+  return (
+    <div ref={ref} className={'bd-vars' + (col ? ' col' : '') + (w ? ' grid' : '') + (className ? ' ' + className : '')}
+      style={w ? { gridTemplateColumns: `repeat(${n},${w}px)` } : undefined} {...rest}>{children}</div>
+  )
+}
+// One variant at its real size, with its name underneath when it has one.
+export const Var = ({ name, children }) => (
+  <div className="bd-var">{children}{name && <p className="bd-cap">{name}</p>}</div>
+)
+// One component on a board page: its title, then its stage. wide: takes a full row.
+export const Spec = ({ title, wide, children, ...rest }) => (
+  <div className={'bd-spec' + (wide ? ' wide' : '')} {...rest}><h3>{title}</h3>{children}</div>
+)
+
+// A matrix in a stage: cols across the top (states), rows down the side (types), cell(row, col) in each square.
+// Components keep their real size, so the matrix is cut into as many columns as the page holds and the rest
+// follow underneath, each cut with its own heads. Row names sit on the left when that costs no column, otherwise above the row.
+// cols, rows: [key, name]. colW: the widest component. top: rows align to the top, labelTop px down to meet the component.
+export function Matrix({ exp, shellLight, cls, label, cols, rows, colW, labelW = 144, top, labelTop = 0, cell, children }) {
+  const [ref, room] = useRoom()
+  const named = rows.length > 1
+  const fitAbove = fit(room, colW, GAP, cols.length)
+  const fitLeft = fit(room, colW, GAP, cols.length, labelW + GAP)
+  const left = named && fitLeft >= fitAbove
+  const n = left ? fitLeft : fitAbove
+  const cuts = []
+  for (let i = 0; i < cols.length; i += n) cuts.push(cols.slice(i, i + n))
+  return (
+    <Stage exp={exp} shellLight={shellLight} cls={cls}>
+      <div className="bd-mxs" ref={ref}>
+        {cuts.map((cut, k) => (
+          <div key={n + '-' + k} className={'bd-mx' + (top ? ' top' : '') + (left ? '' : ' above')} role="table" aria-label={label}
+            style={{ gridTemplateColumns: (left ? labelW + 'px ' : '') + `repeat(${cut.length},${colW}px)` }}>
+            <div className="bd-mx-r" role="row">
+              {left && <span role="columnheader"><span className="bd-sr">Type</span></span>}
+              {cut.map(([ck, cn]) => <span key={ck} className="bd-cap" role="columnheader">{cn}</span>)}
+            </div>
+            {rows.map(([rk, rn]) => (
+              <div key={rk} className="bd-mx-r" role="row">
+                {named && <span className="bd-cap bd-mx-l" role="rowheader" style={left && top ? { paddingTop: labelTop } : undefined}>{rn}</span>}
+                {cut.map(([ck]) => <div key={ck} className="bd-mx-c" role="cell">{cell(rk, ck)}</div>)}
+              </div>
+            ))}
+          </div>
+        ))}
+        {children}
+      </div>
+    </Stage>
   )
 }

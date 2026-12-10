@@ -1,13 +1,10 @@
 /* App components. Sizes, type and spacing are Figma's (boards 110:1453 light, 408:24774 dark).
    Colours are tokens; the few neutral greys Figma hard-codes are written as mixes of core black and white. */
 
-/* Board layout: label, 38 px, backing. 72 px between components (64 here plus the 8 px foot of .bd-scroll). */
-.app-grid{display:grid;gap:64px;min-width:0}
-.app-part{display:grid;gap:38px;min-width:0}
-.app-lab{font-size:22px;line-height:30px;font-weight:400;letter-spacing:0;margin:0}
-.app-back{display:flex;gap:32px;align-items:flex-start;width:max-content;padding:24px;background:var(--surface-backing)}
-.app-back.set{padding:25px}
-.app-back.col{flex-direction:column;gap:24px}
+/* Page layout (specimens, stages, variants, captions) is shared: board.css. */
+/* Every stage is at least a phone wide (402 and the stage padding), so the specimens sit two to a row on one grid. */
+.bd-stage.app-x{min-width:450px}
+@media (max-width:900px){.bd-stage.app-x{min-width:0}}
 .app-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Glass: the iOS material behind bar buttons and the tab bar. Dark by default, light under daylight;
@@ -72,7 +69,9 @@
 .app-itab button{position:absolute;top:4px;width:76px;height:54px;padding-left:4px;border-radius:27px;display:grid;place-items:center}
 .app-itab button[aria-pressed=true]{background:var(--app-glass-sel)}
 .app-itab button:focus-visible{outline-offset:-2px}
-.app-itab-set{display:grid;grid-template-columns:repeat(5,402px);gap:32px;width:max-content;padding:24px;background:linear-gradient(var(--c-core-white) 50%,var(--c-core-off-black-100) 50%)}
+/* the set on the board: the five selections stacked, light on white, dark on off black */
+.app-itab-set{display:grid;background:var(--c-core-white)}
+.app-itab-set.dark{background:var(--c-core-off-black-100)}
 
 /* Android status bar 412 x 52 */
 .app-astat{position:relative;width:412px;height:52px;flex:none}
