@@ -1,44 +1,57 @@
-// The design system: Foundations, Components, Examples.
-// Component boards that export PARTS get a long list in the menu: one page per component.
+// The design system menu: Foundations, Components (the shared set), one section per platform, Examples.
+// Every component has its own page (PartPage). The old whole-board pages redirect to their first component.
 import { MODS } from '../ds/index.js'
+import { CATALOGUE } from './catalogue.js'
 
 const T = {
-  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery', '/foundations/device-frames': 'Device Frames',
-  '/components/controls': 'Controls', '/components/inputs': 'Inputs', '/components/app': 'App Components', '/components/web': 'Web Components', '/components/configurator': 'Configurator Components',
-  '/components/in-car': 'In-Car Components', '/components/kombi': 'Kombi Cluster', '/components/alerts': 'Alerts and Controls', '/components/detox': 'Detox Dials', '/examples/templates': 'Templates',
+  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
+  '/examples/templates': 'Templates',
 }
 const has = p => !!MODS[p]
 const f = p => [p, T[p]]
-const BOARDS = ['/components/controls', '/components/inputs', '/components/app', '/components/web', '/components/configurator', '/components/in-car', '/components/kombi', '/components/alerts', '/components/detox']
-const parts = p => (MODS[p] && Array.isArray(MODS[p].PARTS) ? MODS[p].PARTS.filter(x => x && x.id && x.title && x.Render) : [])
-export const PARTROUTES = {}
-const compGroups = []
-const plain = BOARDS.filter(has).filter(p => parts(p).length === 0).map(f)
-if (plain.length) compGroups.push([null, plain])
-for (const p of BOARDS.filter(has)) {
-  const ps = parts(p)
-  if (!ps.length) continue
-  ps.forEach(x => { PARTROUTES[p + '/' + x.id] = { part: x, board: T[p], boardPath: p } })
-  compGroups.push([T[p], [[p, 'All ' + T[p]], ...ps.map(x => [p + '/' + x.id, x.title])]])
+
+// every part on every board, by route
+const ALL_PARTS = {}
+for (const [board, m] of Object.entries(MODS)) {
+  if (!Array.isArray(m.PARTS)) continue
+  for (const x of m.PARTS) if (x && x.id && x.title && x.Render) ALL_PARTS[board + '/' + x.id] = x
 }
+// only the catalogued parts get a page and a menu line
+export const PARTROUTES = {}
+const sections = CATALOGUE.map(([sec, entries]) => {
+  const items = Object.entries(entries).filter(([p]) => ALL_PARTS[p])
+  items.forEach(([p, e]) => { PARTROUTES[p] = { part: ALL_PARTS[p], entry: e } })
+  return [sec, [[null, items.map(([p, e]) => [p, e.t]).sort((a, b) => a[1].localeCompare(b[1], 'en-GB'))]]]
+})
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/icons', '/foundations/logos', '/foundations/imagery', '/foundations/device-frames'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials']]],
+    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials']]],
   ]],
-  ['Components', compGroups],
+  ...sections,
   ['Examples', [
     [null, [...['/examples/templates'].filter(has).map(f), ['/prototype/in-car', 'In-Car Home'], ['/prototype/app', 'App'], ['/prototype/web', 'Website']]],
   ]],
 ]
 export const NAV = NAV_ALL.filter(([, gs]) => gs.some(g => g[1].length))
-const C = '/components/controls', I = '/components/inputs'
-export const REDIRECTS = {
+const firstOf = sec => { const s = NAV.find(n => n[0] === sec); return s ? s[1][0][1][0][0] : '/' }
+const SH = firstOf('Components')
+const route = (sec, t) => { const s = NAV.find(n => n[0] === sec); const hit = s && s[1][0][1].find(x => x[1] === t); return hit ? hit[0] : firstOf(sec) }
+const RAW = {
   '/brand': '/foundations/colour', '/brand/colour': '/foundations/colour', '/brand/typography': '/foundations/typography', '/brand/logo': '/foundations/logos', '/brand/icons': '/foundations/icons', '/brand/imagery': '/foundations/imagery', '/brand/tone': '/foundations/typography',
   '/tokens': '/foundations/tokens', '/accessibility': '/foundations/accessibility', '/icons': '/foundations/icons', '/logos': '/foundations/logos',
   '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/materials', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',
-  '/hmi/menu-row': '/components/in-car', '/hmi/cell': '/components/in-car', '/hmi/mode-selector': '/components/in-car', '/hmi/gauge': '/components/kombi', '/hmi/climate-bar': '/components/in-car',
-  '/components': C, '/components/button': C, '/components/icon-button': C, '/components/link': C, '/components/chip': C, '/components/toggle': C, '/components/segmented-control': C, '/components/slider': C, '/components/stepper': C, '/components/checkbox': C, '/components/radio': C,
-  '/components/input': I, '/components/search-field': I, '/components/text-area': I, '/components/select': I,
-  '/components/card': '/components/app', '/components/list-row': '/components/app', '/components/badge': '/components/app', '/components/banner': '/components/app', '/components/progress': '/components/app', '/components/dialog': '/components/app', '/components/tab-bar': '/components/app', '/components/navigation-bar': '/components/app',
+  '/hmi/menu-row': '/components/in-car/menu-row', '/hmi/cell': '/components/in-car/settings-row', '/hmi/mode-selector': '/components/in-car/mode-selector', '/hmi/gauge': '/components/kombi/speed-dial', '/hmi/climate-bar': '/components/in-car/climate-strip',
+  // the whole-board pages are gone: each opens its first component
+  '/components': SH, '/components/controls': SH, '/components/inputs': route('Components', 'Input Text'),
+  '/components/app': firstOf('App Components'), '/components/web': firstOf('Web Components'), '/components/configurator': firstOf('Configurator Components'),
+  '/components/in-car': firstOf('In-Car Components'), '/components/kombi': route('In-Car Components', 'Speed Dial'), '/components/alerts': route('In-Car Components', 'Alert'), '/components/detox': route('In-Car Components', 'Analogue Dial'),
+  '/components/controls/full-width': '/components/controls/button', '/components/inputs/input': route('Components', 'Input Text'),
+  '/components/button': route('Components', 'Button'), '/components/icon-button': route('Components', 'Icon Button'), '/components/toggle': route('Components', 'Switch'), '/components/segmented-control': route('Components', 'Segmented Control'), '/components/radio': route('Components', 'Radio'),
+  '/components/link': SH, '/components/chip': SH, '/components/slider': route('In-Car Components', 'Slider'), '/components/stepper': SH, '/components/checkbox': SH,
+  '/components/input': route('Components', 'Input Text'), '/components/search-field': route('Components', 'Input Search'), '/components/text-area': route('Components', 'Text Area'), '/components/select': route('Components', 'Select'),
+  '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': route('App Components', 'iOS Tab Bar'), '/components/navigation-bar': route('App Components', 'Android Navigation Bar'),
 }
+// any part route that is no longer catalogued (the crystal parts) opens its section's first page
+for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p]) RAW[p] = SH
+export const REDIRECTS = Object.fromEntries(Object.keys(RAW).map(k => { let v = RAW[k], n = 0; while (RAW[v] && RAW[v] !== v && n++ < 5) v = RAW[v]; return [k, v] }))
 export const FLAT = NAV.flatMap(([s, groups]) => groups.flatMap(([g, items]) => items.map(([p, l]) => ({ p, l, g: s, sub: g }))))

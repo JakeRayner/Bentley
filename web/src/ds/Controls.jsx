@@ -267,18 +267,13 @@ export const PARTS = [
 <ToggleCard icon="gauge" label="Speed warning" disabled />`,
   },
   {
-    id: 'button', title: 'Button', sec: 'button', Render: perExp(ButtonMatrix),
+    id: 'button', title: 'Button', sec: 'button', Render: perExp(props => <><ButtonMatrix {...props} /><FullWidth {...props} /></>),
     code: `<Button hierarchy="primary" onClick={start}>Create your own</Button>
 <Button hierarchy="secondary" size="small">Create your own</Button>
 <Button hierarchy="tertiary" loading>Create your own</Button>
 <Button hierarchy="text" disabled>Create your own</Button>
-<Button hierarchy="primary" icon="arrow-right" label="Create your own" />`,
-  },
-  {
-    id: 'full-width', title: 'Full Width Buttons', sec: 'button', Render: perExp(FullWidth),
-    code: `<Button hierarchy="primary" fullWidth>Create your own</Button>
-<Button hierarchy="secondary" fullWidth>Create your own</Button>
-<Button hierarchy="tertiary" fullWidth>Create your own</Button>`,
+<Button hierarchy="primary" icon="arrow-right" label="Create your own" />
+<Button hierarchy="primary" fullWidth>Create your own</Button>`,
   },
 ]
 

@@ -67,3 +67,18 @@
 .bb .rules-box ol{list-style:decimal inside;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:22px;font-weight:300}
 .bb ol.rules{gap:8px}
 .bb ol.rules li{padding:0;border:0;font-size:14px;line-height:22px;font-weight:300}
+/* Component pages: a big title, a line on what it is for, the component, then the code with a tab per language */
+.bb .bd.pp{display:grid;gap:48px;align-content:start}
+.bb .pp>.pp-head{display:grid;gap:24px;padding:0;min-height:0}
+.bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.01em;text-transform:none}
+.bb .pp-desc{margin:0;max-width:62ch;font-size:18px;line-height:1.6;font-weight:300}
+.bb .pp-ex{gap:40px}
+.bb .pp-v{display:grid;gap:16px;min-width:0}
+.bb .pp-vh{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.bb .pp-codebox{display:grid;gap:0;min-width:0}
+.bb .pp-codebox .pp-tabs{box-shadow:none;background:var(--surface-sunken)}
+.bb .pp-codebox .pp-code{width:auto;min-width:0;background:var(--surface-sunken);box-shadow:none;padding:24px 28px;max-height:560px;overflow:auto}
+/* the menu: a filled row for the page you are on, no underline */
+.bb .bb-l2 a[aria-current=page]{text-decoration:none;background:var(--pill);font-weight:400}
+.bb .bb-l2 a{padding-left:12px;margin-left:0}
+@media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px}}
