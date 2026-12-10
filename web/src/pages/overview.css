@@ -1,64 +1,31 @@
-/* Landing page: the Torcal film fills the page, the title sits in the top third, the entry points under it. */
-.ov-hero{position:relative;overflow:hidden;isolation:isolate;container-type:size;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:40px;height:100vh;min-height:620px;padding:clamp(120px,22vh,240px) clamp(24px,5vw,96px) 48px;background:#040404;color:#fff}
-.ov-film{position:absolute;inset:0;z-index:-1}
-/* the still is taller than the hero and pinned to the top, so the title baked into its lower edge is cropped */
-.ov-poster{position:absolute;inset:0 0 -34% 0;background:#040404 center top/cover no-repeat}
-.ov-video{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
-.ov-video.on{opacity:1}
-/* cover the hero at 16:9, then scale and shift past the player's own logo and the film's caption line */
-.ov-video iframe{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-43%) scale(1.36);border:0}
-.ov-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,4,.5) 0,rgba(4,4,4,.42) 45%,rgba(4,4,4,0) 72%,rgba(4,4,4,.3) 100%)}
-.ov-hero h1{margin:0;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(255,255,255,.6);font-size:clamp(40px,5.4vw,104px);font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.ov-enter{display:grid;gap:28px;justify-items:start;padding-bottom:6px}
-.ov-enter p{margin:0;max-width:30ch;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:clamp(13px,1.05vw,17px);line-height:1.9;letter-spacing:.14em;text-transform:uppercase}
-.ov-enter nav{display:flex;flex-wrap:wrap;gap:16px}
-.ov-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:200px;min-height:52px;padding:0 20px;box-sizing:border-box;text-decoration:none;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
-.ov-btn svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-btn:hover svg{transform:translateX(4px)}
-.ov-btn.white{background:#fff;color:#040404}
-.ov-btn.white:hover{background:#dcd8c0}
-.ov-btn.green{background:var(--c-core-bentley-green);color:#fff}
-.ov-btn.green:hover{background:#24502a}
-.ov-btn.ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
-.ov-btn.ghost:hover{background:#fff;color:#040404;border-color:#fff}
-.ov-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media (max-width:1000px){.ov-hero{gap:32px}}
-@media (max-width:600px){.ov-btn{min-width:0;flex:1 1 100%}}
-@media (prefers-reduced-motion:reduce){.ov *{transition:none!important}}
-/* Under the film: frosted glass entry points over the crystal ribbon and a shaft of light. Always dark: glass on black. */
-.ov-more{position:relative;isolation:isolate;overflow:hidden;background:#040404;color:#fff;padding:clamp(72px,10vw,136px) clamp(24px,5vw,96px) clamp(80px,10vw,144px)}
-.ov-light{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ov-crys{position:absolute;left:-12%;top:18%;width:130%;aspect-ratio:1600/850;background:linear-gradient(100deg,#2a3a5c 0%,#9fb4d4 45%,#f2f4f7 70%,#4688c2 100%);opacity:.75;transform:rotate(-8deg)}
-.ov-shaft{position:absolute;filter:blur(90px);border-radius:50%}
-.ov-shaft.a{left:8%;top:-6%;width:46%;height:42%;background:radial-gradient(closest-side,rgba(70,136,194,.75),rgba(70,136,194,0))}
-.ov-shaft.b{right:-6%;top:52%;width:52%;height:46%;background:radial-gradient(closest-side,rgba(242,244,247,.38),rgba(242,244,247,0))}
-.ov-in{max-width:1040px;display:grid;gap:24px}
-.ov-lede{margin:0 0 40px;max-width:24ch;font-size:clamp(28px,2.8vw,44px);font-weight:300;line-height:1.2;letter-spacing:-.01em}
+/* Landing page: one composition over the Torcal, blurred. Always dark: glass on black. */
+.ov{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;background:#040404;color:#fff}
+.ov-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ov-car{position:absolute;inset:-40px;background:#040404 60% 35%/cover no-repeat;filter:blur(16px) saturate(110%) brightness(.72);transform:scale(1.04)}
+.ov-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,4,.45) 0,rgba(4,4,4,0) 60%),linear-gradient(180deg,rgba(4,4,4,0) 0,rgba(4,4,4,.2) 45%,rgba(4,4,4,.88) 80%,#040404 100%)}
+.ov-in{display:grid;gap:24px;max-width:880px;padding:clamp(96px,12vh,140px) clamp(24px,5vw,72px) clamp(72px,9vw,120px)}
+.ov-head{margin:0 0 40px;padding-left:clamp(20px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.6);display:grid;gap:16px}
+.ov-head h1{margin:0;font-size:clamp(44px,5.4vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em}
+.ov-ver{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.16em;text-transform:uppercase}
 /* heavy frosted glass: very little fill, a lot of blur, a sheen on top and a shine along the bottom edge, no outline, square */
-.ov-g{position:relative;display:flex;align-items:center;gap:20px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.22),0 30px 60px -36px rgba(0,0,0,.8);transition:background .3s}
-.ov-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+.ov-g{position:relative;display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.22),0 30px 60px -36px rgba(0,0,0,.8);transition:background .3s}
+.ov-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07))}
 .ov-g:hover .ov-go svg{transform:translateX(3px)}
 .ov-g:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.ov-g h2,.ov-g h3{margin:0;flex:1;font-size:22px;line-height:1.2;font-weight:300}
-.ov-go{display:grid;place-items:center;flex:none;width:36px;height:36px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ov-g h2,.ov-g h3{margin:0;flex:1;font-size:18px;line-height:1.2;font-weight:300}
+.ov-go{display:grid;place-items:center;flex:none;width:32px;height:32px;background:rgba(255,255,255,.1)}
 .ov-go svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.ov-start{padding:30px}
-.ov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ov-tile{aspect-ratio:1;align-items:flex-end;padding:30px}
-.ov-art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:40px;pointer-events:none}
-.ov-wide{aspect-ratio:auto;height:clamp(280px,28vw,400px)}
-.ov-aa{display:flex;justify-content:center;align-items:center;gap:0}
-.ov-aa i{display:grid;place-items:center;width:clamp(72px,8vw,112px);aspect-ratio:1;margin-left:-14px;border-radius:50%;font-style:normal;font-size:clamp(20px,2vw,28px);font-weight:300;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
-.ov-h{margin:72px 0 8px;font-size:40px;line-height:44px;font-weight:300}
-.ov-rows{display:grid;gap:24px}
-.ov-row{min-height:160px;padding:30px;gap:32px}
-.ov-row .ov-art{position:static;width:96px;padding:0;flex:none}
-.ov-res{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px}
-.ov-res .ov-h{margin-bottom:0}
-.ov-res ul{list-style:none;margin:72px 0 0;padding:0;display:grid;gap:4px}
-.ov-res a{display:flex;align-items:center;gap:8px;padding:10px 0;color:#fff;text-decoration:none;font-size:18px;font-weight:300}
+.ov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ov-tile{aspect-ratio:1;align-items:flex-end;padding:20px}
+.ov-art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:32px;pointer-events:none}
+.ov-h{margin:56px 0 16px;font-size:32px;line-height:40px;font-weight:300}
+.ov-rows{display:grid;gap:16px}
+.ov-row{min-height:96px;padding:20px 24px;gap:24px}
+.ov-ri{display:grid;place-items:center;width:56px;flex:none}
+.ov-res{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+.ov-res ul{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:4px}
+.ov-res a{display:flex;align-items:center;gap:8px;padding:8px 0;color:#fff;text-decoration:none;font-size:18px;font-weight:300}
 .ov-res a:hover{text-decoration:underline;text-underline-offset:4px}
 .ov-res a svg{transform:rotate(-45deg)}
-@media (max-width:900px){.ov-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.ov-two,.ov-res{grid-template-columns:1fr}.ov-grid{gap:12px}.ov-tile{padding:16px;gap:8px}.ov-tile .ov-art svg{width:48px;height:48px}.ov-wide{height:220px}.ov-res ul{margin-top:0}.ov-g h2,.ov-g h3{font-size:20px}.ov-row{min-height:120px;gap:20px}.ov-row .ov-art{width:56px}}
+@media (max-width:600px){.ov-grid{grid-template-columns:1fr 1fr;gap:12px}.ov-tile{padding:14px}.ov-tile .ov-art svg{width:40px;height:40px}.ov-g h2,.ov-g h3{font-size:16px}.ov-res{grid-template-columns:1fr}.ov-res ul{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.ov *{transition:none!important}}
