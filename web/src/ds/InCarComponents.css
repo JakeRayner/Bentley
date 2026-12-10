@@ -97,7 +97,7 @@
 .icc-switch{position:relative;flex:none;width:64px;height:36px;border-radius:18px;background:var(--accent-subtle);box-shadow:inset 0 2px 5px color-mix(in srgb,var(--c-extended-hmi-pure-black) 55%,transparent);transition:background-color .25s}
 .icc-switch::before{content:'';position:absolute;inset:-12px -8px}
 .icc-switch::after{content:'';position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)));box-shadow:0 2px 6px var(--glass-shadow);opacity:.9;transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-/* Curated Experience is amber in every drive mode */
+/* Curated Experience takes a muted tone of the drive mode colour */
 .icc-switch[aria-checked=true]{background:linear-gradient(180deg,var(--icc-sheen),transparent 45%),var(--curated);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 18%,transparent)}
 .icc-switch[aria-checked=true]::after{transform:translateX(28px);opacity:1}
 

@@ -2,20 +2,20 @@
    flat (current, light)  glass (current, dark)  embossed (next, light)  crystal (next, dark) */
 
 /* Dark is white on black, as in the Figma file: white actions, black text on them. */
-[data-theme=bentley],[data-theme=comfort],[data-theme=sport],[data-theme=refresh],[data-theme=dirt-trail],[data-theme=snow-grass]{--text-primary:#ffffff;--text-secondary:#c9c9c9;--curated:#ff8a1f}
-[data-theme^=daylight]{--curated:#c2600f}
+[data-theme=bentley],[data-theme=comfort],[data-theme=sport],[data-theme=refresh],[data-theme=dirt-trail],[data-theme=snow-grass]{--text-primary:#ffffff;--text-secondary:#c9c9c9;--curated:#adaee1}
+[data-theme^=daylight]{--curated:color-mix(in srgb,var(--accent) 78%,var(--c-core-white))}
 
 /* Drive modes, refined from the car: one clear colour each */
-[data-theme=bentley]{--accent:#ece6f2;--accent-strong:#cfc6dc;--accent-deep:#3b3644;--accent-neon-start:#f4f0f8;--accent-neon-end:#b9aecb;--accent-glow:#cfc3e0}
-[data-theme=comfort]{--accent:#ff7a1f;--accent-strong:#f04e12;--accent-deep:#8f1403;--accent-neon-start:#e8390a;--accent-neon-end:#ff8a1a;--accent-glow:#ff5a1f}
-[data-theme=sport]{--accent:#5b8cff;--accent-strong:#1f4fe0;--accent-deep:#0b1f7a;--accent-neon-start:#1f4fe0;--accent-neon-end:#4f8bff;--accent-glow:#2f6bff}
-[data-theme=refresh]{--accent:#8fd14f;--accent-strong:#3f8f2a;--accent-deep:#123f12;--accent-neon-start:#3f9a24;--accent-neon-end:#a6d94a;--accent-glow:#6fbf3a}
-[data-theme=dirt-trail]{--accent:#f08a3c;--accent-strong:#d8651c;--accent-deep:#3a2440;--accent-neon-start:#d8601a;--accent-neon-end:#f6a04a;--accent-glow:#e8742a}
-[data-theme=snow-grass]{--accent:#e6efec;--accent-strong:#b9cbc4;--accent-deep:#26332f;--accent-neon-start:#f2f7f5;--accent-neon-end:#9fb8ae;--accent-glow:#cfe0da}
+[data-theme=bentley]{--accent:#f4f2f6;--accent-strong:#d9d4de;--accent-deep:#3a3842;--accent-neon-start:#ffffff;--accent-neon-end:#b8b2c4;--accent-glow:#c4c0e2;--curated:#adaee1}
+[data-theme=comfort]{--accent:#e0541e;--accent-strong:#c03c0e;--accent-deep:#7a170a;--accent-neon-start:#d04a16;--accent-neon-end:#e2632a;--accent-glow:#d6441a;--curated:#cf7f5c}
+[data-theme=sport]{--accent:#5aa5f2;--accent-strong:#1f74d2;--accent-deep:#0b2f66;--accent-neon-start:#0f5fbf;--accent-neon-end:#1f74d2;--accent-glow:#1273e0;--curated:#8db3e6}
+[data-theme=refresh]{--accent:#9cc46a;--accent-strong:#4f8a30;--accent-deep:#1c3a14;--accent-neon-start:#2f7420;--accent-neon-end:#44822c;--accent-glow:#6fa84a;--curated:#9cba80}
+[data-theme=dirt-trail]{--accent:#f4ebe7;--accent-strong:#b5806c;--accent-deep:#40282e;--accent-neon-start:#f3e6e0;--accent-neon-end:#b98674;--accent-glow:#d4683f;--curated:#cfa893}
+[data-theme=snow-grass]{--accent:#eef1f4;--accent-strong:#8a96a2;--accent-deep:#272c33;--accent-neon-start:#f4f6f8;--accent-neon-end:#96a3b0;--accent-glow:#b4c0cd;--curated:#a8b8cc}
 /* On white the mode colours are deeper and quieter, on warm paper with soft shadow */
-[data-theme=daylight-comfort]{--accent:#a8480f;--accent-strong:#a8480f;--accent-neon-start:#a8480f;--accent-neon-end:#c8742a;--accent-glow:#c8742a;--action-primary:#a8480f;--text-on-action:#ffffff}
-[data-theme=daylight-sport]{--accent:#27439c;--accent-strong:#27439c;--accent-neon-start:#27439c;--accent-neon-end:#4a67c2;--accent-glow:#4a67c2;--action-primary:#27439c}
-[data-theme=daylight-refresh]{--accent:#35662a;--accent-strong:#35662a;--accent-neon-start:#35662a;--accent-neon-end:#5d8c4c;--accent-glow:#5d8c4c;--action-primary:#35662a}
+[data-theme=daylight-comfort]{--accent:#a03c14;--accent-strong:#a03c14;--accent-neon-start:#a03c14;--accent-neon-end:#b85a2a;--accent-glow:#b85a2a;--action-primary:#a03c14;--text-on-action:#ffffff;--text-on-neon:#ffffff}
+[data-theme=daylight-sport]{--accent:#1f4f9c;--accent-strong:#1f4f9c;--accent-neon-start:#1f4f9c;--accent-neon-end:#3a70bd;--accent-glow:#3a70bd;--action-primary:#1f4f9c}
+[data-theme=daylight-refresh]{--accent:#35662a;--accent-strong:#35662a;--accent-neon-start:#35662a;--accent-neon-end:#527f42;--accent-glow:#527f42;--action-primary:#35662a}
 .pxi[data-theme^=daylight]{--surface-canvas:#f3f2ee;--surface-raised:#ffffff;--glass-tint-top:#ffffff;--glass-tint-bottom:#fbfaf7;--glass-shadow:rgba(60,56,44,.22);--glass-shadow-soft:rgba(60,56,44,.1)}
 
 /* material wrappers */

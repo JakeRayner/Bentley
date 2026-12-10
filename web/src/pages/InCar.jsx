@@ -87,7 +87,7 @@ function ModeSwitch({ mode, setMode, close, curated, setCurated }) {
       </div>
       <div className="modeinfo">
         <div className="swap" key={m.id}><h2>{m.name}</h2><p>{m.desc}</p></div>
-        <div className="px-cell curated"><span>Curated Experiences</span><button className="px-switch" role="switch" aria-checked={curated} aria-label="Curated Experiences" onClick={() => setCurated(!curated)} /></div>
+        <div className="px-cell curated"><span>Curated Experience</span><button className="px-switch" role="switch" aria-checked={curated} aria-label="Curated Experience" onClick={() => setCurated(!curated)} /></div>
       </div>
     </div>
   )
