@@ -20,15 +20,18 @@ const WEB = [
   ['2XL', 1920, 1080, '12 columns, 32 gutter, 1440 content centred'],
 ]
 
-// [name, width, height, has an island]
+// [name, width, height, has an island, iPhone Duo pose]
+// iPhone Duo (Apple HIG, Designing for iPhone Duo): the outer display has its camera in the top right corner with the
+// status bar under it on the right edge; open in landscape the status bar stays on the right edge; open in portrait it
+// sits in the top right corner. The inner camera is behind the display, so the open frames have no cut-out.
 const IPHONE = [
   ['iPhone 17e', 390, 844, false],
   ['iPhone 17, 17 Pro, 18 Pro', 402, 874, true],
   ['iPhone Air', 420, 912, true],
   ['iPhone 17 Pro Max, 18 Pro Max', 440, 956, true],
-  ['iPhone Duo, closed', 466, 678, false],
-  ['iPhone Duo, open, portrait', 626, 890, false],
-  ['iPhone Duo, open, landscape', 890, 626, false],
+  ['iPhone Duo, closed', 466, 678, false, 'closed'],
+  ['iPhone Duo, open', 669, 951, false, 'open'],
+  ['iPhone Duo, open, landscape', 951, 669, false, 'land'],
 ]
 
 // [name, width, height]
@@ -115,6 +118,27 @@ function IosStatus({ island, dark }) {
   )
 }
 
+// iPhone Duo status bar, the Figma component "iOS / Status bar, iPhone Duo": the time and one round status mark
+// (battery ring, Wi-Fi, four signal dots). layout "side" stacks them (closed and open landscape), "top" sets them in a row (open portrait).
+function DuoStatus({ layout, className = '' }) {
+  return (
+    <div className={`df-duo-status df-duo-${layout} ${className}`}>
+      <span className="df-duo-time">9:41</span>
+      <svg className="df-duo-mark" width="39" height="40" viewBox="0 0 39 40" aria-hidden="true" focusable="false">
+        <path d="M3.78 28.58A18.15 18.15 0 1 1 35.22 28.58" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
+        <circle cx="8.83" cy="34.18" r="1.8" fill="currentColor" />
+        <circle cx="15.73" cy="37.25" r="1.8" fill="currentColor" />
+        <circle cx="23.27" cy="37.25" r="1.8" fill="currentColor" />
+        <circle cx="30.17" cy="34.18" r="1.8" fill="currentColor" />
+        <g transform="translate(-15.18 12.02)">
+          <path d="M26.7 5.52A10.4 10.4 0 0 1 42.64 5.52M29.61 7.96A6.6 6.6 0 0 1 39.73 7.96" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M34.67 12.6L32.14 10.08A3.3 3.3 0 0 1 37.2 10.08Z" fill="currentColor" />
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 // Wi-Fi, signal and battery, the vector from the Figma component "Android / Status bar".
 function AndroidStatus({ dark }) {
   return (
@@ -128,13 +152,16 @@ function AndroidStatus({ dark }) {
   )
 }
 
-function Phone({ os, name, w, h, island }) {
+function Phone({ os, name, w, h, island, duo }) {
   const unit = os === 'ios' ? 'points' : 'density-independent pixels'
   return (
     <Scaled w={w + 14} h={h + 14} scale={PHONE_SCALE} label={`${name} frame, ${w} by ${h} ${unit}`}>
-      <div className={'df-phone df-phone-' + os}>
+      <div className={'df-phone df-phone-' + os + (duo ? ' df-phone-duo df-phone-duo-' + duo : '')}>
         <div className="df-screen">
-          {os === 'ios' ? <IosStatus island={island} /> : <AndroidStatus />}
+          {duo === 'closed' && <span className="df-duo-cam" />}
+          {duo
+            ? <DuoStatus layout={duo === 'open' ? 'top' : 'side'} className="df-duo-placed" />
+            : os === 'ios' ? <IosStatus island={island} /> : <AndroidStatus />}
           {os === 'ios'
             ? <span className="df-ios-home" />
             : <><span className="df-and-home" /><span className="df-and-gesture"><span className="df-and-handle" /></span></>}
@@ -198,9 +225,9 @@ export default function DeviceFrames({ shellLight, embedded }) {
         <h2>iPhone</h2>
         <div className="bd-scroll" tabIndex={0} role="group" aria-label="iPhone frames, scrolls sideways">
           <ul className="df-row">
-            {IPHONE.map(([name, w, h, island]) => (
+            {IPHONE.map(([name, w, h, island, duo]) => (
               <Item key={name} name={name} caption={`${w} × ${h} pt`}>
-                <Phone os="ios" name={name} w={w} h={h} island={island} />
+                <Phone os="ios" name={name} w={w} h={h} island={island} duo={duo} />
               </Item>
             ))}
           </ul>
@@ -230,6 +257,13 @@ export default function DeviceFrames({ shellLight, embedded }) {
                 <div className="df-tile" role="img" aria-label="iOS status bar, light appearance"><IosStatus island /></div>
                 <div className="df-tile df-dark" role="img" aria-label="iOS status bar, dark appearance"><IosStatus island dark /></div>
               </div>
+            </div>
+          </div>
+          <div className="df-part">
+            <h3>iOS / Status bar, iPhone Duo</h3>
+            <div className="df-set df-set-duo">
+              <div role="img" aria-label="iPhone Duo status bar, side layout: time above the status mark"><DuoStatus layout="side" /></div>
+              <div role="img" aria-label="iPhone Duo status bar, top layout: time beside the status mark"><DuoStatus layout="top" /></div>
             </div>
           </div>
           <div className="df-part">

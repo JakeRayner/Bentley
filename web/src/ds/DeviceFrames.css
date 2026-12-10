@@ -28,6 +28,21 @@
 .df-screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--c-core-white)}
 .df-phone-ios{border-radius:59px}
 .df-phone-ios .df-screen{border-radius:52px}
+/* iPhone Duo: outer display square on the hinge side, inner display 55 all round */
+.df-phone-duo-closed{border-radius:13px 64px 64px 13px}
+.df-phone-duo-closed .df-screen{border-radius:6px 57px 57px 6px}
+.df-phone-duo-open,.df-phone-duo-land{border-radius:62px}
+.df-phone-duo-open .df-screen,.df-phone-duo-land .df-screen{border-radius:55px}
+.df-duo-cam{position:absolute;left:400px;top:29px;width:36px;height:36px;border-radius:50%;background:var(--c-core-black)}
+.df-duo-status{display:flex;align-items:center;justify-content:center;width:max-content;color:var(--text-primary)}
+.df-duo-side{flex-direction:column;gap:10px}
+.df-duo-top{gap:8px}
+.df-duo-time{flex:none;width:30px;height:18px;text-align:center;white-space:nowrap;font:600 15px/18px system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
+.df-duo-mark{flex:none;display:block;overflow:visible}
+.df-duo-placed{position:absolute;color:var(--c-core-black)}
+.df-phone-duo-closed .df-duo-placed{left:399px;top:83px}
+.df-phone-duo-land .df-duo-placed{left:884px;top:42px}
+.df-phone-duo-open .df-duo-placed{left:564px;top:28px}
 .df-phone-android{border-radius:43px}
 .df-phone-android .df-screen{border-radius:36px}
 
@@ -76,6 +91,7 @@
 .df-set{display:flex;width:max-content}
 .df-set-ios{gap:32px;padding:25px}
 .df-set-and{gap:24px;padding:21px}
+.df-set-duo{gap:32px;padding:24px;align-items:center}
 .df-tile{flex:none;background:var(--c-core-white)}
 .df-tile.df-dark{background:var(--c-core-black)}
 .df-set-ios .df-tile{width:402px}
