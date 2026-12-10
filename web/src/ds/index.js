@@ -6,7 +6,6 @@ import * as Layout from './Layout.jsx'
 import * as Icons from './Icons.jsx'
 import * as Logos from './Logos.jsx'
 import * as Imagery from './Imagery.jsx'
-import * as DeviceFrames from './DeviceFrames.jsx'
 import * as Controls from './Controls.jsx'
 import * as Inputs from './Inputs.jsx'
 import * as AppComponents from './AppComponents.jsx'
@@ -24,7 +23,6 @@ export const MODS = {
   '/foundations/icons': Icons,
   '/foundations/logos': Logos,
   '/foundations/imagery': Imagery,
-  '/foundations/device-frames': DeviceFrames,
   '/components/controls': Controls,
   '/components/inputs': Inputs,
   '/components/app': AppComponents,

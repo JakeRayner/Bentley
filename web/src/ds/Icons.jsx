@@ -76,7 +76,7 @@ function TelltaleGlyph({ colour, paths }) {
 export default function Icons() {
   return (
     <article className="bd ico">
-      <header><h1>Icons and Telltales</h1></header>
+      <header><h1>Icon Library</h1></header>
 
       <section className="bd-sec">
         <h2>Sizes</h2>
@@ -93,7 +93,6 @@ export default function Icons() {
       </section>
 
       <section className="bd-sec ico-lib">
-        <h2>Library</h2>
         {ICON_GROUPS.map(group => (
           <div key={group} className="ico-group">
             <h3>{GROUP_TITLE[group]}</h3>

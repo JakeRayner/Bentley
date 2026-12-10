@@ -3,7 +3,7 @@
 import { MODS } from '../ds/index.js'
 
 const T = {
-  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout', '/foundations/icons': 'Icons and Telltales', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery', '/foundations/device-frames': 'Device Frames',
+  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery', '/foundations/device-frames': 'Device Frames',
   '/components/controls': 'Controls', '/components/inputs': 'Inputs', '/components/app': 'App Components', '/components/web': 'Web Components', '/components/configurator': 'Configurator Components',
   '/components/in-car': 'In-Car Components', '/components/kombi': 'Kombi Cluster', '/components/alerts': 'Alerts and Controls', '/components/detox': 'Detox Dials', '/examples/templates': 'Templates',
 }
@@ -35,7 +35,7 @@ const C = '/components/controls', I = '/components/inputs'
 export const REDIRECTS = {
   '/brand': '/foundations/colour', '/brand/colour': '/foundations/colour', '/brand/typography': '/foundations/typography', '/brand/logo': '/foundations/logos', '/brand/icons': '/foundations/icons', '/brand/imagery': '/foundations/imagery', '/brand/tone': '/foundations/typography',
   '/tokens': '/foundations/tokens', '/accessibility': '/foundations/accessibility', '/icons': '/foundations/icons', '/logos': '/foundations/logos',
-  '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/materials', '/hmi/layout': '/foundations/device-frames', '/hmi/telltales': '/foundations/icons',
+  '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/materials', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',
   '/hmi/menu-row': '/components/in-car', '/hmi/cell': '/components/in-car', '/hmi/mode-selector': '/components/in-car', '/hmi/gauge': '/components/kombi', '/hmi/climate-bar': '/components/in-car',
   '/components': C, '/components/button': C, '/components/icon-button': C, '/components/link': C, '/components/chip': C, '/components/toggle': C, '/components/segmented-control': C, '/components/slider': C, '/components/stepper': C, '/components/checkbox': C, '/components/radio': C,
   '/components/input': I, '/components/search-field': I, '/components/text-area': I, '/components/select': I,

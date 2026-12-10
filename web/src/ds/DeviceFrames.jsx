@@ -173,10 +173,12 @@ function Kombi({ name, zones }) {
   )
 }
 
-export default function DeviceFrames({ shellLight }) {
+// embedded: rendered inside the Layout page, without its own page shell and title
+export default function DeviceFrames({ shellLight, embedded }) {
+  const Tag = embedded ? 'div' : 'article'
   return (
-    <article className={'bd df' + (shellLight ? '' : ' df-night')}>
-      <header><h1>Device Frames</h1></header>
+    <Tag className={(embedded ? 'df' : 'bd df') + (shellLight ? '' : ' df-night')}>
+      {!embedded && <header><h1>Device Frames</h1></header>}
 
       <section className="bd-sec df-sec">
         <h2>Web Breakpoints</h2>
@@ -270,6 +272,6 @@ export default function DeviceFrames({ shellLight }) {
           </div>
         </div>
       </section>
-    </article>
+    </Tag>
   )
 }

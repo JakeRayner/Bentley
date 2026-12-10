@@ -83,6 +83,21 @@ export default function Logos({ shellLight }) {
       </section>
 
       <section className="bd-sec">
+        <h2>Favicon</h2>
+        <ul className="logo-favs">
+          {[64, 32, 16].map(px => (
+            <li key={px}>
+              <svg width={px} height={px} viewBox="0 0 64 64" role="img" aria-label={`Favicon at ${px} px: the white B on Bentley Green`}>
+                <rect width="64" height="64" fill="var(--c-core-bentley-green)" />
+                <path d={B} transform="translate(13.07 13.52) scale(0.66)" fill="var(--c-core-white)" />
+              </svg>
+              <span>{px} px</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bd-sec">
         <h2>Logo Rules</h2>
         <ol className="logo-rules">
           {RULES.map(r => <li key={r}>{r}</li>)}

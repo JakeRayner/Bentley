@@ -11,15 +11,18 @@
 .typ-chars{font-size:24px;line-height:40px;font-weight:inherit;overflow-wrap:anywhere}
 .typ-chars span{display:block}
 
-/* Three platform scales: three columns (899 wide on the board), 32 apart, a hairline under every row */
-.typ-scales{display:grid;grid-template-columns:repeat(3,minmax(600px,899px));gap:32px;align-items:start}
-.typ-platform{font-size:24px;line-height:32px;font-weight:400;letter-spacing:0;margin:0}
-.typ-rows{margin:0}
-.typ-row{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--typ-rule)}
-.typ-specline{font-size:14px;line-height:22.4px;min-height:23px;font-weight:400;color:var(--text-secondary)}
-.typ-sample{margin:0;white-space:nowrap}
+/* Type scale: one platform at a time, a row per style with a hairline under it */
+.typ .pp-tabs{margin-bottom:8px;max-width:none;width:100%}
+.typ-table th,.typ-table td{border:0}
+.typ-table thead{border:0}
+.typ-table{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
+.typ-table thead th{padding:20px 24px 12px 0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.typ-table tbody tr{border-top:1px solid var(--typ-rule)}
+.typ-table tbody tr:last-child{border-bottom:1px solid var(--typ-rule)}
+.typ-table tbody th{width:140px;padding:24px 24px 24px 0;font-size:18px;line-height:28px;font-weight:400;vertical-align:middle}
+.typ-table td{padding:24px 24px 24px 0;font-size:16px;line-height:24px;font-weight:300;vertical-align:middle;white-space:nowrap}
+.typ-table td.typ-sample{width:100%;padding-right:48px}
 
 @media (max-width:900px){
   .typ-card{padding:24px}
-  .typ-scales{grid-template-columns:minmax(0,1fr)}
 }
