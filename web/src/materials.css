@@ -53,7 +53,7 @@
 .mcar .k{font-size:1.3cqw;display:flex;gap:.8cqw;align-items:center}
 .mcar .v{font-size:4.6cqw;line-height:1}
 .mcar .s{font-size:1.2cqw}
-.mcar .map{position:relative}.mcar .map svg{position:absolute;inset:8% 6% 22%;width:88%;height:70%}
+.mcar .map{position:relative}.mcar .map>svg{position:absolute;inset:8% 6% 22%;width:88%;height:70%}
 .mcar .tg{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw;min-height:0}
 .mcar .tg .m-cell{justify-items:center;align-content:center;gap:1cqw;font-size:1.3cqw;text-align:center}
 .mcar .tg i{display:block;width:3.6cqw;height:1.9cqw;border-radius:1cqw;background:color-mix(in srgb,var(--text-primary) 30%,transparent);position:relative}

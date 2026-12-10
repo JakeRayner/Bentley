@@ -84,7 +84,7 @@ export default function App() {
             {hits ? (
               <ul className="ds-hits">{hits.length ? hits.map(f => <li key={f.p}><a href={'#' + f.p}>{f.l}<small>{f.g}</small></a></li>) : <li className="none">Nothing found</li>}</ul>
             ) : (<>
-              <ul><li><a className="l1" href="#/" aria-current={known === '/' ? 'page' : undefined}>Overview</a></li></ul>
+              <ul><li><a className="l1 ext" href="https://brand.bentley.co.uk/hub/516" target="_blank" rel="noopener noreferrer">Brand Book<Icon name="arrowRight" size={16} /></a></li><li><a className="l1" href="#/" aria-current={known === '/' ? 'page' : undefined}>Overview</a></li></ul>
               {NAV.map(([sec, gs]) => { const o = isOpen(sec), n = gs.reduce((a, g) => a + g[1].length, 0); return (
                 <div key={sec} className="ds-sec">
                   <button className="ds-group" aria-expanded={!!o} onClick={() => setGroups(s => ({ ...s, [sec]: !o }))}><span>{sec}</span><small>{n}</small><Icon name="chevron" size={16} /></button>
