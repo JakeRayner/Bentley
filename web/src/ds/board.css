@@ -1,0 +1,14 @@
+/* Shared layout for design system pages, after the Figma documentation boards:
+   a page title, section titles, and rows with a small uppercase label on the left. */
+.bd{padding:40px 32px 72px;display:grid;gap:64px;color:var(--text-primary);min-width:0}
+.bd>header h1{font-size:clamp(40px,5vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.bd-sec{display:grid;gap:28px;min-width:0}
+.bd-sec>h2{font-size:30px;font-weight:300;letter-spacing:-.01em}
+.bd-sec>h3{font-size:20px;font-weight:300}
+.bd-lab{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+.bd-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.bd-flow{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.bd-cell{display:grid;gap:10px;justify-items:start;font-size:13px}
+.bd-scroll{overflow-x:auto;min-width:0;padding-bottom:8px}
+.bd-box{background:var(--surface-canvas);box-shadow:0 8px 30px rgba(4,4,4,.08)}
+@media (max-width:900px){.bd{padding:24px 16px 56px}.bd-row{grid-template-columns:1fr;gap:10px}}

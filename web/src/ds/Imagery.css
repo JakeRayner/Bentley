@@ -1,0 +1,12 @@
+/* Imagery page. Sizes, gaps and type from the Figma board "Imagery". */
+.imy-principles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:40px 24px;align-items:flex-start;min-width:0}
+.imy-principle{width:400px;max-width:100%;display:grid;gap:16px}
+.imy-principle img{display:block;width:100%;height:auto;aspect-ratio:400/267;object-fit:cover}
+.imy-principle h3{font-size:28px;line-height:36px;font-weight:300;letter-spacing:0;margin:0}
+.imy-principle p{font-size:20px;line-height:28px;font-weight:300;margin:0;max-width:none;text-wrap:wrap}
+
+.imy-rules{list-style:decimal inside;margin:0;padding:0;display:grid;gap:16px;font-size:24px;line-height:34px;font-weight:300}
+
+@media (max-width:900px){
+  .imy-rules{font-size:20px;line-height:30px}
+}

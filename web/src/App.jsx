@@ -1,16 +1,16 @@
 import React, { useEffect, useState, Suspense, lazy } from 'react'
 import { GlassProvider } from './glass/CutGlass.jsx'
 import { Icon } from './icons.jsx'
-import { NAV, REDIRECTS, FLAT, FIG } from './docs/nav.js'
+import { NAV, REDIRECTS, FLAT, PARTROUTES } from './docs/nav.js'
+import PartPage from './docs/PartPage.jsx'
 import Overview from './pages/Overview.jsx'
-import FigmaPage from './docs/FigmaPage.jsx'
+import { DS } from './ds/index.js'
 import { Tokens, Accessibility } from './pages/Tokens.jsx'
 import DriveModes from './pages/DriveModes.jsx'
 import Materials from './pages/Materials.jsx'
 import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
-import Examples from './pages/Examples.jsx'
 
 const Glass = lazy(() => import('./pages/Glass.jsx'))
 const InCar = lazy(() => import('./pages/InCar.jsx'))
@@ -20,10 +20,11 @@ const Deck = lazy(() => import('./pages/Deck.jsx'))
 
 const PAGES = {
   '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes, '/foundations/materials': Materials,
-  '/examples': Examples, '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
+  '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
   '/prototype/in-car': InCar, '/prototype/app': AppProto, '/prototype/web': Website, '/deck': Deck,
 }
-Object.entries(FIG).forEach(([p, [title, v, heads]]) => { PAGES[p] = props => <FigmaPage key={p} title={title} v={v} heads={heads} {...props} /> })
+Object.assign(PAGES, DS)
+Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} {...props} /> })
 const FULL = p => p.startsWith('/prototype/') || p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
@@ -34,7 +35,6 @@ export default function App() {
   const [exp, setExpRaw] = useState('brand')
   const [reduce, setReduce] = useState(false)
   const [open, setOpen] = useState(false)
-  const [side, setSide] = useState(true)
   const [groups, setGroups] = useState({})
   const [q, setQ] = useState('')
   const setExp = e => { setExpRaw(e); setLight(e === 'brand') }
@@ -70,48 +70,49 @@ export default function App() {
       </div>
     </GlassProvider>
   )
-  const isOpen = g => groups[g] !== undefined ? groups[g] : true
-  const link = ([p, l]) => <li key={p}><a href={'#' + p} aria-current={p === known ? 'page' : undefined}>{l}</a></li>
+  const isOpen = g => groups[g] !== undefined ? groups[g] : !!(meta && meta.g === g)
+  const A = ({ p, l, cls }) => <a className={cls} href={'#' + p} aria-current={p === known ? 'page' : undefined}>{l}</a>
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds' + (side ? '' : ' side-off') + (open ? ' nav-open' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (open ? ' nav-open' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
-        <aside className="ds-side">
-          <a className="ds-wings" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="88" height="50" /><span>Design System</span></a>
-          <label className="ds-search"><Icon name="search" size={18} /><input id="navsearch" type="search" placeholder="Search" aria-label="Search the design system" value={q} onChange={e => setQ(e.target.value)} /><span className="kbd" aria-hidden="true">/</span></label>
-          <nav id="sidenav" className="ds-nav" aria-label="Design system">
+        <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
+        <aside className="bb-side">
+          <a className="bb-logo" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
+          <div className="bb-search">
+            <label><Icon name="search" size={16} /><input id="navsearch" type="search" placeholder="Search" aria-label="Search the design system" value={q} onChange={e => setQ(e.target.value)} /></label>
+            <a className="bb-book" href="https://brand.bentley.co.uk/hub/516" target="_blank" rel="noopener noreferrer">Brand Book<Icon name="arrowRight" size={14} /></a>
+          </div>
+          <nav id="sidenav" className="bb-nav" aria-label="Design system">
             {hits ? (
-              <ul className="ds-hits">{hits.length ? hits.map(f => <li key={f.p}><a href={'#' + f.p}>{f.l}<small>{f.g}</small></a></li>) : <li className="none">Nothing found</li>}</ul>
-            ) : (<>
-              <ul><li><a className="l1 ext" href="https://brand.bentley.co.uk/hub/516" target="_blank" rel="noopener noreferrer">Brand Book<Icon name="arrowRight" size={16} /></a></li><li><a className="l1" href="#/" aria-current={known === '/' ? 'page' : undefined}>Overview</a></li></ul>
-              {NAV.map(([sec, gs]) => { const o = isOpen(sec), n = gs.reduce((a, g) => a + g[1].length, 0); return (
-                <div key={sec} className="ds-sec">
-                  <button className="ds-group" aria-expanded={!!o} onClick={() => setGroups(s => ({ ...s, [sec]: !o }))}><span>{sec}</span><small>{n}</small><Icon name="chevron" size={16} /></button>
-                  {o && gs.map(([g, items], k) => <div key={k} className="ds-sub">{g && <h3>{g}</h3>}<ul>{items.map(link)}</ul></div>)}
-                </div>) })}
-            </>)}
+              <ul className="bb-l2 hits">{hits.length ? hits.map(f => <li key={f.p}><a href={'#' + f.p}>{f.l}</a></li>) : <li className="none">Nothing found</li>}</ul>
+            ) : (
+              <ul className="bb-l1">
+                <li><a className={'bb-top' + (known === '/' ? ' cur' : '')} href="#/" aria-current={known === '/' ? 'page' : undefined}>Home</a></li>
+                {NAV.map(([sec, gs]) => { const o = isOpen(sec); return (
+                  <li key={sec} className="line">
+                    <button className="bb-top" aria-expanded={!!o} onClick={() => setGroups(s => ({ ...s, [sec]: !o }))}><span>{sec}</span><Icon name="chevron" size={12} /></button>
+                    {o && <ul className="bb-l2">{gs.flatMap(([g, items], k) => (!g
+                      ? items.map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)
+                      : [<li key={'g' + k}><A p={items[0][0]} l={g} />{items.some(x => x[0] === known) && <ul className="bb-l3">{items.slice(1).map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)}</ul>}</li>]))}</ul>}
+                  </li>) })}
+              </ul>
+            )}
           </nav>
-          <div className="ds-side-foot"><p className="cap">Concept. Not an official Bentley Motors product.</p></div>
+          <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
-        <div className="ds-main">
-          <header className="ds-top">
-            <div className="ds-tools l"><button className="ds-ib" aria-label={side ? 'Hide navigation' : 'Show navigation'} aria-controls="sidenav" onClick={() => { if (window.innerWidth <= 900) setOpen(!open); else setSide(!side) }}><Icon name="menu" size={20} /></button></div>
-            <div className="ds-exp" role="group" aria-label="Theme">
-              {EXPS.map(([id, n, off]) => <button key={id} aria-pressed={exp === id} disabled={!!off} title={off ? 'Not available yet' : undefined} onClick={() => setExp(id)}>{n}</button>)}
-            </div>
-            <div className="ds-tools">
-              <button className="ds-ib" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={20} /></button>
-            </div>
-          </header>
-          <main id="content" tabIndex={-1}>
-            <Suspense fallback={loading}><Page {...props} /></Suspense>
-            {meta && <nav className="pager" aria-label="Previous and next">
-              {prev ? <a href={'#' + prev.p}><span className="cap">Previous</span><b>{prev.l}</b></a> : <span />}
-              {next ? <a href={'#' + next.p} className="r"><span className="cap">Next</span><b>{next.l}</b></a> : <span />}
-            </nav>}
-          </main>
+        <div className="bb-switch">
+          <div role="group" aria-label="Theme">{EXPS.map(([id, n, off]) => <button key={id} aria-pressed={exp === id} disabled={!!off} title={off ? 'Not available yet' : undefined} onClick={() => setExp(id)}>{n}</button>)}</div>
+          <button className="ic" aria-label={light ? 'Switch to dark' : 'Switch to light'} title={light ? 'Dark (L)' : 'Light (L)'} onClick={() => setLight(!light)}><Icon name={light ? 'moon' : 'sun'} size={18} /></button>
         </div>
+        <main id="content" tabIndex={-1}>
+          <Suspense fallback={loading}><Page {...props} /></Suspense>
+          {meta && <nav className="pager" aria-label="Previous and next">
+            {prev ? <a href={'#' + prev.p}><span className="cap">Previous</span><b>{prev.l}</b></a> : <span />}
+            {next ? <a href={'#' + next.p} className="r"><span className="cap">Next</span><b>{next.l}</b></a> : <span />}
+          </nav>}
+        </main>
       </div>
     </GlassProvider>
   )

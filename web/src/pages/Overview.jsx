@@ -6,9 +6,11 @@ import { MODES } from '../data.js'
 import { MATERIALS, Mat, MiniCar, MiniApp } from '../materials.jsx'
 
 const crystal = { WebkitMaskImage: 'url(./img/crystal-alpha.png)', maskImage: 'url(./img/crystal-alpha.png)' }
-const count = s => NAV.find(n => n[0] === s)[1].reduce((a, g) => a + g[1].length, 0)
-const first = s => NAV.find(n => n[0] === s)[1][0][1][0][0]
-const items = s => NAV.find(n => n[0] === s)[1].flatMap(g => g[1])
+const sec = s => NAV.find(n => n[0] === s)
+const has = s => !!sec(s)
+const count = s => sec(s)[1].reduce((a, g) => a + g[1].length, 0)
+const first = s => sec(s)[1][0][1][0][0]
+const items = s => sec(s)[1].flatMap(g => g[1])
 const Tiles = ({ list }) => <div className="ov-tiles">{list.map(([p, l, ext]) => <a key={p} href={ext ? p : '#' + p} className="ov-tile" {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span>{l}</span><Icon name="arrowRight" size={20} /></a>)}</div>
 const Row = ({ title, href, children }) => (
   <section className="ov-row">
@@ -24,7 +26,7 @@ export default function Overview() {
         <div className="ov-art" aria-hidden="true"><span className="ov-glow" /><span className="ov-crystal" style={crystal} /><span className="ov-sweep" style={crystal} /></div>
         <h1>Bentley<br />Design System</h1>
         <nav className="ov-start" aria-label="Sections">
-          {['Foundations', 'Components', 'Examples'].map(s => <a key={s} href={'#' + first(s)}><span>{s}</span><small>{String(count(s)).padStart(2, '0')}</small><Icon name="arrowRight" size={24} /></a>)}
+          {['Foundations', 'Components', 'Examples'].filter(has).map(s => <a key={s} href={'#' + first(s)}><span>{s}</span><small>{String(count(s)).padStart(2, '0')}</small><Icon name="arrowRight" size={24} /></a>)}
         </nav>
       </section>
 
@@ -38,10 +40,9 @@ export default function Overview() {
         ))}</div>
       </Row>
 
-      <Row title="Foundations" href={'#' + first('Foundations')}><Tiles list={items('Foundations')} /></Row>
-      <Row title="Components" href={'#' + first('Components')}><Tiles list={items('Components')} /></Row>
+      {['Foundations', 'Components'].filter(has).map(s => <Row key={s} title={s} href={'#' + first(s)}><Tiles list={items(s)} /></Row>)}
 
-      <Row title="Examples" href="#/examples">
+      <Row title="Examples" href="#/prototype/in-car">
         <div className="ov-ex">
           <a href="#/prototype/in-car" className="ov-exc car"><Mat m="glass"><MiniCar /></Mat><span className="ov-cap">In-Car Home<Icon name="arrowRight" size={20} /></span></a>
           <a href="#/prototype/app" className="ov-exc app"><span className="ov-phones"><Mat m="flat"><MiniApp light /></Mat><Mat m="glass"><MiniApp /></Mat></span><span className="ov-cap">App<Icon name="arrowRight" size={20} /></span></a>

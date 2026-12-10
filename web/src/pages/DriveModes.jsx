@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { MODES } from '../data.js'
 import { Icon } from '../icons.jsx'
-import FigmaPage from '../docs/FigmaPage.jsx'
 
 const mask = { WebkitMaskImage: 'url(./img/crystal-alpha.png)', maskImage: 'url(./img/crystal-alpha.png)' }
 export function ModeTile({ m }) {
@@ -17,14 +16,11 @@ export function ModeTile({ m }) {
     </div>
   )
 }
-export default function DriveModes(props) {
+export default function DriveModes() {
   return (
-    <>
-      <article className="doc wide" style={{ paddingBottom: 24 }}>
-        <header className="doc-head"><h1>Drive Modes</h1></header>
-        <div className="dm">{MODES.map(m => <ModeTile key={m.id} m={m} />)}</div>
-      </article>
-      <FigmaPage title="" v={{ car: { dark: '353:25829' } }} only={['Materials']} {...props} exp="car" />
-    </>
+    <article className="doc wide">
+      <header className="doc-head"><h1>Drive Modes</h1></header>
+      <div className="dm">{MODES.map(m => <ModeTile key={m.id} m={m} />)}</div>
+    </article>
   )
 }

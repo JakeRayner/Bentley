@@ -1,0 +1,25 @@
+/* Typography page. Sizes, gaps and type from the Figma board "02 Typography". */
+.typ{--typ-rule:var(--c-core-off-black-300)}
+[data-theme^=daylight] .typ{--typ-rule:var(--c-core-heritage-300)}
+
+/* Specimen: two soft shadow boxes, no outline */
+.typ-spec{display:flex;flex-wrap:wrap;gap:32px;min-width:0}
+.typ-card{flex:1 1 520px;max-width:1012px;min-width:0;padding:56px;display:flex;flex-direction:column;gap:24px}
+.typ-card p{margin:0;max-width:none}
+.typ-glyph{font-size:240px;line-height:240px;letter-spacing:-9.6px;font-weight:inherit}
+.typ-name{font-size:40px;line-height:46px;letter-spacing:-.6px;font-weight:inherit;margin:0}
+.typ-chars{font-size:24px;line-height:40px;font-weight:inherit;overflow-wrap:anywhere}
+.typ-chars span{display:block}
+
+/* Three platform scales: three columns (899 wide on the board), 32 apart, a hairline under every row */
+.typ-scales{display:grid;grid-template-columns:repeat(3,minmax(600px,899px));gap:32px;align-items:start}
+.typ-platform{font-size:24px;line-height:32px;font-weight:400;letter-spacing:0;margin:0}
+.typ-rows{margin:0}
+.typ-row{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--typ-rule)}
+.typ-specline{font-size:14px;line-height:22.4px;min-height:23px;font-weight:400;color:var(--text-secondary)}
+.typ-sample{margin:0;white-space:nowrap}
+
+@media (max-width:900px){
+  .typ-card{padding:24px}
+  .typ-scales{grid-template-columns:minmax(0,1fr)}
+}

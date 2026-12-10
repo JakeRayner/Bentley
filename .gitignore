@@ -11,3 +11,6 @@ __pycache__/
 Bentley Fonts/
 Bentley Logo/
 site/dist/
+# Figma reference exports are working files only: nothing in the design system is an imported picture
+web/public/figma/
+web/src/docs/FigmaPage.jsx
