@@ -23,14 +23,40 @@
   --ctl-sw-on:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));
   --ctl-glass:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));
   --ctl-glass-sh:inset 0 1px 0 var(--ctl-w14),0 20px 60px -15px var(--glass-shadow),0 1px 4px var(--glass-shadow-soft);
+  /* the tick on a selected checkbox, and the in-car switch when off: plain neutral grey, never the mode colour */
+  --ctl-on-line:var(--text-on-action);
+  --ctl-sw-off:var(--c-core-grey-300);
 }
 /* On dark the action colour is a fill, so lines and text that carry it use the text colour (Figma dark: white). */
 .ctl-stage[data-theme=bentley]{
   --ctl-line:var(--text-primary);
   --ctl-line-pressed:var(--text-secondary);
+  --ctl-on-line:var(--surface-canvas);
+  --ctl-sw-off:color-mix(in srgb,var(--c-core-grey-700) 40%,var(--c-core-grey-900));
   --ctl-sw-on:linear-gradient(180deg,var(--ctl-w14),transparent 45%),linear-gradient(180deg,var(--c-core-grey-500),color-mix(in srgb,var(--c-core-grey-500) 84%,var(--c-core-black)));
 }
 .ctl-stage button{-webkit-tap-highlight-color:transparent}
+
+/* ---------- spacing inside a stage: a name sits 12 from what it names, and 32 from the next thing ---------- */
+.ctl-stage .bd-var,.inp-stage .bd-var{gap:12px}
+.ctl-stage .bd-vars,.inp-stage .bd-vars{row-gap:32px}
+.ctl-stage .bd-vars.col,.inp-stage .bd-vars.col{gap:32px}
+.bd-var.top>.bd-cap{order:-1}
+/* kinds of one component on one page: a small sub-heading over each (Group in Controls.kit.jsx) */
+.bd-vars.ctl-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;justify-items:start}
+.bd-spec.ctl-group{gap:16px}
+.ctl-gh{margin:0;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-primary)}
+/* a state table: states down the side, one column per size or hierarchy, every button at its real size */
+.ctl-grid{display:grid;grid-template-columns:minmax(96px,max-content) repeat(var(--ctl-n,1),max-content);gap:16px 24px;align-items:center;justify-items:start;max-width:100%}
+.ctl-grid-r{display:contents}
+.ctl-grid-h>*{margin-bottom:-4px}
+@media (max-width:900px){
+  .ctl-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ctl-grid-h{display:none}
+  .ctl-grid-l{margin-top:20px}
+  .ctl-grid .bd-var[data-col]::before{content:attr(data-col);font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase}
+  .ctl-btn{max-width:100%}
+}
 
 /* ---------- icon button ---------- */
 .ctl-ibtn{width:56px;height:56px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px var(--text-primary)}
@@ -44,7 +70,7 @@
 .ctl-sw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c-core-white);box-shadow:0 1px 3px var(--ctl-k25);transition:transform .2s}
 .ctl-sw[data-on=true]{background:var(--action-primary)}
 .ctl-sw[data-on=true]::after{transform:translateX(20px);background:var(--text-on-action)}
-.ctl-car .ctl-sw{width:64px;height:36px;border-radius:18px;background:var(--accent-subtle);box-shadow:inset 0 2px 5px var(--ctl-k55)}
+.ctl-car .ctl-sw{width:64px;height:36px;border-radius:18px;background:var(--ctl-sw-off);box-shadow:inset 0 2px 5px var(--ctl-k55)}
 .ctl-car .ctl-sw::after{width:28px;height:28px;opacity:.9;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)));box-shadow:0 2px 6px var(--ctl-k45)}
 .ctl-car .ctl-sw[data-on=true]{background:var(--ctl-sw-on);box-shadow:inset 0 1px 0 var(--ctl-w18)}
 .ctl-car .ctl-sw[data-on=true]::after{transform:translateX(28px);opacity:1;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)))}
@@ -65,6 +91,25 @@
 .ctl-car .ctl-radio input:checked+i{background:none;box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
 .ctl-car .ctl-radio input:checked+i::before{padding:2px;background:conic-gradient(from 90deg,var(--ctl-glow40),color-mix(in srgb,var(--c-core-white) 95%,transparent) 12%,var(--accent) 30%,var(--ctl-glow24) 55%,color-mix(in srgb,var(--c-core-white) 70%,transparent) 66%,var(--ctl-glow70) 85%,var(--ctl-glow40))}
 .ctl-car .ctl-radio input:checked+i::after{width:16px;height:16px;background:var(--ctl-neon)}
+
+/* ---------- checkbox: the radio, squared. Selected is filled, with the library tick ---------- */
+.ctl-check{position:relative;display:inline-flex;align-items:center;gap:12px;font-size:18px;line-height:25px;cursor:pointer}
+.ctl-check input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.ctl-check i{position:relative;display:grid;place-items:center;flex:none;width:24px;height:24px;color:transparent;box-shadow:inset 0 0 0 1.5px var(--stroke-strong)}
+.ctl-check input:checked+i{background:var(--ctl-line);color:var(--ctl-on-line);box-shadow:none}
+.ctl-check input:focus-visible+i{outline:2px solid var(--focus-ring);outline-offset:3px}
+.ctl-check:has(input:disabled),.ctl-check input:disabled{cursor:not-allowed}
+.ctl-brand .ctl-check:has(input:disabled){color:var(--text-tertiary)}
+.ctl-brand .ctl-check input:disabled+i{box-shadow:inset 0 0 0 1.5px var(--stroke-hairline)}
+.ctl-car .ctl-check{gap:20px;height:72px;padding:0 16px 0 8px;font-size:30px;line-height:41px}
+.ctl-car .ctl-check input{left:8px;top:18px;width:36px;height:36px}
+.ctl-car .ctl-check i{width:36px;height:36px;background:linear-gradient(180deg,var(--glass-tint-strong),var(--glass-tint-top));box-shadow:inset 0 2px 5px var(--ctl-k55)}
+.ctl-car .ctl-check i::before{content:'';position:absolute;inset:0;padding:1.5px;
+  background:conic-gradient(from 90deg,color-mix(in srgb,var(--c-core-white) 10%,transparent),color-mix(in srgb,var(--c-core-white) 55%,transparent) 12%,color-mix(in srgb,var(--c-core-white) 6%,transparent) 30%,color-mix(in srgb,var(--c-core-white) 8%,transparent) 55%,color-mix(in srgb,var(--c-core-white) 38%,transparent) 66%,color-mix(in srgb,var(--c-core-white) 5%,transparent) 85%,color-mix(in srgb,var(--c-core-white) 10%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ctl-car .ctl-check input:checked+i{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
+.ctl-car .ctl-check input:checked+i::before{display:none}
+.ctl-car .ctl-check:has(input:disabled){opacity:.4}
 
 /* Figma blur values are halved here: a Figma blur of 24 is a CSS blur of 12. */
 /* ---------- selected glow, in-car: a soft light from below and a bright line (tabs, cells) ---------- */
@@ -164,10 +209,8 @@
 /* Icon only: square, same hierarchy colours as the labelled button */
 .ctl-btn.icon{width:56px;height:56px;padding:0;gap:0}
 .ctl-car .ctl-btn.icon{width:84px;height:84px}
-/* Full width: fills its container */
-.ctl-full{display:grid;gap:24px;width:720px;max-width:100%}
-.ctl-full .ctl-btn.full,.ctl-car .ctl-full .ctl-btn.full{width:100%}
-.ctl-full .bd-var{width:100%}
+/* Full width: fills its container. Kept as a capability (the example card uses it); not shown as a specimen. */
+.ctl-btn.full,.ctl-car .ctl-btn.full{width:100%}
 /* ---------- examples: each control in a use case ---------- */
 .ctl-ex{display:grid;gap:16px;justify-items:start;min-width:0;max-width:100%}
 .ctl-ex-k{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
@@ -177,7 +220,8 @@
 .ctl-ex-inline{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .ctl-ex-row{display:flex;align-items:center;justify-content:space-between;gap:24px;width:400px;max-width:100%;min-height:64px;font-size:18px;line-height:25px;box-shadow:inset 0 -1px 0 var(--stroke-hairline)}
 .ctl-ex-card{width:400px}
-.ctl-ex-card .ctl-btn,.ctl-car .ctl-ex-card .ctl-btn{width:100%}
+/* two examples side by side */
+.ctl-ex-set{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 72px;min-width:0;max-width:100%}
 .ctl-car .ctl-ex{gap:24px}
 .ctl-car .ctl-ex-k{font-size:14px;line-height:20px}
 .ctl-car .ctl-ex-h{font-size:40px;line-height:48px}

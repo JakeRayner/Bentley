@@ -1,15 +1,18 @@
 // Inputs: the Figma boards "08 Inputs" (Brand light 51:220, Brand dark 313:25694, HMI dark 315:26321,
-// HMI light 381:27540) built as one matrix of live fields: type down the side, state across the top.
-// PARTS is the whole matrix ("Input"), then each row on its own. The page is the title plus the matrix,
-// cut into as many state columns as the page holds (Matrix in Controls.kit.jsx).
+// HMI light 381:27540) built from live fields at Figma's pixel sizes.
+// PARTS is one entry, Inputs: every kind of input on one page, each under a small sub-heading (Text, Password,
+// Select, Text Area, Date Of Birth, Search) with its states in a row. Voice search is the in-car kind of Search.
+// It has a Brand and an In-Car version (themes: true) and draws only the one asked for by exp.
 import React, { useId, useState } from 'react'
 import './board.css'
+import './Controls.css'
 import './Inputs.css'
 import { Icon } from '../icons.jsx'
-import { XIcon, Stage, Var, Spec, Matrix as Mx } from './Controls.kit.jsx'
+import { XIcon, Stage, Vars, Var, Spec, Groups, Group } from './Controls.kit.jsx'
 
 const isCar = exp => exp === 'car'
-const St = props => <Stage cls="inp" {...props} />
+// In-Car is dark only, whatever the light and dark switch says.
+const St = ({ exp, shellLight, ...rest }) => <Stage cls="inp" exp={exp} shellLight={isCar(exp) ? false : shellLight} {...rest} />
 
 const STATES = [['default', 'Default'], ['active', 'Active'], ['filled', 'Filled'], ['error', 'Error'], ['error-filled', 'Error filled'], ['inactive', 'Inactive']]
 const LIMIT = 400
@@ -18,7 +21,7 @@ const OPTIONS = ['Option', 'Option 2', 'Option 3']
 // Copy exactly as written on the boards. short: the label once the field holds a value, where it differs.
 const ROWS = [
   {
-    id: 'standard', title: 'Standard', kind: 'text',
+    id: 'standard', title: 'Text', kind: 'text',
     brand: { label: 'Label', value: 'Text', error: 'This field is required' },
     car: { label: 'Destination', value: 'Pyms Lane, Crewe', error: 'Enter a destination' },
     code: `<Input label="Label" value={value} onChange={setValue} />
@@ -33,7 +36,7 @@ const ROWS = [
 <Input type="password" label="Password" error="Enter your password" />`,
   },
   {
-    id: 'dropdown', title: 'Dropdown', kind: 'select',
+    id: 'dropdown', title: 'Select', kind: 'select',
     brand: { label: 'Label', value: 'Option', error: 'Select an option' },
     car: { label: 'Label', value: 'Option', error: 'Select an option' },
     code: `<Input type="dropdown" label="Label" value={option} onChange={setOption}>
@@ -42,7 +45,7 @@ const ROWS = [
 </Input>`,
   },
   {
-    id: 'long-text', title: 'Long Text', kind: 'area',
+    id: 'long-text', title: 'Text Area', kind: 'area',
     brand: { label: 'Message', value: 'Write a few lines about your visit, so the team can prepare.', error: 'Enter a message' },
     car: { label: 'Message', value: 'Write a few lines about your visit.', error: 'Enter a message' },
     code: `<Input
@@ -54,7 +57,7 @@ const ROWS = [
 />`,
   },
   {
-    id: 'date-of-birth', title: 'Date of Birth', kind: 'date',
+    id: 'date-of-birth', title: 'Date Of Birth', kind: 'date',
     brand: { label: 'Date of birth', value: '01 / 12 / 1990', error: 'Enter a valid date of birth' },
     car: { label: 'Date of birth', value: '01 / 12 / 1990', error: 'Enter a valid date' },
     code: `<Input type="date-of-birth" label="Date of birth" value={date} onChange={setDate} />
@@ -154,18 +157,28 @@ function Voice() {
     </div>
   )
 }
-const VOICE_LABEL = 'Voice search, HMI only'
 
-// The matrix: one row per input type, one column per state. rows picks which types to show.
-const BY_ID = Object.fromEntries(ROWS.map(r => [r.id, r]))
-function Matrix({ exp, shellLight, rows = ROWS, voice, raw }) {
+// Every kind of input, one group each: its states in a row, each named above the field (the field grows a message underneath).
+// Voice search is a kind of search, in-car only, so it sits in the Search group.
+function Kinds({ exp, shellLight, raw }) {
   const car = isCar(exp)
   return (
-    <Mx exp={exp} shellLight={shellLight} cls="inp" label="Input field, by type and state" top labelTop={car ? 36 : 24}
-      cols={STATES} rows={rows.map(r => [r.id, r.title])} colW={car ? 420 : 400}
-      cell={(r, k) => <Field key={(car ? 'c' : 'b') + (raw ? 'r' : 'e') + k} row={BY_ID[r]} state={k} car={car} data={raw ? RAW[BY_ID[r].kind] : undefined} />}>
-      {voice && car && <Var name={VOICE_LABEL}><Voice /></Var>}
-    </Mx>
+    <St exp={exp} shellLight={shellLight}>
+      <Groups>
+        {ROWS.map(row => (
+          <Group key={row.id} title={row.title}>
+            <div className="inp-set">
+              <Vars role="group" aria-label={row.title + ', by state'}>
+                {STATES.map(([k, n]) => (
+                  <Var key={k} top name={n}><Field key={(car ? 'c' : 'b') + (raw ? 'r' : 'e') + k} row={row} state={k} car={car} data={raw ? RAW[row.kind] : undefined} /></Var>
+                ))}
+              </Vars>
+              {row.kind === 'search' && car && <Vars><Var top name="Voice"><Voice /></Var></Vars>}
+            </div>
+          </Group>
+        ))}
+      </Groups>
+    </St>
   )
 }
 
@@ -184,54 +197,48 @@ const exCode = row => {
   return lines.join('\n')
 }
 
-// One field in a short form: a heading, the field or fields, and the action that sends it.
-function FormEx({ exp, shellLight, row }) {
+// The examples: each kind of field in a short form, a heading, the field or fields, and the action that sends it.
+function Forms({ exp, shellLight }) {
   const car = isCar(exp)
-  const ex = EX[row.id][car ? 'car' : 'brand']
   return (
     <St exp={exp} shellLight={shellLight}>
-      <div className="inp-ex">
-        <h3 className="inp-ex-h">{ex.h}</h3>
-        {ex.fields.map(([kind, label, value, options]) => (
-          <Field key={(car ? 'c' : 'b') + label} row={{ kind }} state={value ? 'filled' : 'default'} car={car} data={{ label, value: value || '', error: '', options }} />
-        ))}
-        {ex.action && (
-          <div className={'ctl-stage ' + (car ? 'ctl-car' : 'ctl-brand')} data-theme={shellLight ? 'daylight' : 'bentley'}>
-            <button type="button" className="ctl-btn primary lg"><span>{ex.action}</span></button>
-          </div>
-        )}
-      </div>
+      <Groups className="inp-forms">
+        {ROWS.map(row => {
+          const ex = EX[row.id][car ? 'car' : 'brand']
+          return (
+            <Group key={row.id} title={row.title}>
+              <div className="inp-ex">
+                <h3 className="inp-ex-h">{ex.h}</h3>
+                {ex.fields.map(([kind, label, value, options]) => (
+                  <Field key={(car ? 'c' : 'b') + label} row={{ kind }} state={value ? 'filled' : 'default'} car={car} data={{ label, value: value || '', error: '', options }} />
+                ))}
+                {ex.action && (
+                  <div className={'ctl-stage ' + (car ? 'ctl-car' : 'ctl-brand')} data-theme={car || !shellLight ? 'bentley' : 'daylight'}>
+                    <button type="button" className="ctl-btn primary lg full"><span>{ex.action}</span></button>
+                  </div>
+                )}
+              </div>
+            </Group>
+          )
+        })}
+      </Groups>
     </St>
   )
 }
 
-// Voice search has no Brand version, so on its own it always shows the in-car field.
-function VoiceSearch({ shellLight }) {
-  return (
-    <St exp="car" shellLight={shellLight}>
-      <Var name={VOICE_LABEL}><Voice /></Var>
-    </St>
-  )
-}
-
-export const PARTS = [
-  {
-    id: 'input', title: 'Input', Render: props => <Matrix {...props} voice />,
-    code: `<Input label="Label" value={value} onChange={setValue} />
-<Input type="password" label="Password" value={password} onChange={setPassword} />
-<Input type="long-text" label="Message" maxLength={400} />
-<Input label="Label" error="This field is required" />
-<Input label="Label" value="Text" inactive />`,
-  },
-  ...ROWS.map(row => ({ id: row.id, title: row.title, onBoard: false, raw: true, Render: props => <Matrix {...props} rows={[row]} />, Example: props => <FormEx {...props} row={row} />, code: rawCode(row), exCode: exCode(row) })),
-  {
-    id: 'voice-search', title: 'Voice Search', onBoard: false, Render: VoiceSearch,
-    code: `<VoiceSearch
+const VOICE_CODE = `<Input
+  type="voice-search"
   placeholder="Search"
   value={query}
   onChange={setQuery}
   onVoice={startListening}
-/>`,
+/>`
+
+export const PARTS = [
+  {
+    id: 'input', title: 'Inputs', themes: true, raw: true, Render: Kinds, Example: Forms,
+    code: [...ROWS.map(rawCode), VOICE_CODE].join('\n\n'),
+    exCode: ROWS.map(exCode).join('\n\n'),
   },
 ]
 
@@ -239,9 +246,9 @@ export default function Inputs({ exp, shellLight }) {
   return (
     <article className="bd inp-page">
       <header><h1>Inputs</h1></header>
-      <section className="bd-sec" aria-label="Input field">
+      <section className="bd-sec" aria-label="Inputs">
         <div className="bd-specs">
-          {PARTS.filter(p => p.onBoard !== false).map(p => (
+          {PARTS.map(p => (
             <Spec key={p.id} title={p.title} wide><p.Render exp={exp} shellLight={shellLight} /></Spec>
           ))}
         </div>

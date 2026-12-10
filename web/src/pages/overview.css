@@ -1,46 +1,54 @@
-/* Landing page: one composition over the Torcal, blurred. Always dark: glass on black. */
-.ov{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;background:#040404;color:#fff}
+/* Home, as the Figma frame 525:2 (Home v3, light, 1440). Content starts 80 in and 160 down, sections 76 apart.
+   Light: a white page (the Torcal still sits under 98% white), white tiles on a soft shadow.
+   Dark: the same page on black, tiles on the raised surface. */
+.ov{--ov-page:var(--surface-canvas);--ov-card:var(--c-core-white);--ov-rule:var(--c-core-bentley-green);--ov-chip:color-mix(in srgb,var(--c-core-black) 7%,transparent);
+  --ov-shadow:0 1px 2px color-mix(in srgb,var(--c-core-black) 4%,transparent),0 6px 28px color-mix(in srgb,var(--c-core-black) 9%,transparent);
+  --ov-a:var(--c-core-bentley-green);--ov-b:var(--c-core-heritage-white);
+  position:relative;isolation:isolate;overflow:hidden;min-height:100vh;background:var(--ov-page);color:var(--text-primary)}
+[data-theme=bentley] .ov{--ov-card:var(--surface-raised);--ov-rule:var(--c-core-white);--ov-chip:color-mix(in srgb,var(--c-core-white) 10%,transparent);--ov-shadow:none;--ov-a:var(--c-core-green-600)}
 .ov-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ov-car{position:absolute;inset:-40px;background:#040404 60% 35%/cover no-repeat;filter:blur(16px) saturate(110%) brightness(.72);transform:scale(1.04)}
-.ov-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,4,.45) 0,rgba(4,4,4,0) 60%),linear-gradient(180deg,rgba(4,4,4,0) 0,rgba(4,4,4,.2) 45%,rgba(4,4,4,.88) 80%,#040404 100%)}
-.ov-in{display:grid;gap:24px;max-width:1744px;padding:clamp(96px,12vh,140px) clamp(24px,5vw,72px) clamp(72px,9vw,120px)}
-.ov-head{margin:0 0 40px;padding-left:clamp(20px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.6);display:grid;gap:16px}
-.ov-head h1{margin:0;font-size:clamp(44px,5.4vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em}
-.ov-ver{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.16em;text-transform:uppercase}
-/* heavy frosted glass: very little fill, a lot of blur, a sheen on top and a shine along the bottom edge, no outline, square */
-.ov-g{position:relative;display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.22),0 30px 60px -36px rgba(0,0,0,.8);transition:background .3s}
-.ov-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07))}
+.ov-car{position:absolute;inset:-40px;background:var(--ov-page) 60% 35%/cover no-repeat;filter:blur(16px);transform:scale(1.04)}
+.ov-shade{position:absolute;inset:0;background:var(--ov-page);opacity:.98}
+.ov-in{display:grid;gap:76px;justify-items:start;padding:160px 64px 80px 80px}
+/* the title beside a 2 px Bentley Green rule, the version under it */
+.ov-head{display:grid;gap:16px;margin:0;padding-left:24px;border-left:2px solid var(--ov-rule)}
+.ov-head h1{margin:-.14em 0 -.215em;font-size:clamp(44px,5.4vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em}
+.ov-ver{margin:0;max-width:none;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+/* tiles and rows: one flat card */
+.ov-g{position:relative;color:var(--text-primary);text-decoration:none;background:var(--ov-card);box-shadow:var(--ov-shadow);transition:box-shadow .25s,transform .25s cubic-bezier(.3,.7,.2,1)}
+.ov-g:hover{transform:translateY(-2px)}
 .ov-g:hover .ov-go svg{transform:translateX(3px)}
-.ov-g:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.ov-g h2,.ov-g h3{margin:0;flex:1;font-size:18px;line-height:1.2;font-weight:300}
-.ov-go{display:grid;place-items:center;flex:none;width:32px;height:32px;background:rgba(255,255,255,.1)}
+.ov-g:focus-visible{outline:2px solid var(--text-primary);outline-offset:3px}
+.ov-g h2,.ov-g h3{margin:0;font-weight:300}
+/* six 156 squares, 12 apart: the graphic 48 high from 44 down, the name 12 under it */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,156px);gap:12px;width:100%;max-width:996px}
+.ov-tile{display:grid;justify-items:center;align-content:start;gap:12px;height:156px;padding:44px 8px 0}
+.ov-tile h2{font-size:15px;line-height:18px;letter-spacing:-.01em;white-space:nowrap}
+.ov-art{display:grid;place-items:center;height:48px}
+.ov-gfx{display:block;flex:none;overflow:visible}
+.ov-gfx .l{stroke:currentColor;stroke-width:1}
+.ov-gfx .l2{stroke:var(--ov-a);stroke-width:1}
+.ov-gfx .a{fill:var(--ov-a)}
+.ov-gfx .b{fill:var(--ov-b)}
+.ov-gfx .c{fill:var(--ov-card)}
+.ov-gfx .w{fill:var(--c-core-white)}
+.ov-gfx .k{fill:var(--c-core-black)}
+.ov-gfx .t{fill:currentColor;font-family:Bentley,sans-serif;font-size:46px;font-weight:300;letter-spacing:-.02em}
+[data-theme=bentley] .ov-gfx .l2{stroke:var(--c-core-green-400)}
+/* sections */
+.ov-sec{display:grid;gap:24px;width:100%;max-width:432px}
+.ov-h{margin:0;font-size:32px;line-height:40px;font-weight:300;letter-spacing:-.01em}
+.ov-rows{display:grid;gap:12px;max-width:430px}
+.ov-row{display:flex;align-items:center;gap:8px;height:96px;padding:20px}
+.ov-row h3{flex:1;font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.ov-ri{display:grid;place-items:center;width:56px;height:40px;flex:none}
+.ov-go{display:grid;place-items:center;flex:none;width:32px;height:32px;background:var(--ov-chip)}
 .ov-go svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-in{container-type:inline-size}
-/* six on a row when there is the width, otherwise three, then two: rows are always full */
-.ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1600px}
-@container (min-width:560px){.ov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container (min-width:960px){.ov-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ov-tile{padding:16px;gap:8px}.ov-tile h2{font-size:15px;white-space:nowrap}.ov-tile .ov-go{width:28px;height:28px}.ov-tile .ov-art{padding-bottom:24px}.ov-tile .ov-art svg{width:48px;height:48px}}
-.ov-tile{aspect-ratio:1;align-items:flex-end;padding:20px}
-.ov-art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:32px;pointer-events:none}
-.ov-h{margin:56px 0 16px;font-size:32px;line-height:40px;font-weight:300}
-.ov-rows{display:grid;gap:16px;max-width:880px}
-.ov-row{min-height:96px;padding:20px 24px;gap:24px}
-.ov-ri{display:grid;place-items:center;width:56px;flex:none}
-.ov-res{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;max-width:880px}
-.ov-res ul{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:4px}
-.ov-res a{display:flex;align-items:center;gap:8px;padding:8px 0;color:#fff;text-decoration:none;font-size:18px;font-weight:300}
+.ov-res ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ov-res a{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:var(--text-primary);text-decoration:none;font-size:18px;line-height:27px;font-weight:300}
 .ov-res a:hover{text-decoration:underline;text-underline-offset:4px}
+.ov-res a:focus-visible{outline:2px solid var(--text-primary);outline-offset:3px}
 .ov-res a svg{transform:rotate(-45deg)}
-@media (max-width:600px){.ov-grid{grid-template-columns:1fr 1fr;gap:12px}.ov-tile{padding:14px}.ov-tile .ov-art svg{width:40px;height:40px}.ov-g h2,.ov-g h3{font-size:16px}.ov-res{grid-template-columns:1fr}.ov-res ul{margin-top:0}}
-@media (prefers-reduced-motion:reduce){.ov *{transition:none!important}}
-
-/* Light (the default): the blurred Torcal under a white overlay, black text, white frosted glass with a soft shadow */
-[data-theme=daylight] .ov{background:#fff;color:#040404}
-[data-theme=daylight] .ov-car{filter:blur(16px) saturate(105%) brightness(1.02)}
-[data-theme=daylight] .ov-shade{background:linear-gradient(90deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.25) 60%),linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(255,255,255,.45) 45%,rgba(255,255,255,.92) 80%,#fff 100%)}
-[data-theme=daylight] .ov-head{border-left-color:rgba(4,4,4,.5)}
-[data-theme=daylight] .ov-g{color:#040404;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.7),0 24px 48px -28px rgba(4,4,4,.35)}
-[data-theme=daylight] .ov-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.55))}
-[data-theme=daylight] .ov-g:focus-visible{outline-color:#040404}
-[data-theme=daylight] .ov-go{background:rgba(4,4,4,.07)}
-[data-theme=daylight] .ov-res a{color:#040404}
+@media (max-width:900px){.ov-in{gap:56px;padding:104px 16px 56px}}
+@media (max-width:600px){.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-tile{height:auto;aspect-ratio:1;align-content:center;padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.ov *{transition:none!important}.ov-g:hover{transform:none}}

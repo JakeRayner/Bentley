@@ -3,9 +3,15 @@ import '../ds/board.css'
 import { Icon } from '../icons.jsx'
 
 // One component, one page, top to bottom: the title, a line on what it is for, the switches (light or dark,
-// then Component or Example), the component (its Brand and In-Car versions when it has both), then the code
-// with a tab per language. Component = the raw control with placeholder words. Example = the control in a use case.
+// then Brand or In-Car, then Component or Example), the component, then the code with a tab per language.
+// Component = the raw control with placeholder words. Example = the control in a use case.
 // React is the component's own code. HTML is the markup the example on this page renders.
+//
+// Brand or In-Car: a part that has both versions sets `themes: true` on its PARTS entry. The page then shows the
+// Brand | In-Car switch (second, between light and dark and Component and Example) and hands the choice to the
+// part as `exp` ('brand' or 'car'); the part draws only that version. In-Car is dark only, so while it is chosen
+// the part gets shellLight false and sits on the in-car black, whatever the light and dark switch says.
+// Parts without `themes` get exp 'car' on the in-car only boards and 'brand' everywhere else, and no switch.
 
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i
 function pretty(node, depth = 0) {
@@ -35,17 +41,28 @@ function Code({ code }) {
 }
 
 const VIEWS = ['Component', 'Example']
-export default function PartPage({ part, entry = {}, shellLight, setLight }) {
+const EXPS = [['brand', 'Brand'], ['car', 'In-Car']]
+const CAR_ONLY = /^\/components\/(in-car|kombi|alerts|detox)/
+export default function PartPage({ part, entry = {}, shellLight, setLight, partExp, setPartExp }) {
   const title = entry.t || part.title
   const tabs = [part.code ? 'React' : null, 'HTML'].filter(Boolean)
   const [tab, setTab] = useState(tabs[0])
   const [view, setView] = useState(VIEWS[0])
   const [html, setHtml] = useState('')
+  // the choice lives in the shell when it hands one down, so it holds from one component page to the next
+  const [own, setOwn] = useState('brand')
   const ex = useRef(null)
+  // `themes` on the part decides. Until a part says either way, the old catalogue flag `both` counts as themes.
+  const themed = part.themes === true || (part.themes === undefined && entry.both === true)
+  const carOnly = CAR_ONLY.test(location.hash.slice(1))
+  const pick = partExp || own, setPick = setPartExp || setOwn
+  const exp = themed ? (pick === 'car' ? 'car' : 'brand') : carOnly ? 'car' : 'brand'
+  const car = themed && exp === 'car'
+  const lit = car ? false : shellLight
   const R = view === 'Example' && part.Example ? part.Example : part.Render
   const raw = part.raw && view === 'Component' ? true : undefined
-  // the HTML tab shows what is on the page now, so it follows the view and the theme
-  useEffect(() => { if (tab !== 'HTML') return undefined; const id = setTimeout(() => setHtml(markup(ex.current)), 120); return () => clearTimeout(id) }, [tab, view, shellLight])
+  // the HTML tab shows what is on the page now, so it follows the view and the themes
+  useEffect(() => { if (tab !== 'HTML') return undefined; const id = setTimeout(() => setHtml(markup(ex.current)), 120); return () => clearTimeout(id) }, [tab, view, shellLight, exp])
   return (
     <article className="bd pp">
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
@@ -54,16 +71,19 @@ export default function PartPage({ part, entry = {}, shellLight, setLight }) {
           <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
           <button type="button" aria-pressed={!shellLight} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
         </div>
+        {themed && (
+          <div className="pp-seg" role="group" aria-label="Brand or In-Car">
+            {EXPS.map(([id, l]) => <button key={id} type="button" aria-pressed={exp === id} onClick={() => setPick(id)}>{l}</button>)}
+          </div>
+        )}
         {part.Example && (
           <div className="pp-seg" role="group" aria-label="Component or example">
             {VIEWS.map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
           </div>
         )}
       </div>
-      <div className="pp-ex" ref={ex}>
-        {entry.both
-          ? ['brand', 'car'].map(e => <div className="pp-v" key={e}><h2 className="pp-vh">{e === 'car' ? 'In-Car' : 'Brand'}</h2><R exp={e} shellLight={shellLight} raw={raw} /></div>)
-          : <R exp={/^\/components\/(in-car|kombi|alerts|detox)/.test(location.hash.slice(1)) ? 'car' : 'brand'} shellLight={shellLight} raw={raw} />}
+      <div className={'pp-ex' + (car ? ' pp-car' : '')} data-theme={car ? 'bentley' : undefined} ref={ex}>
+        <R key={exp + (car && shellLight ? '-panel' : '')} exp={exp} shellLight={lit} raw={raw} />
       </div>
       <section className="pp-codebox" aria-label={title + ', code'}>
         <div className="pp-tabs" role="tablist" aria-label="Code">{tabs.map(t => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}</div>

@@ -79,9 +79,16 @@ export function Vars({ col, w, className, children, ...rest }) {
       style={w ? { gridTemplateColumns: `repeat(${n},${w}px)` } : undefined} {...rest}>{children}</div>
   )
 }
-// One variant at its real size, with its name underneath when it has one.
-export const Var = ({ name, children }) => (
-  <div className="bd-var">{children}{name && <p className="bd-cap">{name}</p>}</div>
+// One variant at its real size, with its name underneath when it has one. top: the name sits above it
+// (fields that grow a message underneath); the component stays first in the markup.
+export const Var = ({ name, top, children }) => (
+  <div className={'bd-var' + (top ? ' top' : '')}>{children}{name && <p className="bd-cap">{name}</p>}</div>
+)
+// A page that holds several kinds of one component (Buttons, Inputs): each kind is a Group, a small
+// sub-heading over its variants, and the Groups stack inside the part's one stage. Styles: Controls.css.
+export const Groups = ({ className, children }) => <div className={'bd-vars ctl-groups' + (className ? ' ' + className : '')}>{children}</div>
+export const Group = ({ title, children }) => (
+  <section className="bd-spec ctl-group"><h2 className="ctl-gh">{title}</h2>{children}</section>
 )
 // One component on a board page: its title, then its stage. wide: takes a full row.
 export const Spec = ({ title, wide, children, ...rest }) => (

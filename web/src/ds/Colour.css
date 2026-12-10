@@ -70,3 +70,52 @@
 .col-tell .col-item{width:112px}
 .col-tell .col-sw{height:72px}
 @media (max-width:900px){.col-primary{flex-wrap:wrap}.col-primary .col-item{flex:0 0 calc(50% - 8px);max-width:none}}
+
+/* Surfaces (Figma "E Materials", 285:31773): a page and the card that sits on it, four to a row at 1512.
+   Each specimen carries its own theme, so its fills are the tokens themselves. Sizes are the board's 400 x 240 at 5:3. */
+.col-sf-group{gap:16px;padding:16px 0}
+.col-sfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:32px 24px;min-width:0}
+.col-sf{display:grid;align-content:start;min-width:0}
+.col-sf-page{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/3;display:grid;padding:36px 28px 28px;background:var(--surface-canvas);color:var(--text-primary);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--c-core-black) 5%,transparent),0 8px 30px color-mix(in srgb,var(--c-core-black) 8%,transparent)}
+/* on the dark page a dark shadow cannot show, so the specimen's edge is drawn in light */
+[data-theme=bentley] .col .col-sf-page[data-theme=bentley]{box-shadow:0 0 0 1px color-mix(in srgb,var(--c-core-white) 16%,transparent)}
+.col-sf-card{position:relative;display:grid;min-width:0;background:var(--surface-raised)}
+.col-sf-k{position:absolute;left:10px;top:10px;z-index:2;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:10px;line-height:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+/* light */
+.col-sf-paper .col-sf-card{background:var(--surface-canvas);box-shadow:0 1px 2px color-mix(in srgb,var(--c-core-black) 3%,transparent),0 8px 24px color-mix(in srgb,var(--c-core-black) 5%,transparent)}
+.col-sf-paper-raised .col-sf-card{background:var(--surface-overlay);box-shadow:0 2px 4px color-mix(in srgb,var(--c-core-black) 3%,transparent),0 16px 48px color-mix(in srgb,var(--c-core-black) 7%,transparent)}
+.col-sf-flat{background:var(--c-core-heritage-50)}
+.col-sf-flat .col-sf-card{background:var(--surface-canvas)}
+/* dark */
+.col-sf-overlay .col-sf-card{background:var(--surface-overlay)}
+.col-sf-sunken .col-sf-card{background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--stroke-hairline)}
+/* in-car: the lit background (mode light top right, counter light bottom left, vignette) */
+.col-sf-lit::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 62% at 50% 40%,transparent 0,color-mix(in srgb,var(--c-extended-hmi-pure-black) 15%,transparent) 70%,color-mix(in srgb,var(--c-extended-hmi-pure-black) 60%,transparent) 100%),
+    radial-gradient(ellipse 45% 55% at 70% -7%,color-mix(in srgb,var(--accent-glow) 70%,transparent),color-mix(in srgb,var(--accent-glow) 24%,transparent) 50%,transparent),
+    radial-gradient(ellipse 33% 45% at 8% 97%,color-mix(in srgb,var(--accent-glow) 12%,transparent),transparent)}
+.col-sf-stage::before,.col-sf-stage::after{content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+.col-sf-stage::before{left:0;right:0;top:-1%;height:95%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-glow) 70%,transparent),color-mix(in srgb,var(--accent-glow) 24%,transparent) 45%,transparent);filter:blur(16px)}
+.col-sf-stage::after{left:15%;right:14%;top:68%;height:15%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-glow) 70%,transparent),transparent);filter:blur(8px)}
+.col-sf-glass .col-sf-card,.col-sf-glass-raised .col-sf-card{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 14%,transparent),0 20px 60px -15px var(--glass-shadow)}
+.col-sf-glass .col-sf-card{background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom))}
+.col-sf-glass-raised .col-sf-card{background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-black) 62%,transparent),color-mix(in srgb,var(--c-core-black) 48%,transparent)),linear-gradient(180deg,var(--glass-tint-strong),var(--glass-tint-top))}
+/* the shine along the foot of raised glass, accent and highlight: a 1 px line and its glow */
+.col-sf-glass-raised .col-sf-card::after,.col-sf-accent .col-sf-card::after,.col-sf-highlight .col-sf-card::after{content:'';position:absolute;left:10%;right:10%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c-core-white) 42%,transparent),transparent)}
+.col-sf-accent .col-sf-card,.col-sf-accent-glow .col-sf-card{color:var(--text-on-neon);background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 14%,transparent),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 18%,transparent)}
+.col-sf-accent-glow .col-sf-card{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 32%,transparent),0 10px 30px -4px color-mix(in srgb,var(--accent-glow) 40%,transparent)}
+.col-sf-accent-flat .col-sf-card{color:var(--text-on-accent);background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 10%,transparent),transparent 50%),var(--accent-strong)}
+.col-sf-highlight .col-sf-card{background:none}
+.col-sf-highlight .col-sf-card::before{content:'';position:absolute;inset:0;opacity:.45;filter:blur(8px);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent-glow) 24%,transparent) 65%,transparent)}
+.col-sf-highlight .col-sf-card::after{left:0;right:0;background:linear-gradient(90deg,transparent,var(--accent-glow) 12%,var(--accent-glow) 62%,transparent)}
+/* under each specimen: its name, where it is used (as on the board), then the page and the card with token and value */
+.col-sf-name{margin:16px 0 0;font-size:18px;line-height:24px;font-weight:400;letter-spacing:0}
+.col-sf-use{margin:2px 0 0;max-width:none;font-size:13px;line-height:18px;font-weight:300}
+.col-sf-tok{margin:12px 0 0;display:grid;gap:8px}
+.col-sf-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:baseline}
+.col-sf-row dt{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:10px;line-height:18px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.col-sf-row dd{margin:0;display:grid;gap:0;min-width:0;font-size:13px;line-height:18px}
+.col-sf-n{font-weight:400}
+.col-sf-t{display:flex;flex-wrap:wrap;gap:0 8px;font-weight:300}
+.col-sf-t code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}

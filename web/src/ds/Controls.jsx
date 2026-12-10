@@ -1,31 +1,32 @@
 // Controls: the Figma boards "07 Controls" (Brand light 38:2, Brand dark 350:27664, HMI dark 351:27545,
 // HMI light 381:27070) built from live controls at Figma's pixel sizes.
-// PARTS is every component on the board, one by one. The page is the title plus PARTS in board order,
-// each a specimen: its title and its stage, with the variants named as in Figma.
+// PARTS is one entry per page. Buttons holds every button (hierarchy, size, state, icon only, icon button, app button)
+// and Radio and Checkbox holds both; kinds of one component sit under small sub-headings (Group) in the part's one stage.
+// Every part has a Brand and an In-Car version (themes: true) and draws only the one asked for by exp.
 import React, { useId, useRef, useState } from 'react'
 import './board.css'
 import './Controls.css'
 import { Icon } from '../icons.jsx'
-import { XIcon, Spinner, Stage, Vars, Var, Spec, Matrix } from './Controls.kit.jsx'
+import { XIcon, Spinner, Stage, Vars, Var, Spec, Groups, Group } from './Controls.kit.jsx'
+import * as App from './AppComponents.jsx'
 
 const isCar = exp => exp === 'car'
-const St = props => <Stage cls="ctl" {...props} />
+// In-Car is dark only, whatever the light and dark switch says.
+const St = ({ exp, shellLight, ...rest }) => <Stage cls="ctl" exp={exp} shellLight={isCar(exp) ? false : shellLight} {...rest} />
 
-/* Icon buttons: Default, Selected */
-function IconButtons({ exp, shellLight }) {
+/* Icon buttons: Default, Selected. A group on the Buttons page. */
+function IconButtons({ car }) {
   const [on, setOn] = useState([false, true])
   return (
-    <St exp={exp} shellLight={shellLight}>
-      <Vars>
-        {on.map((v, i) => (
-          <Var key={i} name={['Default', 'Selected'][i]}>
-            <button type="button" className="ctl-ibtn" aria-label="Up" aria-pressed={v} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}>
-              <XIcon name="chevronUp" size={isCar(exp) ? 36 : 24} />
-            </button>
-          </Var>
-        ))}
-      </Vars>
-    </St>
+    <Vars>
+      {on.map((v, i) => (
+        <Var key={i} name={['Default', 'Selected'][i]}>
+          <button type="button" className="ctl-ibtn" aria-label="Up" aria-pressed={v} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}>
+            <XIcon name="chevronUp" size={car ? 36 : 24} />
+          </button>
+        </Var>
+      ))}
+    </Vars>
   )
 }
 
@@ -48,22 +49,54 @@ function Switches({ exp, shellLight, raw }) {
 }
 
 /* Radios: Default, Selected. One group, so choosing one clears the other. */
-function Radios({ exp, shellLight, raw }) {
+function Radios({ raw }) {
   const name = useId()
   const [sel, setSel] = useState(1)
   return (
+    <Vars role="radiogroup" aria-label={raw ? 'Label' : 'Climate'}>
+      {[0, 1].map(i => (
+        <Var key={i} name={['Default', 'Selected'][i]}>
+          <label className="ctl-radio">
+            <input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} />
+            <i aria-hidden="true" />
+            <span>{raw ? 'Label' : ['Manual', 'Automatic'][i]}</span>
+          </label>
+        </Var>
+      ))}
+    </Vars>
+  )
+}
+
+/* Checkbox: the radio's sizes and type with a squared box. Default, Selected, Disabled. Not in Figma yet. */
+const CHECKS_EX = ['Charging points', 'Parking', 'Retailers']
+function Check({ label, checked, disabled, onChange, car }) {
+  return (
+    <label className="ctl-check">
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={onChange} />
+      <i aria-hidden="true"><Icon name="check" size={car ? 28 : 20} /></i>
+      <span>{label}</span>
+    </label>
+  )
+}
+function Checks({ car, raw }) {
+  const [on, setOn] = useState([false, true, false])
+  return (
+    <Vars role="group" aria-label={raw ? 'Label' : 'Show on map'}>
+      {['Default', 'Selected', 'Disabled'].map((n, i) => (
+        <Var key={n} name={n}>
+          <Check car={car} label={raw ? 'Label' : CHECKS_EX[i]} checked={on[i]} disabled={i === 2} onChange={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))} />
+        </Var>
+      ))}
+    </Vars>
+  )
+}
+function RadioCheckbox({ exp, shellLight, raw }) {
+  return (
     <St exp={exp} shellLight={shellLight}>
-      <Vars role="radiogroup" aria-label={raw ? 'Label' : 'Climate'}>
-        {[0, 1].map(i => (
-          <Var key={i} name={['Default', 'Selected'][i]}>
-            <label className="ctl-radio">
-              <input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} />
-              <i aria-hidden="true" />
-              <span>{raw ? 'Label' : ['Manual', 'Automatic'][i]}</span>
-            </label>
-          </Var>
-        ))}
-      </Vars>
+      <Groups>
+        <Group title="Radio"><Radios raw={raw} /></Group>
+        <Group title="Checkbox"><Checks car={isCar(exp)} raw={raw} /></Group>
+      </Groups>
     </St>
   )
 }
@@ -149,24 +182,19 @@ function Cells({ exp, shellLight, raw }) {
   )
 }
 
-/* Toggle cards. Brand: Off, On, Disabled. In-car (quick setting): stacked and centred, each Off, On, Disabled. */
-const CARDS = {
-  brand: [['centred', false, false], ['centred', true, false], ['centred', false, true]],
-  car: [['stacked', false, false], ['centred', false, false], ['stacked', true, false], ['stacked', false, true], ['centred', true, false], ['centred', false, true]],
-}
+/* Toggle cards (in-car: quick setting): Off, On, Disabled. The centred layout only; the stacked one is kept in the CSS, off the page. */
+const CARDS = [[false, false], [true, false], [false, true]]
 function ToggleCards({ exp, shellLight, raw }) {
   const car = isCar(exp)
-  const list = CARDS[car ? 'car' : 'brand']
-  const [on, setOn] = useState(() => ({ brand: CARDS.brand.map(c => c[1]), car: CARDS.car.map(c => c[1]) }))
-  const k = car ? 'car' : 'brand'
+  const [on, setOn] = useState(() => CARDS.map(c => c[0]))
   return (
     <St exp={exp} shellLight={shellLight}>
       <Vars w={car ? 300 : 220}>
-        {list.map(([layout, was, off], i) => (
-          <Var key={k + i} name={(car ? (layout === 'stacked' ? 'Stacked, ' : 'Centred, ') : '') + (off ? 'Disabled' : was ? 'On' : 'Off')}>
-            <button type="button" role="switch" className={'ctl-card ' + layout} aria-checked={on[k][i]} disabled={off} onClick={() => setOn(s => ({ ...s, [k]: s[k].map((x, n) => (n === i ? !x : x)) }))}>
+        {CARDS.map(([was, off], i) => (
+          <Var key={i} name={off ? 'Disabled' : was ? 'On' : 'Off'}>
+            <button type="button" role="switch" className="ctl-card centred" aria-checked={on[i]} disabled={off} onClick={() => setOn(s => s.map((x, n) => (n === i ? !x : x)))}>
               <span className="ctl-card-i"><Icon name="gauge" size={car ? 44 : 32} /></span>
-              <span className="ctl-sw" data-on={on[k][i]} />
+              <span className="ctl-sw" data-on={on[i]} />
               <span className="ctl-card-l">{raw ? 'Label' : 'Speed warning'}</span>
             </button>
           </Var>
@@ -176,9 +204,9 @@ function ToggleCards({ exp, shellLight, raw }) {
   )
 }
 
-/* Button: hierarchy and size down the side, state across the top */
-const B_ROWS = [['Primary', 'primary', 'lg'], ['Primary small', 'primary', 'sm'], ['Secondary', 'secondary', 'lg'], ['Secondary small', 'secondary', 'sm'], ['Tertiary', 'tertiary', 'lg'], ['Tertiary small', 'tertiary', 'sm'], ['Text', 'text', 'lg'], ['Icon only', 'primary', 'icon'], ['Icon only secondary', 'secondary', 'icon'], ['Icon only tertiary', 'tertiary', 'icon']]
-const B_COLS = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
+/* Buttons: one group per hierarchy. States run down the side; sizes (or, for icon only, hierarchies) across the top. */
+const B_STATES = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
+const B_KINDS = [['Primary', 'primary'], ['Secondary', 'secondary'], ['Tertiary', 'tertiary']]
 function Btn({ kind, size, state, car, raw }) {
   const label = raw ? 'Action' : car ? 'Detox' : 'Create your own'
   const cls = `ctl-btn ${kind} ${size}` + (state === 'Pressed' ? ' is-pressed' : '')
@@ -192,48 +220,64 @@ function Btn({ kind, size, state, car, raw }) {
   if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={car ? (size === 'sm' ? 22 : 28) : 20} /><span>{raw ? 'Done' : 'Saved'}</span></button>
   return <button type="button" className={cls} disabled={state === 'Disabled'}><span>{label}</span></button>
 }
-const B_KIND = Object.fromEntries(B_ROWS.map(([name, kind, size]) => [name, [kind, size]]))
-function ButtonMatrix({ exp, shellLight, raw }) {
-  const car = isCar(exp)
+// cols: [name, kind, size]. One column needs no head. Each button sits in a .bd-var so the HTML view can pick it up.
+function States({ label, cols, car, raw }) {
+  const heads = cols.length > 1
   return (
-    <Matrix exp={exp} shellLight={shellLight} cls="ctl" label="Button, by hierarchy, size and state"
-      cols={B_COLS.map(c => [c, c])} rows={B_ROWS.map(([name]) => [name, name])} colW={car ? 520 : 320}
-      cell={(r, c) => <Btn kind={B_KIND[r][0]} size={B_KIND[r][1]} state={c} car={car} raw={raw} />} />
+    <div className="ctl-grid" role="table" aria-label={label} style={{ '--ctl-n': cols.length }}>
+      {heads && (
+        <div className="ctl-grid-r ctl-grid-h" role="row">
+          <span role="columnheader"><span className="bd-sr">State</span></span>
+          {cols.map(([n]) => <span key={n} className="bd-cap" role="columnheader">{n}</span>)}
+        </div>
+      )}
+      {B_STATES.map(st => (
+        <div key={st} className="ctl-grid-r" role="row">
+          <span className="bd-cap ctl-grid-l" role="rowheader">{st}</span>
+          {cols.map(([n, kind, size]) => <div key={n} className="bd-var" role="cell" data-col={heads ? n : undefined}><Btn kind={kind} size={size} state={st} car={car} raw={raw} /></div>)}
+        </div>
+      ))}
+    </div>
   )
 }
-
-/* Full width: the button fills its container, as at the foot of a mobile screen or a sheet */
-function FullWidth({ exp, shellLight, raw }) {
+function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
-  const label = raw ? 'Action' : car ? 'Detox' : 'Create your own'
+  const p = { car, raw }
   return (
     <St exp={exp} shellLight={shellLight}>
-      <div className="ctl-full">
-        {['primary', 'secondary', 'tertiary'].map(k => (
-          <Var key={k} name={k[0].toUpperCase() + k.slice(1) + ', full width'}>
-            <button type="button" className={'ctl-btn full ' + k}><span>{label}</span></button>
-          </Var>
+      <Groups>
+        {B_KINDS.map(([t, k]) => (
+          <Group key={k} title={t}><States {...p} label={t + ' button, by size and state'} cols={[['Large', k, 'lg'], ['Small', k, 'sm']]} /></Group>
         ))}
-      </div>
+        <Group title="Text"><States {...p} label="Text button, by state" cols={[['Text', 'text', 'lg']]} /></Group>
+        <Group title="Icon Only"><States {...p} label="Icon only button, by hierarchy and state" cols={B_KINDS.map(([t, k]) => [t, k, 'icon'])} /></Group>
+        <Group title="Icon Button"><IconButtons car={car} /></Group>
+        {/* the app's own action button: Brand only, drawn by the app components */}
+        {!car && App.AppButton && (
+          <Group title="App Button">
+            <Vars className="app-x">
+              {['primary', 'secondary'].map(v => <Var key={v} name={v[0].toUpperCase() + v.slice(1)}><App.AppButton variant={v} /></Var>)}
+            </Vars>
+          </Group>
+        )}
+      </Groups>
     </St>
   )
 }
 
 /* ---------- Examples: each control in a use case. The Component view is the raw control with placeholder words. ---------- */
-function ExIconButtons({ exp, shellLight }) {
+function Playback({ car }) {
   const [playing, setPlaying] = useState(false)
-  const s = isCar(exp) ? 36 : 24
+  const s = car ? 36 : 24
   return (
-    <St exp={exp} shellLight={shellLight}>
-      <div className="ctl-ex">
-        <p className="ctl-ex-k">Now playing</p>
-        <div className="ctl-ex-inline" role="group" aria-label="Playback">
-          <button type="button" className="ctl-ibtn" aria-label="Previous track"><Icon name="prev" size={s} /></button>
-          <button type="button" className="ctl-ibtn" aria-label={playing ? 'Pause' : 'Play'} aria-pressed={playing} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} size={s} /></button>
-          <button type="button" className="ctl-ibtn" aria-label="Next track"><Icon name="next" size={s} /></button>
-        </div>
+    <div className="ctl-ex">
+      <p className="ctl-ex-k">Now playing</p>
+      <div className="ctl-ex-inline" role="group" aria-label="Playback">
+        <button type="button" className="ctl-ibtn" aria-label="Previous track"><Icon name="prev" size={s} /></button>
+        <button type="button" className="ctl-ibtn" aria-label={playing ? 'Pause' : 'Play'} aria-pressed={playing} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} size={s} /></button>
+        <button type="button" className="ctl-ibtn" aria-label="Next track"><Icon name="next" size={s} /></button>
       </div>
-    </St>
+    </div>
   )
 }
 function ExSwitches({ exp, shellLight }) {
@@ -251,16 +295,24 @@ function ExSwitches({ exp, shellLight }) {
     </St>
   )
 }
-function ExRadios({ exp, shellLight }) {
+function ExRadioCheckbox({ exp, shellLight }) {
   const name = useId()
+  const car = isCar(exp)
   const [sel, setSel] = useState(0)
+  const [on, setOn] = useState([true, false, true])
   return (
     <St exp={exp} shellLight={shellLight}>
-      <div className="ctl-ex" role="radiogroup" aria-label="Climate">
-        <p className="ctl-ex-k">Climate</p>
-        {['Automatic', 'Manual', 'Off'].map((t, i) => (
-          <label key={t} className="ctl-radio"><input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} /><i aria-hidden="true" /><span>{t}</span></label>
-        ))}
+      <div className="ctl-ex-set">
+        <div className="ctl-ex" role="radiogroup" aria-label="Climate">
+          <p className="ctl-ex-k">Climate</p>
+          {['Automatic', 'Manual', 'Off'].map((t, i) => (
+            <label key={t} className="ctl-radio"><input type="radio" name={name} checked={sel === i} onChange={() => setSel(i)} /><i aria-hidden="true" /><span>{t}</span></label>
+          ))}
+        </div>
+        <div className="ctl-ex" role="group" aria-label="Show on map">
+          <p className="ctl-ex-k">Show on map</p>
+          {CHECKS_EX.map((t, i) => <Check key={t} car={car} label={t} checked={on[i]} onChange={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))} />)}
+        </div>
       </div>
     </St>
   )
@@ -312,7 +364,7 @@ function ExToggleCards({ exp, shellLight }) {
     <St exp={exp} shellLight={shellLight}>
       <div className="ctl-ex-inline">
         {EX_CARDS.map(([icon, label], i) => (
-          <button key={label} type="button" role="switch" className={'ctl-card ' + (car ? 'stacked' : 'centred')} aria-checked={on[i]} onClick={() => setOn(s => s.map((x, n) => (n === i ? !x : x)))}>
+          <button key={label} type="button" role="switch" className="ctl-card centred" aria-checked={on[i]} onClick={() => setOn(s => s.map((x, n) => (n === i ? !x : x)))}>
             <span className="ctl-card-i"><Icon name={icon} size={car ? 44 : 32} /></span>
             <span className="ctl-sw" data-on={on[i]} />
             <span className="ctl-card-l">{label}</span>
@@ -326,11 +378,14 @@ function ExButtons({ exp, shellLight }) {
   const car = isCar(exp)
   return (
     <St exp={exp} shellLight={shellLight}>
-      <div className="ctl-ex ctl-ex-card">
-        <h3 className="ctl-ex-h">{car ? 'Detox' : 'Torcal'}</h3>
-        <p className="ctl-ex-p">{car ? 'Dim the screens and quiet the cabin.' : 'Design yours, from the paint to the stitching.'}</p>
-        <button type="button" className="ctl-btn primary lg"><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
-        <button type="button" className={'ctl-btn lg ' + (car ? 'tertiary' : 'secondary')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
+      <div className="ctl-ex-set">
+        <div className="ctl-ex ctl-ex-card">
+          <h3 className="ctl-ex-h">{car ? 'Detox' : 'Torcal'}</h3>
+          <p className="ctl-ex-p">{car ? 'Dim the screens and quiet the cabin.' : 'Design yours, from the paint to the stitching.'}</p>
+          <button type="button" className="ctl-btn primary lg full"><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
+          <button type="button" className={'ctl-btn lg full ' + (car ? 'tertiary' : 'secondary')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
+        </div>
+        <Playback car={car} />
       </div>
     </St>
   )
@@ -341,15 +396,47 @@ const perExp = C => function Part(props) { return <C key={(isCar(props.exp) ? 'c
 
 export const PARTS = [
   {
-    id: 'icon-buttons', title: 'Icon Buttons', sec: 'overview', raw: true, Example: perExp(ExIconButtons), Render: perExp(IconButtons),
-    code: `<IconButton icon="chevron-up" label="Label" />
-<IconButton icon="chevron-up" label="Label" selected />`,
-    exCode: `<IconButton icon="previous" label="Previous track" onClick={previous} />
+    id: 'button', title: 'Buttons', sec: 'button', themes: true, raw: true, Example: perExp(ExButtons), Render: perExp(Buttons),
+    code: `<Button hierarchy="primary" onClick={action}>Action</Button>
+<Button hierarchy="secondary" size="small">Action</Button>
+<Button hierarchy="tertiary" loading>Action</Button>
+<Button hierarchy="text" disabled>Action</Button>
+<Button hierarchy="primary" fullWidth>Action</Button>
+<Button hierarchy="primary" icon="arrow-right" label="Action" />
+<IconButton icon="chevron-up" label="Label" />
+<IconButton icon="chevron-up" label="Label" selected />
+<AppButton icon="lock" label="Lock" onPress={lock} />
+<AppButton icon="lock" label="Lock" variant="secondary" onPress={lock} />`,
+    exCode: `<Button hierarchy="primary" fullWidth onClick={create}>Create your own</Button>
+<Button hierarchy="secondary" fullWidth onClick={book}>Book a test drive</Button>
+
+<IconButton icon="previous" label="Previous track" onClick={previous} />
 <IconButton icon="play" label="Play" selected={playing} onClick={toggle} />
 <IconButton icon="next" label="Next track" onClick={next} />`,
   },
   {
-    id: 'switches', title: 'Switches', sec: 'overview', raw: true, Example: perExp(ExSwitches), Render: perExp(Switches),
+    id: 'radios', title: 'Radio and Checkbox', sec: 'overview', themes: true, raw: true, Example: perExp(ExRadioCheckbox), Render: perExp(RadioCheckbox),
+    code: `<RadioGroup label="Label" value={value} onChange={setValue}>
+  <Radio value="1">Label</Radio>
+  <Radio value="2">Label</Radio>
+</RadioGroup>
+
+<Checkbox checked={on} onChange={setOn}>Label</Checkbox>
+<Checkbox disabled>Label</Checkbox>`,
+    exCode: `<RadioGroup label="Climate" value={mode} onChange={setMode}>
+  <Radio value="automatic">Automatic</Radio>
+  <Radio value="manual">Manual</Radio>
+  <Radio value="off">Off</Radio>
+</RadioGroup>
+
+<CheckboxGroup label="Show on map" value={layers} onChange={setLayers}>
+  <Checkbox value="charging">Charging points</Checkbox>
+  <Checkbox value="parking">Parking</Checkbox>
+  <Checkbox value="retailers">Retailers</Checkbox>
+</CheckboxGroup>`,
+  },
+  {
+    id: 'switches', title: 'Switches', sec: 'overview', themes: true, raw: true, Example: perExp(ExSwitches), Render: perExp(Switches),
     code: `<Switch
   label="Label"
   checked={on}
@@ -359,19 +446,7 @@ export const PARTS = [
 <Switch label="Lane assist" checked={laneAssist} onChange={setLaneAssist} />`,
   },
   {
-    id: 'radios', title: 'Radios', sec: 'overview', raw: true, Example: perExp(ExRadios), Render: perExp(Radios),
-    code: `<RadioGroup label="Label" value={value} onChange={setValue}>
-  <Radio value="1">Label</Radio>
-  <Radio value="2">Label</Radio>
-</RadioGroup>`,
-    exCode: `<RadioGroup label="Climate" value={mode} onChange={setMode}>
-  <Radio value="automatic">Automatic</Radio>
-  <Radio value="manual">Manual</Radio>
-  <Radio value="off">Off</Radio>
-</RadioGroup>`,
-  },
-  {
-    id: 'tabs', title: 'Tabs', sec: 'overview', raw: true, Example: perExp(ExTabs), Render: perExp(Tabs),
+    id: 'tabs', title: 'Tabs', sec: 'overview', themes: true, raw: true, Example: perExp(ExTabs), Render: perExp(Tabs),
     code: `<Tabs label="Label" value={tab} onChange={setTab}>
   <Tab value="1">Tab 1</Tab>
   <Tab value="2">Tab 2</Tab>
@@ -384,7 +459,7 @@ export const PARTS = [
 </Tabs>`,
   },
   {
-    id: 'segmented-control', title: 'Segmented Control', sec: 'overview', raw: true, Example: perExp(ExSegmented), Render: perExp(Segmented),
+    id: 'segmented-control', title: 'Segmented Control', sec: 'overview', themes: true, raw: true, Example: perExp(ExSegmented), Render: perExp(Segmented),
     code: `<SegmentedControl label="Label" value={value} onChange={setValue}>
   <Segment value="1">Option 1</Segment>
   <Segment value="2">Option 2</Segment>
@@ -397,7 +472,7 @@ export const PARTS = [
 </SegmentedControl>`,
   },
   {
-    id: 'cells', title: 'Cells', sec: 'overview', raw: true, Example: perExp(ExCells), Render: perExp(Cells),
+    id: 'cells', title: 'Cells', sec: 'overview', themes: true, raw: true, Example: perExp(ExCells), Render: perExp(Cells),
     code: `<Cell label="Title" value="Value" onClick={open} />
 <Cell label="Title" value="Value" selected />`,
     exCode: `<Cell label="Ambient lighting" value="Bentley" onClick={openLighting} selected />
@@ -405,43 +480,29 @@ export const PARTS = [
 <Cell label="Units" value="Miles" onClick={openUnits} />`,
   },
   {
-    id: 'toggle-cards', title: 'Toggle Cards', sec: 'overview', raw: true, Example: perExp(ExToggleCards), Render: perExp(ToggleCards),
+    id: 'toggle-cards', title: 'Toggle Cards', sec: 'overview', themes: true, raw: true, Example: perExp(ExToggleCards), Render: perExp(ToggleCards),
     code: `<ToggleCard icon="gauge" label="Label" checked={on} onChange={setOn} />
 <ToggleCard icon="gauge" label="Label" disabled />`,
     exCode: `<ToggleCard icon="gauge" label="Speed warning" checked={speedWarning} onChange={setSpeedWarning} />
 <ToggleCard icon="wifi" label="Wi-Fi hotspot" checked={hotspot} onChange={setHotspot} />
 <ToggleCard icon="seat-heat" label="Seat heating" checked={seatHeat} onChange={setSeatHeat} />`,
   },
-  {
-    id: 'button', title: 'Button', sec: 'button', raw: true, Example: perExp(ExButtons), Render: perExp(props => <><ButtonMatrix {...props} /><FullWidth {...props} /></>),
-    code: `<Button hierarchy="primary" onClick={action}>Action</Button>
-<Button hierarchy="secondary" size="small">Action</Button>
-<Button hierarchy="tertiary" loading>Action</Button>
-<Button hierarchy="text" disabled>Action</Button>
-<Button hierarchy="primary" icon="arrow-right" label="Action" />
-<Button hierarchy="primary" fullWidth>Action</Button>`,
-    exCode: `<Button hierarchy="primary" fullWidth onClick={create}>Create your own</Button>
-<Button hierarchy="secondary" fullWidth onClick={book}>Book a test drive</Button>`,
-  },
 ]
 
-// Both sets on one page, Brand then HMI; light and dark come from the shell.
-export default function Controls({ shellLight }) {
+// The whole set on one page, in the version the shell asks for: Brand or In-Car, never both.
+export default function Controls({ exp, shellLight }) {
   return (
     <article className="bd ctl-page">
       <header><h1>Controls</h1></header>
-      {['brand', 'car'].map(exp => (
-        <section className="bd-sec" key={exp}>
-          <h2 className="bd-h">{isCar(exp) ? 'HMI' : 'Brand'}</h2>
-          <div className="bd-specs">
-            {PARTS.map(p => (
-              <Spec key={p.id} title={p.title} wide={p.sec === 'button'}>
-                <p.Render exp={exp} shellLight={shellLight} />
-              </Spec>
-            ))}
-          </div>
-        </section>
-      ))}
+      <section className="bd-sec" aria-label={isCar(exp) ? 'In-Car' : 'Brand'}>
+        <div className="bd-specs">
+          {PARTS.map(p => (
+            <Spec key={p.id} title={p.title} wide={p.sec === 'button'}>
+              <p.Render exp={exp} shellLight={shellLight} />
+            </Spec>
+          ))}
+        </div>
+      </section>
     </article>
   )
 }

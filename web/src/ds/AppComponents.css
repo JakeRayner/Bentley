@@ -2,9 +2,13 @@
    Colours are tokens; the few neutral greys Figma hard-codes are written as mixes of core black and white. */
 
 /* Page layout (specimens, stages, variants, captions) is shared: board.css. */
-/* Every stage is at least a phone wide (402 and the stage padding), so the specimens sit two to a row on one grid. */
-.bd-stage.app-x{min-width:450px}
-@media (max-width:900px){.bd-stage.app-x{min-width:0}}
+/* Components sit on the page: no box round the stage, in dark as in light. */
+.bb .bd-stage.app-x{box-shadow:none}
+/* Platforms of one component share a stage: each is a named column, side by side, wrapping. */
+.bd-vars.app-plats{gap:32px}
+.bd-vars.col.app-plats{gap:48px}
+.app-plat{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:start;align-content:start;min-width:0;max-width:100%}
+.app-plat-h{margin:0;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0;text-transform:none}
 .app-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Glass: the iOS material behind bar buttons and the tab bar. Dark by default, light under daylight;
@@ -16,6 +20,11 @@
   --app-cam-ring:var(--c-core-white);
   --app-car-body:transparent;
   --app-line:var(--text-primary);
+  /* cards sit on the raised surface in dark, with the black page showing between them */
+  --app-card:var(--surface-raised);
+  --app-ring:var(--action-primary);
+  --app-ring-track:color-mix(in srgb,var(--c-core-white) 16%,transparent);
+  --app-bezel:var(--c-core-off-black-400);
 }
 [data-theme^=daylight] .app-x,.app-x [data-theme=daylight]{
   --app-glass:linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7%,var(--c-core-white)) 85%,transparent),color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 3.5%,var(--c-core-white)) 85%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 3%,var(--c-core-white)) 85%,transparent) 86%,var(--c-core-white));
@@ -24,6 +33,11 @@
   --app-cam-ring:transparent;
   --app-line:var(--action-primary);
   --app-car-body:color-mix(in srgb,var(--c-core-black) 5%,transparent);
+  /* in light the cards are white on the Heritage 50 page */
+  --app-card:var(--surface-canvas);
+  --app-ring:var(--c-core-bentley-green);
+  --app-ring-track:color-mix(in srgb,var(--c-core-black) 10%,var(--c-core-white));
+  --app-bezel:var(--c-core-off-black-100);
 }
 /* On the dark board Figma draws the light tab bar a shade deeper with a white selection. */
 [data-theme=bentley] .app-x [data-theme=daylight]{
@@ -47,10 +61,10 @@
 .app-tabs button:focus-visible{outline-offset:-2px}
 
 /* iOS status bar 402 x 62 */
-.app-istat{position:relative;width:402px;height:62px;flex:none}
+.app-istat{position:relative;width:100%;height:62px;flex:none}
 .app-istat-time{position:absolute;left:9px;top:21px;width:128px;text-align:center;font:600 17px/22px -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
-.app-istat-island{position:absolute;left:138.5px;top:11px;width:125px;height:37px;border-radius:18.5px;background:var(--c-core-black)}
-.app-istat-lv{position:absolute;left:285.8px;top:25.7px}
+.app-istat-island{position:absolute;left:50%;top:11px;width:125px;height:37px;margin-left:-62.5px;border-radius:18.5px;background:var(--c-core-black)}
+.app-istat-lv{position:absolute;left:calc((100% - 18px) * .83333 - 34.165px);top:25.7px}
 
 /* iOS / Nav bar 402 x 167 large, 402 x 116 standard */
 .app-inav{position:relative;width:402px;background:var(--surface-canvas);flex:none}
@@ -74,10 +88,10 @@
 .app-itab-set.dark{background:var(--c-core-off-black-100)}
 
 /* Android status bar 412 x 52 */
-.app-astat{position:relative;width:412px;height:52px;flex:none}
+.app-astat{position:relative;width:100%;height:52px;flex:none}
 .app-astat-time{position:absolute;left:24px;top:17px;font:500 14px/16px Roboto,'Helvetica Neue',Helvetica,Arial,sans-serif}
-.app-astat-cam{position:absolute;left:194px;top:18px;width:24px;height:24px;border-radius:50%;background:var(--c-core-black);box-shadow:inset 0 0 0 1px var(--app-cam-ring)}
-.app-astat-lv{position:absolute;left:342px;top:19px;overflow:visible;stroke:var(--c-core-black)}
+.app-astat-cam{position:absolute;left:50%;margin-left:-12px;top:18px;width:24px;height:24px;border-radius:50%;background:var(--c-core-black);box-shadow:inset 0 0 0 1px var(--app-cam-ring)}
+.app-astat-lv{position:absolute;right:24.5px;top:19px;overflow:visible;stroke:var(--c-core-black)}
 
 /* Android / Top app bar 412 x 204 large, 412 x 116 small */
 .app-atop{position:relative;width:412px;background:var(--surface-canvas);flex:none}
@@ -112,30 +126,30 @@
 .app-car-dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--c-core-black) 21.5%,var(--c-core-white))}
 .app-car-dots i.on{background:var(--text-primary)}
 
-/* App / Greeting 402 x 141 */
-.app-greet{display:grid;gap:4px;width:402px;padding:20px 20px 16px;background:var(--surface-canvas);flex:none}
+/* Greeting 402 x 71 and Vehicle Name And Status under it. Together they are Figma's 141 px block, the two buttons and the status line. */
+.app-greet{display:grid;gap:4px;width:402px;padding:20px 20px 0;background:var(--surface-canvas);flex:none}
 .app-greet .g1{font-size:20px;line-height:27px;font-weight:400}
 .app-greet .g2{font-size:15px;line-height:20px;font-weight:300}
-.app-greet .g3{font-size:20px;line-height:27px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;text-align:center}
-.app-greet .g4{font-size:14px;line-height:19px;font-weight:300;text-align:center;color:var(--text-secondary)}
 
-/* App / Status line 117 x 44 */
-.app-status{display:flex;align-items:center;gap:8px;height:44px;font-size:15px;line-height:20px;font-weight:300;white-space:nowrap;flex:none}
+.app-veh{display:grid;justify-items:center;width:402px;padding:4px 20px 6px;background:var(--surface-canvas);flex:none}
+.app-veh .v1{font-size:20px;line-height:27px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.app-veh .v2{margin-top:4px;font-size:14px;line-height:19px;font-weight:300;text-align:center;color:var(--text-secondary)}
+.app-veh-acts{display:flex;justify-content:space-between;width:100%;margin-top:26px}
+.app-veh-status{display:flex;align-items:center;gap:8px;height:44px;margin-top:6px;font-size:15px;line-height:20px;font-weight:300;white-space:nowrap}
 
-/* App / Range 402 x 120 */
-.app-range{display:flex;align-items:center;justify-content:center;gap:20px;width:402px;height:120px;background:var(--surface-canvas);flex:none}
+/* Range 402 x 120: an 80 px ring, a hairline track, a fine progress arc, the percentage in the middle */
+.app-range{display:flex;align-items:center;justify-content:center;gap:20px;width:402px;height:120px;background:var(--app-card);flex:none}
 .app-ring{position:relative;width:80px;height:80px;flex:none}
 .app-ring>svg{display:block}
-.app-ring .trk{stroke:color-mix(in srgb,var(--c-core-black) 10%,var(--c-core-white))}
-.app-ring .prg{stroke:var(--status-success)}
-.app-ring-ic{position:absolute;left:26px;top:20px}
-.app-ring-pc{position:absolute;left:0;right:0;top:58px;text-align:center;font-size:13px;line-height:18px;font-weight:300}
+.app-ring .trk{stroke:var(--app-ring-track)}
+.app-ring .prg{stroke:var(--app-ring)}
+.app-ring-pc{position:absolute;left:0;right:0;top:24px;text-align:center;font-size:22px;line-height:30px;font-weight:300}
 .app-range-t{display:grid;gap:4px}
 .app-range-t span{font-size:15px;line-height:20px;font-weight:300}
 .app-range-t b{font-size:26px;line-height:35px;font-weight:300}
 
 /* App / Info cell 201 or 402 x 78 */
-.app-info{display:flex;align-items:center;gap:16px;width:402px;height:78px;padding:16px 20px;background:var(--surface-canvas);color:var(--text-primary);text-align:left;flex:none}
+.app-info{display:flex;align-items:center;gap:16px;width:402px;height:78px;padding:16px 20px;background:var(--app-card);color:var(--text-primary);text-align:left;flex:none}
 .app-info.half{width:201px}
 .app-info-t{display:grid;gap:4px;flex:1;min-width:0}
 .app-info-t span{font-size:14px;line-height:19px;font-weight:300;color:var(--text-secondary)}
@@ -143,7 +157,7 @@
 button.app-info:focus-visible{outline-offset:-2px}
 
 /* App / Doors diagram 402 x 190 */
-.app-doors{position:relative;width:402px;height:190px;background:var(--surface-canvas);flex:none}
+.app-doors{position:relative;width:402px;height:190px;background:var(--app-card);flex:none}
 .app-doors-h{position:absolute;left:20px;top:12px;font-size:14px;line-height:19px;font-weight:300;color:var(--text-secondary)}
 .app-doors-car{position:absolute;left:176px;top:40px;overflow:visible;stroke:var(--text-secondary);stroke-width:1.5}
 .app-doors-car .body{fill:var(--app-car-body)}
@@ -157,7 +171,7 @@ button.app-info:focus-visible{outline-offset:-2px}
 .app-doors-l.fr::after,.app-doors-l.rr::after{left:-28px}
 
 /* App / Remote card 402 x 271 */
-.app-remote{width:402px;background:var(--surface-canvas);flex:none}
+.app-remote{width:402px;background:var(--app-card);flex:none}
 .app-remote img{display:block;width:402px;height:190px;object-fit:cover}
 .app-remote-t{display:grid;gap:4px;justify-items:start;padding:16px 0 16px 20px}
 .app-remote-t b{font-size:18px;line-height:25px;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
@@ -177,21 +191,35 @@ button.app-info:focus-visible{outline-offset:-2px}
 .app-banner{display:grid;place-items:center;width:402px;height:44px;background:var(--surface-sunken);font-size:15px;line-height:20px;font-weight:300;flex:none}
 
 /* App / Notification row 402 x 104 */
-.app-note{display:flex;align-items:flex-start;gap:16px;width:402px;padding:16px 20px;background:var(--surface-canvas);border-bottom:1px solid var(--stroke-hairline);flex:none}
+.app-note{display:flex;align-items:flex-start;gap:16px;width:402px;padding:16px 20px;background:var(--app-card);border-bottom:1px solid var(--stroke-hairline);flex:none}
 .app-note img{width:56px;height:28px;object-fit:contain;flex:none}
 .app-note div{display:grid;gap:4px;justify-items:start}
 .app-note b{font-size:17px;line-height:23px;font-weight:400}
 .app-note span{font-size:15px;line-height:20px;font-weight:300;color:var(--text-secondary)}
 
-/* App / Section gap 402 x 10 */
-.app-gap{width:402px;height:10px;background:var(--surface-sunken);flex:none}
-
-/* Templates: the screen at Figma's size inside a plain drawn phone (a rounded rectangle and one line) */
-.app-phone{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--surface-canvas);flex:none;box-shadow:0 0 0 6px var(--surface-canvas),0 0 0 7px var(--stroke-strong)}
-.app-phone.ios{width:402px;height:874px;border-radius:44px}
-.app-phone.android{width:412px;height:915px;border-radius:28px}
+/* Device frame: the screen at its real size inside a plain drawn phone. The 7 px body is the box's own border,
+   so the frame takes its full size in the layout and no edge can be cut off. */
+.app-dev{box-sizing:border-box;border:7px solid var(--app-bezel);background:var(--app-bezel);flex:none}
+.app-dev.ios{border-radius:59px}
+.app-dev.android{border-radius:43px}
+.app-dev-screen{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:var(--surface-canvas);color:var(--text-primary)}
+.app-dev.ios .app-dev-screen{border-radius:52px}
+.app-dev.android .app-dev-screen{border-radius:36px}
+.app-dev-fit{position:relative;flex:none;overflow:hidden}
+.app-dev-fit>div{position:absolute;left:0;top:0;transform-origin:0 0}
 .app-content{flex:1;min-height:0;padding:16px;font-size:17px;line-height:23px;font-weight:300}
 .app-content span{opacity:.4}
-.app-home{position:absolute;left:129px;bottom:8px;width:144px;height:5px;border-radius:3px;background:var(--text-primary)}
-.app-gesture{position:relative;height:24px;flex:none}
-.app-gesture span{position:absolute;left:152px;top:10px;width:108px;height:4px;border-radius:2px;background:var(--text-primary)}
+.app-home{position:absolute;left:50%;bottom:8px;width:144px;height:5px;margin-left:-72px;border-radius:3px;background:var(--text-primary)}
+.app-gesture{position:relative;height:24px;margin-top:auto;flex:none}
+.app-gesture span{position:absolute;left:50%;top:10px;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--text-primary)}
+
+/* Device Frames page: every frame at 1:2, standing on one line, its name and size underneath */
+.app-frames{display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 24px;min-width:0}
+.app-frames .bd-var{gap:4px}
+.app-frames .app-dev-fit{margin-bottom:8px}
+.app-frame-n{margin:0;font-size:14px;line-height:20px;font-weight:400;white-space:nowrap}
+
+/* Templates page: the four phone templates, two to a row */
+.bd-vars.app-tpls{gap:32px 24px;max-width:876px}
+/* an empty frame in dark: the island is black on black, so it takes the same ring as the Android camera */
+.app-dev-fit .app-istat-island{box-shadow:inset 0 0 0 2px var(--app-cam-ring)}

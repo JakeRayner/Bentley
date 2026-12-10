@@ -31,7 +31,7 @@
 .bb-switch{position:fixed;top:24px;left:336px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
 .bb-switch>div{display:flex}
 .bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
-.bb-switch button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.bb-switch button[aria-pressed=true]{background:var(--tab-sel-bg);color:var(--tab-sel-fg);font-weight:400}
 .bb-switch button:disabled{color:#767676;cursor:not-allowed}
 .bb-switch .bb-ic{width:44px;padding:0;display:grid;place-items:center}
 /* component pages carry the same switch in the page, under the description */
@@ -93,7 +93,7 @@
 .bb .pp-seg{display:inline-flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
 .bb[data-theme=bentley] .pp-seg{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 40%,transparent),0 2px 14px rgba(0,0,0,.5)}
 .bb .pp-seg button{display:grid;place-items:center;min-width:44px;height:40px;padding:0 16px;font-size:14px;font-weight:300}
-.bb .pp-seg button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
+.bb .pp-seg button[aria-pressed=true]{background:var(--tab-sel-bg);color:var(--tab-sel-fg);font-weight:400}
 .bb .pp-seg button:focus-visible{position:relative;z-index:1}
 /* Materials: the surfaces side by side */
 .m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
@@ -106,3 +106,10 @@
 .bb .pp-codebox>*{min-width:0;max-width:100%}
 .bb .pp-codebox .pp-code pre{padding-right:0;padding-top:40px}
 @media (min-width:901px){.bb .pp-codebox .pp-code pre{padding-top:0;padding-right:96px}}
+/* Brand or In-Car: In-Car is dark only. On a light page the part sits on a panel of the in-car black; on a dark page the page is that black already. */
+.bb .pp-ex.pp-car{color:var(--text-primary)}
+.bb[data-theme^=daylight] .pp-ex.pp-car{padding:32px;background:var(--surface-canvas)}
+@media (max-width:900px){.bb[data-theme^=daylight] .pp-ex.pp-car{padding:16px}}
+/* Home: the light and dark switch lines up with the content, 80 in and 40 down (Figma 525:218) */
+.bb.on-home .bb-switch{top:40px;left:360px}
+@media (max-width:900px){.bb.on-home .bb-switch{top:16px;left:64px}}

@@ -21,7 +21,8 @@ export const PARTROUTES = {}
 const sections = CATALOGUE.map(([sec, entries]) => {
   const items = Object.entries(entries).filter(([p]) => ALL_PARTS[p])
   items.forEach(([p, e]) => { PARTROUTES[p] = { part: ALL_PARTS[p], entry: e } })
-  return [sec, [[null, items.map(([p, e]) => [p, e.t]).sort((a, b) => a[1].localeCompare(b[1], 'en-GB'))]]]
+  // A to Z, unless the entries carry o: their place in the menu
+  return [sec, [[null, items.slice().sort(([, a], [, b]) => (a.o || 99) - (b.o || 99) || a.t.localeCompare(b.t, 'en-GB')).map(([p, e]) => [p, e.t])]]]
 })
 const NAV_ALL = [
   ['Foundations', [
@@ -42,14 +43,22 @@ const RAW = {
   '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/materials', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',
   '/hmi/menu-row': '/components/in-car/menu-row', '/hmi/cell': '/components/in-car/settings-row', '/hmi/mode-selector': '/components/in-car/mode-selector', '/hmi/gauge': '/components/kombi/speed-dial', '/hmi/climate-bar': '/components/in-car/climate-strip',
   // the whole-board pages are gone: each opens its first component
-  '/components': SH, '/components/controls': SH, '/components/inputs': route('Components', 'Input Text'),
+  '/components': SH, '/components/controls': SH, '/components/inputs': '/components/inputs/input',
   '/components/app': firstOf('App Components'), '/components/web': firstOf('Web Components'), '/components/configurator': firstOf('Configurator Components'),
   '/components/in-car': firstOf('In-Car Components'), '/components/kombi': route('In-Car Components', 'Speed Dial'), '/components/alerts': route('In-Car Components', 'Alert'), '/components/detox': route('In-Car Components', 'Analogue Dial'),
-  '/components/controls/full-width': '/components/controls/button', '/components/app/button': '/components/controls/button', '/components/inputs/input': route('Components', 'Input Text'),
-  '/components/button': route('Components', 'Button'), '/components/icon-button': route('Components', 'Icon Button'), '/components/toggle': route('Components', 'Switch'), '/components/segmented-control': route('Components', 'Segmented Control'), '/components/radio': route('Components', 'Radio'),
-  '/components/link': SH, '/components/chip': SH, '/components/slider': route('In-Car Components', 'Slider'), '/components/stepper': SH, '/components/checkbox': SH,
-  '/components/input': route('Components', 'Input Text'), '/components/search-field': route('Components', 'Input Search'), '/components/text-area': route('Components', 'Text Area'), '/components/select': route('Components', 'Select'),
-  '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': route('App Components', 'iOS Tab Bar'), '/components/navigation-bar': route('App Components', 'Android Navigation Bar'),
+  '/components/controls/full-width': '/components/controls/button', '/components/app/button': '/components/controls/button',
+  '/components/button': '/components/controls/button', '/components/icon-button': '/components/controls/button', '/components/toggle': route('Components', 'Switch'), '/components/segmented-control': route('Components', 'Segmented Control'), '/components/radio': '/components/controls/radios',
+  '/components/link': SH, '/components/chip': SH, '/components/slider': route('In-Car Components', 'Slider'), '/components/stepper': SH, '/components/checkbox': '/components/controls/radios',
+  '/components/input': '/components/inputs/input', '/components/search-field': '/components/inputs/input', '/components/text-area': '/components/inputs/input', '/components/select': '/components/inputs/input',
+  // every button is on Buttons, every input on Inputs: the pages they replaced open the merged page
+  '/components/controls/icon-buttons': '/components/controls/button',
+  '/components/inputs/standard': '/components/inputs/input', '/components/inputs/password': '/components/inputs/input', '/components/inputs/dropdown': '/components/inputs/input', '/components/inputs/long-text': '/components/inputs/input',
+  '/components/inputs/date-of-birth': '/components/inputs/input', '/components/inputs/search': '/components/inputs/input', '/components/inputs/voice-search': '/components/inputs/input',
+  '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': '/components/app/tab-bar', '/components/navigation-bar': '/components/app/tab-bar',
+  // app components are no longer split by platform, the status line is part of Vehicle Name And Status, and the section gap is the page background (Colour, Surfaces)
+  '/components/app/header': '/components/app/nav-bar', '/components/app/top-app-bar': '/components/app/nav-bar', '/components/app/navigation-bar': '/components/app/tab-bar',
+  '/components/app/status-line': '/components/app/vehicle-name-and-status', '/components/app/section-gap': '/foundations/colour',
+  '/components/app/template-ios-large-title': '/components/app/templates', '/components/app/template-ios-standard': '/components/app/templates', '/components/app/template-android-large-title': '/components/app/templates', '/components/app/template-android-small-bar': '/components/app/templates',
 }
 // any part route that is no longer catalogued (the crystal parts) opens its section's first page
 for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p] && !RAW[p]) RAW[p] = SH

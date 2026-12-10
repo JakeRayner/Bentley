@@ -75,10 +75,12 @@
 @media (prefers-reduced-motion:reduce){
   .inp-field,.inp-label{transition:none}
 }
-/* ---------- example: a field in a short form ---------- */
+/* a kind of input: its states, then (search, in-car) the voice field */
+.inp-set{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;justify-items:start;min-width:0;max-width:100%}
+/* ---------- example: a field in a short form; the forms sit side by side ---------- */
+.bd-vars.ctl-groups.inp-forms{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 72px}
 .inp-ex{display:grid;gap:16px;width:400px;max-width:100%}
 .inp-ex-h{margin:0 0 8px;font-size:28px;line-height:36px;font-weight:300;color:var(--text-primary)}
 .inp-ex .ctl-stage{margin-top:8px}
-.inp-ex .ctl-btn,.inp-ex .ctl-car .ctl-btn{width:100%}
 .inp-car .inp-ex{width:420px;gap:24px}
 .inp-car .inp-ex-h{font-size:40px;line-height:48px}

@@ -32,6 +32,8 @@ export default function App() {
   const [path, setPath] = useState(read())
   const [light, setLight] = useState(true)
   const [exp, setExpRaw] = useState('brand')
+  // Brand or In-Car on component pages that have both: the choice holds from one component to the next
+  const [partExp, setPartExp] = useState('brand')
   const [reduce, setReduce] = useState(false)
   const [open, setOpen] = useState(false)
   const [groups, setGroups] = useState({})
@@ -62,7 +64,7 @@ export default function App() {
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
   }, [known])
   const theme = light ? 'daylight' : 'bentley'
-  const props = { shellLight: light, setLight, reduce, setReduce, exp, setExp }
+  const props = { shellLight: light, setLight, reduce, setReduce, exp, setExp, partExp, setPartExp }
   const idx = FLAT.findIndex(f => f.p === known), prev = FLAT[idx - 1], next = FLAT[idx + 1]
   const loading = <div className="loading" role="status">Loading</div>
   if (FULL(known)) return (
@@ -78,7 +80,7 @@ export default function App() {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">

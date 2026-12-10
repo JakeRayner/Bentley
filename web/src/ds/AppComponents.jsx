@@ -1,8 +1,9 @@
 // App components, built live after the Figma boards "09 App components" (light 110:1453, dark 408:24774).
 // Every component is real DOM at Figma's sizes: iOS parts are 402 px wide, Android parts 412 px.
 // PARTS lists each component once; the page below is PARTS in board order, so the two cannot drift apart.
-// Each part is a specimen: its title and a stage on the grey backing. Bars stack, cards and buttons sit in a row,
-// and the specimens flow side by side, so the phone templates sit two to a row.
+// Each part is a specimen: its title and a stage. Bars stack, cards and buttons sit in a row.
+// A component is never split by platform: the iOS and Android versions of one thing share a page
+// (Device Frames, Nav Bar, Tab Bar, Templates). App components are Brand only.
 import React, { useState } from 'react'
 import './board.css'
 import './AppComponents.css'
@@ -16,15 +17,22 @@ const TABS = [['Home', 'b'], ['Remote', 'grid'], ['Navigate', 'nav'], ['Alerts',
 
 /* ---------- Icons the shared set cannot give ---------- */
 
-// The selected iOS tab is the same library icon, filled. As in Figma, only closed shapes take the fill:
-// the bell's clapper and the user's shoulders stay as lines.
-function Solid({ name, size = 24 }) {
-  const parts = LIB[ALIAS[name]] || []
+// A selected tab is the same icon as a solid shape. Same 24 px grid, same paths and the same 1 px edge as the
+// library line icon, so the silhouette does not move, but every part is closed and filled: the bell's clapper is a
+// solid half disc and the user's shoulders a solid dome. Not in the Figma library yet. [path, x, y]
+const FILLED = {
+  grid: [LIB[ALIAS.grid][0]],
+  nav: [LIB[ALIAS.nav][0]],
+  bell: [['M1.5 11.5L1.5 6C1.5 4.41 2.13 2.88 3.26 1.76C4.38.63 5.91 0 7.5 0C9.09 0 10.62.63 11.74 1.76C12.87 2.88 13.5 4.41 13.5 6L13.5 11.5L15 13L0 13L1.5 11.5ZM5.5 15.5C5.5 16.03 5.71 16.54 6.09 16.91C6.46 17.29 6.97 17.5 7.5 17.5C8.03 17.5 8.54 17.29 8.91 16.91C9.29 16.54 9.5 16.03 9.5 15.5L5.5 15.5Z', 4.5, 5]],
+  user: [['M7 7C8.93 7 10.5 5.43 10.5 3.5C10.5 1.57 8.93 0 7 0C5.07 0 3.5 1.57 3.5 3.5C3.5 5.43 5.07 7 7 7ZM0 15C0 13.14.74 11.36 2.05 10.05C3.36 8.74 5.14 8 7 8C8.86 8 10.64 8.74 11.95 10.05C13.26 11.36 14 13.14 14 15L0 15Z', 5, 5]],
+}
+// The Bentley B is a solid mark already, so it is the same selected or not.
+export function TabIcon({ name, selected, size = 24 }) {
+  const parts = selected && FILLED[name]
+  if (!parts) return <Icon name={name} size={size} />
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none', display: 'block' }}>
-      {parts.map(([d, x, y], i) => d.split(/(?=M)/).map((sub, k) => (
-        <path key={i + '-' + k} d={sub} transform={`translate(${x} ${y})`} fill={/Z\s*$/i.test(sub) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      )))}
+      {parts.map(([d, x, y], i) => <path key={i} d={d} transform={`translate(${x} ${y})`} fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
     </svg>
   )
 }
@@ -37,10 +45,10 @@ const ArrowLeft = () => (
 
 /* ---------- Status bars, drawn simply ---------- */
 
-const IosStatus = () => (
+const IosStatus = ({ island = true }) => (
   <div className="app-istat" aria-hidden="true">
     <span className="app-istat-time">9:41</span>
-    <span className="app-istat-island" />
+    {island && <span className="app-istat-island" />}
     <svg className="app-istat-lv" width="78" height="13" viewBox="0 0 78 13" fill="currentColor">
       <rect x="0" y="7.9" width="3.3" height="4.8" rx="1" /><rect x="5.35" y="5.7" width="3.3" height="7" rx="1" /><rect x="10.7" y="3.1" width="3.3" height="9.6" rx="1" /><rect x="16.05" y="0.3" width="3.3" height="12.4" rx="1" />
       <path d="M27.6 4.3a10.2 10.2 0 0 1 14.1 0M30.4 7.4a6.1 6.1 0 0 1 8.5 0" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
@@ -113,7 +121,7 @@ export function IosTabBar({ appearance, selected = 'Home', onSelect }) {
       <div className="app-glass app-itab-pill">
         {TABS.map(([n, ic], i) => (
           <button key={n} type="button" aria-label={n} aria-pressed={sel === n} style={{ left: 4 + 68 * i }} onClick={() => pick(n)}>
-            {sel === n && ic !== 'b' ? <Solid name={ic} size={28} /> : <Icon name={ic} size={28} />}
+            <TabIcon name={ic} selected={sel === n} size={28} />
           </button>
         ))}
       </div>
@@ -145,7 +153,7 @@ export function AndroidNavigationBar({ selected = 'Home', onSelect }) {
   return (
     <div className="app-anav" role="group" aria-label={'Navigation bar, ' + sel + ' selected'}>
       {TABS.map(([n, ic]) => (
-        <button key={n} type="button" aria-pressed={sel === n} onClick={() => pick(n)}><Icon name={ic} /><span>{n}</span></button>
+        <button key={n} type="button" aria-pressed={sel === n} onClick={() => pick(n)}><TabIcon name={ic} selected={sel === n} /><span>{n}</span></button>
       ))}
     </div>
   )
@@ -172,34 +180,41 @@ export function CarCarousel({ cars = CARS, index = 0, onChange, onInfo }) {
   )
 }
 
-export function Greeting({ greeting = 'Good afternoon, Jake', date = 'Sunday 29 November', model = 'Torcal First Edition', contact = 'Last vehicle contact: Sunday 29 November 08:43' }) {
+export function Greeting({ greeting = 'Good afternoon, Jake', date = 'Sunday 29 November' }) {
   return (
     <div className="app-greet">
       <span className="g1">{greeting}</span>
       <span className="g2">{date}</span>
-      <span className="g3">{model}</span>
-      <span className="g4">{contact}</span>
     </div>
   )
 }
 
-export const StatusLine = ({ icon = 'lock', children = 'Vehicle locked' }) => (
-  <div className="app-status"><Icon name={icon} size={18} /><span>{children}</span></div>
-)
+// The car's name, when it was last heard from and its state. children: the actions that sit above the state, as on Home.
+export function VehicleNameAndStatus({ name = 'Torcal First Edition', contact = 'Last vehicle contact: Sunday 29 November 08:43', status = 'Vehicle locked', icon = 'lock', children }) {
+  return (
+    <div className="app-veh">
+      <span className="v1">{name}</span>
+      <span className="v2">{contact}</span>
+      {children && <div className="app-veh-acts">{children}</div>}
+      <div className="app-veh-status"><Icon name={icon} size={18} /><span>{status}</span></div>
+    </div>
+  )
+}
 
-export function Range({ label = 'Electric range', value = '276 mi', percent = 74 }) {
-  // Figma: an 80 px ring, 4.8 px thick, open for a quarter turn at the bottom.
-  const r = 37.6, c = 2 * Math.PI * r, arc = c * 0.75
+export function Range({ label = 'Electric range', value = '176 mi', percent = 74 }) {
+  // Figma 110:1517: an 80 px ring, open for a quarter turn at the bottom. A 1.4 px track, a 3 px progress arc
+  // on the same outer edge, and the percentage in the middle.
+  const turn = 0.75, rt = 39.3, rp = 38.5
+  const dash = (r, part) => 2 * Math.PI * r * turn * part + ' ' + 2 * Math.PI * r
   return (
     <div className="app-range">
       <div className="app-ring">
         <svg width="80" height="80" viewBox="0 0 80 80" fill="none" role="img" aria-label={'Battery at ' + percent + '%'}>
-          <g transform="rotate(135 40 40)" strokeWidth="4.8">
-            <circle className="trk" cx="40" cy="40" r={r} strokeDasharray={arc + ' ' + c} />
-            <circle className="prg" cx="40" cy="40" r={r} strokeDasharray={arc * percent / 100 + ' ' + c} />
+          <g transform="rotate(135 40 40)">
+            <circle className="trk" cx="40" cy="40" r={rt} strokeWidth="1.4" strokeDasharray={dash(rt, 1)} />
+            <circle className="prg" cx="40" cy="40" r={rp} strokeWidth="3" strokeDasharray={dash(rp, Math.max(0, Math.min(100, percent)) / 100)} />
           </g>
         </svg>
-        <span className="app-ring-ic"><Icon name="battery" size={28} /></span>
         <span className="app-ring-pc" aria-hidden="true">{percent}%</span>
       </div>
       <div className="app-range-t"><span>{label}</span><b>{value}</b></div>
@@ -257,39 +272,121 @@ export function NotificationRow({ title = 'Torcal locked', date = '29/11/2026 08
   )
 }
 
-export const SectionGap = () => <div className="app-gap" />
+/* ---------- Device frames and templates ---------- */
 
-/* ---------- Templates ---------- */
+// [name, width, height, has an island]: the sizes on the Device Frames board (Figma 66:128).
+const IPHONES = [
+  ['iPhone 17e', 390, 844, false],
+  ['iPhone 17, 17 Pro, 18 Pro', 402, 874, true],
+  ['iPhone Air', 420, 912, true],
+  ['iPhone 17 Pro Max, 18 Pro Max', 440, 956, true],
+  ['iPhone Duo, closed', 466, 678, false],
+  ['iPhone Duo, open, portrait', 626, 890, false],
+  ['iPhone Duo, open, landscape', 890, 626, false],
+]
+const ANDROIDS = [
+  ['Pixel 8', 412, 915],
+  ['Pixel 8 Pro', 448, 998],
+  ['Galaxy S24', 360, 780],
+  ['Galaxy S24+', 384, 832],
+  ['Galaxy S24 Ultra', 384, 824],
+  ['Foldable, folded (compact)', 412, 917],
+  ['Foldable, open (medium)', 700, 840],
+  ['Foldable, open landscape (expanded)', 1280, 800],
+]
 
-// A plain drawn phone: a rounded rectangle around the screen, nothing more.
-export function Screen({ platform = 'ios', children }) {
+// A plain drawn phone: a 7 px body round the screen, the status bar and the home indicator. The body is part of
+// the box, so nothing is drawn outside it. children: the screen; left out, the frame is empty.
+// scale: built at its true size and shown smaller (the frames page shows them at 1:2).
+export function DeviceFrame({ platform = 'ios', width, height, island = true, scale = 1, name, children }) {
+  const ios = platform === 'ios'
+  const w = width || (ios ? 402 : 412), h = height || (ios ? 874 : 915)
+  const frame = (
+    <div className={'app-dev ' + platform} style={{ width: w + 14, height: h + 14 }}>
+      <div className="app-dev-screen">
+        {children || (ios ? <IosStatus island={island} /> : <AndroidStatus />)}
+        {ios ? <span className="app-home" aria-hidden="true" /> : <div className="app-gesture" aria-hidden="true"><span /></div>}
+      </div>
+    </div>
+  )
+  if (scale === 1) return frame
   return (
-    <div className={'app-phone ' + platform}>
-      {children}
-      {platform === 'ios' ? <span className="app-home" aria-hidden="true" /> : <div className="app-gesture" aria-hidden="true"><span /></div>}
+    <div className="app-dev-fit" style={{ width: (w + 14) * scale, height: (h + 14) * scale }} role="img" aria-label={`${name || 'Device'} frame, ${w} by ${h} ${ios ? 'points' : 'density-independent pixels'}`}>
+      <div style={{ width: w + 14, height: h + 14, transform: `scale(${scale})` }}>{frame}</div>
     </div>
   )
 }
 export const ScreenContent = ({ children = 'Content' }) => <div className="app-content"><span>{children}</span></div>
 
-/* ---------- The board: one stage per component, on the backing as in Figma ---------- */
+/* ---------- The board: one stage per component ---------- */
 
-// col: bars that share a width stack. Otherwise the variants sit in a row and wrap.
-const Back = ({ col, w, children }) => (
-  <div className="bd-stage back app-x"><Vars col={col} w={w}>{children}</Vars></div>
+// The stage. Variants sit in a row and wrap; col stacks bars that share a width.
+const Back = ({ col, w, cls, children }) => (
+  <div className="bd-stage back app-x"><Vars col={col} w={w} className={cls}>{children}</Vars></div>
+)
+// One platform's version of a component, named, beside the others in the same stage.
+const Plat = ({ name, children }) => (
+  <div className="app-plat"><h2 className="app-plat-h">{name}</h2><Vars col>{children}</Vars></div>
 )
 const cap = s => s[0].toUpperCase() + s.slice(1)
+const Frames = ({ platform, list, unit }) => (
+  <div className="app-frames">
+    {list.map(([name, w, h, island]) => (
+      <Var key={name}>
+        <DeviceFrame platform={platform} name={name} width={w} height={h} island={island} scale={0.5} />
+        <p className="app-frame-n">{name}</p>
+        <p className="bd-cap">{w} × {h} {unit}</p>
+      </Var>
+    ))}
+  </div>
+)
 
 export const PARTS = [
   {
-    id: 'header', title: 'App / Header', label: 'App / Header', group: 'Navigation, iOS',
-    Render: () => <Back col><AppHeader /><AppHeader action="Edit" /><AppHeader action="close" /></Back>,
-    code: `<AppHeader title="Title" />
+    id: 'frames', title: 'Device Frames', label: 'Device Frames', group: 'Devices',
+    Render: () => (
+      <div className="bd-stage back app-x">
+        <div className="bd-vars col app-plats">
+          <div className="app-plat"><h2 className="app-plat-h">iPhone</h2><Frames platform="ios" list={IPHONES} unit="pt" /></div>
+          <div className="app-plat"><h2 className="app-plat-h">Android</h2><Frames platform="android" list={ANDROIDS} unit="dp" /></div>
+        </div>
+      </div>
+    ),
+    code: `<DeviceFrame platform="ios" width={402} height={874} />
+<DeviceFrame platform="ios" width={390} height={844} island={false} />
+<DeviceFrame platform="android" width={412} height={915} />`,
+  },
+  {
+    id: 'nav-bar', title: 'Nav Bar', label: 'Nav Bar', group: 'Navigation',
+    Render: () => (
+      <Back cls="app-plats">
+        <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}</Plat>
+        <Plat name="Android Top App Bar">{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Plat>
+        <Plat name="App Header">
+          <Var name="None"><AppHeader /></Var>
+          <Var name="Text"><AppHeader action="Edit" /></Var>
+          <Var name="Icon"><AppHeader action="close" /></Var>
+        </Plat>
+      </Back>
+    ),
+    code: `<IosNavBar type="large" title="Settings" onBack={back}>
+  <NavAction icon="search" label="Search" />
+  <NavAction icon="bell" label="Notifications" />
+</IosNavBar>
+<IosNavBar type="standard" title="Settings" onBack={back} />
+
+<AndroidTopAppBar type="large" title="Settings" onBack={back}>
+  <BarAction icon="search" label="Search" />
+  <BarAction icon="bell" label="Notifications" />
+</AndroidTopAppBar>
+<AndroidTopAppBar type="small" title="Settings" onBack={back} />
+
+<AppHeader title="Title" />
 <AppHeader title="Title" action="Edit" onAction={edit} />
 <AppHeader title="Title" action="close" onAction={close} />`,
   },
   {
-    id: 'tabs', title: 'App / Tabs', label: 'App / Tabs', group: 'Navigation, iOS',
+    id: 'tabs', title: 'Header Tabs', label: 'Header Tabs', group: 'Navigation',
     Render: () => <Back col><AppTabs selected="Actions" /><AppTabs selected="Alerts" /></Back>,
     code: `<AppTabs
   tabs={['Actions', 'Alerts']}
@@ -298,44 +395,30 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'nav-bar', title: 'iOS / Nav Bar', label: 'iOS / Nav bar', group: 'Navigation, iOS',
-    Render: () => <Back col>{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}</Back>,
-    code: `<IosNavBar type="large" title="Settings" onBack={back}>
-  <NavAction icon="search" label="Search" />
-  <NavAction icon="bell" label="Notifications" />
-</IosNavBar>`,
-  },
-  {
-    id: 'tab-bar', title: 'iOS / Tab Bar, Glass', label: 'iOS / Tab bar, Glass', group: 'Navigation, iOS',
-    // light or dark follows the page switch
+    id: 'tab-bar', title: 'Tab Bar', label: 'Tab Bar', group: 'Navigation',
+    // light or dark follows the page switch; the selected tab's icon is solid
     Render: ({ shellLight }) => {
       const a = shellLight ? 'light' : 'dark'
-      return <Back><div className={'app-itab-set ' + a}>{TABS.map(([n]) => <IosTabBar key={n} appearance={a} selected={n} />)}</div></Back>
+      return (
+        <Back cls="app-plats">
+          <Plat name="iOS Tab Bar"><div className={'app-itab-set ' + a}>{TABS.map(([n]) => <IosTabBar key={n} appearance={a} selected={n} />)}</div></Plat>
+          <Plat name="Android Navigation Bar">{TABS.map(([n]) => <AndroidNavigationBar key={n} selected={n} />)}</Plat>
+        </Back>
+      )
     },
     code: `<IosTabBar
   appearance="light"
   selected="Home"
   onSelect={setTab}
-/>`,
-  },
-  {
-    id: 'top-app-bar', title: 'Android / Top App Bar', label: 'Android / Top app bar', group: 'Navigation, Android',
-    Render: () => <Back col>{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Back>,
-    code: `<AndroidTopAppBar type="large" title="Settings" onBack={back}>
-  <BarAction icon="search" label="Search" />
-  <BarAction icon="bell" label="Notifications" />
-</AndroidTopAppBar>`,
-  },
-  {
-    id: 'navigation-bar', title: 'Android / Navigation Bar', label: 'Android / Navigation bar', group: 'Navigation, Android',
-    Render: () => <Back col>{TABS.map(([n]) => <AndroidNavigationBar key={n} selected={n} />)}</Back>,
-    code: `<AndroidNavigationBar
+/>
+
+<AndroidNavigationBar
   selected="Home"
   onSelect={setTab}
 />`,
   },
   {
-    id: 'car-carousel', title: 'App / Car Carousel', label: 'App / Car carousel', group: 'Home Screen',
+    id: 'car-carousel', title: 'Car Carousel', label: 'Car Carousel', group: 'Home Screen',
     Render: () => <Back><CarCarousel /></Back>,
     code: `<CarCarousel
   cars={cars}
@@ -345,40 +428,51 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'greeting', title: 'App / Greeting', label: 'App / Greeting', group: 'Home Screen',
+    id: 'greeting', title: 'Greeting', label: 'Greeting', group: 'Home Screen',
     Render: () => <Back><Greeting /></Back>,
     code: `<Greeting
   greeting="Good afternoon, Jake"
   date="Sunday 29 November"
-  model="Torcal First Edition"
-  contact="Last vehicle contact: Sunday 29 November 08:43"
 />`,
   },
   {
-    id: 'status-line', title: 'App / Status Line', label: 'App / Status line', group: 'Home Screen',
-    Render: () => <Back><StatusLine /></Back>,
-    code: `<StatusLine icon="lock">
-  Vehicle locked
-</StatusLine>`,
+    id: 'vehicle-name-and-status', title: 'Vehicle Name And Status', label: 'Vehicle Name And Status', group: 'Home Screen',
+    Render: () => (
+      <Back w={402}>
+        <Var name="Default"><VehicleNameAndStatus /></Var>
+        <Var name="With Actions"><VehicleNameAndStatus><AppButton icon="lock" label="Lock" /><AppButton icon="unlock" label="Unlock" /></VehicleNameAndStatus></Var>
+      </Back>
+    ),
+    code: `<VehicleNameAndStatus
+  name="Torcal First Edition"
+  contact="Last vehicle contact: Sunday 29 November 08:43"
+  status="Vehicle locked"
+  icon="lock"
+/>
+
+<VehicleNameAndStatus name="Torcal First Edition" contact={contact} status="Vehicle locked" icon="lock">
+  <AppButton icon="lock" label="Lock" onPress={lock} />
+  <AppButton icon="unlock" label="Unlock" onPress={unlock} />
+</VehicleNameAndStatus>`,
   },
   {
-    id: 'range', title: 'App / Range', label: 'App / Range', group: 'Home Screen',
+    id: 'range', title: 'Range', label: 'Range', group: 'Home Screen',
     Render: () => <Back><Range /></Back>,
     code: `<Range
   label="Electric range"
-  value="276 mi"
+  value="176 mi"
   percent={74}
 />`,
   },
   {
-    id: 'info-cell', title: 'App / Info Cell', label: 'App / Info cell', group: 'Home Screen',
+    id: 'info-cell', title: 'Info Cell', label: 'Info Cell', group: 'Home Screen',
     Render: () => <Back col><Var name="Half"><InfoCell width="half" /></Var><Var name="Full"><InfoCell /></Var><Var name="Chevron"><InfoCell chevron /></Var></Back>,
     code: `<InfoCell icon="gauge" label="Mileage" value="4,041 mi" width="half" />
 <InfoCell icon="gauge" label="Mileage" value="4,041 mi" />
 <InfoCell icon="gauge" label="Mileage" value="4,041 mi" chevron onPress={open} />`,
   },
   {
-    id: 'doors-diagram', title: 'App / Doors Diagram', label: 'App / Doors diagram', group: 'Home Screen',
+    id: 'doors-diagram', title: 'Doors Diagram', label: 'Doors Diagram', group: 'Home Screen',
     Render: () => <Back><DoorsDiagram /></Back>,
     code: `<DoorsDiagram
   title="Doors"
@@ -387,7 +481,7 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'remote-card', title: 'App / Remote Card', label: 'App / Remote card', group: 'Home Screen',
+    id: 'remote-card', title: 'Remote Card', label: 'Remote Card', group: 'Home Screen',
     Render: () => <Back w={402}>{['inactive', 'active', 'error'].map(t => <Var key={t} name={cap(t)}><RemoteCard status={t} /></Var>)}</Back>,
     code: `<RemoteCard
   title="Activate climate"
@@ -396,20 +490,20 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'button', title: 'App / Button', label: 'App / Button', group: 'Actions and Messages',
+    id: 'button', title: 'App Button', label: 'App Button', group: 'Actions and Messages',
     Render: () => <Back>{['primary', 'secondary'].map(t => <Var key={t} name={cap(t)}><AppButton variant={t} /></Var>)}</Back>,
     code: `<AppButton icon="lock" label="Lock" onPress={lock} />
 <AppButton icon="lock" label="Lock" variant="secondary" onPress={lock} />`,
   },
   {
-    id: 'banner', title: 'App / Banner', label: 'App / Banner', group: 'Actions and Messages',
+    id: 'banner', title: 'Banner', label: 'Banner', group: 'Actions and Messages',
     Render: () => <Back><Banner /></Back>,
     code: `<Banner>
   Last updated: 29/11 at 15:59
 </Banner>`,
   },
   {
-    id: 'notification-row', title: 'App / Notification Row', label: 'App / Notification row', group: 'Actions and Messages',
+    id: 'notification-row', title: 'Notification Row', label: 'Notification Row', group: 'Actions and Messages',
     Render: () => <Back><NotificationRow /></Back>,
     code: `<NotificationRow
   title="Torcal locked"
@@ -418,52 +512,43 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'section-gap', title: 'App / Section Gap', label: 'App / Section gap', group: 'Actions and Messages',
-    Render: () => <Back><SectionGap /></Back>,
-    code: `<Greeting />
-<SectionGap />
-<Range />`,
-  },
-  {
-    id: 'template-ios-large-title', title: 'Template / iOS, Large Title', label: 'Template / iOS, large title', group: 'Templates',
-    Render: () => <Back><Screen platform="ios"><IosNavBar type="large" /><ScreenContent /><IosTabBar /></Screen></Back>,
-    code: `<Screen platform="ios">
+    id: 'templates', title: 'Templates', label: 'Templates', group: 'Templates',
+    Render: () => (
+      <Back cls="app-tpls">
+        <Var name="iOS, Large Title"><DeviceFrame platform="ios"><IosNavBar type="large" /><ScreenContent /><IosTabBar /></DeviceFrame></Var>
+        <Var name="iOS, Standard"><DeviceFrame platform="ios"><IosNavBar type="standard" /><ScreenContent /><IosTabBar /></DeviceFrame></Var>
+        <Var name="Android, Large Title"><DeviceFrame platform="android"><AndroidTopAppBar type="large" /><ScreenContent /><AndroidNavigationBar /></DeviceFrame></Var>
+        <Var name="Android, Small Bar"><DeviceFrame platform="android"><AndroidTopAppBar type="small" /><ScreenContent /><AndroidNavigationBar /></DeviceFrame></Var>
+      </Back>
+    ),
+    code: `<DeviceFrame platform="ios">
   <IosNavBar type="large" title="Settings" />
   <ScreenContent>Content</ScreenContent>
   <IosTabBar selected="Home" />
-</Screen>`,
-  },
-  {
-    id: 'template-ios-standard', title: 'Template / iOS, Standard', label: 'Template / iOS, standard', group: 'Templates',
-    Render: () => <Back><Screen platform="ios"><IosNavBar type="standard" /><ScreenContent /><IosTabBar /></Screen></Back>,
-    code: `<Screen platform="ios">
+</DeviceFrame>
+
+<DeviceFrame platform="ios">
   <IosNavBar type="standard" title="Settings" />
   <ScreenContent>Content</ScreenContent>
   <IosTabBar selected="Home" />
-</Screen>`,
-  },
-  {
-    id: 'template-android-large-title', title: 'Template / Android, Large Title', label: 'Template / Android, large title', group: 'Templates',
-    Render: () => <Back><Screen platform="android"><AndroidTopAppBar type="large" /><ScreenContent /><AndroidNavigationBar /></Screen></Back>,
-    code: `<Screen platform="android">
+</DeviceFrame>
+
+<DeviceFrame platform="android">
   <AndroidTopAppBar type="large" title="Settings" />
   <ScreenContent>Content</ScreenContent>
   <AndroidNavigationBar selected="Home" />
-</Screen>`,
-  },
-  {
-    id: 'template-android-small-bar', title: 'Template / Android, Small Bar', label: 'Template / Android, small bar', group: 'Templates',
-    Render: () => <Back><Screen platform="android"><AndroidTopAppBar type="small" /><ScreenContent /><AndroidNavigationBar /></Screen></Back>,
-    code: `<Screen platform="android">
+</DeviceFrame>
+
+<DeviceFrame platform="android">
   <AndroidTopAppBar type="small" title="Settings" />
   <ScreenContent>Content</ScreenContent>
   <AndroidNavigationBar selected="Home" />
-</Screen>`,
+</DeviceFrame>`,
   },
 ]
 
 // Board sections, in board order. This page is Brand only, so exp is not used.
-const GROUPS = ['Navigation, iOS', 'Navigation, Android', 'Home Screen', 'Actions and Messages', 'Templates']
+const GROUPS = ['Devices', 'Navigation', 'Home Screen', 'Actions and Messages', 'Templates']
 
 export default function AppComponents(props) {
   return (
