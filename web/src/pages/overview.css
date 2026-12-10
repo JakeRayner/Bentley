@@ -1,48 +1,27 @@
-/* Landing page. A dark hero with the crystal, then hairline rows of live content. */
-.ov{color:var(--text-primary)}
-.ov-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,360px);min-height:min(820px,calc(100vh - 72px));background:#040404;color:#fff;isolation:isolate}
-.ov-art{position:absolute;inset:0;z-index:-1}
-.ov-glow{position:absolute;left:-10%;top:-20%;width:90%;height:90%;background:radial-gradient(ellipse 50% 50% at 45% 45%,rgba(207,195,224,.28),transparent 70%);filter:blur(40px)}
-.ov-crystal,.ov-sweep{position:absolute;left:-6%;right:14%;top:2%;bottom:24%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center}
-.ov-crystal{background:linear-gradient(118deg,#ffffff 0,#e6dff0 26%,#9a90aa 58%,#3a3644 84%,#141318 100%)}
-.ov-sweep{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/320% 100% no-repeat;mix-blend-mode:screen;animation:ov-sweep 9s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes ov-sweep{0%,35%{background-position:130% 0}100%{background-position:-30% 0}}
-.ov-hero h1{align-self:end;padding:0 clamp(24px,4vw,64px) clamp(36px,5vw,64px);font-size:clamp(56px,8.6vw,148px);font-weight:300;line-height:.94;letter-spacing:-.035em}
-.ov-start{display:grid;grid-auto-rows:1fr;border-left:1px solid rgba(255,255,255,.22);background:rgba(4,4,4,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.ov-start a{position:relative;display:grid;grid-template-rows:auto 1fr;padding:28px 28px 24px;text-decoration:none;color:#fff;font-size:clamp(22px,1.8vw,28px);font-weight:300;transition:background-color .25s}
-.ov-start a+a{border-top:1px solid rgba(255,255,255,.22)}
-.ov-start a:hover{background:rgba(255,255,255,.1)}
-.ov-start small{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.2em;margin-top:8px}
-.ov-start svg{position:absolute;right:24px;bottom:24px;transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-start a:hover svg,.ov-tile:hover svg,.ov-go:hover svg,.ov-exc:hover .ov-cap svg{transform:translateX(6px)}
-.ov-row{display:grid;grid-template-columns:minmax(200px,.36fr) minmax(0,1fr);gap:32px;padding:56px clamp(24px,4vw,64px);border-top:1px solid var(--stroke-hairline);align-items:start}
-.ov-rh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:sticky;top:96px}
-.ov-rh h2{font-size:clamp(28px,2.6vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
-.ov-go{display:grid;place-items:center;width:48px;height:48px;flex:none;background:var(--pill)}
-.ov-go svg,.ov-tile svg,.ov-cap svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
-.ov-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:1px 0 0 1px}
-.ov-tile{position:relative;display:block;min-height:150px;padding:18px 18px 52px;margin:-1px 0 0 -1px;border:1px solid var(--stroke-hairline);background:var(--surface-canvas);text-decoration:none;font-size:18px;transition:background-color .2s,color .2s}
-.ov-tile svg{position:absolute;right:16px;bottom:16px}
-.ov-tile:hover{background:var(--text-primary);color:var(--surface-canvas);border-color:var(--text-primary);z-index:1}
-.ov-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#040404}
-.ov-mode{position:relative;overflow:hidden;aspect-ratio:16/10;background:#040404;color:#fff;text-decoration:none;display:grid;align-content:end;padding:16px 18px}
-.ov-mode .g{position:absolute;inset:-20% -10% 10%;background:radial-gradient(ellipse 50% 55% at 40% 45%,color-mix(in srgb,var(--accent-glow) 55%,transparent),transparent 72%);filter:blur(20px)}
-.ov-mode .c{position:absolute;inset:6% -4% 22%;background:linear-gradient(115deg,var(--accent-neon-end),var(--accent) 42%,var(--accent-strong) 70%,var(--accent-deep));-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
-.ov-mode:hover .c{transform:scale(1.06)}
-.ov-mode .n{position:relative;display:flex;align-items:center;gap:10px;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.ov-mats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ov-mat{display:grid;gap:12px;text-decoration:none}
-.ov-mat .mat{box-shadow:0 8px 30px rgba(4,4,4,.1)}
-.ov-kit{display:grid;gap:16px;padding:24px 18px;min-height:190px;align-content:center}
-.ov-kit .btn{padding:0 14px;min-height:44px;font-size:11px}
-.ov-kit .chip{min-height:36px;padding:0 12px}
-.ov-cap{display:flex;justify-content:space-between;align-items:center;font-size:16px}
-.ov-ex{display:grid;grid-template-columns:1.05fr .9fr 1.05fr;gap:16px;align-items:start}
-.ov-exc{display:grid;gap:12px;text-decoration:none}
-.ov-exc .mat{box-shadow:0 8px 30px rgba(4,4,4,.12)}
-.ov-phones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ov-photo{display:block;aspect-ratio:1668/1592;background:#111 center/cover}
-.ds-nav a.ext svg{transform:rotate(-45deg)}
-@media (max-width:1100px){.ov-mats{grid-template-columns:1fr 1fr}.ov-ex{grid-template-columns:1fr 1fr}.ov-modes{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){.ov-hero{grid-template-columns:1fr;min-height:0}.ov-hero h1{padding-top:46vw}.ov-start{border-left:0;border-top:1px solid rgba(255,255,255,.22)}.ov-start a{grid-template-rows:auto;min-height:88px}.ov-row{grid-template-columns:1fr}.ov-rh{position:static}.ov-crystal,.ov-sweep{right:-10%;bottom:46%}}
-@media (prefers-reduced-motion:reduce){.ov-sweep{animation:none;background-position:60% 0}.ov *{transition:none!important}}
+/* Landing page: the Torcal film fills the page, the title sits bottom left, the entry points bottom right. */
+.ov-hero{position:relative;overflow:hidden;isolation:isolate;container-type:size;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:48px;height:100vh;min-height:620px;padding:0 clamp(24px,5vw,96px) clamp(48px,9vh,112px);background:#040404;color:#fff}
+.ov-film{position:absolute;inset:0;z-index:-1}
+/* the still is taller than the hero and pinned to the top, so the title baked into its lower edge is cropped */
+.ov-poster{position:absolute;inset:0 0 -34% 0;background:#040404 center top/cover no-repeat}
+.ov-video{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.ov-video.on{opacity:1}
+/* cover the hero at 16:9, then scale and shift past the player's own logo and the film's caption line */
+.ov-video iframe{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-43%) scale(1.36);border:0}
+.ov-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,4,.28) 0,rgba(4,4,4,0) 28%,rgba(4,4,4,.2) 55%,rgba(4,4,4,.82) 100%)}
+.ov-hero h1{margin:0;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(255,255,255,.6);font-size:clamp(40px,5.4vw,104px);font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.ov-enter{display:grid;gap:28px;justify-items:start;padding-bottom:6px}
+.ov-enter p{margin:0;max-width:30ch;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:clamp(13px,1.05vw,17px);line-height:1.9;letter-spacing:.14em;text-transform:uppercase}
+.ov-enter nav{display:flex;flex-wrap:wrap;gap:16px}
+.ov-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:200px;min-height:52px;padding:0 20px;box-sizing:border-box;text-decoration:none;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
+.ov-btn svg{transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+.ov-btn:hover svg{transform:translateX(4px)}
+.ov-btn.white{background:#fff;color:#040404}
+.ov-btn.white:hover{background:#dcd8c0}
+.ov-btn.green{background:var(--c-core-bentley-green);color:#fff}
+.ov-btn.green:hover{background:#24502a}
+.ov-btn.ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
+.ov-btn.ghost:hover{background:#fff;color:#040404;border-color:#fff}
+.ov-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:1000px){.ov-hero{grid-template-columns:1fr;align-content:end;gap:32px}}
+@media (max-width:600px){.ov-btn{min-width:0;flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ov *{transition:none!important}}

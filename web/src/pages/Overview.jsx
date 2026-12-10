@@ -1,58 +1,61 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './overview.css'
 import { Icon } from '../icons.jsx'
 import { NAV } from '../docs/nav.js'
-import { MODES } from '../data.js'
-import { MATERIALS, Mat, MiniCar, MiniApp } from '../materials.jsx'
 
-const crystal = { WebkitMaskImage: 'url(./img/crystal-alpha.png)', maskImage: 'url(./img/crystal-alpha.png)' }
+// Landing page: the Torcal film behind the title, then the entry points.
+const VIDEO = 'mRjNt7S6FVA' // "The All-New Bentley Torcal", Bentley Motors on YouTube
+const POSTER = `https://i.ytimg.com/vi/${VIDEO}/maxresdefault.jpg`
 const sec = s => NAV.find(n => n[0] === s)
-const has = s => !!sec(s)
-const count = s => sec(s)[1].reduce((a, g) => a + g[1].length, 0)
 const first = s => sec(s)[1][0][1][0][0]
-const items = s => sec(s)[1].flatMap(g => g[1])
-const Tiles = ({ list }) => <div className="ov-tiles">{list.map(([p, l, ext]) => <a key={p} href={ext ? p : '#' + p} className="ov-tile" {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span>{l}</span><Icon name="arrowRight" size={20} /></a>)}</div>
-const Row = ({ title, href, children }) => (
-  <section className="ov-row">
-    <div className="ov-rh"><h2>{title}</h2>{href && <a className="ov-go" href={href} aria-label={`Open ${title}`}><Icon name="arrowRight" size={24} /></a>}</div>
-    <div className="ov-rb">{children}</div>
-  </section>
-)
+const STYLES = ['white', 'green', 'ghost']
+
+function Film() {
+  const box = useRef(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let player, timer, dead = false
+    const make = () => {
+      if (dead || !box.current) return
+      player = new window.YT.Player(box.current, {
+        host: 'https://www.youtube-nocookie.com', videoId: VIDEO,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        // show the film only once it is running and the player's own start-up controls have gone; loop by hand
+        events: { onReady: e => { e.target.mute(); e.target.playVideo() }, onStateChange: e => { if (e.data === 1 && !timer) timer = setTimeout(() => !dead && setOn(true), 3200); if (e.data === 0) { e.target.seekTo(0); e.target.playVideo() } } },
+      })
+    }
+    if (window.YT && window.YT.Player) make()
+    else {
+      const prev = window.onYouTubeIframeAPIReady
+      window.onYouTubeIframeAPIReady = () => { prev && prev(); make() }
+      if (!document.getElementById('yt-api')) { const s = document.createElement('script'); s.id = 'yt-api'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s) }
+    }
+    return () => { dead = true; clearTimeout(timer); try { player && player.destroy() } catch (e) { /* already gone */ } }
+  }, [])
+  return (
+    <div className="ov-film" aria-hidden="true">
+      <span className="ov-poster" style={{ backgroundImage: `url(${POSTER})` }} />
+      <div className={'ov-video' + (on ? ' on' : '')}><div ref={box} /></div>
+      <span className="ov-shade" />
+    </div>
+  )
+}
 
 export default function Overview() {
+  const entries = ['Foundations', 'Components', 'Examples'].filter(sec)
   return (
     <div className="ov">
-      <section className="ov-hero" data-theme="bentley">
-        <div className="ov-art" aria-hidden="true"><span className="ov-glow" /><span className="ov-crystal" style={crystal} /><span className="ov-sweep" style={crystal} /></div>
+      <section className="ov-hero">
+        <Film />
         <h1>Bentley<br />Design System</h1>
-        <nav className="ov-start" aria-label="Sections">
-          {['Foundations', 'Components', 'Examples'].filter(has).map(s => <a key={s} href={'#' + first(s)}><span>{s}</span><small>{String(count(s)).padStart(2, '0')}</small><Icon name="arrowRight" size={24} /></a>)}
-        </nav>
-      </section>
-
-      <Row title="Drive Modes" href="#/foundations/drive-modes">
-        <div className="ov-modes">{MODES.map(m => <a key={m.id} href="#/foundations/drive-modes" className="ov-mode" data-theme={m.id}><span className="g" aria-hidden="true" /><span className="c" style={crystal} aria-hidden="true" /><span className="n"><Icon name={m.icon} size={20} />{m.name}</span></a>)}</div>
-      </Row>
-
-      <Row title="Materials" href="#/foundations/materials">
-        <div className="ov-mats">{MATERIALS.map(m => (
-          <a key={m.id} href="#/foundations/materials" className="ov-mat"><Mat m={m.id}><div className="ov-kit"><span className="row"><span className="switch" role="img" aria-label="On" aria-checked="true" /><span className="chip" aria-pressed="true">Torcal S</span></span><span className="row"><span className="btn primary">Create your own</span></span></div></Mat><span className="ov-cap">{m.name}</span></a>
-        ))}</div>
-      </Row>
-
-      {['Foundations', 'Components'].filter(has).map(s => <Row key={s} title={s} href={'#' + first(s)}><Tiles list={items(s)} /></Row>)}
-
-      <Row title="Examples" href="#/prototype/in-car">
-        <div className="ov-ex">
-          <a href="#/prototype/in-car" className="ov-exc car"><Mat m="glass"><MiniCar /></Mat><span className="ov-cap">In-Car Home<Icon name="arrowRight" size={20} /></span></a>
-          <a href="#/prototype/app" className="ov-exc app"><span className="ov-phones"><Mat m="flat"><MiniApp light /></Mat><Mat m="glass"><MiniApp /></Mat></span><span className="ov-cap">App<Icon name="arrowRight" size={20} /></span></a>
-          <a href="#/prototype/web" className="ov-exc web"><span className="ov-photo" role="img" aria-label="Torcal range page" style={{ backgroundImage: 'url(./img/web-hero.jpg)' }} /><span className="ov-cap">Website<Icon name="arrowRight" size={20} /></span></a>
+        <div className="ov-enter">
+          <p>Foundations, components and examples for web, app and in-car</p>
+          <nav aria-label="Sections">
+            {entries.map((s, i) => <a key={s} className={'ov-btn ' + STYLES[i]} href={'#' + first(s)}>{s}<Icon name="arrowRight" size={16} /></a>)}
+          </nav>
         </div>
-      </Row>
-
-      <Row title="Resources">
-        <Tiles list={[['https://brand.bentley.co.uk/hub/516', 'Brand Book', true], ['https://github.com/JakeRayner/Bentley', 'GitHub', true]]} />
-      </Row>
+      </section>
     </div>
   )
 }
