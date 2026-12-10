@@ -28,7 +28,7 @@
 .bb-l2.hits{border-top:1px solid var(--stroke-hairline);padding-top:9px}
 .bb-l2 .none{padding:9px 12px;font-size:14px}
 .bb-note{margin:auto 28px 24px 32px;padding-top:32px;font-size:12px;line-height:1.5;color:#767676;max-width:none}
-.bb-switch{position:fixed;top:16px;right:16px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb-switch{position:fixed;top:24px;left:336px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
 .bb-switch>div{display:flex}
 .bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
 .bb-switch button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas);font-weight:400}
@@ -37,14 +37,13 @@
 .bb-menu{display:none}
 .bb main{min-width:0;outline:none;background:var(--surface-canvas)}
 /* pages: a small uppercase page label at the top, then 40 px Light section titles, as in the Brand Book */
-.bb .bd,.bb .doc,.bb .fig{padding:34px 56px 72px;margin:0;max-width:none}
+.bb .bd,.bb .doc,.bb .fig{padding:96px 56px 72px;margin:0;max-width:none}
 .bb .doc{gap:48px}
 .bb .bd>header h1,.bb .doc-head h1{font-size:14px;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;line-height:18.2px}
-.bb .bd>header,.bb .doc-head{padding-right:300px;min-height:40px}
+.bb .bd>header,.bb .doc-head{min-height:40px}
 .bb .bd-sec>h2,.bb .sec>h2{font-size:40px;line-height:44px;font-weight:300;letter-spacing:0}
 .bb .bd-sec>h3{font-size:36px;line-height:39.6px;font-weight:300}
 .bb .pager{max-width:none;margin:0;padding:28px 56px 56px;border-top:1px solid var(--stroke-hairline)}
-.bb .pp-tabs{margin-right:300px}
 .bb .ov-hero{min-height:min(820px,100vh)}
 .bb .ov-rh{top:32px}
 @media (max-width:900px){
@@ -52,8 +51,9 @@
   .bb-side{display:none;position:fixed;inset:0;z-index:40;height:auto}
   .bb.nav-open .bb-side{display:flex}
   .bb-menu{display:grid;place-items:center;position:fixed;left:12px;top:16px;z-index:41;width:40px;height:40px;background:var(--surface-canvas);box-shadow:0 2px 14px rgba(4,4,4,.14)}
-  .bb .bd,.bb .doc,.bb .fig{padding:76px 16px 56px}
+  .bb .bd,.bb .doc,.bb .fig{padding:88px 16px 56px}
   .bb .bd>header,.bb .doc-head,.bb .pp-tabs{padding-right:0;margin-right:0}
+  .bb-switch{top:16px;left:64px}
   .bb-switch button{padding:0 10px}
   .bb .pager{padding:24px 16px 48px}
 }
