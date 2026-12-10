@@ -1,11 +1,13 @@
 import React, { useId, useState } from 'react'
 import { Icon } from '../icons.jsx'
-import { Board, Stage, VariantSet, WBtn, Wings } from './WebComponents.kit.jsx'
+import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './WebComponents.css'
 
 // Web components, built live after the Figma board "10 Web components" (light 118:1615, dark 408:24928).
 // Brand only. Light and dark come from the tokens with the same markup.
+// Each part is a stage with its variants named as in Figma. Parts keep their real size: the 1440 designs with fixed
+// measures (header, footer, feature split) sit in a stage that scrolls sideways; the fluid ones fill the stage.
 const NAV = ['Models', 'Culture', 'Collaborations', 'Your Bentley', 'About']
 const ANCHORS = ['Torcal Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']
 const FOOT = [
@@ -17,6 +19,7 @@ const FOOT = [
 ]
 const Lnk = ({ end, children }) => <button type="button" className={'wc-lnk' + (end ? ' end' : '')}>{children}</button>
 const tone = (shellLight, onDark) => (onDark || shellLight === false ? 'negative' : 'positive')
+const cap = s => s[0].toUpperCase() + s.slice(1)
 
 // ---- Web / Header: Theme (Light, Transparent) by Breakpoint (Desktop, Tablet, Mobile) ----
 function Header({ theme = 'light', breakpoint = 'desktop', shellLight }) {
@@ -47,11 +50,14 @@ function Header({ theme = 'light', breakpoint = 'desktop', shellLight }) {
   )
 }
 function HeaderPart({ shellLight }) {
+  const set = b => ['light', 'transparent'].map(t => <Var key={t + b} name={cap(t) + ', ' + cap(b)}><Header theme={t} breakpoint={b} shellLight={shellLight} /></Var>)
   return (
-    <Stage wide shellLight={shellLight}>
-      <VariantSet cols={3}>
-        {['light', 'transparent'].map(t => ['desktop', 'tablet', 'mobile'].map(b => <Header key={t + b} theme={t} breakpoint={b} shellLight={shellLight} />))}
-      </VariantSet>
+    <Stage scroll shellLight={shellLight}>
+      <Vars col>
+        {set('desktop')}
+        {set('tablet')}
+        <Vars>{set('mobile')}</Vars>
+      </Vars>
     </Stage>
   )
 }
@@ -85,11 +91,11 @@ function AnchorNav({ breakpoint = 'desktop', current, onChange }) {
 function AnchorNavPart({ shellLight }) {
   const [current, setCurrent] = useState(ANCHORS[0])
   return (
-    <Stage wide shellLight={shellLight}>
-      <VariantSet>
-        <AnchorNav breakpoint="desktop" current={current} onChange={setCurrent} />
-        <AnchorNav breakpoint="mobile" current={current} onChange={setCurrent} />
-      </VariantSet>
+    <Stage fill shellLight={shellLight}>
+      <Vars>
+        <Var name="Desktop"><AnchorNav breakpoint="desktop" current={current} onChange={setCurrent} /></Var>
+        <Var name="Mobile"><AnchorNav breakpoint="mobile" current={current} onChange={setCurrent} /></Var>
+      </Vars>
     </Stage>
   )
 }
@@ -121,7 +127,14 @@ function Footer({ breakpoint = 'desktop', shellLight }) {
   )
 }
 function FooterPart({ shellLight }) {
-  return <Stage wide shellLight={shellLight}><VariantSet><Footer breakpoint="desktop" shellLight={shellLight} /><Footer breakpoint="mobile" shellLight={shellLight} /></VariantSet></Stage>
+  return (
+    <Stage scroll shellLight={shellLight}>
+      <Vars col>
+        <Var name="Desktop"><Footer breakpoint="desktop" shellLight={shellLight} /></Var>
+        <Var name="Mobile"><Footer breakpoint="mobile" shellLight={shellLight} /></Var>
+      </Vars>
+    </Stage>
+  )
 }
 
 // ---- Web / Hero: Desktop, Mobile ----
@@ -137,7 +150,17 @@ function Hero({ breakpoint = 'desktop' }) {
     </div>
   )
 }
-const HeroPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><VariantSet><Hero breakpoint="desktop" /><Hero breakpoint="mobile" /></VariantSet></Stage>
+// Desktop then Mobile, each named: the layout the fluid parts share. Mobile sits beside Desktop where the page
+// has room for both (Desktop is never narrower than 1024), otherwise under it.
+const ByBreakpoint = ({ shellLight, Part }) => (
+  <Stage fill shellLight={shellLight}>
+    <Vars>
+      <Var name="Desktop"><Part breakpoint="desktop" /></Var>
+      <Var name="Mobile"><Part breakpoint="mobile" /></Var>
+    </Vars>
+  </Stage>
+)
+const HeroPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={Hero} />
 
 // ---- Web / Section intro: Desktop, Mobile ----
 function SectionIntro({ breakpoint = 'desktop' }) {
@@ -151,7 +174,7 @@ function SectionIntro({ breakpoint = 'desktop' }) {
     </div>
   )
 }
-const SectionIntroPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><VariantSet><SectionIntro breakpoint="desktop" /><SectionIntro breakpoint="mobile" /></VariantSet></Stage>
+const SectionIntroPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={SectionIntro} />
 
 // ---- Web / Feature split: Image (Left, Right) by Breakpoint (Desktop, Mobile) ----
 function FeatureSplit({ image = 'left', breakpoint = 'desktop' }) {
@@ -170,13 +193,17 @@ function FeatureSplit({ image = 'left', breakpoint = 'desktop' }) {
     </div>
   )
 }
-const FeatureSplitPart = ({ shellLight }) => (
-  <Stage wide shellLight={shellLight}>
-    <VariantSet>
-      {['left', 'right'].map(i => ['desktop', 'mobile'].map(b => <FeatureSplit key={i + b} image={i} breakpoint={b} />))}
-    </VariantSet>
-  </Stage>
-)
+const FeatureSplitPart = ({ shellLight }) => {
+  const set = b => ['left', 'right'].map(i => <Var key={i + b} name={'Image ' + cap(i) + ', ' + cap(b)}><FeatureSplit image={i} breakpoint={b} /></Var>)
+  return (
+    <Stage scroll shellLight={shellLight}>
+      <Vars col>
+        {set('desktop')}
+        <Vars>{set('mobile')}</Vars>
+      </Vars>
+    </Stage>
+  )
+}
 
 // ---- Web / Banner: Desktop, Mobile ----
 function Banner({ breakpoint = 'desktop' }) {
@@ -191,7 +218,7 @@ function Banner({ breakpoint = 'desktop' }) {
     </div>
   )
 }
-const BannerPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><VariantSet><Banner breakpoint="desktop" /><Banner breakpoint="mobile" /></VariantSet></Stage>
+const BannerPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={Banner} />
 
 // ---- Web / Card ----
 function Card() {
@@ -223,7 +250,7 @@ const AccordionPart = ({ shellLight }) => <Stage shellLight={shellLight}><Accord
 // One entry per component on the board, in board order. label is the name as written on the Figma board.
 export const PARTS = [
   {
-    id: 'header', title: 'Web / Header', label: 'Web / Header', group: 'Navigation', Render: HeaderPart,
+    id: 'header', wide: true, title: 'Web / Header', label: 'Web / Header', group: 'Navigation', Render: HeaderPart,
     code: `<Header theme="light" breakpoint="desktop">
   <Button kind="secondary">Request test drive</Button>
 </Header>`,
@@ -236,7 +263,7 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'anchor-nav', title: 'Web / Anchor Nav', label: 'Web / Anchor nav', group: 'Navigation', Render: AnchorNavPart,
+    id: 'anchor-nav', wide: true, title: 'Web / Anchor Nav', label: 'Web / Anchor nav', group: 'Navigation', Render: AnchorNavPart,
     code: `<AnchorNav
   items={['Torcal Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']}
   current="Torcal Range"
@@ -244,11 +271,11 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'footer', title: 'Web / Footer', label: 'Web / Footer', group: 'Navigation', Render: FooterPart,
+    id: 'footer', wide: true, title: 'Web / Footer', label: 'Web / Footer', group: 'Navigation', Render: FooterPart,
     code: `<Footer breakpoint="desktop" columns={footerColumns} />`,
   },
   {
-    id: 'hero', title: 'Web / Hero', label: 'Web / Hero', group: 'Page Sections', Render: HeroPart,
+    id: 'hero', wide: true, title: 'Web / Hero', label: 'Web / Hero', group: 'Page Sections', Render: HeroPart,
     code: `<Hero
   image="./ds/web/hero.webp"
   title="Torcal Range"
@@ -257,14 +284,14 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'section-intro', title: 'Web / Section Intro', label: 'Web / Section intro', group: 'Page Sections', Render: SectionIntroPart,
+    id: 'section-intro', wide: true, title: 'Web / Section Intro', label: 'Web / Section intro', group: 'Page Sections', Render: SectionIntroPart,
     code: `<SectionIntro eyebrow="Torcal Range" title="A choice of two groundbreaking models">
   <Button kind="primary">Enquire to buy</Button>
   <Button kind="secondary">Create your own</Button>
 </SectionIntro>`,
   },
   {
-    id: 'feature-split', title: 'Web / Feature Split', label: 'Web / Feature split', group: 'Page Sections', Render: FeatureSplitPart,
+    id: 'feature-split', wide: true, title: 'Web / Feature Split', label: 'Web / Feature split', group: 'Page Sections', Render: FeatureSplitPart,
     code: `<FeatureSplit
   image="left"
   eyebrow="Power and attitude in equal measure"
@@ -273,7 +300,7 @@ export const PARTS = [
 />`,
   },
   {
-    id: 'banner', title: 'Web / Banner', label: 'Web / Banner', group: 'Page Sections', Render: BannerPart,
+    id: 'banner', wide: true, title: 'Web / Banner', label: 'Web / Banner', group: 'Page Sections', Render: BannerPart,
     code: `<Banner
   eyebrow="Explore"
   title="Configure your perfect car"
@@ -297,5 +324,5 @@ export const PARTS = [
 ]
 
 export default function WebComponents({ exp, shellLight }) {
-  return <Board title="Web Components" parts={PARTS} gap={96} exp={exp} shellLight={shellLight} />
+  return <Board title="Web Components" parts={PARTS} exp={exp} shellLight={shellLight} />
 }

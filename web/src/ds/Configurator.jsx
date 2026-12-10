@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import { Icon } from '../icons.jsx'
-import { Board, Stage, WBtn, Wings } from './WebComponents.kit.jsx'
+import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './Configurator.css'
 
 // Configurator components, built live after the Figma board "11 Configurator components" (light 237:73813, dark 408:25006).
 // Brand only. Light and dark come from the tokens with the same markup.
+// Each part is a stage with its variants named as in Figma. Parts keep their real size: the nav, step bar and
+// commission bar are fluid and fill the stage, up to their 1440 design width.
 const STEPS = ['Model', 'Feel', 'Suggests', 'Paint', 'Wheels', 'Interior', 'Mulliner', 'Powertrain', 'Summary']
 const DARK = 'bentley'
 
@@ -24,7 +26,14 @@ function Nav({ theme = 'light', shellLight }) {
     </div>
   )
 }
-const NavPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><div className="cfc-stack"><Nav theme="light" shellLight={shellLight} /><Nav theme="dark" shellLight={shellLight} /></div></Stage>
+const NavPart = ({ shellLight }) => (
+  <Stage fill shellLight={shellLight}>
+    <Vars col>
+      <Var name="Light"><Nav theme="light" shellLight={shellLight} /></Var>
+      <Var name="Dark"><Nav theme="dark" shellLight={shellLight} /></Var>
+    </Vars>
+  </Stage>
+)
 
 // ---- Config / Step: State (Default, Active, Done) ----
 function Step({ state = 'default', children, onClick }) {
@@ -35,7 +44,15 @@ function Step({ state = 'default', children, onClick }) {
     </button>
   )
 }
-const StepPart = ({ shellLight }) => <Stage shellLight={shellLight}><div className="cfc-pair"><Step>Paint</Step><Step state="active">Paint</Step><Step state="done">Paint</Step></div></Stage>
+const StepPart = ({ shellLight }) => (
+  <Stage shellLight={shellLight}>
+    <Vars>
+      <Var name="Default"><Step>Paint</Step></Var>
+      <Var name="Active"><Step state="active">Paint</Step></Var>
+      <Var name="Done"><Step state="done">Paint</Step></Var>
+    </Vars>
+  </Stage>
+)
 
 // ---- Config / Step bar and Config / Mobile steps: the same steps, pick one to make it the current step ----
 function StepBar({ mobile }) {
@@ -46,23 +63,23 @@ function StepBar({ mobile }) {
     </nav>
   )
 }
-const StepBarPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><StepBar /></Stage>
+const StepBarPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><StepBar /></Stage>
 const MobileStepsPart = ({ shellLight }) => <Stage shellLight={shellLight}><StepBar mobile /></Stage>
 
 // A pair of the same option, not selected and selected, as on the board. Picking one selects it.
-function Pair({ label, gap = 40, children }) {
+function Pair({ label, children }) {
   const [sel, setSel] = useState(1)
   return (
-    <div className="cfc-pair" role="group" aria-label={label} style={{ '--cfc-gap': gap + 'px' }}>
-      {[0, 1].map(i => <React.Fragment key={i}>{children(sel === i, () => setSel(i))}</React.Fragment>)}
-    </div>
+    <Vars role="group" aria-label={label}>
+      {[0, 1].map(i => <Var key={i} name={['Default', 'Selected'][i]}>{children(sel === i, () => setSel(i))}</Var>)}
+    </Vars>
   )
 }
 
 // ---- Config / Mode tab: Selected (No, Yes) ----
 const ModeTabPart = ({ shellLight }) => (
   <Stage shellLight={shellLight}>
-    <Pair label="Drive mode" gap={12}>
+    <Pair label="Drive mode">
       {(on, pick) => <button type="button" className="cfc-mode" aria-pressed={on} onClick={pick}><span className="cfc-up">Comfort</span></button>}
     </Pair>
   </Stage>
@@ -84,7 +101,7 @@ const SwatchPart = ({ shellLight }) => (
 
 // ---- Config / Option card: Selected (No, Yes) ----
 const OptionCardPart = ({ shellLight }) => (
-  <Stage wide shellLight={shellLight}>
+  <Stage shellLight={shellLight}>
     <Pair label="Paint option">
       {(on, pick) => (
         <button type="button" aria-pressed={on} className="cfc-opt" onClick={pick}>
@@ -116,21 +133,19 @@ const MaterialTilePart = ({ shellLight }) => (
 
 // ---- Config / Mood card: Selected (No, Yes), on a dark stage ----
 const MoodCardPart = ({ shellLight }) => (
-  <Stage wide shellLight={shellLight}>
-    <div className="cfc-stage" data-theme={DARK}>
-      <Pair label="Drive mode mood">
-        {(on, pick) => (
-          <button type="button" aria-pressed={on} className="cfc-mood" onClick={pick}>
-            <span className="cfc-mood-top"><Icon name="b" size={32} /><span className="cfc-up">Current mode</span></span>
-            <span className="cfc-mood-bot">
-              <span className="cfc-mood-m">Bentley</span>
-              <span className="cfc-mood-l">A signature balance of performance and comfort.</span>
-              <span className="cfc-mood-bar" />
-            </span>
-          </button>
-        )}
-      </Pair>
-    </div>
+  <Stage dark shellLight={shellLight}>
+    <Pair label="Drive mode mood">
+      {(on, pick) => (
+        <button type="button" aria-pressed={on} className="cfc-mood" onClick={pick}>
+          <span className="cfc-mood-top"><Icon name="b" size={32} /><span className="cfc-up">Current mode</span></span>
+          <span className="cfc-mood-bot">
+            <span className="cfc-mood-m">Bentley</span>
+            <span className="cfc-mood-l">A signature balance of performance and comfort.</span>
+            <span className="cfc-mood-bar" />
+          </span>
+        </button>
+      )}
+    </Pair>
   </Stage>
 )
 
@@ -138,12 +153,10 @@ const MoodCardPart = ({ shellLight }) => (
 function HotspotPart({ shellLight }) {
   const [open, setOpen] = useState(true)
   return (
-    <Stage shellLight={shellLight}>
-      <div className="cfc-stage" data-theme={DARK}>
-        <div className="cfc-hot">
-          <button type="button" className="cfc-hot-pt" aria-expanded={open} aria-label="Naim for Bentley" onClick={() => setOpen(!open)} />
-          <span className="cfc-hot-lab cfc-up" hidden={!open}>Naim for Bentley</span>
-        </div>
+    <Stage dark shellLight={shellLight}>
+      <div className="cfc-hot">
+        <button type="button" className="cfc-hot-pt" aria-expanded={open} aria-label="Naim for Bentley" onClick={() => setOpen(!open)} />
+        <span className="cfc-hot-lab cfc-up" hidden={!open}>Naim for Bentley</span>
       </div>
     </Stage>
   )
@@ -169,9 +182,16 @@ function SummaryRow({ size = 'desktop' }) {
     </div>
   )
 }
-const SummaryRowPart = ({ shellLight }) => <Stage shellLight={shellLight}><div className="cfc-stack" style={{ '--cfc-gap': '32px' }}><SummaryRow size="desktop" /><SummaryRow size="mobile" /></div></Stage>
+const SummaryRowPart = ({ shellLight }) => (
+  <Stage shellLight={shellLight}>
+    <Vars col>
+      <Var name="Desktop"><SummaryRow size="desktop" /></Var>
+      <Var name="Mobile"><SummaryRow size="mobile" /></Var>
+    </Vars>
+  </Stage>
+)
 
-// ---- Config / Commission bar: Theme (Light, Dark) ----
+// ---- Config / Commission bar: Theme (Light, Dark). Its three groups need 1280 to sit apart. ----
 function CommissionBar({ theme = 'light' }) {
   return (
     <div className="cfc-bar" data-theme={theme === 'dark' ? DARK : undefined}>
@@ -181,7 +201,14 @@ function CommissionBar({ theme = 'light' }) {
     </div>
   )
 }
-const CommissionBarPart = ({ shellLight }) => <Stage wide shellLight={shellLight}><div className="cfc-stack" style={{ '--cfc-gap': '40px' }}><CommissionBar theme="light" /><CommissionBar theme="dark" /></div></Stage>
+const CommissionBarPart = ({ shellLight }) => (
+  <Stage fill min={1280} shellLight={shellLight}>
+    <Vars col>
+      <Var name="Light"><CommissionBar theme="light" /></Var>
+      <Var name="Dark"><CommissionBar theme="dark" /></Var>
+    </Vars>
+  </Stage>
+)
 
 // ---- Config / Mobile bar ----
 const MobileBarPart = ({ shellLight }) => (
@@ -207,12 +234,12 @@ const MobileCtaPart = ({ shellLight }) => (
 // One entry per component on the board, in board order. label is the name as written on the Figma board.
 export const PARTS = [
   {
-    id: 'nav', title: 'Config / Nav', label: 'Config / Nav', group: 'Navigation and Steps', Render: NavPart,
+    id: 'nav', wide: true, title: 'Config / Nav', label: 'Config / Nav', group: 'Navigation and Steps', Render: NavPart,
     code: `<ConfigNav theme="light" model="Torcal First Edition"
   onSave={save} onEnquire={enquire} />`,
   },
   {
-    id: 'step-bar', title: 'Config / Step Bar', label: 'Config / Step bar', group: 'Navigation and Steps', Render: StepBarPart,
+    id: 'step-bar', wide: true, title: 'Config / Step Bar', label: 'Config / Step bar', group: 'Navigation and Steps', Render: StepBarPart,
     code: `<StepBar
   steps={['Model', 'Feel', 'Suggests', 'Paint', 'Wheels', 'Interior', 'Mulliner', 'Powertrain', 'Summary']}
   current="Paint"
@@ -274,7 +301,7 @@ export const PARTS = [
   onChange={() => goToStep('Paint')} />`,
   },
   {
-    id: 'commission-bar', title: 'Config / Commission Bar', label: 'Config / Commission bar', group: 'Specification and Summary', Render: CommissionBarPart,
+    id: 'commission-bar', wide: true, title: 'Config / Commission Bar', label: 'Config / Commission bar', group: 'Specification and Summary', Render: CommissionBarPart,
     code: `<CommissionBar theme="light" model="Torcal First Edition" code="EXWW8XMW"
   facts={['375 miles WLTP', '0 to 60 mph in 3.3 s', '10 to 80% in under 20 min']}
   onSave={save} onContinue={next} />`,
@@ -298,5 +325,5 @@ export const PARTS = [
 ]
 
 export default function Configurator({ exp, shellLight }) {
-  return <Board title="Configurator Components" parts={PARTS} gap={72} exp={exp} shellLight={shellLight} />
+  return <Board title="Configurator Components" parts={PARTS} exp={exp} shellLight={shellLight} />
 }

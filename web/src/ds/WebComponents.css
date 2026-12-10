@@ -1,16 +1,19 @@
 /* Web components, after the Figma board "10 Web components" (118:1615 light, 408:24928 dark).
    Every size is the Figma size: 1 Figma px = 1 CSS px. Colours are tokens only. Prefix: wc- */
 
-/* ---- board layout shared with the Configurator page ---- */
-.wc-grid{display:grid;gap:var(--wc-gap,96px);min-width:0}
-.wc-part{min-width:0}
-.wc-name{font-size:22px;font-weight:400;line-height:30px;letter-spacing:0;margin:0 0 38px}
-/* a set of variants laid out as the Figma component set: columns side by side, 48 px apart */
-.wc-set{display:grid;grid-template-columns:repeat(var(--wc-cols,2),max-content);gap:48px;align-items:start;width:max-content;padding:25px}
-/* every part's root: resets that the parts need wherever they are shown */
-/* the 6 px of padding leaves room for focus rings, which the scrolling edge would otherwise cut off */
-.wc-r,.wc-r[data-theme]{min-width:0;overflow-x:auto;margin:-6px;padding:6px;background:transparent;color:var(--text-primary)}
-.wc-r.bd-scroll{padding-bottom:14px}
+/* Page layout (specimens, stages, variants, captions) is shared: board.css. Shared with the Configurator page: */
+/* every part's stage: resets that the parts need wherever they are shown */
+.wc-r{color:var(--text-primary)}
+/* a fluid part: the stage takes the page width and the part fills it, up to its 1440 design width */
+/* narrower than its desktop layout holds (1024, or the part's own --wc-min) the stage scrolls instead */
+.wc-fill{width:100%;max-width:1488px}
+.wc-fill>*{width:100%;min-width:var(--wc-min,1024px)}
+/* its variants: the fluid ones take a full line each; in a row, Desktop grows and Mobile keeps its own width */
+.wc-fill>.bd-vars.col>.bd-var{width:100%}
+.wc-fill>.bd-vars:not(.col)>.bd-var:first-child{flex:1 1 1024px;max-width:1440px}
+/* a fixed 1440 design: the stage scrolls sideways within itself, its padding kept at both ends */
+.wc-scroll>.bd-vars{width:max-content;max-width:none}
+.wc-scroll .bd-var{max-width:none}
 .wc-r p{margin:0;max-width:none;text-wrap:wrap}
 .wc-r h4{margin:0;font-weight:300;letter-spacing:0;text-wrap:wrap}
 .wc-r img{display:block}
@@ -60,7 +63,7 @@
 .wc-menu-rule{height:1px;background:var(--stroke-hairline)}
 
 /* ---- Web / Anchor nav ---- */
-.wc-anchor{display:flex;align-items:center;justify-content:center;gap:48px;width:1440px;height:72px;background:var(--surface-canvas);box-shadow:inset 0 1px 0 var(--stroke-hairline),inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.wc-anchor{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:1440px;height:72px;background:var(--surface-canvas);box-shadow:inset 0 1px 0 var(--stroke-hairline),inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
 .wc-anchor button{flex:none;height:40px;padding:8px 0 10px;font-size:16px;font-weight:300;line-height:22px;white-space:nowrap}
 .wc-anchor button[aria-current=true]{box-shadow:inset 0 -2px 0 var(--accent)}
 .wc-anchor.mobile{justify-content:flex-start;gap:24px;width:390px;height:56px;padding-left:16px;overflow-x:auto;scrollbar-width:none}
@@ -89,7 +92,7 @@
 .wc-body{font-size:18px;font-weight:300;line-height:1.6;color:var(--text-secondary)}
 
 /* ---- Web / Hero ---- */
-.wc-hero{position:relative;width:1440px;height:760px;overflow:hidden;background:var(--c-core-black);color:var(--c-core-white)}
+.wc-hero{position:relative;width:100%;max-width:1440px;height:760px;overflow:hidden;background:var(--c-core-black);color:var(--c-core-white)}
 .wc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wc-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--c-extended-hmi-pure-black) 60%,transparent))}
 .wc-hero-txt{position:absolute;left:0;right:0;bottom:96px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -101,7 +104,7 @@
 .wc-hero.mobile .wc-hero-s{font-size:20px;line-height:27px}
 
 /* ---- Web / Section intro ---- */
-.wc-intro{display:flex;flex-direction:column;align-items:center;gap:24px;width:1440px;padding:120px 240px;background:var(--surface-canvas);color:var(--text-primary);text-align:center}
+.wc-intro{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;max-width:1440px;padding:120px 240px;background:var(--surface-canvas);color:var(--text-primary);text-align:center}
 .wc-actions{display:flex;gap:16px}
 .wc-intro.mobile{width:390px;padding:64px 24px}
 .wc-intro.mobile .wc-h{font-size:28px;line-height:38px}
@@ -118,7 +121,7 @@
 .wc-split.mobile .wc-h{font-size:28px;line-height:38px}
 
 /* ---- Web / Banner ---- */
-.wc-banner{display:flex;align-items:center;justify-content:center;width:1440px;height:700px;background:var(--c-core-black);color:var(--c-core-white)}
+.wc-banner{display:flex;align-items:center;justify-content:center;width:100%;max-width:1440px;height:700px;background:var(--c-core-black);color:var(--c-core-white)}
 .wc-banner-txt{display:flex;flex-direction:column;align-items:center;gap:16px;width:640px;text-align:center}
 .wc-banner .wc-eyebrow,.wc-banner .wc-body{color:inherit}
 .wc-banner.mobile{width:390px;height:520px}
