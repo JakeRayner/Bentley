@@ -1,15 +1,8 @@
 /* Templates, after Figma board 05 (353:25835). Screens are built at true size and scaled down with a transform. */
-.hmi-stage.tp-stage{display:grid;gap:24px;justify-items:start;padding:0 0 24px;
+/* Page layout (specimens, stages, variants, captions) is shared: board.css. */
+.hmi-stage.tp-stage{
   /* marker colour for zones and slots, and the colours of the resting horizon artwork, as drawn in Figma */
   --tp-zone:#f0574e;--tp-w-green:#6fd087;--tp-w-green-hi:#afffc7;--tp-w-blue:#255a99;--tp-w-blue-hi:#658dd9;--tp-w-dust:#2a5fb0;--tp-w-sky:#4f9cf0;--tp-w-teal:#7fd9c4;--tp-w-ice:#e2f1ff;--tp-w-glint:#8cc7ff;--tp-w-haze:#1f4f96}
-.tp-row{display:flex;gap:24px;align-items:flex-start}
-.tp-hus{gap:20px}
-.tp-col{display:grid;gap:16px}
-.tp-stage figure{margin:0;display:grid;gap:16px}
-.tp-stage figcaption{display:grid;gap:4px}
-.tp-stage figcaption b{font-size:20px;line-height:27px;font-weight:400}
-.tp-stage figcaption span{font-size:14px;line-height:19px;font-weight:300}
-.tp-h{margin-top:24px;font-size:28px;line-height:38px;font-weight:400;letter-spacing:0}
 .tp-fit{position:relative;flex:none;overflow:hidden}
 .tp-screen{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--surface-canvas);color:var(--text-primary)}
 .tp-screen>*{position:absolute}

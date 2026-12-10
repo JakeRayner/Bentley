@@ -3,21 +3,22 @@ import './board.css'
 import './Kombi.css'
 import { CrystalDial, DialDefs, Telltale, TELLTALE_NAMES, Ic } from './Kombi.dial.jsx'
 import { MapView, AdasView, DoorView, MapBackground } from './Kombi.views.jsx'
+import { Stage, Spec, Vars, Var } from './Controls.kit.jsx'
 
 // Board 13 Kombi cluster (Figma 208:11808). In-car only. Each part below is one component of the board.
-const Stage = ({ shellLight, className = '', children }) => (
-  <div className={'hmi-stage kb-stage' + (className ? ' ' + className : '')} data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>
-)
+const St = ({ shellLight, children }) => <Stage exp="car" shellLight={shellLight} cls="kb">{children}</Stage>
 
 // Speed dial: 0 to 180 mph in steps of five. The light sweeps 1.5 degrees for each mph.
 const SPEEDS = Array.from({ length: 37 }, (_, i) => i * 5)
-export function SpeedDial({ value = 0, unit = 'mph', max = 180 }) {
-  return <CrystalDial value={value} unit={unit} frac={value / max} />
+export function SpeedDial({ value = 0, unit = 'mph', max = 180, ...rest }) {
+  return <CrystalDial value={value} unit={unit} frac={value / max} {...rest} />
 }
 // Power dial: the figure is kW, the light is the share of full power.
-export function PowerDial({ value = 0, power = 0 }) {
-  return <CrystalDial value={value} unit="kW" frac={power / 100} label={`${value} kilowatts, ${power} per cent of full power`} />
+export function PowerDial({ value = 0, power = 0, ...rest }) {
+  return <CrystalDial value={value} unit="kW" frac={power / 100} label={`${value} kilowatts, ${power} per cent of full power`} {...rest} />
 }
+// A set of dials is drawn small: the 560 dial without its glow margin, in a 192 box.
+const SMALL = { size: 192, inset: 48 }
 
 // IODs. tone sets the outline. icon: ['tt', telltale name] or ['ic', library icon name].
 const IODS = {
@@ -75,52 +76,59 @@ export function Iod({ tone = 'info', title, body, icon }) {
   )
 }
 const IodRow = tone => function IodPart({ shellLight }) {
-  return <Stage shellLight={shellLight}><div className="kb-iods">{IODS[tone].map(([t, b, i]) => <Iod key={t} tone={tone} title={t} body={b} icon={i} />)}</div></Stage>
+  return <St shellLight={shellLight}><Vars w={400}>{IODS[tone].map(([t, b, i]) => <Iod key={t} tone={tone} title={t} body={b} icon={i} />)}</Vars></St>
 }
 // The empty slot: where a message sits in a Kombi template.
 export const IodSlot = () => <div className="kb-iod-slot" role="img" aria-label="IOD slot. 400 wide, height hugs the message" />
 function IodSlotPart({ shellLight }) {
-  return <Stage shellLight={shellLight}><div className="kb-iods"><IodSlot /></div></Stage>
+  return <St shellLight={shellLight}><IodSlot /></St>
 }
 
-function SpeedDials({ shellLight }) {
+// board: on the board the dials are a small set. On its own page a part shows one dial at full size first.
+function SpeedDials({ shellLight, board }) {
   return (
-    <Stage shellLight={shellLight}>
-      <DialDefs />
-      <div className="kb-dials">{SPEEDS.map(v => <SpeedDial key={v} value={v} />)}</div>
-    </Stage>
+    <>
+      {!board && <St shellLight={shellLight}><DialDefs /><SpeedDial value={65} /></St>}
+      <St shellLight={shellLight}>
+        {board && <DialDefs />}
+        <Vars w={SMALL.size}>{SPEEDS.map(v => <Var key={v} name={v + ' mph'}><SpeedDial value={v} {...SMALL} /></Var>)}</Vars>
+      </St>
+    </>
   )
 }
 function Telltales({ shellLight }) {
   return (
-    <Stage shellLight={shellLight}>
-      <ul className="kb-tts">{TELLTALE_NAMES.map(n => <li key={n}><Telltale name={n} decorative /><span>{n}</span></li>)}</ul>
-    </Stage>
+    <St shellLight={shellLight}>
+      <Vars w={168}>{TELLTALE_NAMES.map(n => <Var key={n} name={n}><Telltale name={n} decorative /></Var>)}</Vars>
+    </St>
   )
 }
 function CentreViews({ shellLight }) {
   return (
-    <Stage shellLight={shellLight}>
-      <div className="kb-set">
-        <MapView />
-        <MapView route />
-        <AdasView />
-        <DoorView />
-        <MapBackground />
-      </div>
-    </Stage>
+    <St shellLight={shellLight}>
+      <Vars col className="kb-views">
+        <Vars className="kb-views-4">
+          <Var name="Map"><MapView /></Var>
+          <Var name="Map, Route"><MapView route /></Var>
+          <Var name="ADAS"><AdasView /></Var>
+          <Var name="Door"><DoorView /></Var>
+        </Vars>
+        <Var name="Map Background"><MapBackground /></Var>
+      </Vars>
+    </St>
   )
 }
-function PowerDials({ shellLight }) {
+// kW shown, share of full power. The share is the caption: the dial prints the kW itself.
+const POWERS = [[42, 42], [0, 0], [150, 80]]
+function PowerDials({ shellLight, board }) {
   return (
-    <Stage shellLight={shellLight}>
-      <DialDefs />
-      <div className="kb-set">
-        <PowerDial value={42} power={42} />
-        <PowerDial value={0} power={0} />
-        <PowerDial value={150} power={80} />
-      </div>
-    </Stage>
+    <>
+      {!board && <St shellLight={shellLight}><DialDefs /><PowerDial value={42} power={42} /></St>}
+      <St shellLight={shellLight}>
+        {board && <DialDefs />}
+        <Vars>{POWERS.map(([v, p]) => <Var key={v} name={p + '%'}><PowerDial value={v} power={p} {...SMALL} /></Var>)}</Vars>
+      </St>
+    </>
   )
 }
 
@@ -132,21 +140,28 @@ export const PARTS = [
   { id: 'iod-info', title: 'IOD Info', group: G2, Render: IodRow('info'), code: `<Iod tone="info" title="Service due"\n  body="In 21 days. Book through My Bentley."\n  icon={['ic', 'Wrench']} />` },
   { id: 'iod-confirm', title: 'IOD Confirm', group: G2, Render: IodRow('confirm'), code: `<Iod tone="confirm" title="Ready to drive"\n  body="Select D or R."\n  icon={['tt', 'Ready']} />` },
   { id: 'iod-mode', title: 'IOD Mode', group: G2, Render: IodRow('mode'), code: `<Iod tone="mode" title="Bentley mode"\n  body="A signature balance of performance and comfort."\n  icon={['ic', 'Bentley B']} />` },
-  { id: 'iod-slot', title: 'IOD Slot', group: G2, Render: IodSlotPart, code: `<div className="kb-iods">\n  <IodSlot />\n</div>` },
+  { id: 'iod-slot', title: 'IOD Slot', group: G2, Render: IodSlotPart, code: `<IodSlot />` },
   { id: 'telltales', title: 'Telltales', group: G3, Render: Telltales, code: `<Telltale name="Main beam" />\n<Telltale name="Brake system" />\n<Telltale name="Tyre pressure" size={34} k={2 / 3} />` },
   { id: 'centre-view', title: 'Centre View', group: G4, Render: CentreViews, code: `<MapView />\n<MapView route />\n<AdasView />\n<DoorView />\n<MapBackground />` },
   { id: 'power-dial', title: 'Power Dial', group: G4, Render: PowerDials, code: `<PowerDial value={42} power={42} />\n<PowerDial value={0} power={0} />\n<PowerDial value={150} power={80} />` },
 ]
-const SECTIONS = [[G1, 'Speed Dial'], [G2, 'IODs, Driver Information Messages'], [G3, 'Telltales'], [G4, 'Two-Dial', 'kb-row']]
+const SECTIONS = [[G1, 'Speed Dial'], [G2, 'IODs, Driver Information Messages'], [G3, 'Telltales'], [G4, 'Two-Dial']]
 
 export default function Kombi(props) {
   return (
     <article className="bd kb">
       <header><h1>Kombi Cluster</h1></header>
-      {SECTIONS.map(([g, title, cls]) => (
+      {SECTIONS.map(([g, title]) => (
         <section className="bd-sec" key={g}>
-          <h2>{title}</h2>
-          <div className={'kb-parts' + (cls ? ' ' + cls : '')}>{PARTS.filter(p => p.group === g).map(p => <p.Render key={p.id} {...props} />)}</div>
+          <h2 className="bd-h">{title}</h2>
+          <div className="bd-specs">
+            {PARTS.filter(p => p.group === g).map(p => (
+              // a group of one part carries the part's name already, so the specimen needs no second title
+              p.title === title
+                ? <div className="bd-spec" key={p.id}><p.Render {...props} board /></div>
+                : <Spec key={p.id} title={p.title}><p.Render {...props} board /></Spec>
+            ))}
+          </div>
         </section>
       ))}
     </article>

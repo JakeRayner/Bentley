@@ -2,11 +2,12 @@ import React from 'react'
 import './board.css'
 import './Detox.css'
 import { KNURL, DIALS, WATCH } from './Detox.geometry.js'
+import { Stage, Spec, Vars, Var, Matrix } from './Controls.kit.jsx'
 
 // Board 15 Detox dials (Figma 237:51603). In-car only. Every dial is drawn in a 440 x 440 box.
-const Stage = ({ shellLight, children }) => (
-  <div className="hmi-stage dx-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>
-)
+const St = ({ shellLight, children }) => <Stage exp="car" shellLight={shellLight} cls="dx">{children}</Stage>
+// size: the width a dial is shown at. It is always drawn at 440 and scaled as one piece, so the metal keeps its detail.
+const Fit = ({ size = 440, children }) => size === 440 ? children : <div className="dx-fit" style={{ width: size, height: size, '--dx-s': size / 440 }}>{children}</div>
 const C = 220
 const pt = (r, deg, cx = C, cy = C) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)]
 // Angles are degrees clockwise from three o'clock, as in Figma.
@@ -54,7 +55,7 @@ const NAMES = { temp: 'Outside air temperature', compass: 'Compass', chrono: 'Ch
 const UNITS = { temp: v => `${v} degrees Celsius`, compass: v => `heading ${v} degrees`, chrono: v => `${v} seconds` }
 const DEFAULTS = { temp: 8, compass: 315, chrono: 19 }
 // type: temp, compass or chrono. finish: classic, mode or heritage. value moves the needle.
-export function AnalogueDial({ type = 'temp', finish = 'classic', value }) {
+export function AnalogueDial({ type = 'temp', finish = 'classic', value, size }) {
   const g = DIALS[type], v = value === undefined ? DEFAULTS[type] : value
   const turn = type === 'temp' ? (v - 8) * 2.7 : type === 'chrono' ? (v - 19) * 6 : v - 315
   const rg = type === 'compass' ? 118 : 132
@@ -66,6 +67,7 @@ export function AnalogueDial({ type = 'temp', finish = 'classic', value }) {
   )
   const south = type === 'compass' && <Layer key="south" className="dx-needle"><g transform={`rotate(${turn} ${C} ${C})`}><Part p={g.south} className="dx-south" /></g></Layer>
   return (
+    <Fit size={size}>
     <div className={`dx-dial dx-${finish}`} role="img" aria-label={`${NAMES[type]}, ${UNITS[type](v)}`}>
       <i className="dx-cast" /><i className="dx-bezel" />
       <Layer><Knurl /></Layer>
@@ -86,6 +88,7 @@ export function AnalogueDial({ type = 'temp', finish = 'classic', value }) {
       <Layer><Sheen r={188.16} w={7.68} a0={189} a1={261} peak={.65} /></Layer>
       <i className="dx-shade" />
     </div>
+    </Fit>
   )
 }
 
@@ -121,18 +124,21 @@ const WATCH_LAYERS = (() => {
   flush()
   return layers
 })()
-export function ChronographWatch() {
+export function ChronographWatch({ size }) {
   return (
-    <div className="dx-dial dx-watch" role="img" aria-label="Chronograph watch, Breitling for Bentley, showing ten past ten">
-      <svg width="0" height="0" aria-hidden="true" className="dx-defs"><defs><linearGradient id="dxw-steel"><stop offset="0" className="dx-st0" /><stop offset=".5" className="dx-st1" /><stop offset="1" className="dx-st2" /></linearGradient></defs></svg>
-      {WATCH_LAYERS}
-    </div>
+    <Fit size={size}>
+      <div className="dx-dial dx-watch" role="img" aria-label="Chronograph watch, Breitling for Bentley, showing ten past ten">
+        <svg width="0" height="0" aria-hidden="true" className="dx-defs"><defs><linearGradient id="dxw-steel"><stop offset="0" className="dx-st0" /><stop offset=".5" className="dx-st1" /><stop offset="1" className="dx-st2" /></linearGradient></defs></svg>
+        {WATCH_LAYERS}
+      </div>
+    </Fit>
   )
 }
 
 // Breathing ring. progress: 0 to 1, how far round the breath has travelled.
-export function BreathingRing({ prompt = 'Breathe in', time = '4 seconds', progress = .55 }) {
+export function BreathingRing({ prompt = 'Breathe in', time = '4 seconds', progress = .55, size }) {
   return (
+    <Fit size={size}>
     <div className="dx-dial dx-breath" role="img" aria-label={`${prompt}, ${time}`}>
       <i className="dx-halo1" /><i className="dx-halo2" />
       <Layer>
@@ -142,6 +148,7 @@ export function BreathingRing({ prompt = 'Breathe in', time = '4 seconds', progr
       <i className="dx-core" /><i className="dx-light" />
       <div className="dx-prompt"><b>{prompt}</b><span>{time}</span></div>
     </div>
+    </Fit>
   )
 }
 
@@ -160,20 +167,28 @@ export function PhotoWidget({ kicker = 'Photos from My Bentley', title = 'Shared
   return <div className="dx-glass-card dx-w dx-photo"><img src={src} alt="The cabin of the car, seen from the rear seats" /><span className="dx-k">{kicker}</span><b>{title}</b></div>
 }
 
-const TYPES = ['temp', 'compass', 'chrono'], FINISHES = ['classic', 'mode', 'heritage']
-function AnalogueDials({ shellLight }) {
-  return <Stage shellLight={shellLight}><div className="dx-set">{FINISHES.map(f => TYPES.map(t => <AnalogueDial key={f + t} type={t} finish={f} />))}</div></Stage>
+// On the board the dials are drawn at half size, several to a row. On its own page a part shows one dial at full size first.
+const SMALL = 220
+const TYPES = [['temp', 'Temperature'], ['compass', 'Compass'], ['chrono', 'Chronometer']], FINISHES = [['classic', 'Classic'], ['mode', 'Mode'], ['heritage', 'Heritage']]
+function AnalogueDials({ shellLight, board }) {
+  return (
+    <>
+      {!board && <St shellLight={shellLight}><AnalogueDial /></St>}
+      <Matrix exp="car" shellLight={shellLight} cls="dx" label="Analogue dial, by finish and type" cols={TYPES} rows={FINISHES} colW={SMALL} labelW={96}
+        cell={(f, t) => <AnalogueDial type={t} finish={f} size={SMALL} />} />
+    </>
+  )
 }
-const one = C0 => function Part1({ shellLight }) { return <Stage shellLight={shellLight}><C0 /></Stage> }
+const one = C0 => function Part1({ shellLight, board }) { return <St shellLight={shellLight}><C0 size={board ? SMALL : undefined} /></St> }
 function Widgets({ shellLight }) {
   return (
-    <Stage shellLight={shellLight}>
-      <div className="dx-widgets">
-        <ClockWidget />
-        <CalendarWidget events={[['20:00', 'Dinner reservation'], ['Tomorrow 09:30', 'Torcal service collection'], ['Wednesday', 'Anniversary']]} />
-        <PhotoWidget />
-      </div>
-    </Stage>
+    <St shellLight={shellLight}>
+      <Vars w={520}>
+        <Var name="Clock"><ClockWidget /></Var>
+        <Var name="Calendar"><CalendarWidget events={[['20:00', 'Dinner reservation'], ['Tomorrow 09:30', 'Torcal service collection'], ['Wednesday', 'Anniversary']]} /></Var>
+        <Var name="Photo"><PhotoWidget /></Var>
+      </Vars>
+    </St>
   )
 }
 const G1 = 'Dials', G2 = 'Widgets'
@@ -195,14 +210,9 @@ export default function Detox(props) {
       <header><h1>Detox Dials</h1></header>
       {SECTIONS.map(([g, title]) => (
         <section className="bd-sec" key={g}>
-          <h2>{title}</h2>
-          <div className="dx-grid">
-            {PARTS.filter(p => p.group === g).map(p => (
-              <div className="dx-block" key={p.id}>
-                <h3 className="dx-lab">{p.label}</h3>
-                <p.Render {...props} />
-              </div>
-            ))}
+          <h2 className="bd-h">{title}</h2>
+          <div className="bd-specs">
+            {PARTS.filter(p => p.group === g).map(p => <Spec key={p.id} title={p.title} wide={p.id === 'analogue-dial'}><p.Render {...props} board /></Spec>)}
           </div>
         </section>
       ))}

@@ -1,14 +1,8 @@
 /* In-Car Components. Sizes, gaps, type and effects from the Figma board "12 In-car components" (42:2).
    Every class is page scoped (icc-). Colours are tokens; glow strengths are the Figma accent/glow steps. */
 
-/* board layout: section title, then items 72 apart, each a 20 px label 20 above its part */
-.icc-sec{gap:48px}
-.icc-items{display:grid;gap:72px;min-width:0}
-.icc-item{display:grid;gap:20px;min-width:0}
-.icc-lab{font-size:20px;line-height:27px;font-weight:400;letter-spacing:0;margin:0}
-
-/* each part sits in its own in-car stage; glows and soft shadows may spill past it, as on the board */
-.hmi-stage.icc-stage{overflow:visible;min-width:0;max-width:100%}
+/* Page layout (specimens, stages, variants, captions, the matrix) is shared: board.css. This file is the components.
+   Each part sits in its own stage in the in-car theme; the 24 stage padding is the room for glows. */
 .icc-stage,.icc-stage [data-theme]{
   --icc-g70:color-mix(in srgb,var(--accent-glow) 70%,transparent);
   --icc-g40:color-mix(in srgb,var(--accent-glow) 40%,transparent);
@@ -18,25 +12,20 @@
   --icc-sheen:color-mix(in srgb,var(--c-core-white) 14%,transparent);
 }
 .icc-stage [data-theme]{background:none}
-.hmi-stage.icc-clipx{overflow-x:clip}
+/* two widgets to a row where the page holds them only with a narrower box (Widget in the jsx) */
+.bd-stage.icc-tight{padding:8px}
 .icc-stage button{-webkit-tap-highlight-color:transparent}
 .icc-stage button:active{opacity:.7}
 
-/* a component set: variants side by side, 24 in from the edge as the Figma set frame */
-.icc-set{display:flex;align-items:flex-start;gap:40px;padding:24px;width:max-content}
-.icc-set.icc-col{flex-direction:column;gap:24px}
-.icc-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%}
-.icc-scroll.icc-pad{padding-bottom:64px;margin-bottom:-64px}
-/* a whole figure, drawn at its real size and scaled to the page width */
-.icc-fit{width:100%}
-.icc-fit>div>div{transform-origin:0 0}
-.icc-fit-scroll{overflow-x:auto;overflow-y:hidden}
+/* a whole figure, drawn at its real size and scaled to the room it has (Fit in the jsx) */
+.icc-fit{flex:none}
+.icc-fit>div{transform-origin:0 0}
 
 /* glass surface: tiles, the pill toggle and widgets */
 .icc-glass{background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));box-shadow:inset 0 1px 0 var(--icc-sheen),0 20px 60px -15px var(--glass-shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 
 /* ---------- Car assets ---------- */
-.icc-cars{gap:48px;align-items:center}
+.icc-cars{align-items:center}
 .icc-cars img{display:block}
 
 /* ---------- Backgrounds ---------- */
@@ -85,7 +74,6 @@
 .icc-stg img{position:absolute;left:159px;top:45px;width:640px;height:302px}
 
 /* ---------- Buttons ---------- */
-.icc-modes{display:grid;grid-template-columns:repeat(6,104px);gap:24px}
 .icc-mode{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;color:var(--text-primary)}
 /* selected: a 2.5 px cut-glass ring, on every mode including the Bentley B */
 .icc-mode:is([aria-pressed=true],[aria-checked=true])::before{content:'';position:absolute;inset:0;border-radius:50%;padding:2.5px;
@@ -142,7 +130,6 @@
 .icc-ovh button{display:grid;place-items:center;width:40px;height:40px}
 .icc-ovh .icc-ovt{position:absolute;left:384px;width:900px;text-align:center}
 
-.icc-heads{align-items:flex-start}
 .icc-hd{white-space:nowrap}
 .icc-hd-title{font-size:40px;line-height:55px;font-weight:300}
 .icc-hd-sub{font-size:32px;line-height:44px;font-weight:300}
@@ -150,14 +137,14 @@
 .icc-hd-mode{font-size:44px;line-height:60px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 .icc-hd-desc{font-size:30px;line-height:41px;font-weight:300}
 
-.icc-divider{position:relative;width:12px;height:1180px}
+/* 1180 high on the display; drawn at its real width and only as long as the Heading specimen beside it */
+.icc-divider{position:relative;width:12px;height:422px}
 .icc-divider::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--icc-g40) 6%,var(--icc-g24) 50%,transparent);filter:blur(4px)}
 .icc-divider::after{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--accent) 5%,color-mix(in srgb,var(--accent) 70%,transparent) 45%,transparent)}
 
-.icc-crease{position:relative;width:1668px;height:2px;top:22px;background:repeating-linear-gradient(90deg,var(--telltale-red) 0 12px,transparent 12px 20px)}
-.icc-crease span{position:absolute;left:1408px;top:-22px;font-size:14px;line-height:19px;font-weight:400;letter-spacing:.06em;color:var(--telltale-red);white-space:nowrap}
+.icc-crease{position:relative;max-width:100%;height:24px;background:repeating-linear-gradient(90deg,var(--telltale-red) 0 12px,transparent 12px 20px) 0 100%/100% 2px no-repeat}
+.icc-crease span{position:absolute;right:0;top:0;font-size:14px;line-height:19px;font-weight:400;letter-spacing:.06em;color:var(--telltale-red);white-space:nowrap}
 
-.icc-dock{display:flex;gap:24px;width:max-content}
 .icc-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:168px;height:168px;font-size:24px;line-height:32px;font-weight:400}
 
 /* the cluster is always dark, so a Kombi message keeps white on black in both themes */

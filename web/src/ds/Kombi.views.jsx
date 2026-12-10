@@ -50,11 +50,11 @@ export function AdasView() {
           <path d="M-60 400L192 40M460 400L208 40" className="kb-road-edge" />
           <path d="M120 400L197 40M280 400L203 40" className="kb-road-lane" />
         </svg>
-        <img src={CAR} alt="" className="kb-car" style={{ left: 187.25, top: 122.91, width: 25.5, height: 53.97 }} />
+        <img src={CAR} alt="" className="kb-vehicle" style={{ left: 187.25, top: 122.91, width: 25.5, height: 53.97 }} />
         <i className="kb-gap" style={{ left: 170, top: 252, width: 60 }} />
         <i className="kb-gap" style={{ left: 174, top: 232, width: 52 }} />
         <i className="kb-gap" style={{ left: 178, top: 212, width: 44 }} />
-        <img src={CAR} alt="" className="kb-car" style={{ left: 174.5, top: 273.83, width: 51, height: 107.95 }} />
+        <img src={CAR} alt="" className="kb-vehicle" style={{ left: 174.5, top: 273.83, width: 51, height: 107.95 }} />
       </div>
       <div className="kb-acc">
         <Telltale name="Adaptive cruise" size={32} k={2 / 3} decorative />
@@ -69,7 +69,7 @@ export function DoorView() {
     <div className="kb-view" role="img" aria-label="Rear left door open">
       <div className="kb-door">
         <p>Rear left door open</p>
-        <img src={CAR} alt="" className="kb-car" style={{ left: 98.8, top: 74.38, width: 122.4, height: 259.08 }} />
+        <img src={CAR} alt="" className="kb-vehicle" style={{ left: 98.8, top: 74.38, width: 122.4, height: 259.08 }} />
         <i className="kb-door-open" />
       </div>
     </div>

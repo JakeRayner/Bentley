@@ -1,11 +1,12 @@
 // In-Car Components: the Figma board "12 In-car components" (42:2) built as live parts.
 // PARTS holds one entry per component on the board, in board order. The page below is only the
-// title plus every part under its section title, so the board page and the parts cannot drift apart.
+// title plus every part as a specimen under its group title, so the board page and the parts cannot drift apart.
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import './board.css'
 import './InCarComponents.css'
 import { MODES } from '../data.js'
 import { Icon } from '../icons.jsx'
+import { Vars, Var, Spec, Matrix, useRoom } from './Controls.kit.jsx'
 import { EXTRA } from './InCarComponents.icons.js'
 import { streamPaths, gaugeCuts, gaugeGlitter } from './InCarComponents.art.js'
 
@@ -24,43 +25,60 @@ function Ic({ name, size = 24 }) {
   )
 }
 
-// Every part renders inside its own in-car stage, so it works on its own page too.
+// Every part renders inside its own stage: the shared soft shadow box (board.css), in the in-car theme,
+// as wide as its content. So a part works on its own page too.
 function Stage({ light, className = '', children }) {
-  return <div className={'hmi-stage icc-stage ' + className} data-theme={themeOf(light)}>{children}</div>
+  return <div className={'bd-stage hmi-stage icc-stage' + (className ? ' ' + className : '')} data-theme={themeOf(light)}>{children}</div>
 }
-// A whole figure at its real size, scaled down to the width it is given. Everything inside stays live DOM.
-// min stops it shrinking past the point where it can be read; below that it scrolls sideways instead.
-function Fit({ w, h, min = 0, children }) {
+
+const GAP = 24  // between specimens in a row, and between variants (board.css)
+const CAP = 480 // the tallest a piece of artwork is drawn on the board
+const px = (node, a, b) => { const cs = getComputedStyle(node); return parseFloat(cs[a]) + parseFloat(cs[b]) }
+// The page column a part sits in: the board's row of specimens, or the part's own page.
+const hostOf = el => el.closest('.bd-specs,.pp-ex') || el.parentNode
+
+// A whole figure at its real size (w x h), drawn smaller only when the page cannot hold it. Everything inside stays live DOM.
+// cols: how many of these share a row on the board. art: full-screen artwork, which is also kept to CAP high on the
+// board and to the height of the window on its own page. min stops a bar shrinking past the point where it can be
+// read; below that the stage scrolls sideways instead.
+function Fit({ w, h, min = 0, cols = 1, art, children }) {
   const ref = useRef(null)
-  const [fit, setFit] = useState(1)
+  const [s, setS] = useState(1)
   useLayoutEffect(() => {
     const el = ref.current
-    const calc = () => setFit(Math.min(1, el.clientWidth / w))
+    const host = hostOf(el), stage = el.closest('.bd-stage')
+    const calc = () => {
+      const own = host.matches('.pp-ex')
+      const row = host.clientWidth - px(host, 'paddingLeft', 'paddingRight')
+      const pad = stage ? px(stage, 'paddingLeft', 'paddingRight') : 0
+      const n = own || (row - GAP) / 2 - pad < 320 ? 1 : cols
+      const room = (row - (n - 1) * GAP) / n - pad
+      const tall = !art ? Infinity : own ? Math.max(CAP, window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 48) : CAP
+      const fit = Math.min(1, room / w, tall / h)
+      setS(Math.max(min, fit < 1 ? Math.floor(w * fit) / w : 1))
+    }
     calc()
     const ro = new ResizeObserver(calc)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [w])
-  const s = Math.max(min, fit)
+    ro.observe(host)
+    window.addEventListener('resize', calc)
+    return () => { ro.disconnect(); window.removeEventListener('resize', calc) }
+  }, [w, h, min, cols, art])
   return (
-    <div ref={ref} className={'icc-fit' + (s > fit ? ' icc-fit-scroll' : '')} style={{ maxWidth: w }}>
-      <div style={{ width: w * s, height: h * s }}><div style={{ width: w, height: h, transform: `scale(${s})` }}>{children}</div></div>
+    <div ref={ref} className="icc-fit" style={{ width: w * s, height: h * s }}>
+      <div style={{ width: w, height: h, transform: s < 1 ? `scale(${s})` : undefined }}>{children}</div>
     </div>
   )
 }
-const Scroll = ({ pad, children }) => <div className={'icc-scroll' + (pad ? ' icc-pad' : '')}>{children}</div>
 
 /* ---------- Car assets ---------- */
 const CAR_FRONT = './ds/incar/car-front.webp', CAR_TOP = './ds/incar/car-top.webp'
 function CarRender({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Scroll>
-        <div className="icc-set icc-cars">
-          <img src={CAR_FRONT} width="640" height="302" alt="Torcal, front three-quarter view" />
-          <img src={CAR_TOP} width="143" height="302" alt="Torcal, seen from above" />
-        </div>
-      </Scroll>
+      <Vars className="icc-cars">
+        <Var name="Front 3/4"><img src={CAR_FRONT} width="640" height="302" alt="Torcal, front three-quarter view" /></Var>
+        <Var name="Top-Down"><img src={CAR_TOP} width="143" height="302" alt="Torcal, seen from above" /></Var>
+      </Vars>
     </Stage>
   )
 }
@@ -77,7 +95,7 @@ const Rays = () => <div className="icc-rays">{RAYS.map(([left, width, pts], i) =
 function AmbientLight({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Fit w={1668} h={1592}>
+      <Fit w={1668} h={1592} cols={2} art>
         <div className="icc-bg icc-amb" role="img" aria-label="Ambient light background">
           <span className="icc-glow icc-l1" /><span className="icc-glow icc-l2" /><span className="icc-sweep" /><Rays /><span className="icc-vig" />
         </div>
@@ -88,7 +106,7 @@ function AmbientLight({ shellLight }) {
 function LightBackground({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Fit w={1668} h={1592}>
+      <Fit w={1668} h={1592} cols={2} art>
         <div className="icc-bg icc-lbg" role="img" aria-label="Light background"><span className="icc-glow icc-l1" /><Rays /></div>
       </Fit>
     </Stage>
@@ -97,7 +115,7 @@ function LightBackground({ shellLight }) {
 function KombiAmbient({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Fit w={1920} h={506}>
+      <Fit w={1920} h={506} art>
         <div className="icc-bg icc-kom" role="img" aria-label="Kombi ambient background">
           <span className="icc-glow icc-l1" /><span className="icc-glow icc-l2" /><span className="icc-glow icc-l3" /><span className="icc-vig" />
         </div>
@@ -124,7 +142,7 @@ const WINGS_MASK = { WebkitMask: 'url(./assets/wings-negative.svg) -100px -77px 
 function DetoxWings({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Fit w={1280} h={840}>
+      <Fit w={1280} h={840} art>
         <div className="icc-detox" role="img" aria-label="Bentley wings in a pool of white light">
           <span className="icc-spot" />
           <span className="icc-wglow"><span className="icc-wings" style={WINGS_MASK} /></span>
@@ -149,18 +167,16 @@ function StagePart({ shellLight }) {
 }
 
 /* ---------- Buttons ---------- */
+const MODE_W = 128 // a matrix column: the 104 button, widened to hold the longest mode name
 function ModeButton({ m, light, ...rest }) {
   return <button className={'icc-mode' + (m.id === 'bentley' ? ' icc-mode-b' : '')} data-theme={modeTheme(m, light)} {...rest}><Ic name={m.icon} size={40} /></button>
 }
+const MODE_COLS = MODES.map(m => [m.id, m.name]), MODE_ROWS = [['0', 'Off'], ['1', 'On']]
 function Mode({ shellLight }) {
-  // top row off, bottom row on, one column per drive mode; each button still toggles
+  // one column per drive mode, a row off and a row on; each button still toggles
   const [on, setOn] = useState(() => Object.fromEntries(MODES.flatMap(m => [[m.id + 0, false], [m.id + 1, true]])))
-  const cell = (m, row) => { const k = m.id + row; return <ModeButton key={k} m={m} light={shellLight} aria-pressed={on[k]} aria-label={m.name} onClick={() => setOn(s => ({ ...s, [k]: !s[k] }))} /> }
-  return (
-    <Stage light={shellLight}>
-      <Scroll><div className="icc-set icc-modes">{MODES.map(m => cell(m, 0))}{MODES.map(m => cell(m, 1))}</div></Scroll>
-    </Stage>
-  )
+  const cell = (row, id) => { const k = id + row, m = MODES.find(x => x.id === id); return <ModeButton m={m} light={shellLight} aria-pressed={on[k]} aria-label={m.name} onClick={() => setOn(s => ({ ...s, [k]: !s[k] }))} /> }
+  return <Matrix exp="car" shellLight={shellLight} cls="icc" label="Mode" cols={MODE_COLS} rows={MODE_ROWS} colW={MODE_W} labelW={40} cell={cell} />
 }
 function SelectorRow({ start, light }) {
   // the selected mode stays in the centre with two neighbours either side
@@ -175,7 +191,7 @@ function SelectorRow({ start, light }) {
 function ModeSelector({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Scroll><div className="icc-set icc-col">{MODES.map((m, i) => <SelectorRow key={m.id} start={i} light={shellLight} />)}</div></Scroll>
+      <Vars col>{MODES.map((m, i) => <SelectorRow key={m.id} start={i} light={shellLight} />)}</Vars>
     </Stage>
   )
 }
@@ -202,10 +218,10 @@ function MenuRowCell({ icon, label, active, rail }) {
   )
 }
 function MenuRow({ shellLight }) {
-  return <Stage light={shellLight}><Scroll><div className="icc-set"><MenuRowCell icon="steering" label="Driving" /><MenuRowCell icon="steering" label="Driving" active /></div></Scroll></Stage>
+  return <Stage light={shellLight}><Vars col><Var name="Default"><MenuRowCell icon="steering" label="Driving" /></Var><Var name="Active"><MenuRowCell icon="steering" label="Driving" active /></Var></Vars></Stage>
 }
 function SettingsRailItem({ shellLight }) {
-  return <Stage light={shellLight}><Scroll><div className="icc-set"><MenuRowCell icon="gear" label="General" rail /><MenuRowCell icon="gear" label="General" rail active /></div></Scroll></Stage>
+  return <Stage light={shellLight}><Vars col><Var name="Default"><MenuRowCell icon="gear" label="General" rail /></Var><Var name="Active"><MenuRowCell icon="gear" label="General" rail active /></Var></Vars></Stage>
 }
 function SettingsRowCell({ label, selected }) {
   return (
@@ -217,7 +233,7 @@ function SettingsRowCell({ label, selected }) {
   )
 }
 function SettingsRow({ shellLight }) {
-  return <Stage light={shellLight}><Scroll><div className="icc-set icc-col"><SettingsRowCell label="Language" /><SettingsRowCell label="Language" selected /></div></Scroll></Stage>
+  return <Stage light={shellLight}><Vars col><Var name="Default"><SettingsRowCell label="Language" /></Var><Var name="Selected"><SettingsRowCell label="Language" selected /></Var></Vars></Stage>
 }
 
 /* ---------- Controls ---------- */
@@ -226,7 +242,7 @@ function Dots({ start }) {
   return <div className="icc-dots" role="group" aria-label="Pages">{[0, 1, 2].map(i => <button key={i} aria-label={`Page ${i + 1}`} aria-current={at === i ? 'true' : undefined} onClick={() => setAt(i)} />)}</div>
 }
 function PageDots({ shellLight }) {
-  return <Stage light={shellLight}><div className="icc-set"><Dots start={0} /><Dots start={1} /><Dots start={2} /></div></Stage>
+  return <Stage light={shellLight}><Vars>{[0, 1, 2].map(i => <Var key={i} name={'Active ' + (i + 1)}><Dots start={i} /></Var>)}</Vars></Stage>
 }
 
 /* ---------- Structure and messages ---------- */
@@ -273,30 +289,41 @@ function OverlayHeader({ shellLight }) {
     </Stage>
   )
 }
+const HEADS = [['title', 'Title'], ['sub', 'Subtitle'], ['acc', 'Accent'], ['mode', 'Mode Name'], ['desc', 'Mode Description']]
 function Heading({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Scroll>
-        <div className="icc-set icc-heads">
-          {['title', 'sub', 'acc', 'mode', 'desc'].map(k => <span key={k} className={'icc-hd icc-hd-' + k}>Ride height</span>)}
-        </div>
-      </Scroll>
+      <Vars col>
+        {HEADS.map(([k, n]) => <Var key={k} name={n}><span className={'icc-hd icc-hd-' + k}>Ride height</span></Var>)}
+      </Vars>
     </Stage>
   )
 }
 function AccentDivider({ shellLight }) {
   return <Stage light={shellLight}><div className="icc-divider" role="separator" aria-orientation="vertical" /></Stage>
 }
+// The crease runs the width of the display (1668), or of the page where that is narrower; the line and its note keep their size.
+function Crease() {
+  const [ref, room] = useRoom()
+  return <div ref={ref} className="icc-crease" style={{ width: Math.min(1668, room || 1668) }}><span>Crease: curved touch area below</span></div>
+}
 function CurvedZone({ shellLight }) {
-  return <Stage light={shellLight}><Fit w={1668} h={24} min={0.5}><div className="icc-crease"><span>Crease: curved touch area below</span></div></Fit></Stage>
+  return <Stage light={shellLight}><Crease /></Stage>
 }
 const DOCK = [['nav', 'Navigation'], ['music', 'Media'], ['phone', 'Phone'], ['car', 'Car'], ['fan', 'Climate'], ['seat', 'Seats'], ['charge', 'Charging'], ['appStudio', 'Apps']]
-function AppDock({ shellLight }) {
+// Eight shortcuts in one row on the display. Where the page is narrower the row folds evenly (4, then 2) and the tiles keep their size.
+function Dock() {
+  const [ref, room] = useRoom()
+  const fit = Math.floor(((room || 1e5) + GAP) / (168 + GAP))
+  const n = fit >= 8 ? 8 : fit >= 4 ? 4 : fit >= 2 ? 2 : 1
   return (
-    <Stage light={shellLight}>
-      <Scroll pad><div className="icc-dock">{DOCK.map(([i, l]) => <button key={l} className="icc-glass"><Ic name={i} size={52} /><span>{l}</span></button>)}</div></Scroll>
-    </Stage>
+    <div ref={ref} className="bd-vars grid icc-dock" style={{ gridTemplateColumns: `repeat(${n},168px)` }}>
+      {DOCK.map(([i, l]) => <button key={l} className="icc-glass"><Ic name={i} size={52} /><span>{l}</span></button>)}
+    </div>
   )
+}
+function AppDock({ shellLight }) {
+  return <Stage light={shellLight}><Dock /></Stage>
 }
 function KombiCard({ type }) {
   return (
@@ -309,7 +336,7 @@ function KombiCard({ type }) {
 }
 function KombiMessage({ shellLight }) {
   // Type=Info and Type=Warning are drawn the same on the Figma board
-  return <Stage light={shellLight}><Scroll><div className="icc-set"><KombiCard type="Info" /><KombiCard type="Warning" /></div></Scroll></Stage>
+  return <Stage light={shellLight}><Vars><Var name="Info"><KombiCard type="Info" /></Var><Var name="Warning"><KombiCard type="Warning" /></Var></Vars></Stage>
 }
 
 /* ---------- Crystal ---------- */
@@ -318,7 +345,7 @@ const CRYSTAL_MASK = { WebkitMask: 'url(./img/crystal-alpha.png) 0 0 / 100% 100%
 function CrystalSculpture({ shellLight }) {
   return (
     <Stage light={shellLight}>
-      <Fit w={1668} h={960}><div className="icc-cx" role="img" aria-label="Crystal sculpture"><i style={CRYSTAL_MASK} /></div></Fit>
+      <Fit w={1668} h={960} art><div className="icc-cx" role="img" aria-label="Crystal sculpture"><i style={CRYSTAL_MASK} /></div></Fit>
     </Stage>
   )
 }
@@ -367,10 +394,28 @@ function MapPart({ shellLight }) {
   return <Stage light={shellLight}><Fit w={960} h={600}><MapArt /></Fit></Stage>
 }
 
-function Widget({ light, label, icon, head, h, clip, wide, children }) {
+// Two widgets share a row on the board. Where the row holds two only with a narrower box (1512 wide), the stage takes 8 padding.
+function useTight() {
+  const ref = useRef(null)
+  const [tight, setTight] = useState(false)
+  useLayoutEffect(() => {
+    const host = hostOf(ref.current)
+    if (!host.matches('.bd-specs')) return undefined
+    const calc = () => { const row = host.clientWidth - px(host, 'paddingLeft', 'paddingRight'); setTight(row < 2 * (520 + 48) + GAP && row >= 2 * (520 + 16) + GAP) }
+    calc()
+    const ro = new ResizeObserver(calc)
+    ro.observe(host)
+    return () => ro.disconnect()
+  }, [])
+  return [ref, tight]
+}
+// run: how far a line runs past the right edge of the widget, so the stage holds it.
+function Widget({ light, label, icon, head, h, clip, run = 0, children }) {
+  const [ref, tight] = useTight()
   return (
-    <Stage light={light} className={wide ? 'icc-clipx' : ''}>
-      <Fit w={520} h={h}>
+    <Stage light={light} className={tight ? 'icc-tight' : ''}>
+      <span ref={ref} hidden />
+      <Fit w={520 + run} h={h}>
         <div className={'icc-w icc-glass' + (clip ? ' icc-clipw' : '')} style={{ height: h }} role="group" aria-label={label}>
           <div className="icc-wh"><Ic name={icon} size={36} /><span>{head}</span></div>
           {children}
@@ -481,7 +526,7 @@ function EnergyWidget({ shellLight }) {
 }
 function AssistantWidget({ shellLight }) {
   return (
-    <Widget light={shellLight} label="Assistant" icon="mic" head="Assistant" h={360} wide>
+    <Widget light={shellLight} label="Assistant" icon="mic" head="Assistant" h={360} run={52}>
       {/* on the board this line is wider than the widget and runs past its right edge */}
       <span className="icc-l">Good morning, Jake</span>
       <span className="icc-c">Try “Warm my seat” or “Take me home”</span>
@@ -708,14 +753,11 @@ export default function InCarComponents(props) {
     <article className="bd icc">
       <header><h1>In-Car Components</h1></header>
       {groups.map(g => (
-        <section key={g} className="bd-sec icc-sec">
-          <h2>{g}</h2>
-          <div className="icc-items">
+        <section key={g} className="bd-sec">
+          <h2 className="bd-h">{g}</h2>
+          <div className="bd-specs">
             {PARTS.filter(p => p.group === g).map(p => (
-              <div key={p.id} className="icc-item">
-                <h3 className="icc-lab">{p.label}</h3>
-                <p.Render {...props} />
-              </div>
+              <Spec key={p.id} title={p.title} data-part={p.id}><p.Render {...props} /></Spec>
             ))}
           </div>
         </section>

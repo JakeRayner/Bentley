@@ -5,6 +5,7 @@ import './Templates.css'
 import { Icon } from '../icons.jsx'
 import { CrystalDial, DialDefs, Telltale } from './Kombi.dial.jsx'
 import { MapBackground } from './Kombi.views.jsx'
+import { Spec, Vars, Var } from './Controls.kit.jsx'
 
 // Board 05 Templates, head unit and Kombi (Figma 353:25835). In-car only.
 // Every screen is built at its true size (head unit 1668 x 1592, Kombi 1920 x 506) and scaled down to fit.
@@ -113,11 +114,12 @@ function HeadUnit({ label, children, header, divider }) {
     </Screen>
   )
 }
+// name, label, divider, header, guides
 const HU = [
-  ['Head unit template, rail and two columns', true, null, [[48, 560, 'Menu rail 560'], [608, 64, ''], [672, 462, 'Column 1  462'], [1158, 462, 'Column 2  462']]],
-  ['Head unit template, rail and one column', true, null, [[48, 560, 'Menu rail 560'], [608, 64, ''], [672, 948, 'Column  948']]],
-  ['Head unit template, full width, two columns', false, null, [[48, 774, 'Column 1  774'], [846, 774, 'Column 2  774']]],
-  ['Head unit template, car off, two columns under an overlay header', false, <div className="tp-overlay" key="o"><span>Goodbye</span><i><Icon name="close" size={40} /></i></div>, [[48, 774, 'Column 1  774', 150, 1270], [846, 774, 'Column 2  774', 150, 1270]]],
+  ['Rail and Two Columns', 'Head unit template, rail and two columns', true, null, [[48, 560, 'Menu rail 560'], [608, 64, ''], [672, 462, 'Column 1  462'], [1158, 462, 'Column 2  462']]],
+  ['Rail and One Column', 'Head unit template, rail and one column', true, null, [[48, 560, 'Menu rail 560'], [608, 64, ''], [672, 948, 'Column  948']]],
+  ['Full Width, Two Columns', 'Head unit template, full width, two columns', false, null, [[48, 774, 'Column 1  774'], [846, 774, 'Column 2  774']]],
+  ['Car Off, Two Columns', 'Head unit template, car off, two columns under an overlay header', false, <div className="tp-overlay" key="o"><span>Goodbye</span><i><Icon name="close" size={40} /></i></div>, [[48, 774, 'Column 1  774', 150, 1270], [846, 774, 'Column 2  774', 150, 1270]]],
 ]
 
 // Resting state: the two wings of light either side of the speed. Drawn here; the sparkle is seeded so it never changes.
@@ -162,40 +164,63 @@ const WingDefs = () => (
 )
 const Dial = ({ x, value, unit, frac }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={frac} size={500} /></div>
 
+// Every stage is the in-car canvas, with the marker and artwork colours of this board.
+const St = ({ shellLight, children }) => <div className="bd-stage hmi-stage kb-stage tp-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>
+
 export default function Templates({ shellLight }) {
   return (
     <article className="bd tp">
       <header><h1>Templates</h1></header>
       <section className="bd-sec">
-        <h2>In-Car</h2>
-        <div className="hmi-stage kb-stage tp-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>
-          <DialDefs /><WingDefs />
-          <div className="tp-row tp-top">
-            <figure><figcaption><b>Head unit, centre display</b><span>1668 × 1592 px, 12.25 in, about 188 ppi</span></figcaption><HeadUnitZones /></figure>
-            <figure><figcaption><b>Kombi, driver display</b><span>1920 × 506 px, proposal</span></figcaption><KombiZones /></figure>
-          </div>
-          <h3 className="tp-h">Head unit templates</h3>
-          <div className="tp-row tp-hus">
-            {HU.map(([label, divider, header, guides]) => (
-              <HeadUnit key={label} label={label} divider={divider} header={header}>{guides.map(([x, w, l, y, h]) => <Guide key={x} x={x} w={w} label={l} y={y} h={h} />)}</HeadUnit>
-            ))}
-          </div>
-          <h3 className="tp-h">Kombi templates</h3>
-          <div className="tp-col">
-            <Kombi label="Kombi template, welcome. Welcome Jake, with an IOD slot either side" gear="P"><p className="tp-k-greet" style={{ top: 210 }}>Welcome Jake</p></Kombi>
-            <Kombi label="Kombi template, goodbye. Goodbye Jake, with the trip summary and an IOD slot either side" gear="P">
-              <p className="tp-k-greet" style={{ top: 150 }}>Goodbye Jake</p>
-              <dl className="tp-k-trip"><div><dt>Driving time</dt><dd>2 min</dd></div><div><dt>Average speed</dt><dd>0 mph</dd></div><div><dt>Distance</dt><dd>0.0 mi</dd></div></dl>
-            </Kombi>
-            <Kombi label="Kombi template, resting. Speed 0 mph between two wings of light, no telltales" gear="P" telltales={false} slots={[420, 1100]}>
-              <Wing /><Wing right />
-              <span className="tp-k-speed">0</span><span className="tp-k-unit">mph</span>
-            </Kombi>
-            <Kombi label="Kombi template, operational. Speed dial in the centre with an IOD slot either side"><Dial x={710} value={0} unit="mph" frac={0} /></Kombi>
-            <Kombi label="Kombi template, two-dial. Speed dial left, power dial right, map between" slots={[]} back={<div className="tp-map"><MapBackground /></div>}>
-              <Dial x={268} value={0} unit="mph" frac={0} /><Dial x={1171} value={42} unit="kW" frac={.42} />
-            </Kombi>
-          </div>
+        <h2 className="bd-h">In-Car</h2>
+        <div className="bd-specs">
+          <Spec title="Head Unit, Centre Display">
+            <St shellLight={shellLight}><Var name="1668 × 1592 px, 12.25 in, about 188 ppi"><HeadUnitZones /></Var></St>
+          </Spec>
+          <Spec title="Kombi, Driver Display">
+            <St shellLight={shellLight}><Var name="1920 × 506 px, proposal"><KombiZones /></Var></St>
+          </Spec>
+          <Spec title="Head Unit Templates">
+            <St shellLight={shellLight}>
+              <Vars w={1668 * S}>
+                {HU.map(([name, label, divider, header, guides]) => (
+                  <Var key={name} name={name}>
+                    <HeadUnit label={label} divider={divider} header={header}>{guides.map(([x, w, l, y, h]) => <Guide key={x} x={x} w={w} label={l} y={y} h={h} />)}</HeadUnit>
+                  </Var>
+                ))}
+              </Vars>
+            </St>
+          </Spec>
+          <Spec title="Kombi Templates">
+            <St shellLight={shellLight}>
+              <DialDefs /><WingDefs />
+              <Vars w={1920 * S}>
+                <Var name="Welcome">
+                  <Kombi label="Kombi template, welcome. Welcome Jake, with an IOD slot either side" gear="P"><p className="tp-k-greet" style={{ top: 210 }}>Welcome Jake</p></Kombi>
+                </Var>
+                <Var name="Goodbye">
+                  <Kombi label="Kombi template, goodbye. Goodbye Jake, with the trip summary and an IOD slot either side" gear="P">
+                    <p className="tp-k-greet" style={{ top: 150 }}>Goodbye Jake</p>
+                    <dl className="tp-k-trip"><div><dt>Driving time</dt><dd>2 min</dd></div><div><dt>Average speed</dt><dd>0 mph</dd></div><div><dt>Distance</dt><dd>0.0 mi</dd></div></dl>
+                  </Kombi>
+                </Var>
+                <Var name="Resting">
+                  <Kombi label="Kombi template, resting. Speed 0 mph between two wings of light, no telltales" gear="P" telltales={false} slots={[420, 1100]}>
+                    <Wing /><Wing right />
+                    <span className="tp-k-speed">0</span><span className="tp-k-unit">mph</span>
+                  </Kombi>
+                </Var>
+                <Var name="Operational">
+                  <Kombi label="Kombi template, operational. Speed dial in the centre with an IOD slot either side"><Dial x={710} value={0} unit="mph" frac={0} /></Kombi>
+                </Var>
+                <Var name="Two-Dial">
+                  <Kombi label="Kombi template, two-dial. Speed dial left, power dial right, map between" slots={[]} back={<div className="tp-map"><MapBackground /></div>}>
+                    <Dial x={268} value={0} unit="mph" frac={0} /><Dial x={1171} value={42} unit="kW" frac={.42} />
+                  </Kombi>
+                </Var>
+              </Vars>
+            </St>
+          </Spec>
         </div>
       </section>
     </article>

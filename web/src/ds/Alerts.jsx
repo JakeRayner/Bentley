@@ -2,12 +2,11 @@ import React, { useState } from 'react'
 import './board.css'
 import './Alerts.css'
 import { AIC } from './Alerts.icons.js'
+import { Stage, Spec, Vars, Var } from './Controls.kit.jsx'
 
 // Board 14 Page templates, alerts and controls (Figma 260:77948). In-car only.
 const CAR = './ds/kombi/car-top.webp'
-const Stage = ({ shellLight, children }) => (
-  <div className="hmi-stage al-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>
-)
+const St = ({ shellLight, children }) => <Stage exp="car" shellLight={shellLight} cls="al">{children}</Stage>
 // Icons as placed on the board: 1 px line at any size.
 export function Ai({ name, size }) {
   const [box, parts] = AIC[name]
@@ -91,7 +90,7 @@ export function RoofVisual({ shade = 'clear' }) {
   return (
     <div className="al-roof" role="img" aria-label={`Roof shade, ${name.toLowerCase()}`}>
       <img src={CAR} alt="" width="272" height="576" />
-      {[272, 337, 402].map((y, i) => (
+      {[240.27, 305.27, 370.27].map((y, i) => (
         <i key={y} className={'al-pane' + (frosted.includes(i) ? ' al-frost' : '')} style={{ top: y }}>
           {shade === 'diamond' && <svg width="142" height="61" viewBox="0 0 142 61" fill="none" aria-hidden="true"><path d={DIAMONDS} stroke="currentColor" strokeWidth="1.5" /></svg>}
         </i>
@@ -100,7 +99,9 @@ export function RoofVisual({ shade = 'clear' }) {
   )
 }
 
-const part = (C, cls) => function Part({ shellLight }) { return <Stage shellLight={shellLight}><div className={cls}><C /></div></Stage> }
+const part = C => function Part({ shellLight }) { return <St shellLight={shellLight}><C /></St> }
+// Tiles sit 16 apart. A variant is named only where the tile does not say its state itself.
+const Pair = ({ children }) => <Vars className="al-pair">{children}</Vars>
 const G1 = 'Messages', G2 = 'Controls', G3 = 'Doors and roof'
 export const PARTS = [
   { id: 'toast', title: 'Toast', label: 'HMI / Toast', group: G1,
@@ -113,7 +114,7 @@ export const PARTS = [
     Render: part(() => <NotificationCard source="Charging" time="12:56" title="Charged to 80% at Pyms Lane">276 miles of range. Unplug within 20 minutes to avoid an idle fee.</NotificationCard>),
     code: `<NotificationCard source="Charging" time="12:56" title="Charged to 80% at Pyms Lane">\n  276 miles of range. Unplug within 20 minutes to avoid an idle fee.\n</NotificationCard>` },
   { id: 'quick-setting-tile', title: 'Quick Setting Tile', label: 'HMI / Quick setting tile', group: G2,
-    Render: part(() => <><QuickTile /><QuickTile on /></>, 'al-pair'),
+    Render: part(() => <Pair><Var name="Off"><QuickTile /></Var><Var name="On"><QuickTile on /></Var></Pair>),
     code: `<QuickTile label="Lock" icon="Lock" />\n<QuickTile label="Lock" icon="Lock" on />` },
   { id: 'slider', title: 'Slider', label: 'HMI / Slider', group: G2,
     Render: part(() => <Slider />),
@@ -122,13 +123,13 @@ export const PARTS = [
     Render: part(() => <SegmentedButtons items={['Driver', 'Passenger', 'Rear left']} />),
     code: `<SegmentedButtons\n  items={['Driver', 'Passenger', 'Rear left']} />` },
   { id: 'door-control-tile', title: 'Door Control Tile', label: 'HMI / Door control tile', group: G3,
-    Render: part(() => <><DoorTile /><DoorTile open /></>, 'al-pair'),
+    Render: part(() => <Pair><DoorTile /><DoorTile open /></Pair>),
     code: `<DoorTile label="Driver door" />\n<DoorTile label="Driver door" open />` },
   { id: 'roof-shade-option', title: 'Roof Shade Option', label: 'HMI / Roof shade option', group: G3,
-    Render: part(() => <><RoofOption /><RoofOption selected /></>, 'al-pair'),
+    Render: part(() => <Pair><Var name="Default"><RoofOption /></Var><Var name="Selected"><RoofOption selected /></Var></Pair>),
     code: `<RoofOption label="Frosted front" />\n<RoofOption label="Frosted front" selected />` },
   { id: 'roof-visual', title: 'Roof Visual', label: 'HMI / Roof visual', group: G3,
-    Render: part(() => <><RoofVisual shade="clear" /><RoofVisual shade="front" /><RoofVisual shade="diamond" /></>, 'al-roofs'),
+    Render: part(() => <Vars w={272}>{Object.entries(SHADES).map(([k, [name]]) => <Var key={k} name={name}><RoofVisual shade={k} /></Var>)}</Vars>),
     code: `<RoofVisual shade="clear" />\n<RoofVisual shade="front" />\n<RoofVisual shade="diamond" />` },
 ]
 const SECTIONS = [[G1, 'Messages'], [G2, 'Controls'], [G3, 'Doors and Roof']]
@@ -139,14 +140,9 @@ export default function Alerts(props) {
       <header><h1>Alerts and Controls</h1></header>
       {SECTIONS.map(([g, title]) => (
         <section className="bd-sec" key={g}>
-          <h2>{title}</h2>
-          <div className="al-grid">
-            {PARTS.filter(p => p.group === g).map(p => (
-              <div className="al-block" key={p.id}>
-                <h3 className="al-lab">{p.label}</h3>
-                <p.Render {...props} />
-              </div>
-            ))}
+          <h2 className="bd-h">{title}</h2>
+          <div className="bd-specs">
+            {PARTS.filter(p => p.group === g).map(p => <Spec key={p.id} title={p.title}><p.Render {...props} /></Spec>)}
           </div>
         </section>
       ))}

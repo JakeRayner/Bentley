@@ -31,12 +31,13 @@ export function DialDefs() {
 }
 
 // value: the figure in the centre. frac: 0 to 1, how far round the light has travelled.
-export function CrystalDial({ value, unit = 'mph', frac = 0, size = 560, label }) {
+// size: the drawn width. inset: how much of the glow margin round the ring is left out of the box (the glow still shows).
+export function CrystalDial({ value, unit = 'mph', frac = 0, size = 560, inset = 0, label }) {
   const f = Math.max(0, Math.min(1, frac))
   const end = 135 + 270 * f
   const [sx, sy] = pt(210.25, end)
   return (
-    <svg className="kb-dial" width={size} height={size} viewBox="0 0 560 560" role="img" aria-label={label || `${value} ${unit}`}>
+    <svg className="kb-dial" width={size} height={size} viewBox={`${inset} ${inset} ${560 - 2 * inset} ${560 - 2 * inset}`} role="img" aria-label={label || `${value} ${unit}`}>
       <circle cx={C} cy={C} r="280" fill="url(#kbd-glow)" className="kb-d-glow" />
       <circle cx={C} cy={C} r="182" className="kb-d-face" />
       <circle cx={C} cy={C} r="196" className="kb-d-ring" />

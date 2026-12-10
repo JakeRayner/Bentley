@@ -1,11 +1,8 @@
 /* Alerts and controls, after Figma board 14 (260:77948). Sizes are Figma pixels. */
-.al-grid{display:grid;gap:16px;min-width:0}
-.al-block{display:grid;gap:38px;min-width:0}
-.al-lab{font-size:22px;line-height:30px;font-weight:400;letter-spacing:0}
-/* room under each component for its soft shadow; wide components scroll sideways */
-.hmi-stage.al-stage{--al-hi:color-mix(in srgb,var(--c-core-white) 14%,transparent);--al-shine:var(--c-core-white);overflow-x:auto;overflow-y:hidden;max-width:none;margin:0 -32px;padding:0 32px 56px}
+/* Page layout (specimens, stages, variants, captions) is shared: board.css. */
+.hmi-stage.al-stage{--al-hi:color-mix(in srgb,var(--c-core-white) 14%,transparent);--al-shine:var(--c-core-white)}
 .hmi-stage.al-stage[data-theme^=daylight]{--al-shine:var(--accent)}
-.al-stage p,.al-stage h4{margin:0;max-width:none;font-weight:300;letter-spacing:0}
+.al-glass p,.al-glass h4{margin:0;max-width:none;font-weight:300;letter-spacing:0}
 .al-ic{display:block;flex:none}
 
 /* glass panel with the shine along its lower edge */
@@ -34,7 +31,7 @@
 .al-note>p{font-size:26px;line-height:35px}
 
 /* controls */
-.al-pair{display:flex;gap:24px;width:max-content}
+.bd-vars.al-pair{gap:16px}
 .al-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:168px;height:148px;font-size:24px;line-height:33px;font-weight:400}
 .al-slider{position:relative;width:760px;height:88px}
 .al-sl-lo,.al-sl-hi{position:absolute;display:block}
@@ -55,9 +52,8 @@
 .al-door b{font-size:28px;line-height:38px;font-weight:300}
 .al-door span{font-size:24px;line-height:33px;font-weight:400}
 .al-roofopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:248px;height:156px;font-size:26px;line-height:35px;font-weight:300}
-.al-roofs{display:flex;gap:40px;width:max-content}
-.al-roof{position:relative;flex:none;width:360px;height:640px}
-.al-roof img{position:absolute;left:44px;top:31.73px;width:272px;height:575.73px;display:block}
-.al-pane{position:absolute;left:109px;width:142px;height:61px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--c-core-white) 7%,transparent);color:color-mix(in srgb,var(--c-core-white) 90%,transparent)}
+.al-roof{position:relative;flex:none;width:272px;height:576px}
+.al-roof img{position:absolute;left:0;top:0;width:272px;height:575.73px;display:block}
+.al-pane{position:absolute;left:65px;width:142px;height:61px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--c-core-white) 7%,transparent);color:color-mix(in srgb,var(--c-core-white) 90%,transparent)}
 .al-pane.al-frost{background:color-mix(in srgb,var(--c-core-white) 38%,transparent)}
 .al-pane svg{display:block}
