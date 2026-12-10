@@ -43,7 +43,7 @@
 .bb .doc{gap:48px}
 .bb .bd>header h1,.bb .doc-head h1{font-size:14px;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;line-height:18.2px}
 .bb .bd>header,.bb .doc-head{min-height:40px}
-.bb .bd-sec>h2,.bb .sec>h2{font-size:40px;line-height:44px;font-weight:300;letter-spacing:0}
+.bb .bd-sec>h2,.bb .sec>h2{font-size:40px;line-height:44px;font-weight:300;letter-spacing:-.015em}
 .bb .bd-sec>h3{font-size:36px;line-height:39.6px;font-weight:300}
 .bb .pager{max-width:none;margin:0;padding:28px 56px 56px;border-top:1px solid var(--stroke-hairline)}
 .bb .ov-hero{min-height:min(820px,100vh)}
@@ -72,7 +72,7 @@
 /* Component pages: a big title, a line on what it is for, the component, then the code with a tab per language */
 .bb .bd.pp{display:grid;gap:40px;align-content:start;padding-top:136px}
 .bb .pp>.pp-head{display:grid;gap:12px;padding:0;min-height:0}
-.bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.01em;text-transform:none}
+.bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.015em;text-transform:none}
 .bb .pp-desc{margin:0;max-width:62ch;font-size:18px;line-height:1.6;font-weight:300}
 .bb .pp-ex{gap:40px}
 .bb .pp-v{display:grid;gap:16px;min-width:0}

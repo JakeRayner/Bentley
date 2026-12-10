@@ -7,7 +7,7 @@
 .lay-scale li{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:23px}
 .lay-scale li:nth-child(n+4){min-width:31px}
 .lay-block{display:block;background:var(--accent)}
-.lay-step{display:grid;justify-items:center;font-size:14px;line-height:22.4px;min-height:45px;font-weight:400;color:var(--text-secondary)}
+.lay-step{display:grid;justify-items:center;font-size:14px;line-height:22.4px;min-height:45px;font-weight:400;color:var(--text-primary)}
 
 /* Radius: the square cornered shape */
 .lay-shape{width:207px;height:160px;background:var(--frosted);box-shadow:inset 0 0 0 1px var(--text-primary)}

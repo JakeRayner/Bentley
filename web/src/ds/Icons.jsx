@@ -65,7 +65,7 @@ function TelltaleGlyph({ colour, paths }) {
         const [d, x, y, kind] = p
         if (kind === 't') {
           const [, , , , w, h, size] = p
-          return <text key={i} x={x + w / 2} y={y + h / 2} fill={colour} fontFamily="Bentley, sans-serif" fontWeight="600" fontSize={size} textAnchor="middle" dominantBaseline="central">{d}</text>
+          return <text key={i} x={x + w / 2} y={y + h / 2} fill={colour} fontFamily="Bentley, Arial, sans-serif" fontWeight="600" fontSize={size} textAnchor="middle" dominantBaseline="central">{d}</text>
         }
         if (kind === 'f') return <path key={i} d={d} transform={`translate(${x} ${y})`} fill={colour} />
         return <path key={i} d={d} transform={`translate(${x} ${y})`} stroke={colour} strokeWidth={p[4]} />

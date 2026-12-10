@@ -9,7 +9,7 @@ import './WebComponents.css'
 // Each part is a stage with its variants named as in Figma. Parts keep their real size: the 1440 designs with fixed
 // measures (header, footer, feature split) sit in a stage that scrolls sideways; the fluid ones fill the stage.
 const NAV = ['Models', 'Culture', 'Collaborations', 'Your Bentley', 'About']
-const ANCHORS = ['Torcal Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']
+const ANCHORS = ['The Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']
 const FOOT = [
   ['Models', ['Torcal', 'Bentayga', 'Flying Spur', 'Supersports', 'Continental GT', 'Mulliner', 'Pre-Owned']],
   ['Your Bentley', ['Services', 'Technology', 'Accessories', 'Connected Car Support']],
@@ -143,7 +143,7 @@ function Hero({ breakpoint = 'desktop' }) {
     <div className={'wc-hero ' + breakpoint}>
       <img src="./ds/web/hero.webp" alt="The Torcal in green, driving along a hillside road" width="1696" height="727" />
       <div className="wc-hero-txt">
-        <h4 className="wc-hero-t">Torcal Range</h4>
+        <h4 className="wc-hero-t">The Torcal Range</h4>
         <p className="wc-hero-s">A new world of automotive craft</p>
         <WBtn kind="ondark">Discover</WBtn>
       </div>
@@ -167,7 +167,7 @@ function SectionIntro({ breakpoint = 'desktop' }) {
   const mobile = breakpoint === 'mobile'
   return (
     <div className={'wc-intro ' + breakpoint}>
-      <span className="wc-eyebrow">Torcal Range</span>
+      <span className="wc-eyebrow">The Range</span>
       <h4 className="wc-h">A choice of two groundbreaking models</h4>
       <p className="wc-body">Together, the Torcal and the performance-led Torcal S mark the beginning of a new era, not just in performance, but in craftsmanship and the art of the possible.</p>
       <div className="wc-actions"><WBtn kind="primary" block={mobile}>Enquire to buy</WBtn><WBtn kind="secondary" block={mobile}>Create your own</WBtn></div>
@@ -271,8 +271,8 @@ export const PARTS = [
   {
     id: 'anchor-nav', wide: true, title: 'Web / Anchor Nav', label: 'Web / Anchor nav', group: 'Navigation', Render: AnchorNavPart,
     code: `<AnchorNav
-  items={['Torcal Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']}
-  current="Torcal Range"
+  items={['The Range', 'Torcal S', 'Torcal', 'Accessories', 'Ownership']}
+  current="The Range"
   onChange={setCurrent}
 />`,
   },
@@ -284,14 +284,14 @@ export const PARTS = [
     id: 'hero', wide: true, title: 'Web / Hero', label: 'Web / Hero', group: 'Page Sections', Render: HeroPart,
     code: `<Hero
   image="./ds/web/hero.webp"
-  title="Torcal Range"
+  title="The Torcal Range"
   subtitle="A new world of automotive craft"
   action="Discover"
 />`,
   },
   {
     id: 'section-intro', wide: true, title: 'Web / Section Intro', label: 'Web / Section intro', group: 'Page Sections', Render: SectionIntroPart,
-    code: `<SectionIntro eyebrow="Torcal Range" title="A choice of two groundbreaking models">
+    code: `<SectionIntro eyebrow="The Range" title="A choice of two groundbreaking models">
   <Button kind="primary">Enquire to buy</Button>
   <Button kind="secondary">Create your own</Button>
 </SectionIntro>`,

@@ -158,7 +158,7 @@
 .pxw .lnk{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:400;padding:10px 0;position:relative}
 .pxw .lnk::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .pxw .lnk:hover::after,.pxw .lnk[aria-expanded=true]::after{transform:scaleX(1)}
-.pxw .logo{height:34px;width:auto;display:block;color:var(--text-primary)}
+.pxw .logo{height:46px;width:auto;display:block;color:var(--text-primary)}
 .pxw .wbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 36px;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:400;box-shadow:inset 0 0 0 1px currentColor;transition:background-color .25s,color .25s}
 .pxw .wbtn:hover{background:var(--text-primary);color:var(--surface-canvas)}
 .pxw .wbtn.solid{background:var(--c-core-bentley-green);color:#fff;box-shadow:none}

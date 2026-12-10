@@ -261,9 +261,9 @@ export const AppButton = ({ icon = 'lock', label = 'Lock', variant = 'primary', 
   <button type="button" className={'app-btn ' + variant} aria-label={label} onClick={onPress}><Icon name={icon} size={26} /></button>
 )
 
-export const Banner = ({ children = 'Last updated: 29/11 at 15:59' }) => <div className="app-banner">{children}</div>
+export const Banner = ({ children = 'Last updated: 29 November at 15:59' }) => <div className="app-banner">{children}</div>
 
-export function NotificationRow({ title = 'Torcal locked', date = '29/11/2026 08:46', body = 'Your Torcal was locked successfully.', image = CAR }) {
+export function NotificationRow({ title = 'Torcal locked', date = '29 November 2026, 08:46', body = 'Your Torcal was locked successfully.', image = CAR }) {
   return (
     <div className="app-note">
       <img src={image} alt="" width="56" height="28" loading="lazy" decoding="async" />
@@ -499,7 +499,7 @@ export const PARTS = [
     id: 'banner', title: 'Banner', label: 'Banner', group: 'Actions and Messages',
     Render: () => <Back><Banner /></Back>,
     code: `<Banner>
-  Last updated: 29/11 at 15:59
+  Last updated: 29 November at 15:59
 </Banner>`,
   },
   {
@@ -507,7 +507,7 @@ export const PARTS = [
     Render: () => <Back><NotificationRow /></Back>,
     code: `<NotificationRow
   title="Torcal locked"
-  date="29/11/2026 08:46"
+  date="29 November 2026, 08:46"
   body="Your Torcal was locked successfully."
 />`,
   },

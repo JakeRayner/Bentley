@@ -4,7 +4,7 @@ import { Icon, PlusMinus } from '../icons.jsx'
 
 // Task 1 web page: the Torcal range. Wording and photographs come from the Figma design (Brand design system, Web A, Torcal range).
 const NAV_L = ['Models', 'Culture', 'Collaborations', 'Your Bentley', 'About']
-const SECTIONS = [['range', 'Torcal Range'], ['torcal-s', 'Torcal S'], ['torcal', 'Torcal'], ['accessories', 'Accessories'], ['ownership', 'Ownership']]
+const SECTIONS = [['range', 'The Range'], ['torcal-s', 'Torcal S'], ['torcal', 'Torcal'], ['accessories', 'Accessories'], ['ownership', 'Ownership']]
 // The six headings are from the design. The answers are short placeholders written for the prototype.
 const OWN = [
   ['Connected at all times', 'See where your Torcal is, how much charge it has and whether it is locked, wherever you are.'],
@@ -49,7 +49,7 @@ export default function Website() {
 
       <section className="hero">
         <img src="./img/web-hero.jpg" alt="The Torcal in green, driving on a hillside road" width="1440" height="444" fetchpriority="high" />
-        <div className="txt"><h1>Torcal Range</h1><p>A new world of automotive craft</p><button className="wbtn onimg" onClick={() => go('range')}>Discover</button></div>
+        <div className="txt"><h1>The Torcal Range</h1><p>A new world of automotive craft</p><button className="wbtn onimg" onClick={() => go('range')}>Discover</button></div>
       </section>
 
       <section className="intro">
@@ -61,7 +61,7 @@ export default function Website() {
       <nav className="sub" aria-label="On this page">{SECTIONS.map(([id, label]) => <button key={id} aria-current={current === id} onClick={() => go(id)}>{label}</button>)}</nav>
 
       <section className="intro" id="w-range" style={{ scrollMarginTop: 72 }}>
-        <span className="eyebrow">Torcal Range</span>
+        <span className="eyebrow">The Range</span>
         <h2>A choice of two groundbreaking models</h2>
         <p>Together, the Torcal and the performance-led Torcal S mark the beginning of a new era, not just in performance, but in craftsmanship and the art of the possible.</p>
         <div className="ctas"><button className="wbtn solid" onClick={() => say('Enquire to buy')}>Enquire to buy</button><button className="wbtn" onClick={() => go('create')}>Create your own</button></div>

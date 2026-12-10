@@ -70,11 +70,11 @@ export default function Imagery() {
         <div className="imy-row">
           <Crop img={HERO} w={1440} h={760} tall={338} name="Desktop" size="Scrim: black, 0 to 60%, over the lower half">
             <span className="imy-scrim" />
-            <div className="imy-txt"><b>Torcal Range</b><span>A new world of automotive craft</span></div>
+            <div className="imy-txt"><b>The Torcal Range</b><span>A new world of automotive craft</span></div>
           </Crop>
           <Crop img={HOUSE} w={390} h={640} tall={338} pos="50% 100%" name="Mobile" size="The car sits above the text">
             <span className="imy-scrim" />
-            <div className="imy-txt sm"><b>Torcal Range</b><span>A new world of automotive craft</span></div>
+            <div className="imy-txt sm"><b>The Torcal Range</b><span>A new world of automotive craft</span></div>
           </Crop>
         </div>
       </section>

@@ -20,7 +20,7 @@
 .typ-table th,.typ-table td{border:0}
 .typ-table thead{border:0}
 .typ-table{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
-.typ-table thead th{padding:20px 24px 12px 0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.typ-table thead th{padding:20px 24px 12px 0;font-family:'Bentley Expanded',Bentley,Arial,sans-serif;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .typ-table tbody tr{border-top:1px solid var(--typ-rule)}
 .typ-table tbody tr:last-child{border-bottom:1px solid var(--typ-rule)}
 .typ-table tbody th{width:140px;padding:24px 24px 24px 0;font-size:18px;line-height:28px;font-weight:400;vertical-align:middle}

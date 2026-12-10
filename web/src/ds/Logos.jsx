@@ -1,5 +1,5 @@
 // Logos: the Figma board "06 Logos" (light 237:72363, dark 381:21458).
-// The Wings are the supplied brand artwork; the B mark and the app icon are drawn from the Figma vectors.
+// The Wings are the supplied brand artwork; the B and the app icon are drawn from the Figma vectors.
 import React from 'react'
 import { RulesBox } from '../docs/DocKit.jsx'
 import './board.css'
@@ -17,21 +17,18 @@ const WINGS = [
   ['Black', 'logo-on-black', 'negative'],
   ['Heritage White', 'logo-on-heritage', 'positive'],
 ]
-// [background name, tile class, B colour name, B colour]
+// The B on its own is the digital brand mark: white on Bentley Green, no other background (Brand Book, Brand Emblem
+// and the Social Media guide). The Figma board also draws it on White, Black and Heritage White and in the drive mode
+// accent; those are off the page until the board is corrected.
 const MARKS = [
-  ['White', 'logo-on-white', 'Black', 'var(--c-core-black)'],
   ['Bentley Green', 'logo-on-green', 'White', 'var(--c-core-white)'],
-  ['Black', 'logo-on-black', 'White', 'var(--c-core-white)'],
-  ['Heritage White', 'logo-on-heritage', 'Bentley Green', 'var(--c-core-bentley-green)'],
 ]
-// On the dark board only: the B in the drive mode accent
-const MODE_MARK = ['Black', 'logo-on-black', 'mode accent', 'var(--accent)']
 
 const RULES = [
   'Always use the winged B and the BENTLEY wordmark together.',
-  'The B on its own is for the car badge and digital applications only.',
+  'The B on its own is for the car badge and the digital brand mark only.',
   'Positive version on light backgrounds, negative version on dark backgrounds. The central B is always white.',
-  'Backgrounds: White, Heritage White, Black or Bentley Green only.',
+  'Coloured backgrounds: White, Heritage White, Black or Bentley Green only.',
   'Minimum width 80 px or 21 mm. Clear space is 20% of the emblem width on every side.',
   'App icon, profile picture and browser tab: the B on Bentley Green only.',
   'Never distort, recolour or invert the emblem, and never place it on an image that makes it hard to read.',
@@ -45,8 +42,7 @@ function BMark({ colour, label }) {
   )
 }
 
-export default function Logos({ shellLight }) {
-  const marks = shellLight ? MARKS : [...MARKS, MODE_MARK]
+export default function Logos() {
   return (
     <article className="bd logo">
       <header><h1>Logos</h1></header>
@@ -63,11 +59,11 @@ export default function Logos({ shellLight }) {
       </section>
 
       <section className="bd-sec">
-        <h2>B Mark</h2>
+        <h2>Digital Brand Mark</h2>
         <ul className="logo-tiles">
-          {marks.map(([bg, cls, name, colour]) => (
+          {MARKS.map(([bg, cls, name, colour]) => (
             <li key={bg + name} className={'logo-tile logo-mark ' + cls}>
-              <BMark colour={colour} label={`B mark in ${name} on ${bg}`} />
+              <BMark colour={colour} label={`Digital brand mark: the ${name} B on ${bg}`} />
             </li>
           ))}
         </ul>
