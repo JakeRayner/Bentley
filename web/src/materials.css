@@ -1,9 +1,9 @@
 /* One system, materials on top. Tokens and structure never change; the material is one switch.
    flat (current, light)  glass (current, dark)  embossed (next, light)  crystal (next, dark) */
 
-/* Dark text is Heritage White, never pure white. Bentley Green stays the accent. */
-[data-theme=bentley],[data-theme=comfort],[data-theme=sport],[data-theme=refresh],[data-theme=dirt-trail],[data-theme=snow-grass]{--text-primary:#dcd8c0;--text-secondary:#b3af9a;--curated:#ff8a1f}
-[data-theme=bentley]{--action-primary:#183319;--text-on-action:#dcd8c0;--focus-ring:#8ab18a}
+/* Dark is white on black. Bentley Green stays the accent. */
+[data-theme=bentley],[data-theme=comfort],[data-theme=sport],[data-theme=refresh],[data-theme=dirt-trail],[data-theme=snow-grass]{--text-primary:#ffffff;--text-secondary:#c9c9c9;--curated:#ff8a1f}
+[data-theme=bentley]{--action-primary:#183319;--text-on-action:#ffffff;--focus-ring:#8ab18a}
 [data-theme^=daylight]{--curated:#c2600f}
 
 /* Drive modes, refined from the car: one clear colour each */

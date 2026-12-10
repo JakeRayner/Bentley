@@ -26,7 +26,7 @@ const RAW = {
   3: {
     name: 'Bentley crystal', kind: 'Tuned for the app', pick: true,
     verdict: 'The same crystal source as the car, tuned for a small screen: finer facets, less refraction, text on a solid plate. The same on iOS and Android.',
-    dark: { ink: '#dcd8c0', subA: 1, base: '#0c0c0c' },
+    dark: { ink: '#ffffff', subA: 0.82, base: '#0c0c0c' },
     light: { ink: '#040404', subA: 0.8, base: '#ffffff' },
   },
 }
@@ -43,7 +43,7 @@ export const checks = (o, light) => {
   return [['Values', s.ink, s.behind], ['Labels and supporting text', s.sub, s.behind]].map(([what, fg, bg]) => ({ what, fg, bg, indoors: ratio(fg, bg), outdoors: ratio(fg, bg, GLARE) }))
 }
 export const skinVars = (o, light) => {
-  if (o === 'glass') return { '--t-ink': '#dcd8c0', '--t-sub': '#b3af9a', '--t-base': 'transparent' }
+  if (o === 'glass') return { '--t-ink': '#ffffff', '--t-sub': '#c9c9c9', '--t-base': 'transparent' }
   if (o === 'embossed') return { '--t-ink': '#040404', '--t-sub': '#414039', '--t-base': '#eeeeea' }
   if (o === 'flat') return light ? { '--t-ink': '#040404', '--t-sub': '#414039', '--t-base': '#f1efe3' } : { '--t-ink': '#ffffff', '--t-sub': '#c2beaa', '--t-base': '#181714' }
   const s = dir(o)[light ? 'light' : 'dark']

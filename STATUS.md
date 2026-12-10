@@ -1,3 +1,7 @@
+# Update, 10 December: dark is white on black
+
+Jake's call: Heritage White text on black is out. Dark text is white again (secondary text a neutral light grey), in the site, both prototypes and the deck. Bentley Green stays the action colour in brand dark.
+
 # Update, 10 December (fifth pass): Figma parity, four materials, fewer words
 
 ## What changed

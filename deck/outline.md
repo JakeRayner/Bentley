@@ -39,7 +39,7 @@ Total: 15:00, with 3:15 of live demo inside it.
 - On top sits one switch, the material: flat, glass, embossed, crystal. Components never change structure.
 - Current row is Task 1: flat paper for web and app, black and glass for the car and app dark mode.
 - Next row is Task 2: flat becomes embossed, frosted glass becomes cut crystal.
-- Dark text is Heritage White, not pure white, and Bentley Green stays the accent, so dark is never a plain inversion.
+- Dark is white on black. Bentley Green stays the accent.
 - The car only ever ships dark. Web and app use both.
 - Live, 45 s: the Materials page, then the app prototype with L.
 
