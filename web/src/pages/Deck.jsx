@@ -3,161 +3,135 @@ import '../deck.css'
 import '../glass/glass.css'
 import { Icon } from '../icons.jsx'
 import CutGlass from '../glass/CutGlass.jsx'
-import { DirectionCard } from './appkit.jsx'
-import { checks, dir } from '../directions.js'
-import { MATERIALS, Mat, MiniCar, MiniApp } from '../materials.jsx'
+import { checks } from '../directions.js'
 
-// Eight slides, 15 minutes. Each slide makes one point, and the point is its headline.
-// Images are exports of Figma frames (file BY-26), stored in public/deck.
-const img = n => `./deck/s/${n}.jpg`
-const Shot = ({ n, cap, cls = '', alt, style }) => <figure className={'shot ' + cls} style={style}><div className="fr"><img src={img(n)} alt={alt || cap || ''} loading="lazy" decoding="async" /></div>{cap && <figcaption>{cap}</figcaption>}</figure>
-const Head = ({ s }) => <header className={'dk-head' + (s.sm ? ' sm' : '')}><span className="dk-eyebrow">{s.eyebrow}</span><h1>{s.title}</h1></header>
-const Cols = ({ items, n = items.length }) => <div className="ncols" style={{ gridTemplateColumns: `repeat(${n},1fr)` }}>{items.map(([h, p], i) => <div key={h}><span className="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3>{p && <p>{p}</p>}</div>)}</div>
-const Stat = ({ v, l }) => <div className="stat"><b>{v}</b><span className="lab">{l}</span></div>
-const Go = ({ href, children }) => <a className="dbtn" href={href}>{children}<Icon name="arrowRight" size={20} /></a>
-const TODAY = [
-  ['./img/today-web.jpg', 'Web', 'Follows the brand book', ['White, flat and square', 'Bentley Green for every action'], { flex: 1 }],
-  ['./img/today-app.jpg', 'App', 'Follows it loosely', ['Its own tiles, shadows and tab bar', 'No dark mode'], { width: 196 }],
-  ['./img/today-car.jpg', 'In-car', 'A different language', ['Dark glass, lit from above', 'No Bentley Green anywhere'], { width: 446 }],
-]
-const OPTS = [[1, 'Native and cheap, but generic, and iOS only.'], [2, 'Consistent, but muddy on a phone in daylight.'], [3, 'The same crystal, tuned for small screens. The same on iOS and Android.']]
-const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(o, true)[1].outdoors; const ok = d >= 4.5 && l >= 4.5; return <span className={'vd ' + (ok ? 'ok' : 'no')}>Labels outdoors: {d.toFixed(1)} dark, {l.toFixed(1)} light. {ok ? 'Passes AA' : 'Fails AA'}</span> }
+// Eight slides, 15 minutes, 1920 x 1080. Each slide makes one point, and the point is its headline.
+// Layout follows the owner's Figma slides (file BY-26, page Presentation deck, section 449:3).
+// Images are exports of the Figma frames on those slides, stored in public/deck/f.
+const f = n => `./deck/f/${n}.jpg`
+const Img = ({ n, w, h, alt = '', cls = 'sh', style }) => <img className={'im ' + cls} src={f(n)} alt={alt} width={w} height={h} style={{ width: w, height: h, ...style }} decoding="async" />
+const Go = ({ href, children, style }) => <a className="dbtn" href={href} style={style}>{children}<Icon name="arrowRight" size={20} /></a>
+const Cap = ({ b, t, style }) => <div className="cap" style={style}><b>{b}</b>{t && <span>{t}</span>}</div>
+const Ph = ({ title, sub, style }) => <div className="ph" style={style}><b>{title}</b>{sub && <span>{sub}</span>}</div>
+const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(o, true)[1].outdoors; const ok = d >= 4.5 && l >= 4.5; return <span className={'vd ' + (ok ? 'ok' : 'no')}>Outdoors: {d.toFixed(1)} dark, {l.toFixed(1)} light. {ok ? 'Passes AA' : 'Fails AA'}</span> }
 
 const SLIDES = [
   {
-    tone: 'dark', kind: 'cover', section: 'Introduction', eyebrow: 'Senior UX Designer assessment', title: 'Closing the gap', time: '1:00',
-    notes: ['Open with the line on the slide. It is the whole talk in one sentence.', 'The brief: a global system, three screens and one free concept.', 'Three beats: the gap today, one system with four materials, where it goes next.', 'One hero per task. Everything else is further exploration.'],
+    tone: 'dark', kind: 'cover', section: 'Introduction', title: 'Closing the gap', time: '0:30',
+    notes: ['Say the opening line. It is the whole talk.', 'Three beats: the gap today, one system, where it goes next.', 'Product and brand should shape each other. The interface is where most owners meet the brand.'],
+    render: () => (<>
+      <img className="bg" src={f('cover-art')} alt="" aria-hidden="true" />
+      <span className="ey top">Senior UX Designer assessment</span>
+      <h1>Closing the gap</h1>
+      <p className="open">“When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I’d close that gap.”</p>
+      <ol className="beats">{['The gap today', 'One system, four materials', 'Where it goes next'].map((t, i) => <li key={t}><span>{i + 1}</span>{t}</li>)}</ol>
+      <div className="meta ey"><span>Jake Rayner</span><span>16 December 2026</span></div>
+      <Img n="cover-car" w={732} h={699} cls="car sh ol" alt="In-car home on dark glass" />
+      <Img n="cover-phone" w={240} h={522} cls="phone sh" alt="App landing, dark" />
+    </>),
+  },
+  {
+    tone: 'light', section: 'The ask', title: 'The ask, and how I approached it', time: '1:30',
+    notes: ['Task 1: a global system from the brand book, plus three screens.', 'Task 2: one app concept, unconstrained.', 'Also asked: sign-off across teams, critique, AI use, what I would improve.', 'The process is the real one, compressed. Never one version straight out.', 'In reality every step happens with the brand team and owners.'],
     render: s => (<>
-      <div className="cover-art" aria-hidden="true"><div className="flutes" />
-        <div className="c-car"><img src={img('01')} alt="" /></div>
-        <div className="c-phone"><img src={img('06')} alt="" /></div>
+      <h1>{s.title}</h1>
+      <div className="s2-tasks">
+        <div className="rc"><h3>Task 1</h3><ul><li>A design system from the brand book</li><li>In-car home, app landing, web page</li></ul></div>
+        <div className="rc"><h3>Task 2</h3><ul><li>One app concept, unconstrained</li></ul></div>
+        <div className="rc"><h3>Also</h3><ul><li>Workflow and sign-off</li><li>Critical analysis and AI use</li><li>What I’d improve</li></ul></div>
       </div>
-      <div className="cover-txt">
-        <span className="dk-eyebrow">{s.eyebrow}</span>
-        <div><h1>Closing<br />the gap</h1>
-          <p className="open">“When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I’d close that gap.”</p>
-          <ol className="stages">{['The gap today', 'One system, four materials', 'Where it goes next'].map((t, i) => <li key={t}><span className="num">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol></div>
-        <div className="cover-meta"><span>Jake Rayner</span><span>16 December 2026</span></div>
+      <div className="s2-proc">
+        <span />
+        {['Discover', 'Explore', 'Test', 'Review', 'Refine'].map((t, i) => <span key={t} className={'st' + (i === 4 ? ' last' : '')}><span className="ey">{String(i + 1).padStart(2, '0')}</span>{t}</span>)}
+        <span className="rl ey">Here</span>
+        {['Brand book and benchmarks', 'Four materials, three app directions', 'Contrast calculated for outdoors', 'My own critique, breaches fixed', 'The app crystal tuned for daylight'].map(t => <span key={t} className="cl">{t}</span>)}
+        <span className="rl ey">In reality</span>
+        {['Plus research with owners', 'With the brand team', 'With owners, in a simulator', 'Brand, HMI, engineering', 'Until sign-off'].map(t => <span key={t} className="cl re">{t}</span>)}
       </div>
     </>),
   },
   {
-    tone: 'light', sm: true, section: 'The gap today', eyebrow: 'Beat one, the gap today', title: 'Two visual languages that do not talk to each other', time: '2:00',
-    notes: ['Web and app follow the brand book. The app only loosely, and there is no dark mode.', 'The car is a different language: dark glass, no Bentley Green.', 'Forcing the brand book into the cabin looks wrong. That is why the car needs its own expression.', 'These are my Figma rebuilds of the live site, the app and the production display.'],
+    tone: 'light', kind: 's3', section: 'The gap today', title: 'Two visual languages that do not talk to each other', time: '1:30',
+    notes: ['Web follows the brand book. The app follows it loosely, with no dark mode.', 'The brand book is built for light. The car has to be dark: glare, night driving, the industry standard.', 'The car speaks glass, not the brand book.', 'A straight dark version of a light brand goes flat. That is not where the industry or the Torcal is heading.', 'These are my rebuilds of the live site, the app and the production display.'],
     render: s => (<>
-      <Head s={s} />
-      <div className="dk-body three">
-        {TODAY.map(([src, n, v, notes, st]) => (
-          <figure key={n} className="tshot" style={st}><div className="fr"><img src={src} alt={`${n} today`} /></div>
-            <figcaption><span className="lab">{n}</span><h3>{v}</h3><ul className="rows sm">{notes.map(t => <li key={t}>{t}</li>)}</ul></figcaption></figure>
+      <h1>{s.title}</h1>
+      <Img n="today-web" w={739} h={560} style={{ left: 120, top: 264 }} alt="Website today" />
+      <Img n="today-app" w={258} h={560} style={{ left: 907, top: 264 }} alt="App today" />
+      <Img n="today-car" w={587} h={560} style={{ left: 1213, top: 264 }} cls="sh" alt="In-car display today" />
+      <span className="tag" style={{ left: 144, top: 326 }}>Light, flat and square</span>
+      <span className="tag" style={{ left: 921, top: 288 }}>No dark mode</span>
+      <span className="tag inv" style={{ left: 1237, top: 690 }}>Dark glass, no Bentley Green</span>
+      <Cap b="Web" t="Follows the brand book" style={{ left: 120, top: 852 }} />
+      <Cap b="App" t="Follows it loosely" style={{ left: 907, top: 852 }} />
+      <Cap b="In-car" t="A different language" style={{ left: 1213, top: 852 }} />
+    </>),
+  },
+  {
+    tone: 'dark', section: 'One system, four materials', title: 'One system, four materials', time: '2:00',
+    notes: ['One system underneath: tokens, type, icons, grid, component behaviour.', 'The material is a switchable layer on top. Components never change structure.', 'Today: flat paper for web and app, black and glass for the car.', 'Dark is white text with Bentley Green as the accent, never a plain inversion. The car only ships dark.', 'My own first pass broke the brand book in places. I found them and fixed them.', 'Live, 45 s: the design system site, toggle light and dark, then the material.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <div className="s4-grid"><img src={f('slide3')} alt="Light and dark, current and next: flat, glass, embossed, crystal" /></div>
+      <div className="s4-dim" aria-hidden="true" />
+      <div className="s4-now"><span className="t28" style={{ fontWeight: 400 }}>One system underneath</span><ul className="t24" style={{ display: 'grid', gap: 6 }}>{['Tokens', 'Type', 'Icons', 'Grid', 'Component behaviour'].map(t => <li key={t}>{t}</li>)}</ul></div>
+      <Go href="#/foundations/materials" style={{ left: 120, top: 852 }}>Open the design system</Go>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'Task 1, the screens', title: 'Task 1: car, app and web from one system', time: '3:00',
+    notes: ['In-car home: climate status, range, destination and Curation mood. Nothing across the crease.', 'Climate is status only: the controls are physical.', 'Customisation: content yes (widgets, order). Brand no (colour, type), apart from Curation moods.', 'App landing and web page come from the same tokens and components.', 'VW Group shared apps sit inside our tokens and frame. Not restyled.', 'Demo, 1:15: S for the mode switch, M to change mode. Colour changes, structure does not. L for light.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <div className="s5-row">
+        <figure><Img n="home-bentley" w={482} h={460} cls="sh ol" alt="In-car home" /><Cap b="In-car home" t="Climate, range, route, mood" /></figure>
+        <figure><Img n="app-light" w={212} h={460} alt="App landing" /><Cap b="App" t="Light, with a dark mode" /></figure>
+        <figure><Img n="web" w={773} h={460} alt="Web page, the Torcal range" /><Cap b="Web" t="Photography leads" /></figure>
+      </div>
+      <div className="s5-foot">
+        <div className="rc"><span><b style={{ fontWeight: 400 }}>Customise content, not brand</b>, apart from Curation moods</span></div>
+        <div className="rc"><span><b style={{ fontWeight: 400 }}>VW Group apps</b> wrapped in our tokens, not restyled</span></div>
+        <Go href="./?demo=1#/prototype/in-car">Run the in-car demo</Go>
+      </div>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'Task 2, where it goes next', title: 'Three ways to bring the car’s material to the app', time: '2:30',
+    notes: ['Cut Light: light and refraction from real cut crystal. A prism spectrum on edges and moments only. The drive mode colour leads.', '1, Liquid Glass: generic, and iOS only. Android stays flat, so Android owners get a different Bentley.', '2, the car’s crystal copied: muddy and low contrast on a phone in daylight.', '3, the pick: the same crystal source, finer facets, AA outdoors, identical on iOS and Android.', 'Say the key line. Contrast is calculated, not yet measured on devices.', 'Demo, 1:15: press 1, 2, 3, then L.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      {[[1, 'Liquid Glass'], [2, 'Car glass, copied'], [3, 'Bentley crystal']].map(([o, name], i) => (
+        <React.Fragment key={o}>
+          <div className={'s6-panel' + (o === 3 ? ' pick' : '')} style={{ left: 120 + i * 576 }}><img src={f('opt' + o)} alt={`Option ${o}, ${name}`} /></div>
+          <div className="s6-cap" style={{ left: 120 + i * 576 }}><Cap b={`Option ${o}`} t={name} /><Verdict o={o} /></div>
+        </React.Fragment>
+      ))}
+      <div className="s6-key"><p>A Bentley-owned material works the same on iOS and Android. Platform glass does not.</p><Go href="./?opt=3#/prototype/app">Run the app demo</Go></div>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'Task 2, where it goes next', title: 'Cut, not frosted', time: '1:30',
+    notes: ['Everyone has frosted glass. Bentley already has hand-cut crystal.', 'Surfaces shot in a capture room and a darkroom, then recreated as UI materials.', 'The Torcal screens were made by filming light through Cumbria Crystal. Same idea, carried into the app.', 'Text sits on a solid plate, so it holds AA.', 'Land the thesis: this is the brand book learning from the car.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <ul className="s7-lines">{['Bentley already has hand-cut crystal', 'Text sits on a solid plate', 'The brand book learning from the car'].map(t => <li key={t}>{t}</li>)}</ul>
+      <div className="s7-tie"><span className="t24" style={{ fontWeight: 400 }}>The Torcal tie</span><span className="t24">Its screens were made by filming light through Cumbria Crystal</span></div>
+      <img className="im s7-hero" src={f('crystal')} alt="Cut crystal, Bentley drive mode" style={{ objectPosition: '50% 20%' }} />
+      <div className="s7-flow">
+        <figure><Ph title="Capture room photo" sub="My own crystal, to come" style={{ height: 150 }} /><figcaption><b>Capture room</b></figcaption></figure>
+        <figure><Ph title="Darkroom photo" sub="My own crystal, to come" style={{ height: 150 }} /><figcaption><b>Darkroom</b></figcaption></figure>
+        <figure><div className="box cg" data-theme="bentley"><CutGlass edge={8} seed={4} cols={22} rows={7} className="cg-fine"><span className="s7-gv"><span>Range</span><b>312 mi</b></span></CutGlass></div><figcaption><b>UI material</b></figcaption></figure>
+      </div>
+    </>),
+  },
+  {
+    tone: 'light', section: 'How it ships', title: 'How it ships, and what I would improve', time: '2:30',
+    notes: ['Sign-off: Brand Communications for the brand layer, the UX/UI Forum then vehicle validation for the car, the platform lead for engineering, VW Group for shared apps.', 'Customisation risks: distraction, inconsistency, dilution. Content yes, brand no.', 'Accessibility: AA on every glass surface, text on a solid plate, a solid fallback for reduced transparency.', 'AI: assets, batch work and pace. Not ideation.', 'With more time: a driving simulator, contrast measured on devices outdoors, light themes for the last two drive modes.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <div className="s8-cols">
+        {[['Sign-off', ['Brand Communications', 'The UX/UI Forum', 'The platform lead', 'VW Group']], ['Customisation', ['Content yes', 'Brand no', 'Risk: distraction, inconsistency, dilution']], ['Accessibility', ['AA on glass', 'Text on a solid plate']], ['AI', ['Assets, batch work, pace', 'Not ideation']], ['With more time', ['A driving simulator', 'Contrast measured outdoors', 'Two more light themes']]].map(([h, items]) => (
+          <div key={h} className="rc"><h3>{h}</h3><ul>{items.map(t => <li key={t}>{t}</li>)}</ul></div>
         ))}
-      </div>
-    </>),
-  },
-  {
-    tone: 'light', sm: true, section: 'One system, four materials', eyebrow: 'Beat two, the system', title: 'One system, four materials', time: '2:00',
-    notes: ['The system is not light or dark. Tokens, type, spacing, icons and behaviour stay the same everywhere.', 'On top sits one switch: the material. Components never change structure, only material.', 'Current row is Task 1: flat paper for web and app, black and glass for the car. Next row is Task 2: flat becomes embossed, frosted becomes cut.', 'Live, 45 seconds: open Materials on the site, then the app prototype and press L.'],
-    render: s => (<>
-      <Head s={s} />
-      <div className="dk-body" style={{ gridTemplateColumns: '1fr auto auto', gap: 56, alignItems: 'start' }}>
-        <div style={{ display: 'grid', gap: 30, alignContent: 'start' }}>
-          <Cols n={1} items={[['Align the app to the car first', 'Owners move between them every day.'], ['Formalise the in-car interface', 'The brand book’s type, colour and tone.'], ['The brand book learns from the car', 'Dark mode and the material flow back.']]} />
-          <Go href="#/foundations/materials">Open the materials</Go>
-        </div>
-        <div className="m22">
-          <span /><span className="m22-h">Light</span><span className="m22-h">Dark</span>
-          {['Current', 'Next'].map(g => (
-            <React.Fragment key={g}>
-              <span className="m22-r"><b>{g}</b><span>{g === 'Current' ? 'Task 1' : 'Task 2'}</span></span>
-              {MATERIALS.filter(m => m.gen === g).map(m => <figure key={m.id} className="m22-c"><Mat m={m.id}><MiniCar /></Mat><figcaption><b>{m.name}</b></figcaption></figure>)}
-            </React.Fragment>
-          ))}
-        </div>
-        <div className="m22 phones">
-          <span className="m22-h">Light</span><span className="m22-h">Dark</span>
-          {MATERIALS.map(m => <figure key={m.id} className="m22-c"><Mat m={m.id}><MiniApp light={m.light} /></Mat></figure>)}
-        </div>
-      </div>
-    </>),
-  },
-  {
-    tone: 'dark', kind: 'hero', section: 'Task 1, in-car', eyebrow: 'Task 1, the Glass expression', title: 'In the car: a live home on dark glass', time: '2:30',
-    notes: ['Range, cabin, next destination and route are live above the crease. Toggles sit below it.', 'Brand book type, colour and tone, on the car’s own material.', 'Climate is status only, because the controls are physical.', 'Demo, 1:15: S for the mode switch, M to change mode. Colour changes, structure does not. L for light.'],
-    render: s => (
-      <div className="split">
-        <div className="hero-shot"><div className="glow" /><Shot n="01" cls="dark" /></div>
-        <div className="side">
-          <Head s={s} />
-          <ul className="rows">{['Live above the crease, touch below it', 'Brand book type, colour and tone, on glass', 'Climate is status only: the controls are physical'].map(t => <li key={t}>{t}</li>)}</ul>
-          <div className="thumbs"><Shot n="10" cls="dark" cap="A drive mode changes colour, not structure" /><Shot n="02" cap="The brand book forced into the car" /></div>
-          <Go href="./?demo=1#/prototype/in-car">Run the in-car demo</Go>
-        </div>
-      </div>
-    ),
-  },
-  {
-    tone: 'light', sm: true, section: 'Task 1, app and web', eyebrow: 'Task 1, the Brand expression', title: 'On phone and web: the brand book, with a dark mode', time: '1:30',
-    notes: ['App landing: the car, lock state, range and cabin in one view.', 'The brand book has no dark mode today. This one is black and white, on the same tokens.', 'Web: photography, the range story and the specification from the same components.', 'Platform conventions are kept on iOS and Android.'],
-    render: s => (<>
-      <Head s={s} />
-      <div className="dk-body" style={{ gridTemplateColumns: 'auto auto minmax(0,1.2fr) 1fr', gap: 44, alignItems: 'start' }}>
-        <Shot n="03" cls="ph" cap="App, light" /><Shot n="06" cls="ph" cap="App, dark" /><Shot n="04" cls="browser" cap="Web: Torcal range" />
-        <div style={{ display: 'grid', gap: 28, alignContent: 'start' }}>
-          <ul className="rows">{['A dark mode the brand book does not have yet', 'The same tokens, type and icons as the car', 'Photography leads on the web, with the specification beside the story'].map(t => <li key={t}>{t}</li>)}</ul>
-          <Go href="#/prototype/web">Open the web page</Go>
-        </div>
-      </div>
-    </>),
-  },
-  {
-    tone: 'dark', sm: true, section: 'Where it goes next', eyebrow: 'Beat three, Task 2', title: 'Three ways to bring the car’s material to the app', time: '2:15',
-    notes: ['Thirty seconds on the options, then straight into the demo.', 'One: platform glass. Native, cheap, generic, and Android stays flat.', 'Two: the car’s glass copied across. Tuned for a dark cabin, so it goes muddy outdoors.', 'Three: the same crystal, tuned for small screens. Demo, 1:15: press 1, 2, 3, then L, then set a departure.'],
-    render: s => (<>
-      <Head s={s} />
-      <div className="dk-body" style={{ gridTemplateRows: 'minmax(0,1fr) auto', gap: 28 }}>
-        <div className="opts">
-          {OPTS.map(([o, line]) => (
-            <div key={o} className={'opt' + (o === 3 ? ' pick' : '')}>
-              <div className="opt-ph"><DirectionCard opt={o} /><DirectionCard opt={o === 1 ? 'flat' : o} platform="android" /></div>
-              <div className="opt-tx"><span className="lab">Option {o}{o === 3 ? ', the pick' : ''}</span><h3>{dir(o).name}</h3><p>{line}</p><Verdict o={o} /></div>
-            </div>
-          ))}
-        </div>
-        <div className="endrow"><p className="big">A Bentley-owned material works the same on iOS and Android. Platform glass does not.</p><Go href="./?opt=3#/prototype/app">Run the app demo</Go></div>
-      </div>
-    </>),
-  },
-  {
-    tone: 'dark', kind: 'glass', section: 'Where it goes next', eyebrow: 'Task 2, the material', title: 'Cut, not frosted', time: '1:45',
-    notes: ['Everyone has frosted glass. Bentley already has hand-cut crystal.', 'I photograph real cut crystal myself: facets, a highlight map and a refraction map. Nothing generated.', 'Text sits on a solid plate, so it passes AA in light mode outdoors, the hardest case.', 'Land the thesis: this is the brand book learning from the car.'],
-    render: s => (
-      <div className="split g" data-theme="bentley">
-        <div className="side">
-          <span className="dk-eyebrow">{s.eyebrow}</span>
-          <h1 className="xl">Cut,<br />not frosted</h1>
-          <Cols items={[['Shoot', 'Real cut crystal, one hard light.'], ['Extract', 'Facets, highlights, refraction.'], ['Apply', 'Text on a solid plate: AA outdoors.'], ['Tune', 'Finer facets for the phone.']]} />
-          <p className="big">This is the brand book learning from the car.</p>
-        </div>
-        <div className="glass-col">
-          <CutGlass edge={18} seed={4} cols={8} rows={5} style={{ minHeight: 0 }}><div className="gl-in"><span className="lab">Car tuning</span><span className="gl-v">312 mi</span><span className="small">Large facets for a large, dark screen</span></div></CutGlass>
-          <CutGlass edge={8} seed={4} cols={26} rows={12} className="cg-fine" style={{ minHeight: 0 }}><div className="gl-in"><span className="lab">App tuning</span><span className="gl-v">312 mi</span><span className="small">Finer facets, less refraction, holds in daylight</span></div></CutGlass>
-        </div>
-        <div className="slot tall"><span>Crystal photographs go here<br /><span className="small">Real cut crystal, photographed for this project</span></span></div>
-      </div>
-    ),
-  },
-  {
-    tone: 'light', section: 'How it ships', eyebrow: 'Workflow, risk and what is next', title: 'How it ships, and what I would improve', time: '2:00',
-    notes: ['Sign-off: the brand layer changes least and needs the most senior approval.', 'Volkswagen Group shared apps get tokens and a frame, and keep their flows.', 'Customisation: content yes, brand no. The risks are distraction, inconsistency and dilution.', 'AI: assets, batch work and pace, not ideation. Then what I would do with more time.'],
-    render: s => (<>
-      <Head s={s} />
-      <div className="dk-body" style={{ gridTemplateRows: 'auto 1fr', gap: 44 }}>
-        <div className="ncols" style={{ gridTemplateColumns: 'repeat(4,1fr)' }}>
-          {[['Sign-off', ['Brand layer: Brand Communications', 'In-car: UX/UI Forum, then vehicle validation', 'Engineering: platform lead', 'VW Group shared apps: our tokens and frame, their flows']], ['Customisation', ['Customers customise content, never brand', 'Risks: distraction, inconsistency, dilution']], ['AI', ['Used for assets, batch work and pace', 'Not for ideation: direction and every cut were mine']], ['With more time', ['Test in a driving simulator', 'Measure contrast on devices, outdoors', 'Light themes for the last two drive modes']]].map(([h, items], i) => (
-            <div key={h}><span className="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><ul className="rows sm">{items.map(t => <li key={t}>{t}</li>)}</ul></div>
-          ))}
-        </div>
-        <p className="big end">Align the app to the car, formalise the car, and let the brand book learn from it.</p>
       </div>
     </>),
   },
@@ -170,7 +144,7 @@ export default function Deck() {
   const [i, setI] = useState(fromHash), [notes, setNotes] = useState(false), [scale, setScale] = useState(1)
   const go = n => setI(Math.min(SLIDES.length - 1, Math.max(0, n)))
   useEffect(() => {
-    const calc = () => setScale(Math.min(window.innerWidth / 1600, window.innerHeight / 900))
+    const calc = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080))
     calc(); window.addEventListener('resize', calc); return () => window.removeEventListener('resize', calc)
   }, [])
   useEffect(() => {
@@ -193,18 +167,18 @@ export default function Deck() {
   const s = SLIDES[i]
   return (
     <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, eight slides">
-      <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -800 * scale, marginTop: -450 * scale }}>
+      <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale }}>
         {SLIDES.map((x, n) => (
           <section key={n} className={'dk-slide ' + x.tone + (x.kind ? ' k-' + x.kind : '') + (n === i ? ' on' : '')} aria-hidden={n !== i} aria-label={`Slide ${n + 1} of ${SLIDES.length}: ${x.title}`}>
-            <div className="dk-in">{Math.abs(n - i) <= 1 ? x.render(x) : <PrintOnly>{x.render(x)}</PrintOnly>}</div>
-            <div className="dk-foot"><img src={x.tone === 'dark' ? './assets/wings-negative.svg' : './assets/wings-positive.svg'} alt="Bentley" /><span className="sp" /><span className="lab">{x.section}</span><span className="lab pg"><b>{String(n + 1).padStart(2, '0')}</b> / {String(SLIDES.length).padStart(2, '0')}</span></div>
+            <div className={'dk-in ' + (x.kind || '')}>{Math.abs(n - i) <= 1 ? x.render(x) : <PrintOnly>{x.render(x)}</PrintOnly>}</div>
+            <div className="dk-foot"><img src={x.tone === 'dark' ? './assets/wings-negative.svg' : './assets/wings-positive.svg'} alt="Bentley" /><span className="sp" /><span className="ey">{x.section}</span><span className="ey">{String(n + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</span></div>
           </section>
         ))}
       </div>
       <div className="dk-prog" aria-hidden="true"><i style={{ width: ((i + 1) / SLIDES.length * 100) + '%' }} /></div>
       {notes && (
         <aside className="dk-notes" aria-label="Speaker notes">
-          <div className="lab"><span>Notes, slide {i + 1}</span><span>{s.time}</span></div>
+          <div className="ey"><span>Notes, slide {i + 1}</span><span>{s.time}</span></div>
           <ul>{s.notes.map(t => <li key={t}>{t}</li>)}</ul>
         </aside>
       )}
