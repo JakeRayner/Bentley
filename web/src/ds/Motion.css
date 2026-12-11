@@ -1,0 +1,96 @@
+/* Motion page. Every timing here reads the motion tokens in materials.css. */
+.mo h3{margin:0;font-size:16px;line-height:24px;font-weight:400}
+.mo-name p,.mo-tok{margin:0;font-size:14px;line-height:20px;font-weight:300}
+.mo-val{display:grid;gap:2px;font-size:14px;line-height:20px}
+.mo-val code{font-family:Bentley,sans-serif;font-size:14px;font-weight:400}
+.mo-val span{font-weight:300}
+
+/* Duration rows */
+.mo-rows{display:grid;gap:16px;max-width:1168px}
+/* Boxes: the house soft shadow, drawn in light on black */
+.mo-row,.mo-box{background:var(--surface-canvas);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.mo-box{padding:24px;box-sizing:border-box}
+.mo-row{display:grid;grid-template-columns:280px 280px minmax(0,1fr);gap:24px;align-items:center;padding:16px 24px}
+[data-theme=bentley] .mo-row,[data-theme=bentley] .mo-box{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 34%,transparent),0 8px 30px color-mix(in srgb,var(--c-core-white) 5%,transparent)}
+
+/* Play and track */
+.mo-run{display:flex;align-items:center;gap:16px;min-width:0;width:100%}
+.mo-play{flex:none;height:40px;padding:0 16px;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--text-primary);background:transparent;transition:background-color var(--motion-duration-quick) var(--motion-ease-standard),color var(--motion-duration-quick) var(--motion-ease-standard)}
+.mo-play:hover{background:var(--text-primary);color:var(--surface-canvas)}
+.mo-play:focus-visible,.mo-act:focus-visible,.mo-sw:focus-visible,.mo-seg button:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.mo-track{position:relative;flex:1 1 auto;min-width:0;height:24px;background:color-mix(in srgb,var(--text-primary) 8%,transparent)}
+.mo-sq{position:absolute;left:0;top:0;width:24px;height:24px;background:var(--text-primary)}
+
+/* Easing cards */
+.mo-eases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;max-width:1168px}
+.mo-ease{display:grid;gap:16px;align-content:start}
+.mo-curve{display:block;overflow:visible}
+.mo-curve-box{fill:none;stroke:color-mix(in srgb,var(--text-primary) 18%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+.mo-curve-hand{fill:none;stroke:color-mix(in srgb,var(--text-primary) 40%,transparent);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.mo-curve-line{fill:none;stroke:var(--text-primary);stroke-width:2;vector-effect:non-scaling-stroke}
+.mo-ease .mo-val span{font-size:13px}
+
+/* Pattern demos */
+.mo-demo{display:grid;gap:8px;justify-items:start}
+.mo-frame{position:relative;width:200px;height:280px;overflow:hidden;background:color-mix(in srgb,var(--text-primary) 6%,var(--surface-canvas));display:grid;place-items:center;margin-bottom:8px}
+.mo-act{height:40px;padding:0 16px;font-size:14px;font-weight:300;color:var(--text-primary);background:var(--surface-canvas);box-shadow:inset 0 0 0 1px var(--text-primary)}
+.mo-act[aria-pressed=true]{background:var(--text-primary);color:var(--surface-canvas)}
+.mo-acts{display:flex;gap:8px}
+
+/* State change: switch and selection */
+.mo-sw-row{display:grid;gap:24px;justify-items:start;padding:8px 0 16px}
+.mo-sw{position:relative;width:52px;height:32px;border-radius:16px;background:var(--gauge-track,#c9c9c9);transition:background-color var(--motion-duration-quick) var(--motion-ease-standard)}
+.mo-sw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--c-core-white);box-shadow:0 1px 3px rgba(4,4,4,.25);transition:transform var(--motion-duration-quick) var(--motion-ease-standard)}
+.mo-sw[aria-checked=true]{background:var(--action-primary)}
+.mo-sw[aria-checked=true]::after{transform:translateX(20px)}
+.mo-seg{display:inline-flex;box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.mo-seg button{height:40px;padding:0 16px;font-size:14px;font-weight:300;color:var(--text-primary);transition:background-color var(--motion-duration-quick) var(--motion-ease-standard),color var(--motion-duration-quick) var(--motion-ease-standard)}
+.mo-seg button[aria-checked=true]{background:var(--text-primary);color:var(--surface-canvas)}
+
+/* Sheet: leaves with the exit pair, arrives with the enter pair */
+.mo-scrim{position:absolute;inset:0;background:rgba(4,4,4,.5);opacity:0;pointer-events:none;transition:opacity var(--motion-duration-quick) var(--motion-ease-exit)}
+.mo-sheet{position:absolute;left:0;right:0;bottom:0;height:150px;padding:16px;display:grid;align-content:space-between;justify-items:start;background:var(--surface-canvas);transform:translateY(100%);transition:transform var(--motion-duration-quick) var(--motion-ease-exit)}
+.mo-sheet-t,.mo-page-t{margin:0;font-size:20px;line-height:28px;font-weight:300}
+.mo-frame.open .mo-scrim{opacity:1;pointer-events:auto;transition:opacity var(--motion-duration-base) var(--motion-ease-enter)}
+.mo-frame.open .mo-sheet{transform:none;transition:transform var(--motion-duration-base) var(--motion-ease-enter)}
+
+/* Toast */
+.mo-toast{position:absolute;left:12px;right:12px;top:12px;padding:10px 14px;font-size:14px;line-height:20px;min-height:40px;box-sizing:border-box;background:var(--text-primary);color:var(--surface-canvas);opacity:0;transform:translateY(-12px);transition:opacity var(--motion-duration-quick) var(--motion-ease-exit),transform var(--motion-duration-quick) var(--motion-ease-exit)}
+.mo-frame.toast .mo-toast{opacity:1;transform:none;transition:opacity var(--motion-duration-base) var(--motion-ease-enter),transform var(--motion-duration-base) var(--motion-ease-enter)}
+
+/* Navigation */
+.mo-page{position:absolute;inset:0;padding:16px;display:grid;align-content:space-between;justify-items:start;background:var(--surface-canvas)}
+.mo-page.push{animation:mo-push var(--motion-duration-base) var(--motion-ease-enter) both}
+.mo-page.fade{animation:mo-fade var(--motion-duration-base) var(--motion-ease-standard) both}
+@keyframes mo-push{from{transform:translateX(100%)}}
+@keyframes mo-fade{from{opacity:0}}
+
+/* Drive mode: colour and light cross-fade, nothing moves */
+.mo-mode{width:280px;height:280px;margin-bottom:8px;display:grid;place-items:center;align-content:center;gap:16px;background:#040404;color:var(--text-primary)}
+.mo-mode,.mo-mode *{transition:background-color var(--motion-duration-ambient) var(--motion-ease-bentley),color var(--motion-duration-ambient) var(--motion-ease-bentley),box-shadow var(--motion-duration-ambient) var(--motion-ease-bentley),border-color var(--motion-duration-ambient) var(--motion-ease-bentley)}
+.mo-mode-ring{width:112px;height:112px;border-radius:50%;border:2px solid var(--accent-strong);box-shadow:0 0 32px var(--accent-glow),inset 0 0 24px color-mix(in srgb,var(--accent-glow) 40%,transparent)}
+.mo-mode-name{font-size:20px;line-height:28px;font-weight:300;color:var(--accent)}
+.mo-mode .mo-act{background:transparent;color:var(--text-primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-primary) 50%,transparent)}
+.mo-mode .mo-act[aria-pressed=true]{background:var(--text-primary);color:#040404}
+
+/* Rules */
+.mo-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1168px}
+.mo-list{margin:0;display:grid;gap:12px}
+.mo-list div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;font-size:14px;line-height:20px}
+.mo-list dt{font-weight:400}.mo-list dd{margin:0;font-weight:300}
+
+/* Reduced motion: movement is replaced by a quick fade, state changes are instant */
+@media (prefers-reduced-motion:reduce){
+  .mo-sw,.mo-sw::after,.mo-seg button,.mo-play{transition:none}
+  .mo-sheet,.mo-frame.open .mo-sheet{transform:none;opacity:0;transition:opacity var(--motion-duration-quick) linear}
+  .mo-frame.open .mo-sheet{opacity:1}
+  .mo-toast,.mo-frame.toast .mo-toast{transform:none;transition:opacity var(--motion-duration-quick) linear}
+  .mo-page.push,.mo-page.fade{animation:mo-fade var(--motion-duration-quick) linear both}
+  .mo-mode,.mo-mode *{transition-duration:var(--motion-duration-base)}
+}
+
+@media (max-width:1200px){
+  .mo-row{grid-template-columns:1fr;gap:12px}
+  .mo-eases{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .mo-two{grid-template-columns:1fr}
+}

@@ -3,6 +3,7 @@
 import * as Colour from './Colour.jsx'
 import * as Typography from './Typography.jsx'
 import * as Layout from './Layout.jsx'
+import * as Motion from './Motion.jsx'
 import * as Icons from './Icons.jsx'
 import * as Logos from './Logos.jsx'
 import * as Imagery from './Imagery.jsx'
@@ -20,6 +21,7 @@ export const MODS = {
   '/foundations/colour': Colour,
   '/foundations/typography': Typography,
   '/foundations/layout': Layout,
+  '/foundations/motion': Motion,
   '/foundations/icons': Icons,
   '/foundations/logos': Logos,
   '/foundations/imagery': Imagery,

@@ -4,7 +4,7 @@ import { MODS } from '../ds/index.js'
 import { CATALOGUE } from './catalogue.js'
 
 const T = {
-  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
+  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/motion': 'Motion', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
   '/examples/templates': 'Templates',
 }
 const has = p => !!MODS[p]
@@ -26,7 +26,7 @@ const sections = CATALOGUE.map(([sec, entries]) => {
 })
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials']]],
+    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials']]],
   ]],
   ...sections,
   ['Examples', [

@@ -77,3 +77,10 @@
 @media (prefers-reduced-motion:reduce){.mat *{animation:none!important}}
 /* Brand Book: type is black or white. Secondary text in light is black too; hierarchy comes from size and weight. */
 [data-theme^=daylight]{--text-secondary:#040404}
+/* ---------- Motion tokens (11 Dec): one set for the car, the website and the app. Figma: Motion collection. ---------- */
+:root{
+  --motion-duration-instant:100ms;--motion-duration-quick:200ms;--motion-duration-base:320ms;
+  --motion-duration-slow:480ms;--motion-duration-deliberate:800ms;--motion-duration-ambient:1200ms;
+  --motion-ease-standard:cubic-bezier(.4,0,.2,1);--motion-ease-enter:cubic-bezier(.3,.7,.2,1);
+  --motion-ease-exit:cubic-bezier(.4,0,1,1);--motion-ease-bentley:cubic-bezier(.6,0,.1,1);--motion-ease-linear:linear}
+/* ---------- end Motion tokens ---------- */
