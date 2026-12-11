@@ -3,6 +3,8 @@
 // Layout classes are in board.css (.bd-spec, .bd-stage, .bd-vars, .bd-var, .bd-cap, .bd-mx).
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../icons.jsx'
+// the in-car selected tokens (--sel-*) live in Controls.css; every page that stages in-car parts through this kit needs them
+import './Controls.css'
 
 // Path data read from the Figma icon library (Brand design system page), 24 x 24 box: [path, x, y].
 // Eye is the open pair of Eye Off (same outline and pupil); the library only holds Eye Off today.

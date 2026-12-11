@@ -37,6 +37,28 @@
 }
 .ctl-stage button{-webkit-tap-highlight-color:transparent}
 
+/* ---------- in-car selected, on and primary: layered black lit by the mode colour (Figma theme variables selected/*) ----------
+   No solid accent fill in any drive mode: the surface lifts a little, light rises from the lower edge, a thin line of light
+   runs along it. Only the colour of that light changes with the mode (white in Bentley, orange in Comfort, blue in Sport...). */
+.hmi-stage{
+  --sel-surface:rgb(255 255 255/.06);--sel-surface-strong:rgb(255 255 255/.10);--sel-text:#ffffff;--sel-pressed:rgb(0 0 0/.45);
+  --sel-clear:rgb(255 255 255/0);--sel-glow:rgb(255 255 255/.10);--sel-shine:rgb(242 244 247/.9);--sel-edge:rgb(255 255 255/.24);--sel-swon:rgb(255 255 255/.45);
+  --sel-top:inset 0 1px 0 rgb(255 255 255/.18);
+  --sel-fill:linear-gradient(180deg,var(--sel-clear) 45%,var(--sel-glow)),linear-gradient(var(--sel-surface),var(--sel-surface));
+  --sel-primary:linear-gradient(180deg,var(--sel-clear) 93%,var(--sel-shine) 98.5%),linear-gradient(180deg,var(--sel-clear) 35%,var(--sel-glow)),linear-gradient(var(--sel-surface-strong),var(--sel-surface-strong));
+  --sel-switch:linear-gradient(90deg,var(--sel-clear),var(--sel-swon) 60%),linear-gradient(var(--sel-surface-strong),var(--sel-surface-strong));
+}
+:is(.hmi-stage[data-theme=comfort],.hmi-stage [data-theme=comfort]){--sel-clear:rgb(224 84 30/0);--sel-glow:rgb(224 84 30/.16);--sel-shine:rgb(224 84 30/.55);--sel-edge:rgb(224 84 30/.4);--sel-swon:rgb(224 84 30/.5)}
+:is(.hmi-stage[data-theme=sport],.hmi-stage [data-theme=sport]){--sel-clear:rgb(90 165 242/0);--sel-glow:rgb(90 165 242/.18);--sel-shine:rgb(90 165 242/.65);--sel-edge:rgb(90 165 242/.45);--sel-swon:rgb(90 165 242/.5)}
+:is(.hmi-stage[data-theme=refresh],.hmi-stage [data-theme=refresh]){--sel-clear:rgb(156 196 106/0);--sel-glow:rgb(156 196 106/.14);--sel-shine:rgb(156 196 106/.55);--sel-edge:rgb(156 196 106/.4);--sel-swon:rgb(156 196 106/.5)}
+:is(.hmi-stage[data-theme=dirt-trail],.hmi-stage [data-theme=dirt-trail]){--sel-clear:rgb(212 104 63/0);--sel-glow:rgb(212 104 63/.16);--sel-shine:rgb(212 104 63/.55);--sel-edge:rgb(212 104 63/.4);--sel-swon:rgb(212 104 63/.5)}
+:is(.hmi-stage[data-theme=snow-grass],.hmi-stage [data-theme=snow-grass]){--sel-clear:rgb(180 192 205/0);--sel-glow:rgb(180 192 205/.12);--sel-shine:rgb(180 192 205/.65);--sel-edge:rgb(180 192 205/.4);--sel-swon:rgb(180 192 205/.5)}
+:is(.hmi-stage[data-theme^=daylight],.hmi-stage [data-theme^=daylight]){--sel-surface:rgb(4 4 4/.05);--sel-surface-strong:rgb(4 4 4/.08);--sel-text:#040404;--sel-pressed:rgb(4 4 4/.1);
+  --sel-clear:rgb(24 51 25/0);--sel-glow:rgb(24 51 25/.1);--sel-shine:rgb(24 51 25/.55);--sel-edge:rgb(24 51 25/.35);--sel-swon:rgb(24 51 25/.75)}
+:is(.hmi-stage[data-theme=daylight-comfort],.hmi-stage [data-theme=daylight-comfort]){--sel-clear:rgb(238 73 3/0);--sel-glow:rgb(238 73 3/.1);--sel-shine:rgb(238 73 3/.55);--sel-edge:rgb(238 73 3/.35);--sel-swon:rgb(238 73 3/.75)}
+:is(.hmi-stage[data-theme=daylight-sport],.hmi-stage [data-theme=daylight-sport]){--sel-clear:rgb(42 68 208/0);--sel-glow:rgb(42 68 208/.1);--sel-shine:rgb(42 68 208/.55);--sel-edge:rgb(42 68 208/.35);--sel-swon:rgb(42 68 208/.75)}
+:is(.hmi-stage[data-theme=daylight-refresh],.hmi-stage [data-theme=daylight-refresh]){--sel-clear:rgb(42 125 30/0);--sel-glow:rgb(42 125 30/.1);--sel-shine:rgb(42 125 30/.55);--sel-edge:rgb(42 125 30/.35);--sel-swon:rgb(42 125 30/.75)}
+
 /* ---------- spacing inside a stage: a name sits 12 from what it names, and 32 from the next thing ---------- */
 .ctl-stage .bd-var,.inp-stage .bd-var{gap:12px}
 .ctl-stage .bd-vars,.inp-stage .bd-vars{row-gap:32px}
@@ -62,7 +84,7 @@
 .ctl-ibtn{width:56px;height:56px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px var(--text-primary)}
 .ctl-ibtn[aria-pressed=true]{background:var(--action-primary);color:var(--text-on-action);box-shadow:none}
 .ctl-car .ctl-ibtn{width:88px;height:88px;background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.ctl-car .ctl-ibtn[aria-pressed=true]{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 10px 30px -4px var(--ctl-glow40);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ctl-car .ctl-ibtn[aria-pressed=true]{background:var(--sel-fill);color:var(--sel-text);box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top);-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---------- switch ---------- */
 .ctl-swbtn{display:block;flex:none;border-radius:18px}
@@ -72,7 +94,8 @@
 .ctl-sw[data-on=true]::after{transform:translateX(20px);background:var(--text-on-action)}
 .ctl-car .ctl-sw{width:64px;height:36px;border-radius:18px;background:var(--ctl-sw-off);box-shadow:inset 0 2px 5px var(--ctl-k55)}
 .ctl-car .ctl-sw::after{width:28px;height:28px;opacity:.9;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)));box-shadow:0 2px 6px var(--ctl-k45)}
-.ctl-car .ctl-sw[data-on=true]{background:var(--ctl-sw-on);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+/* on: a dark track lit from the knob side by the mode colour, with a lit edge; never a solid fill */
+.ctl-car .ctl-sw[data-on=true]{background:var(--sel-switch);box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top)}
 .ctl-car .ctl-sw[data-on=true]::after{transform:translateX(28px);opacity:1;background:linear-gradient(180deg,var(--c-core-white),color-mix(in srgb,var(--c-core-white) 84%,var(--c-core-black)))}
 
 /* ---------- radio ---------- */
@@ -90,7 +113,7 @@
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ctl-car .ctl-radio input:checked+i{background:none;box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
 .ctl-car .ctl-radio input:checked+i::before{padding:2px;background:conic-gradient(from 90deg,var(--ctl-glow40),color-mix(in srgb,var(--c-core-white) 95%,transparent) 12%,var(--accent) 30%,var(--ctl-glow24) 55%,color-mix(in srgb,var(--c-core-white) 70%,transparent) 66%,var(--ctl-glow70) 85%,var(--ctl-glow40))}
-.ctl-car .ctl-radio input:checked+i::after{width:16px;height:16px;background:var(--ctl-neon)}
+.ctl-car .ctl-radio input:checked+i::after{width:16px;height:16px;background:var(--sel-text)}
 
 /* ---------- checkbox: the radio, squared. Selected is filled, with the library tick ---------- */
 .ctl-check{position:relative;display:inline-flex;align-items:center;gap:12px;font-size:18px;line-height:25px;cursor:pointer}
@@ -107,7 +130,7 @@
 .ctl-car .ctl-check i::before{content:'';position:absolute;inset:0;padding:1.5px;
   background:conic-gradient(from 90deg,color-mix(in srgb,var(--c-core-white) 10%,transparent),color-mix(in srgb,var(--c-core-white) 55%,transparent) 12%,color-mix(in srgb,var(--c-core-white) 6%,transparent) 30%,color-mix(in srgb,var(--c-core-white) 8%,transparent) 55%,color-mix(in srgb,var(--c-core-white) 38%,transparent) 66%,color-mix(in srgb,var(--c-core-white) 5%,transparent) 85%,color-mix(in srgb,var(--c-core-white) 10%,transparent));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.ctl-car .ctl-check input:checked+i{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
+.ctl-car .ctl-check input:checked+i{background:var(--sel-fill);color:var(--sel-text);box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top)}
 .ctl-car .ctl-check input:checked+i::before{display:none}
 .ctl-car .ctl-check:has(input:disabled){opacity:.4}
 
@@ -116,12 +139,15 @@
 .ctl-car .ctl-tab[aria-selected=true]::before,.ctl-car .ctl-cell[aria-current=true]::before{content:'';position:absolute;inset:0;opacity:.45;filter:blur(7.5px);pointer-events:none;
   background:linear-gradient(180deg,transparent,var(--ctl-glow24) 65%,transparent)}
 .ctl-car .ctl-tab[aria-selected=true]::after,.ctl-car .ctl-cell[aria-current=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--accent) 12%,var(--accent) 62%,transparent)}
+  background:linear-gradient(90deg,var(--sel-clear),var(--sel-shine) 12%,var(--sel-shine) 62%,var(--sel-clear))}
 /* the faint shine along the bottom edge of in-car glass (selected segment, quick setting) */
 .ctl-car .ctl-seg[aria-pressed=true]::before,.ctl-car .ctl-card::before{content:'';position:absolute;left:0;right:0;bottom:-1px;height:16px;opacity:.5;filter:blur(6px);pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--ctl-w14),transparent)}
 .ctl-car .ctl-seg[aria-pressed=true]::after,.ctl-car .ctl-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--ctl-w42),transparent)}
+/* selected and on take the mode-coloured light instead of the neutral glass shine */
+.ctl-car .ctl-seg[aria-pressed=true]::before,.ctl-car .ctl-card[aria-checked=true]::before{background:linear-gradient(90deg,var(--sel-clear),var(--sel-glow),var(--sel-clear))}
+.ctl-car .ctl-seg[aria-pressed=true]::after,.ctl-car .ctl-card[aria-checked=true]::after{background:linear-gradient(90deg,var(--sel-clear),var(--sel-shine) 12%,var(--sel-shine) 62%,var(--sel-clear))}
 
 /* ---------- tabs ---------- */
 .ctl-tabs{display:flex;align-items:flex-start}
@@ -137,7 +163,7 @@
 .ctl-segs{display:flex;flex:none}
 .ctl-segs .ctl-seg+.ctl-seg{margin-left:-1px}
 .ctl-car .ctl-seg{width:316px;height:62px;font-size:26px;line-height:35px;font-weight:300;letter-spacing:0;text-transform:none;background:none;box-shadow:none}
-.ctl-car .ctl-seg[aria-pressed=true]{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+.ctl-car .ctl-seg[aria-pressed=true]{background:var(--sel-fill);color:var(--sel-text);box-shadow:var(--sel-top)}
 .ctl-car .ctl-segs{background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ctl-car .ctl-segs .ctl-seg+.ctl-seg{margin-left:0}
 
@@ -188,14 +214,19 @@
 .ctl-brand .ctl-btn.text{color:var(--ctl-line)}
 .ctl-brand .ctl-btn.text.is-pressed,.ctl-brand .ctl-btn.text:active{color:var(--ctl-line-pressed)}
 .ctl-brand .ctl-btn.text:disabled{color:var(--text-tertiary)}
-/* In-car: glass, a glow under the primary, pressed goes to pure black */
+/* In-car: no light slabs. Primary is the strongest layered surface (lift, rising light, a line of light on the lower edge,
+   a lit hairline); secondary is the selected surface; tertiary is glass. Text is always white (black only in daylight). */
 .ctl-car .ctl-btn{width:520px;height:84px;gap:12px;font-size:30px;line-height:41px;font-weight:300;letter-spacing:0;text-transform:none}
 .ctl-car .ctl-btn.sm{width:380px;height:64px;font-size:24px;line-height:33px}
-.ctl-car .ctl-btn.primary{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w32),0 10px 30px -4px var(--ctl-glow40)}
-.ctl-car .ctl-btn.secondary{background:var(--ctl-neon);color:var(--text-on-neon);box-shadow:inset 0 1px 0 var(--ctl-w18)}
+.ctl-car .ctl-btn.primary{background:var(--sel-primary);color:var(--sel-text);box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top)}
+.ctl-car .ctl-btn.secondary{background:var(--sel-fill);color:var(--sel-text);box-shadow:var(--sel-top)}
 .ctl-car .ctl-btn.tertiary{background:var(--ctl-glass);color:var(--text-primary);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ctl-car .ctl-btn.text{width:auto;height:41px;color:var(--text-primary)}
-.ctl-car .ctl-btn:not(.text).is-pressed,.ctl-car .ctl-btn:not(.text):active:not(:disabled){background:var(--c-extended-hmi-pure-black);color:var(--c-core-white);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* pressed: a black veil over the same surface, so the label stays readable */
+.ctl-car .ctl-btn:not(.text).is-pressed,.ctl-car .ctl-btn:not(.text):active:not(:disabled){color:var(--sel-text)}
+.ctl-car .ctl-btn.primary.is-pressed,.ctl-car .ctl-btn.primary:active:not(:disabled){background-image:linear-gradient(var(--sel-pressed),var(--sel-pressed)),var(--sel-primary)}
+.ctl-car .ctl-btn.secondary.is-pressed,.ctl-car .ctl-btn.secondary:active:not(:disabled){background-image:linear-gradient(var(--sel-pressed),var(--sel-pressed)),var(--sel-fill)}
+.ctl-car .ctl-btn.tertiary.is-pressed,.ctl-car .ctl-btn.tertiary:active:not(:disabled){background-image:linear-gradient(var(--sel-pressed),var(--sel-pressed)),var(--ctl-glass);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ctl-car .ctl-btn.text.is-pressed,.ctl-car .ctl-btn.text:active:not(:disabled){opacity:.6}
 .ctl-car .ctl-btn:disabled{opacity:.4}
 

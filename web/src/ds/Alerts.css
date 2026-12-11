@@ -10,8 +10,12 @@
 .al-glass.al-strong{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-canvas) 62%,transparent),color-mix(in srgb,var(--surface-canvas) 48%,transparent)),linear-gradient(180deg,var(--glass-tint-strong),var(--glass-tint-top))}
 .al-glass::before{content:'';position:absolute;left:0;right:0;bottom:-2px;height:16px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--al-shine) 7%,transparent),transparent);filter:blur(6px);pointer-events:none}
 .al-glass::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--al-shine) 42%,transparent),transparent);pointer-events:none}
-/* selected, on and open: the bright face */
-.al-glass.al-on,.al-btn{color:var(--text-on-neon);background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 14%,transparent),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 18%,transparent)}
+/* selected, on and open: layered black lit along the lower edge by the mode colour (tokens --sel-*: Controls.css), white text.
+   The alert's action button is the primary: the stronger surface with the lit hairline. */
+.al-glass.al-on{color:var(--sel-text);background:var(--sel-fill);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--sel-top)}
+.al-glass.al-on::before{background:linear-gradient(90deg,var(--sel-clear),var(--sel-glow),var(--sel-clear))}
+.al-glass.al-on::after{background:linear-gradient(90deg,var(--sel-clear),var(--sel-shine) 12%,var(--sel-shine) 62%,var(--sel-clear))}
+.al-btn{color:var(--sel-text);background:var(--sel-primary);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top)}
 .al-x{display:block;flex:none;color:inherit}
 
 /* messages */
