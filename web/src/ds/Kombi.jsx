@@ -4,6 +4,8 @@ import './Kombi.css'
 import { CrystalDial, DialDefs, Telltale, TELLTALE_NAMES, Ic } from './Kombi.dial.jsx'
 import { MapView, AdasView, DoorView, MapBackground } from './Kombi.views.jsx'
 import { Stage, Spec, Vars, Var } from './Controls.kit.jsx'
+import { TT_SIZE, TT_SLOTS, K_TEXT } from './Kombi.layout.js'
+import { Icon } from '../icons.jsx'
 
 // Board 13 Kombi cluster (Figma 208:11808). In-car only. Each part below is one component of the board.
 const St = ({ shellLight, children }) => <Stage exp="car" shellLight={shellLight} cls="kb">{children}</Stage>
@@ -48,6 +50,10 @@ const IODS = {
     ['Phone key recognised', 'Welcome back.', ['ic', 'Smartphone']],
     ['Time for a break?', 'Services in 6 miles.', ['ic', 'Clock']],
     ['Speed limit', '30 mph', ['ic', 'Gauge']],
+    ['176 mi range', '74% charge. Averaging 3.1 mi/kWh.', ['ic', 'Battery']],
+    ['In 200 yd, turn left', 'Onto Pyms Lane, Crewe.', ['ic', 'Navigate']],
+    ['Clair de Lune', 'Debussy', ['ic', 'Music']],
+    ['Home', 'Call in progress, 02:14', ['ic', 'Phone']],
   ],
   confirm: [
     ['Ready to drive', 'Select D or R.', ['tt', 'Ready']],
@@ -78,10 +84,31 @@ export function Iod({ tone = 'info', title, body, icon }) {
 const IodRow = tone => function IodPart({ shellLight }) {
   return <St shellLight={shellLight}><Vars w={400}>{IODS[tone].map(([t, b, i]) => <Iod key={t} tone={tone} title={t} body={b} icon={i} />)}</Vars></St>
 }
-// The empty slot: where a message sits in a Kombi template.
-export const IodSlot = () => <div className="kb-iod-slot" role="img" aria-label="IOD slot. 400 wide, height hugs the message" />
+// IODs by position (Figma "Kombi / IOD by position"). Left and Right are the side slots, 400 x 184, the message at the top.
+// Centre is the space between the two dials, 400 x 400: the map fills it, a message sits in the middle.
+const INFO = Object.fromEntries(IODS.info.map(([t, b, i]) => [t, { title: t, body: b, icon: i }]))
+export const IodPos = ({ pos, children }) => <div className="kb-pos" data-pos={pos.toLowerCase()}>{children}</div>
+function IodPositions({ shellLight }) {
+  return (
+    <St shellLight={shellLight}>
+      <Vars className="kb-pos-row">
+        <Var name="Left, next turn"><IodPos pos="Left"><Iod {...INFO['In 200 yd, turn left']} /></IodPos></Var>
+        <Var name="Right, now playing"><IodPos pos="Right"><Iod {...INFO['Clair de Lune']} /></IodPos></Var>
+        <Var name="Centre, map with route"><IodPos pos="Centre"><MapView route /></IodPos></Var>
+        <Var name="Centre, message"><IodPos pos="Centre"><Iod tone="confirm" title="Adaptive cruise on" body="60 mph, gap 3" icon={['tt', 'Adaptive cruise']} /></IodPos></Var>
+      </Vars>
+    </St>
+  )
+}
+// The empty slot is the empty state only: screens always show a real message.
+export const IodSlot = () => <div className="kb-iod-slot" role="img" aria-label="IOD slot, empty state. 400 wide, height hugs the message" />
 function IodSlotPart({ shellLight }) {
-  return <St shellLight={shellLight}><IodSlot /></St>
+  return (
+    <>
+      <IodPositions shellLight={shellLight} />
+      <St shellLight={shellLight}><Var name="Empty state, never a screen example"><IodSlot /></Var></St>
+    </>
+  )
 }
 
 // board: on the board the dials are a small set. On its own page a part shows one dial at full size first.
@@ -96,11 +123,31 @@ function SpeedDials({ shellLight, board }) {
     </>
   )
 }
+// Where the telltales sit on the Kombi, as in the car: drawn at 1920 x 506 and shown at 0.58.
+const KS = 0.58
+function TelltaleLayout() {
+  return (
+    <div className="kb-lay-fit" style={{ width: 1920 * KS, height: 506 * KS }}>
+      <div className="kb-lay" style={{ transform: `scale(${KS})` }} role="img" aria-label="Telltale layout on the Kombi: lighting at the left end, driver assistance under the left dial, time and warnings under the right dial, seat belt, airbag, brakes, hazard, mode and gear at the right end. The driver camera area at the bottom centre stays empty.">
+        <div className="kb-lay-range" style={{ left: K_TEXT.range[0], top: K_TEXT.range[1] }}><Ic name="Battery" size={24} /><span>176 mi</span></div>
+        <span className="kb-lay-time" style={{ left: K_TEXT.time[0], top: K_TEXT.time[1] }}>19:19</span>
+        <span className="kb-lay-mode" style={{ left: K_TEXT.mode[0], top: K_TEXT.mode[1] }}>Bentley</span>
+        <span className="kb-lay-gear" style={{ left: K_TEXT.gear[0], top: K_TEXT.gear[1] }}>D</span>
+        {TT_SLOTS.map(([n, x, y]) => <span key={n} className="kb-lay-tt" style={{ left: x, top: y }}><Telltale name={n} size={TT_SIZE} k={.34} decorative /></span>)}
+        {['car', 'nav', 'play'].map((n, i) => <span key={n} className="kb-lay-short" style={{ left: 908 + 40 * i }}><Icon name={n} size={24} /></span>)}
+        <svg className="kb-lay-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M57.5 .5L562 .5L644 91.5L1 91.5Z" /></svg>
+      </div>
+    </div>
+  )
+}
 function Telltales({ shellLight }) {
   return (
-    <St shellLight={shellLight}>
-      <Vars w={168}>{TELLTALE_NAMES.map(n => <Var key={n} name={n}><Telltale name={n} decorative /></Var>)}</Vars>
-    </St>
+    <>
+      <St shellLight={shellLight}><Var name="Layout, 1920 × 506"><TelltaleLayout /></Var></St>
+      <St shellLight={shellLight}>
+        <Vars w={168}>{TELLTALE_NAMES.map(n => <Var key={n} name={n}><Telltale name={n} decorative /></Var>)}</Vars>
+      </St>
+    </>
   )
 }
 function CentreViews({ shellLight }) {
@@ -140,7 +187,7 @@ export const PARTS = [
   { id: 'iod-info', title: 'IOD Info', group: G2, Render: IodRow('info'), code: `<Iod tone="info" title="Service due"\n  body="In 21 days. Book through My Bentley."\n  icon={['ic', 'Wrench']} />` },
   { id: 'iod-confirm', title: 'IOD Confirm', group: G2, Render: IodRow('confirm'), code: `<Iod tone="confirm" title="Ready to drive"\n  body="Select D or R."\n  icon={['tt', 'Ready']} />` },
   { id: 'iod-mode', title: 'IOD Mode', group: G2, Render: IodRow('mode'), code: `<Iod tone="mode" title="Bentley mode"\n  body="A signature balance of performance and comfort."\n  icon={['ic', 'Bentley B']} />` },
-  { id: 'iod-slot', title: 'IOD Slot', group: G2, Render: IodSlotPart, code: `<IodSlot />` },
+  { id: 'iod-slot', title: 'IOD Slot', group: G2, Render: IodSlotPart, code: `<IodPos pos="Left"><Iod tone="info" title="In 200 yd, turn left" body="Onto Pyms Lane, Crewe." icon={['ic', 'Navigate']} /></IodPos>\n<IodPos pos="Centre"><MapView route /></IodPos>\n<IodPos pos="Right"><Iod tone="info" title="Clair de Lune" body="Debussy" icon={['ic', 'Music']} /></IodPos>\n<IodSlot />` },
   { id: 'telltales', title: 'Telltales', group: G3, Render: Telltales, code: `<Telltale name="Main beam" />\n<Telltale name="Brake system" />\n<Telltale name="Tyre pressure" size={34} k={2 / 3} />` },
   { id: 'centre-view', title: 'Centre View', group: G4, Render: CentreViews, code: `<MapView />\n<MapView route />\n<AdasView />\n<DoorView />\n<MapBackground />` },
   { id: 'power-dial', title: 'Power Dial', group: G4, Render: PowerDials, code: `<PowerDial value={42} power={42} />\n<PowerDial value={0} power={0} />\n<PowerDial value={150} power={80} />` },

@@ -22,15 +22,15 @@
 .tp-hu-amb::after{background:radial-gradient(closest-side,transparent 70%,var(--light-vignette))}
 
 /* Kombi */
-.tp-k-range{left:56px;top:254px;display:flex;align-items:center;gap:10px;font-size:22px;line-height:30px;font-weight:300}
-.tp-k-time{left:1336px;top:452px;font-size:22px;line-height:30px;font-weight:300}
-.tp-k-mode{left:1628px;top:302px;font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
-.tp-k-gear{left:1628px;top:330px;font-size:34px;line-height:46px;font-weight:400}
+.tp-k-range{display:flex;align-items:center;gap:10px;font-size:22px;line-height:30px;font-weight:300}
+.tp-k-time{font-size:22px;line-height:30px;font-weight:300}
+.tp-k-mode{font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+.tp-k-gear{font-size:34px;line-height:46px;font-weight:400}
 .tp-tt{width:28px;height:28px}
 .tp-k-short{top:20px;width:24px;height:24px}
 .tp-notch{left:637.5px;top:414px;display:block}
 .tp-notch path{fill:var(--surface-canvas);stroke:var(--text-primary);stroke-width:1}
-.tp-slot{top:64px;width:400px;height:170px;border-radius:4px;background:color-mix(in srgb,var(--tp-zone) 16%,transparent);border:1px solid var(--tp-zone)}
+.tp-iod{top:64px;width:400px}
 .tp-k-greet,.tp-k-speed,.tp-k-unit{left:0;width:1920px;margin:0;max-width:none;text-align:center;font-weight:300}
 .tp-k-greet{font-size:44px;line-height:60px}
 .tp-k-speed{top:150px;font-size:120px;line-height:164px}

@@ -5,6 +5,8 @@ import './Templates.css'
 import { Icon } from '../icons.jsx'
 import { CrystalDial, DialDefs, Telltale } from './Kombi.dial.jsx'
 import { MapBackground } from './Kombi.views.jsx'
+import { Iod } from './Kombi.jsx'
+import { TT_SIZE, TT_SLOTS, K_TEXT, K_ZONES } from './Kombi.layout.js'
 import { Spec, Vars, Var } from './Controls.kit.jsx'
 
 // Board 05 Templates, head unit and Kombi (Figma 353:25835). In-car only.
@@ -33,48 +35,43 @@ function HeadUnitZones() {
   )
 }
 
-// Kombi base: range, time, mode, gear, telltales, shortcuts and the camera notch.
+// Kombi base: range, time, mode, gear, telltales, shortcuts and the camera notch, laid out as in the car (Kombi.layout.js).
 // Telltale lines are set for the scaled screen, so they stay in proportion to the 28 px symbol.
-const LEFT = ['Turn signal left', 'Position lamps', 'Dipped beam', 'Main beam', 'Front fog', 'Rear fog', 'Cruise control', 'Adaptive cruise', 'Lane assist', 'Ready', 'Charging cable', 'Frost', 'ABS', 'Stability control', 'Stability control off', 'Tyre pressure', 'Engine malfunction', 'Low fuel', 'Reduced power', 'Low battery', 'Washer fluid']
-const RIGHT = ['Turn signal right', 'Hazard warning', 'Seat belt', 'Airbag', 'Brake system', 'Parking brake', 'Door open', 'Oil pressure', 'Coolant temperature', 'Battery charging', 'Steering fault', 'High-voltage fault', 'Key not detected', 'Service']
-const Tt = ({ name, x, y }) => <span className="tp-tt" style={{ left: x, top: y }}><Telltale name={name} size={28} k={.22} decorative /></span>
+const Tt = ({ name, x, y }) => <span className="tp-tt" style={{ left: x, top: y }}><Telltale name={name} size={TT_SIZE} k={.22} decorative /></span>
+const at = ([x, y]) => ({ left: x, top: y })
 function KombiBase({ gear = 'D', telltales = true }) {
   return (
     <>
-      <div className="tp-k-range"><Icon name="battery" size={24} /><span>176 mi</span></div>
-      <span className="tp-k-time">19:19</span>
-      <span className="tp-k-mode">Bentley</span>
-      <span className="tp-k-gear">{gear}</span>
-      {telltales && LEFT.map((n, i) => <Tt key={n} name={n} x={56 + 40 * (i % 6)} y={302 + 48 * Math.floor(i / 6)} />)}
-      {telltales && RIGHT.map((n, i) => <Tt key={n} name={n} x={1844 - 40 * (i % 4)} y={302 + 48 * Math.floor(i / 4)} />)}
+      <div className="tp-k-range" style={at(K_TEXT.range)}><Icon name="battery" size={24} /><span>176 mi</span></div>
+      <span className="tp-k-time" style={at(K_TEXT.time)}>19:19</span>
+      <span className="tp-k-mode" style={at(K_TEXT.mode)}>Bentley</span>
+      <span className="tp-k-gear" style={at(K_TEXT.gear)}>{gear}</span>
+      {telltales && TT_SLOTS.map(([n, x, y]) => <Tt key={n} name={n} x={x} y={y} />)}
       {['car', 'nav', 'play'].map((n, i) => <span key={n} className="tp-k-short" style={{ left: 908 + 40 * i }}><Icon name={n} size={24} /></span>)}
     </>
   )
 }
 const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M57.5 .5L562 .5L644 91.5L1 91.5Z" /></svg>
-const Slot = ({ x }) => <i className="tp-slot" style={{ left: x }} />
-const Kombi = ({ label, children, gear, telltales, slots = [180, 1340], back }) => (
+// An IOD example in a side slot (Kombi / IOD by position, Left or Right): 400 wide, top at 64.
+const SideIod = ({ x, tone = 'info', title, body, icon }) => <div className="tp-iod" style={{ left: x }}><Iod tone={tone} title={title} body={body} icon={icon} /></div>
+const Kombi = ({ label, children, gear, telltales, iods = [], back }) => (
   <Screen w={1920} h={506} label={label} className="tp-kombi">
     <div className="tp-k-amb" />
     {back}
     <KombiBase gear={gear} telltales={telltales} />
     {children}
     <Notch />
-    {slots.map(x => <Slot key={x} x={x} />)}
+    {iods.map(p => <SideIod key={p.x} {...p} />)}
   </Screen>
 )
 function KombiZones() {
   return (
-    <Screen w={1920} h={506} label="Kombi zones: telltales bottom left and bottom right, range, dial, shortcuts, time, mode and gear, and the area blocked by the driver camera" className="tp-kombi">
+    <Screen w={1920} h={506} label="Kombi zones: telltales at both ends and in the two strips either side of the driver camera, range, dial, shortcuts, time, mode and gear, and the area blocked by the driver camera" className="tp-kombi">
       <div className="tp-k-amb" />
       <KombiBase />
       <Notch />
-      <Zone x={48} y={294} w={244} h={188} label="Telltales" lx={0} ly={194} size={14.29} />
-      <Zone x={1716} y={294} w={164} h={188} label="Telltales" lx={0} ly={194} size={14.29} />
+      {K_ZONES.map(([x, y, w, h, l, lx, ly]) => <Zone key={x + l} x={x} y={y} w={w} h={h} label={l} lx={lx} ly={ly} size={14.29} />)}
       <Zone x={728} y={40} w={464} h={426} clip label="Dial" lx={22} ly={40} size={14.29} />
-      <Zone x={48} y={246} w={119} h={46} label="Range" lx={125} ly={12} size={14.29} />
-      <Zone x={1328} y={444} w={72} h={46} label="Time" lx={0} ly={50} size={14.29} />
-      <Zone x={1620} y={294} w={93} h={100} label="Mode and gear" lx={0} ly={106} size={14.29} />
       <Zone x={896} y={12} w={128} h={44} clip label="Shortcuts" lx={0} ly={50} size={14.29} />
       <Zone x={637.5} y={414} w={645} h={92} clip label="Blocked by driver camera" />
     </Screen>
@@ -162,6 +159,15 @@ const WingDefs = () => (
     </defs>
   </svg>
 )
+// IOD examples in the side slots, never an empty slot
+const RESTING = [
+  { x: 420, title: '176 mi range', body: '74% charge. Averaging 3.1 mi/kWh.', icon: ['ic', 'Battery'] },
+  { x: 1100, title: 'Home', body: 'Call in progress, 02:14', icon: ['ic', 'Phone'] },
+]
+const OPERATIONAL = [
+  { x: 180, title: 'In 200 yd, turn left', body: 'Onto Pyms Lane, Crewe.', icon: ['ic', 'Navigate'] },
+  { x: 1340, title: 'Clair de Lune', body: 'Debussy', icon: ['ic', 'Music'] },
+]
 const Dial = ({ x, value, unit, frac }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={frac} size={500} /></div>
 
 // Every stage is the in-car canvas, with the marker and artwork colours of this board.
@@ -196,25 +202,25 @@ export default function Templates({ shellLight }) {
               <DialDefs /><WingDefs />
               <Vars w={1920 * S}>
                 <Var name="Welcome">
-                  <Kombi label="Kombi template, welcome. Welcome Jake, with an IOD slot either side" gear="P"><p className="tp-k-greet" style={{ top: 210 }}>Welcome Jake</p></Kombi>
+                  <Kombi label="Kombi template, welcome. Welcome Jake" gear="P"><p className="tp-k-greet" style={{ top: 210 }}>Welcome Jake</p></Kombi>
                 </Var>
                 <Var name="Goodbye">
-                  <Kombi label="Kombi template, goodbye. Goodbye Jake, with the trip summary and an IOD slot either side" gear="P">
+                  <Kombi label="Kombi template, goodbye. Goodbye Jake, with the trip summary" gear="P">
                     <p className="tp-k-greet" style={{ top: 150 }}>Goodbye Jake</p>
                     <dl className="tp-k-trip"><div><dt>Driving time</dt><dd>2 min</dd></div><div><dt>Average speed</dt><dd>0 mph</dd></div><div><dt>Distance</dt><dd>0.0 mi</dd></div></dl>
                   </Kombi>
                 </Var>
                 <Var name="Resting">
-                  <Kombi label="Kombi template, resting. Speed 0 mph between two wings of light, no telltales" gear="P" telltales={false} slots={[420, 1100]}>
+                  <Kombi label="Kombi template, resting. Speed 0 mph between two wings of light, no telltales. Range and efficiency left, a phone call right" gear="P" telltales={false} iods={RESTING}>
                     <Wing /><Wing right />
                     <span className="tp-k-speed">0</span><span className="tp-k-unit">mph</span>
                   </Kombi>
                 </Var>
                 <Var name="Operational">
-                  <Kombi label="Kombi template, operational. Speed dial in the centre with an IOD slot either side"><Dial x={710} value={0} unit="mph" frac={0} /></Kombi>
+                  <Kombi label="Kombi template, operational. Speed dial in the centre, the next turn left and now playing right" iods={OPERATIONAL}><Dial x={710} value={0} unit="mph" frac={0} /></Kombi>
                 </Var>
                 <Var name="Two-Dial">
-                  <Kombi label="Kombi template, two-dial. Speed dial left, power dial right, map between" slots={[]} back={<div className="tp-map"><MapBackground /></div>}>
+                  <Kombi label="Kombi template, two-dial. Speed dial left, power dial right, map between" back={<div className="tp-map"><MapBackground /></div>}>
                     <Dial x={268} value={0} unit="mph" frac={0} /><Dial x={1171} value={42} unit="kW" frac={.42} />
                   </Kombi>
                 </Var>

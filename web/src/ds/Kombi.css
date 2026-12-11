@@ -42,7 +42,23 @@
 .kb-c-blue{color:var(--telltale-blue)}
 .kb-c-white{color:var(--text-primary)}
 
-/* telltales */
+/* IOD positions: Left and Right side slots (400 x 184, message at the top), Centre between the dials (400 x 400) */
+.kb-pos{position:relative;flex:none;width:400px;height:184px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.kb-pos[data-pos=centre]{height:400px;align-items:center}
+.bd-vars.kb-pos-row{align-items:flex-start}
+
+/* telltales: the layout on the Kombi, drawn at 1920 x 506 and scaled */
+.kb-lay-fit{position:relative;flex:none;overflow:hidden;max-width:100%}
+.kb-lay{position:absolute;left:0;top:0;width:1920px;height:506px;transform-origin:0 0;background:radial-gradient(ellipse 700px 420px at 960px 250px,color-mix(in srgb,var(--accent) 12%,transparent),transparent),var(--surface-canvas);color:var(--text-primary)}
+.kb-lay>*{position:absolute}
+.kb-lay-range{display:flex;align-items:center;gap:10px;font-size:22px;line-height:30px;font-weight:300}
+.kb-lay-time{font-size:22px;line-height:30px;font-weight:300}
+.kb-lay-mode{font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+.kb-lay-gear{font-size:34px;line-height:46px;font-weight:400}
+.kb-lay-tt{width:28px;height:28px}
+.kb-lay-short{top:20px;width:24px;height:24px}
+.kb-lay-notch{left:637.5px;top:414px;display:block}
+.kb-lay-notch path{fill:var(--surface-canvas);stroke:var(--text-primary);stroke-width:1;vector-effect:non-scaling-stroke}
 
 /* two-dial: centre views and power dials */
 /* the four square views sit two by two, the wide background under them, a variant gap apart */
