@@ -1,3 +1,54 @@
+# Update, 11 December, afternoon: three patterns kept, new car, app and web designs, deck rebuilt again
+
+The owner's decision: keep only Facet Field (with flat embossed cards), Solid Light and Chrome Rim. Solid Light's light is diffused across the whole background. New designs for car, app and web in both styles, and a better deck on the three-act story.
+
+## Figma (BY-26, page "Cut Light explorations", three new sections added, nothing existing edited or deleted)
+- Car https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=646-18371
+  - Solid Light, Bentley, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=649-18371
+  - Solid Light, Sport, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=650-18611
+  - Solid Light, Comfort, daylight study https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=651-18928
+  - Facet Field, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=652-18806
+  - Facet Field, daylight study https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=652-18988
+- App https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=646-18372
+  - Solid Light, Bentley, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=650-18904
+  - Solid Light, Sport, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=651-18641
+  - Solid Light, Comfort, light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=651-18738
+  - Solid Light, Sport, light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=651-18833
+  - Facet Field, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=653-19237
+  - Facet Field, light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=653-19294
+- Web https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=646-18373
+  - Solid Light, Bentley, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=650-18494
+  - Solid Light, Comfort, light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=651-19174
+  - Facet Field, dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=653-19048
+  - Facet Field, light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=653-19143
+- Every frame carries its measured contrast line. All text passes AA. Lowest: 4.0:1 on a 24 px value (app, Solid Light, Bentley, dark; the large-text threshold is 3:1) and 4.7:1 on a 28 px label (car, Solid Light, Sport).
+- The car in its environment is a clone of the existing environment home scene. The originals were not touched.
+- Overviews: `deck/images/chosen-direction-car.jpg`, `chosen-direction-app.jpg`, `chosen-direction-web.jpg`.
+
+## Site
+- Cut Light Patterns (`#/foundations/cut-light`) now shows three patterns and a Together section with two live compositions. Spectral Edge, Prism Sweep and Cut Glass Tile are removed from the page, the kit and the CSS.
+- Kit: `Tone`, `FacetField`, `Emboss` (`.cl-emboss`, `.is-pressed`), `Ambient` (`.cl-ambient`), `SolidLight` (`.is-quiet`), `ChromeRim` (`.is-glass`).
+- Measured contrast on the page, worst of four modes: Solid Light 4.8:1 dark and 8.5:1 light; Facet Field 19.8:1 and 18.8:1.
+
+## Deck
+- Rebuilt: eight slides and a four slide appendix (A1 to A4) for questions. The three acts (the gap today, one system, where it goes next) are marked top right on the slides.
+- Every picture is a full-size export of a real Figma frame (`web/public/deck/g`). Slide images: `deck/images/slide-01.png` to `slide-08.png` and `slide-A1.png` to `slide-A4.png`.
+- Slide 6 is now "Where it goes next: Cut Light" with the new car, web and app designs; its live demo is the Cut Light Patterns page. The three app routes (why not platform glass) moved to appendix A4, with the app demo button.
+- `deck/outline.md`, `DEMO.md` and the presenter page (`#/presenter`) follow the new slides.
+
+## Skipped or changed, and why
+- **Figma patterns not deleted.** The boards for Spectral Edge, Prism Sweep and Cut Glass Tile and the sections Option A, B and C stay on the page, because the rule is add only. The owner can delete them.
+- **The Figma deck page (449:2) was not changed**, for the same reason. The browser deck is the current one.
+- **Ambient light is below the brief's strength in places** (Bentley dark 10 to 14 percent, light app frames 11 to 18 percent): stronger turned the scene flat grey or solid peach.
+- **Dark emboss is stronger than the recipe** on car, app and web: at the recipe values the cards read as flat black boxes.
+- **Light Sport glow uses #2F6BFF** on the app, because #2A44D0 reads lavender once blurred. The token itself is unchanged.
+- **Existing app components** (greeting, vehicle name, range, button) are not used in the new app frames: they are white-surface designs. The home indicator, icons and car render are instances.
+- **The web Solid Light frames use a custom header** (wings, text links, pill action); the Facet Field frames use the `Web / Header` instance.
+- **Check rounds:** the designers did two to three screenshot rounds per frame, not four.
+- **Prototypes** are not switched to the new materials; the demos stay as rehearsed.
+- **Weakest:** dark Facet Field emboss is subtle; Solid Light in Bentley mode (white light) leans towards grey frosted boxes; the car render is slightly soft at web hero size; journey, now playing and the launcher sit below the crease, as in the existing environment home.
+- **Still needed from the owner:** crystal photographs for slide 7 (capture room, darkroom) and the surfaces; backup videos; rehearsals.
+
 # Update, 11 December: Cut Light explorations, deck rebuilt
 
 ## Figma (BY-26, new page "Cut Light explorations", nothing existing edited or deleted)

@@ -2,7 +2,7 @@
 
 Everything is on one site: **https://jakerayner.github.io/Bentley/**
 
-Checked at a 1920 x 1080 browser size: 31 pages, three prototypes and eight slides, with no console errors and no dead clicks.
+Checked at a 1920 x 1080 browser size: 31 pages, three prototypes, eight slides and four appendix slides, with no console errors and no dead clicks.
 
 ## Before the call (5 minutes)
 1. Open the presenter page: https://jakerayner.github.io/Bentley/#/presenter . It links every screen of the talk, in order.
@@ -21,11 +21,11 @@ Checked at a 1920 x 1080 browser size: 31 pages, three prototypes and eight slid
 | 4:45 | **Live: design system** (45 s) | Button "Open the design system" on slide 4 | Sun and moon switch, then a component with Brand and In-Car. Foundations, Cut Light Patterns if asked. Browser Back |
 | 5:30 | Slide 5. Task 1: car, app and web | `?slide=5#/deck` | |
 | 7:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
-| 8:30 | Slide 6. Three ways to bring the car's material to the app | `?slide=6#/deck` | |
-| 9:15 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: the three options. L for light. Browser Back |
+| 8:30 | Slide 6. Where it goes next: Cut Light | `?slide=6#/deck` | |
+| 9:15 | **Live: Cut Light** (1:15) | Button "See it live" on slide 6 | Scroll to Together. Change the drive mode, then the sun and moon switch. Browser Back |
 | 11:00 | Slide 7. Cut, not frosted | `?slide=7#/deck` | |
 | 12:30 | Slide 8. How it ships, and what I would improve | | |
-| 15:00 | Questions | Presenter page backups | Today, Directions, Glass capture, Glass accessibility, Cut Light Patterns, Website |
+| 15:00 | Questions | Appendix slides A1 to A4 (keep pressing Right after slide 8), then the presenter page backups | A4 has the button "Run the app demo" (1, 2, 3, then L). Today, Directions, Glass capture, Glass accessibility, Website |
 
 The deck remembers its slide in the address, so browser Back returns to the slide you left.
 
@@ -61,7 +61,7 @@ The deck remembers its slide in the address, so browser Back returns to the slid
    cd Bentley/web && npm install && npm run dev
    ```
    Open the address it prints. Every link above works with that address in place of `https://jakerayner.github.io/Bentley/`.
-2. **Slides as images:** `deck/images/slide-01.png` to `slide-08.png`, 1920 x 1080. Share the folder in a viewer.
+2. **Slides as images:** `deck/images/slide-01.png` to `slide-08.png` and `slide-A1.png` to `slide-A4.png`, 1920 x 1080. Share the folder in a viewer.
 3. **Clips:** play the backup video for the demo that failed and talk over it.
 
 ## Five backup videos to record tonight
