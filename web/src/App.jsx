@@ -8,6 +8,7 @@ import { DS } from './ds/index.js'
 import { Tokens, Accessibility } from './pages/Tokens.jsx'
 import DriveModes from './pages/DriveModes.jsx'
 import Materials from './pages/Materials.jsx'
+import CutLight from './ds/CutLight.jsx'
 import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
@@ -19,7 +20,7 @@ const Website = lazy(() => import('./pages/Website.jsx'))
 const Deck = lazy(() => import('./pages/Deck.jsx'))
 
 const PAGES = {
-  '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes, '/foundations/materials': Materials,
+  '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes, '/foundations/materials': Materials, '/foundations/cut-light': CutLight,
   '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
   '/prototype/in-car': InCar, '/prototype/app': AppProto, '/prototype/web': Website, '/deck': Deck,
 }

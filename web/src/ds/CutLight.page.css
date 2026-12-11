@@ -1,0 +1,72 @@
+/* Cut Light Patterns page layout (clp-). The patterns themselves are in CutLight.css. */
+.bb .bd.pp.clp{gap:40px}
+.clp-note{margin:-16px 0 0;font-size:14px;line-height:22px;font-weight:300;color:var(--text-primary)}
+.clp-sec{display:grid;gap:16px;min-width:0}
+.clp-sec>h2.bd-h{margin:0}
+.clp-rule{margin:0;font-size:16px;line-height:24px;font-weight:300;color:var(--text-primary)}
+.clp-ct{margin:0;font-size:14px;line-height:22px;font-weight:300;color:var(--text-primary)}
+.clp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+@media (max-width:1100px){.clp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.clp-grid{grid-template-columns:minmax(0,1fr)}}
+.clp-cell{margin:0;display:grid;gap:8px;align-content:start;min-width:0}
+.clp-tex{margin:0;font-size:11px;line-height:16px;font-weight:300;color:var(--text-primary);overflow-wrap:anywhere}
+
+/* a stage for each example: the pattern's own base colour, 4 px corners */
+.clp-panel{position:relative;display:grid;place-items:center;height:260px;padding:24px;box-sizing:border-box;overflow:hidden;border-radius:4px;background:var(--cl-base)}
+.clp-panel.cl-light{box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.clp-panel.cl-dark{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.clp-fill{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit}
+.clp-panel .cl-prism-sweep.clp-fill{aspect-ratio:auto}
+
+/* type on the patterns: white on dark, black on light */
+.clp-k{display:block;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.clp-v{display:block;font-size:24px;line-height:32px;font-weight:300}
+.clp-s{display:block;font-size:14px;line-height:20px;font-weight:300}
+.cl-plate{display:grid;gap:4px;min-width:140px;padding:16px 20px}
+.clp-row-plate{display:flex;align-items:center;gap:16px}
+
+/* Facet Field in use: an app tile */
+.clp-tile{width:100%;max-width:300px;height:180px;border-radius:8px;display:grid;place-items:center}
+
+/* Spectral Edge */
+.clp-stack{display:grid;gap:24px;justify-items:center}
+.clp-stack-row{grid-auto-flow:column;align-items:center;gap:40px}
+.clp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 28px;border-radius:4px;background:var(--cl-base);color:var(--cl-ink);font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.clp-btn-plain{box-shadow:inset 0 0 0 1px var(--cl-ink);height:40px;padding:0 20px}
+.clp-card{display:grid;gap:4px;width:200px;padding:16px 20px;border-radius:8px;background:var(--cl-base)}
+.clp-pill{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px 0 22px;border-radius:999px;background:var(--cl-base);color:var(--cl-ink);font-size:16px;font-weight:300}
+.cl-spectral-edge:focus-visible,.clp-mode:focus-visible,.cl-cut-glass:focus-visible,.clp-btn:focus-visible{outline:2px solid var(--cl-mode);outline-offset:3px}
+
+/* Prism Sweep in use */
+.clp-moment{display:grid;gap:16px;justify-items:start;width:100%}
+.clp-moment .cl-prism-sweep{width:100%;aspect-ratio:auto;height:164px;border-radius:4px}
+.clp-panel.clp-use:has(.clp-moment){place-items:stretch;align-content:center}
+
+/* a soft light behind the glass, so the blur has something to hold */
+.clp-orbs{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.clp-orbs i{position:absolute;border-radius:50%;filter:blur(28px)}
+.clp-orbs i:first-child{width:46%;aspect-ratio:1;left:14%;top:12%;background:color-mix(in srgb,var(--cl-mode) 36%,transparent)}
+.clp-orbs i:last-child{width:30%;aspect-ratio:1;right:12%;bottom:6%;background:color-mix(in srgb,var(--cl-ink) 10%,transparent)}
+.cl-light .clp-orbs i:first-child{background:color-mix(in srgb,var(--cl-mode) 38%,transparent)}
+.cl-light .clp-orbs i:last-child{background:color-mix(in srgb,var(--cl-ink) 10%,transparent)}
+
+/* Solid Light */
+.clp-block{position:relative;display:grid;gap:2px;width:220px;padding:20px 24px 24px}
+.clp-block-wide{width:260px}
+
+/* Chrome Rim */
+.clp-dial{display:grid;place-items:center;width:120px;height:120px;background:var(--cl-base)}
+.clp-sq{--cl-r:4px;display:grid;place-items:center;width:56px;height:56px;background:var(--cl-base);color:var(--cl-ink)}
+.clp-modes{display:grid;gap:16px;justify-items:center}
+.clp-mode-row{display:flex;gap:16px}
+.clp-mode{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;color:var(--cl-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--cl-hair)}
+.clp-mode.on{box-shadow:inset 0 0 18px -4px color-mix(in srgb,var(--cl-mode) 70%,transparent)}
+
+/* Cut Glass Tile */
+.clp-glass{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;width:180px;padding:16px 20px 18px;font:inherit}
+.clp-glass>svg{margin-bottom:12px}
+.clp-tiles{position:relative;display:flex;gap:16px}
+.clp-tiles .clp-glass{width:140px}
+
+/* the page carries its own sun and moon switch under the title, as component pages do */
+.bb:has(.clp) .bb-switch{display:none}

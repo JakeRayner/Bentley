@@ -26,7 +26,7 @@ const sections = CATALOGUE.map(([sec, entries]) => {
 })
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials']]],
+    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials'], ['/foundations/cut-light', 'Cut Light Patterns']]],
   ]],
   ...sections,
   ['Examples', [
