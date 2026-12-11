@@ -1,3 +1,44 @@
+# Update, 11 December: Cut Light explorations, deck rebuilt
+
+## Figma (BY-26, new page "Cut Light explorations", nothing existing edited or deleted)
+- Page: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=631-17659
+- Patterns section: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=631-17660
+  - 01 Facet Field https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-17875 . Rule: tile and panel backgrounds only, always under a solid text plate.
+  - 02 Spectral Edge https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=634-18339 . Rule: edges of tiles and buttons only, one segment per element, never a fill.
+  - 03 Prism Sweep https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=636-18371 . Rule: mode changes and ambient moments only, never behind live text, 1.2 s.
+  - 04 Solid Light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=636-18800 . Rule: one primary status block per screen, mostly in light mode.
+  - 05 Chrome Rim https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=637-18371 . Rule: selectors, dials and the mode switcher only.
+  - 06 Cut Glass Tile https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=638-18371 . Rule: every interactive tile on the app and small screens.
+- Option A, Facet Field and Spectral Edge https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=631-17661
+  - In-car dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18573 , in-car light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18960 , app dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-19165 , app light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-19288
+- Option B, Prism Sweep and Cut Glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=631-17662
+  - In-car dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-17971 , in-car light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18125 , app dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=634-18385 , app light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=634-18476
+- Option C, Solid Light and Chrome Rim https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=631-17663
+  - In-car dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18278 , in-car light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18426 , app dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18800 , app light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=633-18869
+- Every frame carries its measured contrast line. All text passes AA (lowest: 5.5:1 on dark Solid Light in Bentley mode on the site; 6.9:1 in Figma).
+- Captured texture placeholders are labelled and point at `web/public/assets/glass-capture/` (facet.jpg, edge.jpg, caustic.jpg).
+
+## Site
+- New page Cut Light Patterns: `#/foundations/cut-light` (all six, dark, light, in use, contrast, React and HTML code, drive mode switch). Files `web/src/ds/CutLight*.`
+- CSS components: `.cl-spectral-edge` and `.cl-cut-glass` first, then the other four. Reduced motion: drift and sweep off, static end frame. Cut Glass falls back to a solid plate without backdrop-filter.
+- Deck rebuilt (`#/deck`, `deck/outline.md`, `deck/images/slide-01.png` to `slide-08.png`), 1920 x 1080, laid out on the Figma slides. `DEMO.md` run sheet updated to the new slides.
+- Overviews: `deck/images/cut-light-patterns-2x3.png` and `deck/images/cut-light-options-2x3.png`.
+
+## Recommended pair: Cut Glass Tile with Spectral Edge
+- They are the only two that work on every tile, at every size, without texture under text, so AA holds outdoors.
+- The spectrum stays on edges, which is the restraint rule; the drive mode colour leads.
+- Both are already code (`.cl-cut-glass`, `.cl-spectral-edge`), identical on iOS and Android.
+- Prism Sweep is kept for moments (mode change, welcome). Solid Light is the light-mode primary block (Option C light is the strongest light frame).
+
+## Skipped or changed, and why
+- **Heritage White text in dark:** not used. The owner's 10 Dec rule (cream text on black is out) stands; dark text is white. The deck says white too.
+- **/references/crystal/ and /assets/glass-capture/:** the first does not exist. The mood board is kept privately (benchmark sources stay out of the public repo). Placeholders point at `web/public/assets/glass-capture/`.
+- **"Use existing components":** the pattern boards are swatches, so they use none. The option frames use the status bar, climate strip, iOS chrome and icon instances.
+- **Light car frames** are labelled "daylight study": the car only ships dark.
+- **Prototypes** are not switched to the new CSS components yet, so the demos stay as rehearsed.
+- **Deck note cut off at slide 6:** slides 6 to 8 follow the existing outline. Where the owner's Figma wording differs from the note, Figma wins (for example "One system, four materials", the 2019 opening line).
+- **Not fixed (owner to decide):** daylight Sport blue #2A44D0 reads lavender once blurred into a glow (Option C light, site Solid Light); the slide 7 crystal render has a pink cast; Option C light car shows "Bentley" in the drive mode tile while lit in Sport colour; status bar and climate strip masters have icons at 1.4 to 2 px strokes, and the climate strip "A/C" label is 14 px.
+
 # Update, 10 December (sixth pass): one page per component, new home, light and dark only
 
 Site work from the second chat (the Figma chat carries on in the boards). Everything here is live.

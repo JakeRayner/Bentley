@@ -14,18 +14,18 @@ Checked at a 1920 x 1080 browser size: 31 pages, three prototypes and eight slid
 ## Minute by minute
 | Time | What | Where | Keys or clicks |
 |---|---|---|---|
-| 0:00 | Slide 1. Say the opening line | `?slide=1#/deck` | Right arrow for next |
-| 1:00 | Slide 2. The gap today | | |
-| 3:00 | Slide 3. One system, four materials | | |
-| 4:15 | **Live: materials** (45 s) | Button "Open the materials" on slide 3 | Scroll the 2 by 2. Then Controls in the menu, G for Brand and In-Car. Browser Back to return |
-| 5:00 | Slide 4. In-car home | `?slide=4#/deck` | |
-| 6:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
-| 7:30 | Slide 5. App and web | `?slide=5#/deck` | |
-| 9:00 | Slide 6. Three directions (30 s on the options) | | |
-| 10:00 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: the three options. Click Embossed white, then Cut crystal. Tap Prepare for departure, choose Sport, tap Set. Browser Back |
-| 11:15 | Slide 7. Cut, not frosted | `?slide=7#/deck` | |
-| 13:00 | Slide 8. How it ships, and what I would improve | | |
-| 15:00 | Questions | Presenter page backups | Today, Directions, Glass capture, Glass accessibility, Website |
+| 0:00 | Slide 1. Closing the gap. Say the opening line | `?slide=1#/deck` | Right arrow for next |
+| 0:30 | Slide 2. The ask, and how I approached it | | |
+| 2:00 | Slide 3. Two visual languages | | |
+| 3:30 | Slide 4. One system, four materials | `?slide=4#/deck` | |
+| 4:45 | **Live: design system** (45 s) | Button "Open the design system" on slide 4 | Sun and moon switch, then a component with Brand and In-Car. Foundations, Cut Light Patterns if asked. Browser Back |
+| 5:30 | Slide 5. Task 1: car, app and web | `?slide=5#/deck` | |
+| 7:15 | **Live: in-car** (1:15) | Button "Run the in-car demo" | S: mode switch. M three times: modes change. Esc: home. L: light. Browser Back |
+| 8:30 | Slide 6. Three ways to bring the car's material to the app | `?slide=6#/deck` | |
+| 9:15 | **Live: app** (1:15) | Button "Run the app demo" | 1, 2, 3: the three options. L for light. Browser Back |
+| 11:00 | Slide 7. Cut, not frosted | `?slide=7#/deck` | |
+| 12:30 | Slide 8. How it ships, and what I would improve | | |
+| 15:00 | Questions | Presenter page backups | Today, Directions, Glass capture, Glass accessibility, Cut Light Patterns, Website |
 
 The deck remembers its slide in the address, so browser Back returns to the slide you left.
 

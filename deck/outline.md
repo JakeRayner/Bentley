@@ -95,7 +95,7 @@ Total: 15:00, with 3:15 of live demo inside it. Then 10 minutes of questions.
 | 8 | 12:30 | 2:30 | |
 | Questions | 15:00 | 10:00 | |
 
-`DEMO.md` still has the old minute-by-minute times and slide numbers; update it to this run sheet before Wednesday.
+`DEMO.md` follows this run sheet.
 
 ## Still needed from you
 - Your own crystal photographs: two for slide 7 (capture room, darkroom; the slots are labelled placeholders) and the three for the Glass surfaces (`web/public/assets/glass-capture/README.md`: `facet.jpg`, `edge.jpg`, `caustic.jpg`).
@@ -103,4 +103,3 @@ Total: 15:00, with 3:15 of live demo inside it. Then 10 minutes of questions.
 - Check the slide 2 process strip: the "Here" row says what I did, so make sure each line is true to your work.
 - Check the slide 3 annotations against what you know of the live site and app.
 - Contrast figures on slide 6 are calculated, not measured on a phone.
-- Update `DEMO.md` to the new run sheet and slide numbers.
