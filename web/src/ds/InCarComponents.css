@@ -22,7 +22,7 @@
 .icc-fit>div{transform-origin:0 0}
 
 /* glass surface: tiles, the pill toggle and widgets */
-.icc-glass{border-radius:var(--car-r,6px);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));box-shadow:inset 0 1px 0 var(--icc-sheen),0 20px 60px -15px var(--glass-shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.icc-glass{border-radius:var(--car-r,2px);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));box-shadow:inset 0 1px 0 var(--icc-sheen),0 20px 60px -15px var(--glass-shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 
 /* ---------- Car assets ---------- */
 .icc-cars{align-items:center}
@@ -240,3 +240,13 @@
 .icc-cars img{height:auto;max-width:100%;object-fit:contain}
 .icc-interiors{margin-top:48px}
 .icc-interiors img{object-fit:cover}
+
+/* One switch (14 Dec): the widget switch is the design system switch. Light: Bentley Green when on.
+   Dark: the lighter solid fill when on. Glass: white when on. Scoped to the stage's own theme, so a dark
+   widget on a light page stays dark. */
+.icc-stage[data-theme^=daylight] .icc-switch{background:var(--gauge-track);box-shadow:none}
+.icc-stage[data-theme^=daylight] .icc-switch::after{background:var(--c-core-white);box-shadow:0 1px 3px rgb(4 4 4/.25);opacity:1}
+.icc-stage[data-theme^=daylight] .icc-switch[aria-checked=true]{background:var(--c-core-bentley-green,#183319);box-shadow:none}
+.icc-stage:not([data-theme^=daylight]) .icc-switch[aria-checked=true]{background:linear-gradient(180deg,#a9aeb3,#8d9297);box-shadow:none}
+.sys-glass .icc-stage .icc-switch[aria-checked=true]{background:rgb(255 255 255/.9)}
+.sys-glass .icc-stage .icc-switch[aria-checked=true]::after{background:#060606}

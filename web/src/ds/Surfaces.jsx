@@ -1,5 +1,5 @@
 // Surfaces: what everything sits on. Three surfaces, one per mode: White, Black and Glass (black only).
-// Each has its background, card and raised card, then In Use: the same screen of design system components on it.
+// Each has its background, card and raised card, then Examples: the same screen of design system components on it.
 // Each surface is a small page with the card that sits on it, drawn from the tokens, with its token and value underneath.
 import React, { useState } from 'react'
 import './board.css'
@@ -16,15 +16,16 @@ const BRAND_WHITE = [
   ['card', 'Card', 'Cards and tiles', [['Fill', '--surface-canvas', '#FFFFFF'], ['Shadow', '--elevation-1', '0 1 2 #040404 3%, 0 8 24 #040404 5%']]],
   ['raised', 'Card Raised', 'Sheets, menus, toasts', [['Fill', '--surface-overlay', '#FFFFFF'], ['Shadow', '--elevation-2', '0 2 4 #040404 3%, 0 16 48 #040404 7%']]],
 ]
+// Black is the car's surface, used for anything dark: the car, the app and the web
 const BRAND_BLACK = [
-  ['background', 'Background', 'Pages and screens', [['Fill', '--surface-canvas', '#040404']]],
-  ['card', 'Card', 'Cards and tiles', [['Fill', '--surface-raised', '#181714']]],
-  ['raised', 'Card Raised', 'Sheets, menus, toasts', [['Fill', '--surface-overlay', '#21201D']]],
+  ['background', 'Background', 'Pages and screens, lit by the drive mode', [['Fill', '--surface-canvas', '#040404'], ['Light', '--accent-glow', 'mode colour 70% to 24%']]],
+  ['glass', 'Card', 'Tiles, widgets, cards, bars', [['Fill', '--glass-tint-top', '#FFFFFF 7% to 2%'], ['Blur', '--blur-md', '24'], ['Shine', '--glass-sheen', '#FFFFFF 14%, top edge']]],
+  ['glass-raised', 'Card Raised', 'Toasts, alerts, sheets', [['Fill', '--glass-tint-dark', '#040404 62% to 48%'], ['Over', '--glass-tint-strong', '#FFFFFF 16% to 7%']]],
 ]
 const GLASS = [
   ['Background', 'Black, lit by the drive mode', [['Fill', '--gl-background', '#050505'], ['Haze', '--gl-wash', 'mode colour, blur 80']]],
   ['Card', 'Quiet blocks', [['Fill', '--gl-card', '#FFFFFF 8%, blur 60'], ['Light', '--gl-glow-quiet', 'mode colour 20%']]],
-  ['Card Raised', 'The one focal block', [['Fill', '--gl-card-raised', '#FFFFFF 8%, blur 60'], ['Light', '--gl-glow', 'mode colour 38%'], ['Edge', '--gl-rim', '#FFFFFF 10%']]],
+  ['Card Raised', 'The one focal block', [['Fill', '--gl-card-raised', '#FFFFFF 8%, blur 60'], ['Light', '--gl-glow', 'mode colour 38%'], ['Shine', '--gl-shine', '#FFFFFF 18%, top edge']]],
 ]
 
 function Info({ name, use, rows }) {
@@ -86,20 +87,20 @@ export default function Surfaces() {
       <section className="bd-sec">
         <h2>White</h2>
         <Brand list={BRAND_WHITE} theme="daylight" />
-        <h3 className="sf-h3">In Use</h3>
+        <h4 className="sf-name sf-ex">Examples</h4>
         <SurfaceDemo surface="white" />
       </section>
       <section className="bd-sec">
         <h2>Black</h2>
-        <Brand list={BRAND_BLACK} theme="bentley" />
-        <h3 className="sf-h3">In Use</h3>
+        <Brand list={BRAND_BLACK} theme="bentley" lit />
+        <h4 className="sf-name sf-ex">Examples</h4>
         <SurfaceDemo surface="black" />
       </section>
       <section className="bd-sec">
         <h2>Glass</h2>
         <p className="sf-lead">Glass is black only. Frosted blocks on a black field, lit from behind by the drive mode.</p>
         <GlassSet mode={mode} />
-        <h3 className="sf-h3">In Use</h3>
+        <h4 className="sf-name sf-ex">Examples</h4>
         <div className="pp-bar sf-bar"><div className="pp-seg" role="group" aria-label="Drive mode">{MODES.map(([id, l]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{l}</button>)}</div></div>
         <SurfaceDemo surface="glass" mode={mode} />
       </section>

@@ -207,7 +207,7 @@ function ToggleCards({ exp, shellLight, raw }) {
 const B_STATES = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
 const B_KINDS = [['Primary', 'primary'], ['Secondary', 'secondary'], ['Tertiary', 'tertiary']]
 function Btn({ kind, size, state, car, raw }) {
-  const label = raw ? 'Action' : car ? 'Detox' : 'Create your own'
+  const label = raw ? 'Action' : 'Create your own'
   const cls = `ctl-btn ${kind} ${size}` + (state === 'Pressed' ? ' is-pressed' : '')
   // icon only: the same button, square, the label kept for screen readers
   if (size === 'icon') {
@@ -227,9 +227,8 @@ const B_COLS = B_STATES.map(s => [s, s])
 function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const cell = (rk, st) => { const [kind, size] = rk.split('-'); return <Btn kind={kind} size={size} state={st} car={car} raw={raw} /> }
-  // In-car has two buttons only: Tertiary (glass) and Text. Primary and Secondary read as pressed or on, so they are not used in the car.
-  const rows = car ? B_ROWS.filter(([k]) => /^(tertiary|text)/.test(k)) : B_ROWS
-  const irows = car ? I_ROWS.filter(([k]) => k.startsWith('tertiary')) : I_ROWS
+  // One button set for every mode and every experience: Light is Bentley Green, Dark is solid white, Glass is glass.
+  const rows = B_ROWS, irows = I_ROWS
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
@@ -237,7 +236,7 @@ function Buttons({ exp, shellLight, raw }) {
         <Group title="Icon Only"><TypeGrid label="Icon only buttons, by hierarchy and state" cols={B_COLS} rows={irows} cell={cell} /></Group>
         <Group title="Icon Button"><IconButtons car={car} /></Group>
         {/* the app's own action button: Brand only, drawn by the app components */}
-        {!car && App.AppButton && (
+        {App.AppButton && (
           <Group title="App Button">
             <Vars className="app-x">
               {['primary', 'secondary'].map(v => <Var key={v} name={v[0].toUpperCase() + v.slice(1)}><App.AppButton variant={v} /></Var>)}
@@ -364,10 +363,10 @@ function ExButtons({ exp, shellLight }) {
     <St exp={exp} shellLight={shellLight}>
       <div className="ctl-ex-set">
         <div className="ctl-ex ctl-ex-card">
-          <h3 className="ctl-ex-h">{car ? 'Detox' : 'Torcal'}</h3>
-          <p className="ctl-ex-p">{car ? 'Dim the screens and quiet the cabin.' : 'Design yours, from the paint to the stitching.'}</p>
-          <button type="button" className={'ctl-btn lg full ' + (car ? 'tertiary' : 'primary')}><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
-          <button type="button" className={'ctl-btn lg ' + (car ? 'text' : 'secondary full')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
+          <h3 className="ctl-ex-h">Torcal</h3>
+          <p className="ctl-ex-p">Design yours, from the paint to the stitching.</p>
+          <button type="button" className="ctl-btn lg full primary"><span>Create your own</span></button>
+          <button type="button" className="ctl-btn lg secondary full"><span>Book a test drive</span></button>
         </div>
         <Playback car={car} />
       </div>

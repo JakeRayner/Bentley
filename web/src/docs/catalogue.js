@@ -4,10 +4,10 @@
 // unless its entries carry o (their place in the menu): Components runs Buttons, Inputs, then the other controls;
 // App Components runs Nav Bar, Tab Bar, Templates, then A to Z; Web Components runs Header, Footer, then A to Z.
 // Key = the part's route (board path + part id). t = menu name and page title, d = the line under the title.
-// A part with a Brand and an In-Car version says so itself (themes: true in its PARTS entry), not here.
+// A part with a brand and a vehicle version (themes: true in its PARTS entry) shows brand in Light, vehicle in Dark and Glass.
 export const CATALOGUE = [
   ['Components', {
-    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. In-car has Tertiary and Text only. Icon only where space is tight, with a label for screen readers.' },
+    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. One set for every mode: Bentley Green in Light, solid white in Dark, glass in Glass. Icon only where space is tight, with a label for screen readers.' },
     '/components/inputs/input': { t: 'Inputs', o: 2, d: 'Takes what people type or choose: text, a password, a choice from a list, several lines, a date or a search. In-car, search also listens.' },
     '/components/controls/radios': { t: 'Radio and Checkbox', o: 3, d: 'A radio picks one option from a short list that stays on screen. A checkbox turns an option on or off, alone or in a list where several can be chosen.' },
     '/components/controls/switches': { t: 'Switch', o: 4, d: 'Turns a setting on or off straight away.' },

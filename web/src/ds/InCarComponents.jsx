@@ -2,6 +2,8 @@
 // PARTS holds one entry per component on the board, in board order. The page below is only the
 // title plus every part as a specimen under its group title, so the board page and the parts cannot drift apart.
 import ClimateBar from './ClimateBar.jsx'
+import { StreetMap } from './Kombi.views.jsx'
+import './Kombi.css'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import './board.css'
 import './InCarComponents.css'
@@ -396,7 +398,7 @@ function MapArt({ width = 960, height = 600 }) {
   )
 }
 function MapPart({ shellLight }) {
-  return <Stage light={shellLight}><Fit w={960} h={600}><MapArt /></Fit></Stage>
+  return <Stage light={shellLight}><Fit w={960} h={600}><StreetMap w={960} h={600} /></Fit></Stage>
 }
 
 // Two widgets share a row on the board. Where the row holds two only with a narrower box (1512 wide), the stage takes 8 padding.
@@ -449,7 +451,7 @@ function MediaWidget({ shellLight }) {
 function NavigationWidget({ shellLight }) {
   return (
     <Widget light={shellLight} label="Navigation" icon="nav" head="Navigation" h={560} clip>
-      <MapArt width={448} height={334} />
+      <StreetMap w={448} h={334} />
       <div className="icc-turn"><Ic name="arrowRight" size={40} /><div><span className="icc-m">{'400 yd  Turn right'}</span><span className="icc-c">Pyms Lane, arrive 09:52</span></div></div>
     </Widget>
   )

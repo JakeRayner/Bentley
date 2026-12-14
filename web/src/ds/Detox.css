@@ -53,7 +53,7 @@
 .dx-prompt span{font-size:15.13px;line-height:21px;font-weight:400;letter-spacing:.04em}
 
 /* widgets */
-.dx-glass-card{position:relative;box-sizing:border-box;border-radius:var(--car-r,6px);color:var(--text-primary);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--dx-w) 14%,transparent),0 20px 60px -15px var(--glass-shadow)}
+.dx-glass-card{position:relative;box-sizing:border-box;border-radius:var(--car-r,2px);color:var(--text-primary);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--dx-w) 14%,transparent),0 20px 60px -15px var(--glass-shadow)}
 .dx-w{flex:none;display:flex;flex-direction:column;gap:12px;width:520px;height:420px;padding:40px;overflow:hidden}
 .dx-k{font-size:16px;line-height:22px;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
 .dx-clock{font-weight:300;font-size:140px;line-height:150px}

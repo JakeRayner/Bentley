@@ -65,7 +65,7 @@ export default function Website({ shellLight }) {
     <article className="bd pp wx">
       <header className="pp-head"><h1>Website</h1><p className="pp-desc">The Home and Torcal range pages, built from the web components only, as the Figma designs.</p></header>
       <div className="pp-bar"><div className="pp-seg" role="group" aria-label="Page">{[['home', 'Home'], ['range', 'Torcal Range']].map(([k, l]) => <button key={k} type="button" aria-pressed={page === k} onClick={() => setPage(k)}>{l}</button>)}</div></div>
-      <Inspector><div className="wx-page wc-r" data-theme="daylight">{page === 'home' ? <Home /> : <Range />}</div></Inspector>
+      <Inspector><div className="wx-page wc-r" data-theme={shellLight ? 'daylight' : 'bentley'}>{page === 'home' ? <Home /> : <Range />}</div></Inspector>
     </article>
   )
 }

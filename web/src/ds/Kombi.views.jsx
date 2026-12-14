@@ -41,6 +41,24 @@ export function MapView({ route }) {
   )
 }
 
+// The same street tile at any size: scaled to the width, cropped to the height, the car kept in view.
+// The Navigation widget and the Map part use it, so every map in the system is this map.
+export function StreetMap({ w = 400, h = 400, route = true, label = 'Map with the route ahead' }) {
+  const k = w / 400, top = Math.min(0, h - 372 * k)
+  return (
+    <div className="kb-street" style={{ width: w, height: h }} role="img" aria-label={label}>
+      <div className="kb-street-in" style={{ top, width: w, height: w }}>
+        <svg width={w} height={w} viewBox="0 0 400 400" aria-hidden="true"><Streets /></svg>
+        {PARKS.map(([x, y]) => <Parking key={x} x={x * k} y={y * k} s={k} />)}
+        <svg width={w} height={w} viewBox="0 0 400 400" aria-hidden="true">
+          {route && <path d="M200 318L200 236L286 190L292 40" className="kb-m-route" />}
+          <Arrow x={187} y={312} />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export function AdasView() {
   return (
     <div className="kb-view" role="img" aria-label="Adaptive cruise set to 70 mph, following the car ahead at gap 3">

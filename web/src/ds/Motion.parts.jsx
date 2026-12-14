@@ -254,12 +254,10 @@ function ParallaxMotion(p) {
 
 const ALL = [ButtonMotion, SwitchMotion, SegmentedMotion, TabsMotion, InputMotion, AccordionMotion, ToastMotion, AlertMotion, SheetMotion, ModeMotion, ParallaxMotion]
 export function ComponentsInMotion({ shellLight }) {
-  const [car, setCar] = useState(false)
+  // Light shows the brand components, Dark and Glass the vehicle's
+  const car = !shellLight
   return (
     <div className="mc-wrap">
-      <div className="pp-seg" role="group" aria-label="Brand or Vehicle">
-        {[[false, 'Brand'], [true, 'Vehicle']].map(([v, l]) => <button key={l} type="button" aria-pressed={car === v} onClick={() => setCar(v)}>{l}</button>)}
-      </div>
       <div className="mc-grid">{ALL.map((C, k) => <C key={k + String(car)} car={car} light={shellLight} />)}</div>
     </div>
   )

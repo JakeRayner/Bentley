@@ -52,15 +52,14 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
   const [view, setView] = useState(VIEWS[0])
   const [html, setHtml] = useState('')
   // the choice lives in the shell when it hands one down, so it holds from one component page to the next
-  const [own, setOwn] = useState('brand')
   const ex = useRef(null)
   // `themes` on the part decides. Until a part says either way, the old catalogue flag `both` counts as themes.
   const themed = part.themes === true || (part.themes === undefined && entry.both === true)
   const carOnly = CAR_ONLY.test(location.hash.slice(1))
-  const pick = partExp || own, setPick = setPartExp || setOwn
-  const exp = themed ? (pick === 'car' ? 'car' : 'brand') : carOnly ? 'car' : 'brand'
+  // One system: Light draws the brand components, Dark and Glass draw the vehicle's. No Brand / Vehicle switch.
+  const exp = themed ? (shellLight ? 'brand' : 'car') : carOnly ? 'car' : 'brand'
   const car = themed && exp === 'car'
-  const lit = car ? false : shellLight
+  const lit = shellLight
   const R = view === 'Example' && part.Example ? part.Example : part.Render
   const raw = part.raw && view === 'Component' ? true : undefined
   // the HTML tab shows what is on the page now, so it follows the view and the themes
@@ -70,15 +69,10 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
       <div className="pp-bar">
         <div className="pp-seg" role="group" aria-label="Light, dark or glass">
-          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => { if (setLight) setLight(true); if (themed && exp === 'car') setPick('brand') }}><Icon name="sun" size={18} /></button>
+          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
           <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
           {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Glass" title="Glass (G)" onClick={setGlass}><Icon name="crystal" size={18} /></button>}
         </div>
-        {themed && (
-          <div className="pp-seg" role="group" aria-label="Brand or Vehicle">
-            {EXPS.map(([id, l]) => <button key={id} type="button" aria-pressed={exp === id} onClick={() => { setPick(id); if (setLight) setLight(id !== 'car') }}>{l}</button>)}
-          </div>
-        )}
         {part.Example && (
           <div className="pp-seg" role="group" aria-label="Component or example">
             {VIEWS.map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}

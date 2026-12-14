@@ -88,7 +88,7 @@
 .tp-guide span{position:absolute;left:20px;top:16px;white-space:pre;font-size:24px;line-height:33px;font-weight:400;color:var(--text-primary)}
 
 /* in-car Home (InCarHome) */
-.tp-home-search{position:absolute;left:285px;top:150px;width:1100px;height:88px;display:flex;align-items:center;gap:24px;padding:0 24px;box-sizing:border-box;font-size:30px;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.05));border-radius:var(--car-r,6px)}
+.tp-home-search{position:absolute;left:285px;top:150px;width:1100px;height:88px;display:flex;align-items:center;gap:24px;padding:0 24px;box-sizing:border-box;font-size:30px;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.05));border-radius:var(--car-r,2px)}
 .tp-home-search span{flex:1}
 .tp-home-grid{position:absolute;left:64px;top:290px;display:grid;grid-template-columns:repeat(5,300px);grid-auto-rows:295px;gap:10px}
 .tp-home-grid .icc-tile{width:300px;height:295px}

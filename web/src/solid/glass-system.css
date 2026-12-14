@@ -11,7 +11,7 @@
 }
 .sys-glass[data-theme=bentley]{
   --g-hi:rgba(255,255,255,.13);--g-lo:rgba(255,255,255,.035);--g-glow:rgb(255 255 255/.16);--g-sel:rgb(255 255 255/.9);--g-line:#ffffff;
-  --g-drop:0 14px 40px rgba(0,0,0,.45);
+  --g-drop:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgba(0,0,0,.5);
   --g-stage:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
 }
 .sys-glass .bb-sys{margin:4px 0 0 32px;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-primary)}
@@ -46,7 +46,7 @@
 .sys-glass .inp-field.is-active,.sys-glass .inp-field:has(.inp-ctl:focus){box-shadow:var(--g-drop),inset 0 -2px 0 var(--g-line)!important}
 .sys-glass .inp-field.is-error{box-shadow:var(--g-drop),inset 0 -2px 0 var(--status-error)!important}
 /* raised pieces carry an edge */
-.sys-glass :is(.mc-alert,.mc-sheet,.al-alert,.al-toast){box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.25),0 24px 60px rgba(0,0,0,.25)!important}
+.sys-glass :is(.mc-alert,.mc-sheet,.al-alert,.al-toast){box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 28px 48px -24px rgba(0,0,0,.55)!important}
 /* web: page sections take the light behind them; the frosted banner and imagery stay as they are */
 .sys-glass :is(.wc-intro,.wi-fstack,.wc-anchor,.wc-foot,.wc-hdr.light){background:transparent!important}
 /* native iOS: leave the nav bar and tab bar as Apple draws them */

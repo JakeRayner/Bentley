@@ -9,3 +9,5 @@
 .ax-body::-webkit-scrollbar{display:none}
 .ax-tabs{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;justify-content:center}
 .ax-cells{display:flex}
+
+.ax-body{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent calc(100% - 96px));mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent calc(100% - 96px))}

@@ -237,7 +237,7 @@ export function InCarHome({ onApp, s = .62 }) {
       <div className="tp-home-search inp-voice" role="search"><Icon name="search" size={32} /><span>Search</span><Icon name="mic" size={32} /></div>
       <div className="tp-home-grid">{HOME_APPS.map(([i, l]) => <button key={l} type="button" className="icc-tile icc-glass" onClick={() => onApp && onApp(l)}><Icon name={i} size={84} /><span>{l}</span></button>)}</div>
       <div className="tp-home-dots" aria-hidden="true"><i className="on" /><i /><i /></div>
-      <div className="tp-home-detox ctl-stage ctl-car hmi-stage"><button type="button" className="ctl-btn tertiary lg"><span>Detox</span></button></div>
+      <div className="tp-home-detox ctl-stage ctl-car hmi-stage"><button type="button" className="ctl-btn primary lg"><span>Detox</span></button></div>
     </HeadUnit>
   )
 }

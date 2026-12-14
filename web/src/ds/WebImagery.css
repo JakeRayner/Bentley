@@ -54,3 +54,5 @@
    Left and right: an L along the top and the left edge. Centre: a strip above the panel. */
 .wi-frost-tab{clip-path:polygon(0 0,100% 0,100% 32px,14.3% 32px,14.3% 100%,0 100%)}
 .wi-frost.centre .wi-frost-tab{height:32px;clip-path:none}
+/* Dark: the banner action is the one primary, solid white */
+.bb[data-theme=bentley] .wi-frost .ctl-btn.primary,.bb[data-theme=bentley] .wi-frost .ctl-brand[data-theme] .ctl-btn.primary{background:#fff;color:#040404}
