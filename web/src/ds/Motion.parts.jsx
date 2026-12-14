@@ -44,11 +44,14 @@ const cap = s => s[0].toUpperCase() + s.slice(1)
 function Card({ title, spec, onPlay, children, car, light }) {
   const [playing, setPlaying] = useState(false)
   const on = useRef(false)
-  // Play runs the sequence again and again until Stop; Stop goes back to Play
+  // Play runs the sequence once, then the component is back at rest and the button reads Play again.
+  // Stop ends it early: each sequence checks ok() between steps and goes straight back to rest.
+  const busy = useRef(false)
   const start = async () => {
     if (on.current) { on.current = false; setPlaying(false); return }
-    on.current = true; setPlaying(true)
-    while (on.current) { await Promise.all([Promise.resolve(onPlay()), wait(1400)]); if (on.current) await wait(700) }
+    if (busy.current) return
+    on.current = true; busy.current = true; setPlaying(true)
+    try { await onPlay(() => on.current) } finally { busy.current = false; on.current = false; setPlaying(false) }
   }
   useEffect(() => () => { on.current = false }, [])
   const u = usesOf(title)
@@ -93,7 +96,7 @@ function ButtonMotion(p) {
 // 2. Switch: the knob slides, the track takes the on colour
 function SwitchMotion(p) {
   const [on, setOn] = useState(false)
-  const play = async () => { setOn(true); await wait(1000); setOn(false) }
+  const play = async () => { setOn(true); await wait(1400); setOn(false); await wait(300) }
   return (
     <Card {...p} title="Switch" onPlay={play} spec={SPECS['Switch']}>
       <button type="button" role="switch" className="ctl-swbtn mc-sw" aria-label="Speed warning" aria-checked={on} onClick={() => setOn(!on)}><span className="ctl-sw" data-on={on} /></button>
@@ -105,7 +108,7 @@ function SwitchMotion(p) {
 const SEGS = ['Off', 'On', 'Auto']
 function SegmentedMotion(p) {
   const [sel, setSel] = useState(0)
-  const play = async () => { for (const i of [1, 2, 0]) { setSel(i); await wait(700) } }
+  const play = async ok => { for (const i of [1, 2, 0]) { if (!ok()) break; setSel(i); await wait(900) } setSel(0) }
   return (
     <Card {...p} title="Segmented Control" onPlay={play} spec={SPECS['Segmented Control']}>
       <div className="ctl-segs mc-segs" role="group" aria-label="Headlights" style={{ '--mc-i': sel }}>
@@ -120,7 +123,7 @@ function SegmentedMotion(p) {
 const TABS = ['Driving', 'Comfort', 'Lighting']
 function TabsMotion(p) {
   const [sel, setSel] = useState(0)
-  const play = async () => { for (const i of [1, 2, 0]) { setSel(i); await wait(700) } }
+  const play = async ok => { for (const i of [1, 2, 0]) { if (!ok()) break; setSel(i); await wait(900) } setSel(0) }
   return (
     <Card {...p} title="Tabs" onPlay={play} spec={SPECS['Tabs']}>
       <div className="ctl-tabs mc-tabs" role="tablist" aria-label="Settings" style={{ '--mc-i': sel }}>
@@ -135,7 +138,8 @@ function TabsMotion(p) {
 function InputMotion(p) {
   const r = useRef(null)
   const [v, setV] = useState('')
-  const play = async () => { const el = r.current; el.focus(); setV(''); for (const ch of 'Crewe') { await wait(140); setV(s => s + ch) } await wait(900); el.blur() }
+  // focus, type, hold, clear again, leave: the field ends as it began
+  const play = async ok => { const el = r.current; el.focus(); setV(''); for (const ch of 'Crewe') { if (!ok()) break; await wait(140); setV(s => s + ch) } if (ok()) await wait(1400); for (let k = 0; k < 5; k++) { await wait(70); setV(s => s.slice(0, -1)) } setV(''); await wait(300); el.blur(); await wait(300) }
   return (
     <Card {...p} title="Input" onPlay={play} spec={SPECS['Input']}>
       <div className="inp-wrap inp-text mc-inp">
@@ -151,7 +155,8 @@ function InputMotion(p) {
 // 6. Accordion: the body opens above the line, plus folds into minus
 function AccordionMotion(p) {
   const [open, setOpen] = useState(false)
-  const play = async () => { setOpen(true); await wait(1500); setOpen(false) }
+  // opens, stays open long enough to read, closes
+  const play = async () => { setOpen(true); await wait(2400); setOpen(false); await wait(400) }
   return (
     <Card {...p} title="Accordion" onPlay={play} spec={SPECS['Accordion']}>
       <div className="mc-acc" data-open={open}>
@@ -189,7 +194,8 @@ function AlertMotion(p) {
   const [show, setShow] = useState(false)
   const open = async () => { setShow(true); await wait(0); anim(s.current, [{ opacity: 0 }, { opacity: 1 }], 'quick', 'standard'); await anim(a.current, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], 'base', 'enter') }
   const close = async () => { anim(s.current, [{ opacity: 1 }, { opacity: 0 }], 'quick', 'exit'); await anim(a.current, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], 'quick', 'exit'); setShow(false) }
-  const play = async () => { await open(); await wait(1600); await close() }
+  // on screen for a good two and a half seconds before it leaves
+  const play = async () => { await open(); await wait(2600); await close() }
   return (
     <Card {...p} title="Alert" onPlay={play} spec={SPECS['Alert']}>
       <div className="mc-screen">
@@ -206,7 +212,7 @@ function SheetMotion(p) {
     if (busy.current) return; busy.current = true
     const el = r.current; el.hidden = false
     await anim(el, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 'base', 'enter')
-    await wait(1400)
+    await wait(2000)
     await anim(el, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 'quick', 'exit')
     el.hidden = true; busy.current = false
   }
@@ -224,7 +230,7 @@ function ModeMotion(p) {
   const [i, setI] = useState(0)
   const n = MODE_C.length
   const turn = d => setI(x => x + d)
-  const play = async () => { for (let k = 0; k < n; k++) { turn(1); await wait(1100) } }
+  const play = async ok => { let k = 0; for (; k < n && ok(); k++) { turn(1); await wait(1100) } if (k < n) turn(n - k) }
   const at = ((i % n) + n) % n, [, name, , col] = MODE_C[at]
   const strip = [-2, -1, 0, 1, 2].map(o => o)
   return (
@@ -247,7 +253,7 @@ function ModeMotion(p) {
 // 11. Parallax: an image stack opens a few pixels as the page scrolls past it
 function ParallaxMotion(p) {
   const box = useRef(null)
-  const play = () => { const el = box.current; if (!el) return; el.scrollTo({ top: 0 }); setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }), 80) }
+  const play = async () => { const el = box.current; if (!el) return; el.scrollTo({ top: 0 }); await wait(80); el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); await wait(1800); el.scrollTo({ top: 0, behavior: 'smooth' }); await wait(900) }
   return (
     <Card {...p} title="Parallax" onPlay={play} spec={SPECS['Parallax']}>
       <div ref={box} className="mc-scroll"><div className="mc-scroll-in"><div className="mc-scroll-stack"><ImageStack side="right" /></div></div></div>
