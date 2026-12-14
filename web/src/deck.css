@@ -239,6 +239,16 @@
 @keyframes dk-drift{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes dk-fade{from{opacity:0}}
 
+/* options and steps: three columns of plain words */
+.dk .opts{display:grid;gap:0;align-content:start;counter-reset:none}
+.dk .opts li{display:grid;gap:6px;align-content:start;padding:22px 0 26px;border-top:1px solid var(--line)}
+.dk .opts li span{font-size:22px;line-height:30px}
+.dk .opts li b{font-size:48px;line-height:58px;font-weight:400;letter-spacing:-.01em}
+.dk .opts li i{font-style:normal;font-size:28px;line-height:38px}
+.dk .opts li.pick{border-top:2px solid var(--fg)}
+.dk .opts.wide{grid-template-columns:repeat(3,1fr);gap:48px}
+.dk .opts.wide li{border-top:1px solid var(--fg)}
+.dk .opts.wide li b{font-size:44px;line-height:54px}
 /* chrome */
 .dk-prog{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.12);z-index:3}
 .dk-prog i{display:block;height:100%;background:#ffffff;transition:width .5s cubic-bezier(.2,.7,.2,1)}

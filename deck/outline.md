@@ -1,34 +1,28 @@
-# Deck outline: draft 3, 14 Dec (working order, built from the owner's dictation; 21 slides, about 17:15, to be cut once the order settles)
+# Deck outline: draft 4, 14 Dec (13 slides, 15:00 with the demos inside the time)
 
-Copy follows the `bentley-writing` skill: the owner's own words first, the Brand Book voice, one idea per slide. Deck at `#/deck` (N for notes). Run sheet: `#/presenter`.
+The script is `deck/script.md`, generated from `web/src/deck-script.js` (the same words are the speaker notes, N in the deck). Copy follows the `bentley-writing` skill. Every screen on a slide is an export of a Figma frame (`web/public/deck/g/f-*.jpg`), not a build in code.
 
 ## Part one: the design system
-1. A design system for the Torcal (cover; two final screens to come)
-2. The ask: a single design system for the car, the web and mobile
-3. Step one: the Brand Book feeds the design system
-4. Step two: then I audited the Bentley estate
-5. The issue: light on the web, dark in the car, the app sat in the middle
-6. The challenge: where to draw the alignment
-7. The answer: one design system, three themes (light, dark, glass)
-8. The design system: everything in one place, then the live walkthrough
-9. How it is built: fundamentals first, then everything nests; a two-way street
-10. Design exploration: ten themes, six patterns, three kept
-11. Built from it: car, app and web, from one system (links to the three prototypes)
+1. A design system for the Torcal (cover: Dashboard, home with widgets 718:3743)
+2. The ask, and how I approached it
+3. The gap today: light on the web, dark in the car, the app sat in the middle
+4. One design system, three themes (EXAMPLES head unit home: Light 742:4970, Dark 742:6918; Glass home 743:4845)
+5. The design system: everything in one place, then live (Buttons boards 778:10819, 778:11138, 778:11457)
+6. Task one: car, app and web, from one system, then live (743:4845, 754:5104, 746:6567)
+7. Customise the content, not the brand (edit widgets 743:6294, Sport 716:2659)
 
 ## Part two: future design direction
-12. Part two opener: further into glass, and the knurled effect
-13. Glass, lit from within
-14. The same home, car and phone
-15. Renders: modern vehicle experiences are render driven
-16. Renders: from the design team's CAD to the screen
-17. Yours to arrange, ready before you are
-18. Share the platform. Own the feel.
-19. Three directions from here
-20. How it ships
-21. Product and brand should shape each other
+8. Future design direction: dark leads, product and brand shape each other
+9. Glass, and the knurled effect (718:3524, 810:7001, 810:7418)
+10. Renders: the interaction is based on the car (Climate, detailed 777:114245; App, doors 789:6886)
+11. Task two: three options, one pick, then live (754:5104)
+12. Making it real
+13. Product and brand should shape each other
 
-Appendix A1 to A6 as before (slides 22 to 27).
+Appendix A1 to A6 as before (slides 14 to 19).
 
-## Still to come from the owner
-- The two cover screens; the knurled effect screens and further glass options for part two; the platform-led home; the crystal assistant frame.
-- A Figma screenshot for slide 8, if wanted on the slide and not only shown live.
+## For the owner to confirm (also marked CHECK in the notes)
+- Slide 5: the real thing fixed after auditing the first pass against the Brand Book.
+- Slide 9: whether the crystal was really photographed, and the Cumbria Crystal fact.
+- Slide 12: the AI line. Do not say "no AI-generated imagery" if generated renders are on screen.
+- Still to come: knurled screens of the owner's own, and the two cover screens if the dashboard is not the one.
