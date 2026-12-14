@@ -72,7 +72,7 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
         <div className="pp-seg" role="group" aria-label="Light, dark or glass">
           <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => { if (setLight) setLight(true); if (themed && exp === 'car') setPick('brand') }}><Icon name="sun" size={18} /></button>
           <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
-          {setGlass && <button type="button" className="pp-txt" aria-pressed={!!glass} title="Glass (G)" onClick={setGlass}>Glass</button>}
+          {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Glass" title="Glass (G)" onClick={setGlass}><Icon name="crystal" size={18} /></button>}
         </div>
         {themed && (
           <div className="pp-seg" role="group" aria-label="Brand or In-Car">

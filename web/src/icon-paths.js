@@ -45,6 +45,7 @@ export const LIB = {
   'Key': [['M4 15.5C6.21 15.5 8 13.71 8 11.5C8 9.29 6.21 7.5 4 7.5C1.79 7.5 0 9.29 0 11.5C0 13.71 1.79 15.5 4 15.5ZM7 8.5L10 5.5M10 5.5L12.5 3M10 5.5L12 7.5M12.5 3L15.5 0M12.5 3L15 5.5', 4, 2.5, 's']],
   'Moon': [['M15.65 10C14.26 10.43 12.78 10.47 11.36 10.12C9.95 9.77 8.66 9.04 7.63 8.01C6.61 6.98 5.88 5.69 5.53 4.28C5.18 2.87 5.22 1.39 5.65 0C4.33.41 3.14 1.15 2.19 2.15C1.24 3.15.57 4.38.24 5.72C-.1 7.06-.08 8.46.29 9.79C.66 11.12 1.37 12.33 2.34 13.3C3.32 14.28 4.53 14.98 5.86 15.35C7.19 15.72 8.59 15.74 9.93 15.41C11.27 15.08 12.5 14.4 13.5 13.46C14.5 12.51 15.24 11.32 15.65 10Z', 3.85, 4.5, 's']],
   'Seat Heat': [['M5.75 0L8.75 0L10.25 9L13.75 9C14.15 9 14.53 9.16 14.81 9.44C15.09 9.72 15.25 10.1 15.25 10.5L15.25 14L7.25 14C6.88 14 6.53 13.87 6.25 13.63C5.98 13.39 5.8 13.06 5.75 12.7L5.75 0ZM6.25 17L15.25 17M.75 4.5C1.75 5.5 1.75 6.5.75 7.5C-.25 8.5-.25 9.5.75 10.5', 4.25, 4, 's']],
+  'Crystal': [['M6 0L12 6L12 14L6 20L0 14L0 6ZM0 6L6 9L12 6M6 9L6 20', 6, 2, 's']],
   'Sun': [['M9.5 13.5C11.71 13.5 13.5 11.71 13.5 9.5C13.5 7.29 11.71 5.5 9.5 5.5C7.29 5.5 5.5 7.29 5.5 9.5C5.5 11.71 7.29 13.5 9.5 13.5ZM9.5 0L9.5 2M9.5 17L9.5 19M0 9.5L2 9.5M17 9.5L19 9.5M2.8 2.8L4.2 4.2M14.8 14.8L16.2 16.2M2.8 16.2L4.2 14.8M14.8 4.2L16.2 2.8', 2.5, 2.5, 's']],
   'Route': [['M2 16C3.1 16 4 15.1 4 14C4 12.9 3.1 12 2 12C.9 12 0 12.9 0 14C0 15.1.9 16 2 16ZM14 4C15.1 4 16 3.1 16 2C16 .9 15.1 0 14 0C12.9 0 12 .9 12 2C12 3.1 12.9 4 14 4ZM4 14L11.5 14C12.43 14 13.32 13.63 13.97 12.97C14.63 12.32 15 11.43 15 10.5C15 9.57 14.63 8.68 13.97 8.03C13.32 7.37 12.43 7 11.5 7L4.5 7C3.57 7 2.68 6.63 2.03 5.97C1.37 5.32 1 4.43 1 3.5C1 2.57 1.37 1.68 2.03 1.03C2.68.37 3.57 0 4.5 0L12 0', 4, 4, 's']],
   'Skip Next': [['M12 0L12 12M0 0L0 12L9 6L0 0Z', 6, 6, 's']],
@@ -63,7 +64,7 @@ export const ALIAS = {
   chevron: 'Chevron Right', chevronRight: 'Chevron Right', back: 'Chevron Left', chevronLeft: 'Chevron Left', close: 'Close', thermo: 'Thermometer',
   clock: 'Clock', range: 'Battery', battery: 'Battery', pin: 'Pin', music: 'Music', prev: 'Skip Prev', next: 'Skip Next', pause: 'Pause',
   mode: 'Sliders', sliders: 'Sliders', comfort: 'Feather', sport: 'Heat waves', refresh: 'Leaf', dirt: 'Trees and hand', snow: 'Snowflake and grass',
-  b: 'Bentley B', check: 'Check', minus: 'Minus', plus: 'Plus', mic: 'Mic', menu: 'Menu', sun: 'Sun', moon: 'Moon', info: 'Info', gauge: 'Gauge',
+  b: 'Bentley B', check: 'Check', minus: 'Minus', plus: 'Plus', mic: 'Mic', menu: 'Menu', sun: 'Sun', moon: 'Moon', crystal: 'Crystal', glass: 'Crystal', info: 'Info', gauge: 'Gauge',
   key: 'Key', heart: 'Heart', radio: 'Radio', volume: 'Volume', smartphone: 'Smartphone', route: 'Route', arrowRight: 'Arrow Right', wifi: 'Wifi',
   calendar: 'Calendar', appStudio: 'App Studio',
 }
