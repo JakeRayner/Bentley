@@ -81,6 +81,22 @@ const SLIDES = [
     </>),
   },
   {
+    tone: 'light', act: 0, section: 'The idea', title: 'Two experiences, one system', time: '0:40',
+    notes: ['Not split by touch point. Split by experience.', 'Brand is choosing a Bentley: the brochure, the website, the configurator.', 'Vehicle is owning one: the HMI and Kombi, the connected car app, the watch, the widgets on the phone.', 'One design system serves both, in three modes: Light, Dark and Glass. Any mode works in either experience.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <p className="sub" style={{ marginBottom: 24 }}>Split by experience, not by touch point</p>
+      <div className="s2-asks">
+        <div><span className="ey">Brand</span><p>Choosing a Bentley: the brochure, the website, the configurator</p></div>
+        <div><span className="ey">Vehicle</span><p>Owning one: the HMI and Kombi, the connected car app, the watch, the widgets on the phone</p></div>
+        <div><span className="ey">Modes</span><p>Light, Dark and Glass, in either experience</p></div>
+      </div>
+      <Shot n="web-torcal" l={120} t={580} w={600} h={338} pos="0% 0%" cls="bleed" alt="The website, the Torcal range" tag="Brand" />
+      <Shot n="b1-parked" l={810} t={580} w={354} h={338} cls="ol" alt="In-car home" tag="Vehicle" tagInv />
+      <Phone n="app-dark" l={1200} t={580} h={338} alt="Connected car app, dark" />
+    </>),
+  },
+  {
     tone: 'light', act: 0, section: 'System one', title: 'System one: built from the brand book', time: '2:00',
     notes: ['Task 1, done by the book: brand colours, type and ethos turned into tokens and components.', 'Live, about 90 s. Colour, then Drive Modes (light and dark), then In-Car Components, then Examples.', 'Every colour token is labelled brand book or proposal. Every text pair passes AA in every mode.', 'Building the light version is easy. Defining dark is the hard part.'],
     render: s => (<>
