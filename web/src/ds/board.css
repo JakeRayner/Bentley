@@ -57,3 +57,8 @@
 .tg-c{width:100%;justify-items:start}
 .tg.top{align-items:start}
 .tg.top .tg-l{padding-top:22px}
+
+/* Labels sit above what they name, on every page (Jake, 14 Dec): the variant name first, then the component.
+   The component stays first in the markup, so the HTML tab still shows the component. */
+.bd-var>.bd-cap{order:-1}
+.bd-var{align-content:start}

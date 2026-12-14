@@ -14,7 +14,7 @@
 .df-item{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .df-car .df-item{gap:12px}
 .df-name{display:flex;gap:.4em;margin:0;max-width:none;font-size:20px;line-height:27px;font-weight:400;white-space:nowrap}
-.df-cap{margin:0;max-width:none;font-size:14px;line-height:19px;font-weight:300;white-space:nowrap;color:var(--text-secondary)}
+.df-cap{margin:0;max-width:none;font-size:14px;line-height:19px;font-weight:300;white-space:nowrap;color:var(--text-primary)}
 .df-car .df-cap{color:inherit}
 
 .df-scaled{position:relative;flex:none;overflow:hidden}

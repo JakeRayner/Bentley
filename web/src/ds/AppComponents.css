@@ -223,3 +223,9 @@ button.app-info:focus-visible{outline-offset:-2px}
 .bd-vars.app-tpls{gap:32px 24px;max-width:876px}
 /* an empty frame in dark: the island is black on black, so it takes the same ring as the Android camera */
 .app-dev-fit .app-istat-island{box-shadow:inset 0 0 0 2px var(--app-cam-ring)}
+
+/* Android navigation bar: white on light (not Heritage), labels in the text colour, never grey */
+[data-theme^=daylight] .app-anav,.app-anav[data-theme^=daylight]{background:var(--c-core-white)}
+.app-anav button{color:var(--text-primary)}
+/* device frame names above the frame */
+.bd-var>.app-frame-n{order:-2}

@@ -113,3 +113,10 @@
 /* Home: the light and dark switch lines up with the content, 80 in and 40 down (Figma 525:218) */
 .bb.on-home .bb-switch{top:40px;left:360px}
 @media (max-width:900px){.bb.on-home .bb-switch{top:16px;left:64px}}
+
+/* Light pages: every component sits on a Heritage 50 box (no outline, no shadow), so a white component never sits
+   white on white and its edges show. Dark pages need none. */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage),.bb[data-theme^=daylight] .pp-ex>.bd>.bd-stage:not(.hmi-stage){background:var(--c-core-heritage-50,#FBFAF5);padding:32px}
+@media (max-width:900px){.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage){padding:16px}}
+/* fluid web parts keep their full width: the Heritage box shows above and below them, not at the sides */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll),.bb[data-theme^=daylight] .pp-ex .bd-stage.wc-r:has(.wc-hdr,.wc-foot){padding:24px 0}

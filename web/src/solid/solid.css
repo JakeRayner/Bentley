@@ -219,3 +219,5 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 
 /* a mode change in Solid Light: the glow cross-fades (CutLight.css), the selection glides, text softens in */
 .sl-swap{animation:gl-swap var(--motion-duration-slow,480ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)) both}
+/* labels above what they name */
+.sl-v>.sl-cap:last-child{order:-1}

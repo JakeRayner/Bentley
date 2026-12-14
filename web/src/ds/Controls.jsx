@@ -227,11 +227,14 @@ const B_COLS = B_STATES.map(s => [s, s])
 function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const cell = (rk, st) => { const [kind, size] = rk.split('-'); return <Btn kind={kind} size={size} state={st} car={car} raw={raw} /> }
+  // In-car has two buttons only: Tertiary (glass) and Text. Primary and Secondary read as pressed or on, so they are not used in the car.
+  const rows = car ? B_ROWS.filter(([k]) => /^(tertiary|text)/.test(k)) : B_ROWS
+  const irows = car ? I_ROWS.filter(([k]) => k.startsWith('tertiary')) : I_ROWS
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={B_ROWS} cell={cell} /></Group>
-        <Group title="Icon Only"><TypeGrid label="Icon only buttons, by hierarchy and state" cols={B_COLS} rows={I_ROWS} cell={cell} /></Group>
+        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={rows} cell={cell} /></Group>
+        <Group title="Icon Only"><TypeGrid label="Icon only buttons, by hierarchy and state" cols={B_COLS} rows={irows} cell={cell} /></Group>
         <Group title="Icon Button"><IconButtons car={car} /></Group>
         {/* the app's own action button: Brand only, drawn by the app components */}
         {!car && App.AppButton && (
@@ -363,8 +366,8 @@ function ExButtons({ exp, shellLight }) {
         <div className="ctl-ex ctl-ex-card">
           <h3 className="ctl-ex-h">{car ? 'Detox' : 'Torcal'}</h3>
           <p className="ctl-ex-p">{car ? 'Dim the screens and quiet the cabin.' : 'Design yours, from the paint to the stitching.'}</p>
-          <button type="button" className="ctl-btn primary lg full"><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
-          <button type="button" className={'ctl-btn lg full ' + (car ? 'tertiary' : 'secondary')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
+          <button type="button" className={'ctl-btn lg full ' + (car ? 'tertiary' : 'primary')}><span>{car ? 'Start Detox' : 'Create your own'}</span></button>
+          <button type="button" className={'ctl-btn lg ' + (car ? 'text' : 'secondary full')}><span>{car ? 'Not now' : 'Book a test drive'}</span></button>
         </div>
         <Playback car={car} />
       </div>

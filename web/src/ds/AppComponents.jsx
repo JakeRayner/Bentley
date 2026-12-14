@@ -362,11 +362,6 @@ export const PARTS = [
       <Back cls="app-plats">
         <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}</Plat>
         <Plat name="Android Top App Bar">{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Plat>
-        <Plat name="App Header">
-          <Var name="None"><AppHeader /></Var>
-          <Var name="Text"><AppHeader action="Edit" /></Var>
-          <Var name="Icon"><AppHeader action="close" /></Var>
-        </Plat>
       </Back>
     ),
     code: `<IosNavBar type="large" title="Settings" onBack={back}>
@@ -379,11 +374,7 @@ export const PARTS = [
   <BarAction icon="search" label="Search" />
   <BarAction icon="bell" label="Notifications" />
 </AndroidTopAppBar>
-<AndroidTopAppBar type="small" title="Settings" onBack={back} />
-
-<AppHeader title="Title" />
-<AppHeader title="Title" action="Edit" onAction={edit} />
-<AppHeader title="Title" action="close" onAction={close} />`,
+<AndroidTopAppBar type="small" title="Settings" onBack={back} />`,
   },
   {
     id: 'tabs', title: 'Header Tabs', label: 'Header Tabs', group: 'Navigation',

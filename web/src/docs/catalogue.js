@@ -7,7 +7,7 @@
 // A part with a Brand and an In-Car version says so itself (themes: true in its PARTS entry), not here.
 export const CATALOGUE = [
   ['Components', {
-    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. Icon only where space is tight, with a label for screen readers.' },
+    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. In-car has Tertiary and Text only. Icon only where space is tight, with a label for screen readers.' },
     '/components/inputs/input': { t: 'Inputs', o: 2, d: 'Takes what people type or choose: text, a password, a choice from a list, several lines, a date or a search. In-car, search also listens.' },
     '/components/controls/radios': { t: 'Radio and Checkbox', o: 3, d: 'A radio picks one option from a short list that stays on screen. A checkbox turns an option on or off, alone or in a list where several can be chosen.' },
     '/components/controls/switches': { t: 'Switch', o: 4, d: 'Turns a setting on or off straight away.' },
@@ -18,7 +18,7 @@ export const CATALOGUE = [
     '/components/web/accordion': { t: 'Accordion', o: 9, d: 'Keeps detail under a heading until it is needed.' },
   }],
   ['App Components', {
-    '/components/app/nav-bar': { t: 'Nav Bar', o: 1, d: 'The bar at the top of a screen, with the title, back and actions: the iOS nav bar, the Android top app bar and the app header.' },
+    '/components/app/nav-bar': { t: 'Nav Bar', o: 1, d: 'The bar at the top of a screen, with the title, back and actions: the iOS nav bar and the Android top app bar, each large and small.' },
     '/components/app/tabs': { t: 'Header Tabs', d: 'Tabs under the app header.' },
     '/components/app/tab-bar': { t: 'Tab Bar', o: 2, d: 'The five tabs at the foot of the screen: the glass tab bar on iOS, the navigation bar on Android. The selected tab is filled.' },
     '/components/app/car-carousel': { t: 'Car Carousel', d: 'Swipes between the cars in the garage.' },

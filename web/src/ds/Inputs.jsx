@@ -206,7 +206,7 @@ function Forms({ exp, shellLight }) {
                 ))}
                 {ex.action && (
                   <div className={'ctl-stage ' + (car ? 'ctl-car' : 'ctl-brand')} data-theme={car || !shellLight ? 'bentley' : 'daylight'}>
-                    <button type="button" className="ctl-btn primary lg full"><span>{ex.action}</span></button>
+                    <button type="button" className={'ctl-btn lg full ' + (car ? 'tertiary' : 'primary')}><span>{ex.action}</span></button>
                   </div>
                 )}
               </div>

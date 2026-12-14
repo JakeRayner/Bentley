@@ -18,3 +18,6 @@
 .imy-book{display:inline-flex;align-items:center;gap:6px;justify-self:start;width:max-content;font-size:14px;line-height:22px;font-weight:300;color:var(--text-primary);text-decoration:none}
 .imy-book:hover{text-decoration:underline;text-underline-offset:3px}
 .imy-book svg{transform:rotate(-45deg)}
+/* the crop's name sits above it, as every label in the design system */
+.imy-crop{display:flex;flex-direction:column;gap:8px}
+.imy-crop figcaption{order:-1}
