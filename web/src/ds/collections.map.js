@@ -7,7 +7,7 @@ export const GROUPS = [
   ['vehicle-controls', 'Vehicle Controls', 'The controls that set the car: quick setting tiles, slider, segmented buttons, pill toggle, doors and roof.', [AL + 'quick-setting-tile', AL + 'slider', AL + 'segmented-buttons', IC + 'pill-toggle', AL + 'door-control-tile', AL + 'roof-shade-option', AL + 'roof-visual']],
   ['drive-mode', 'Drive Mode', 'One drive mode, off or on, and the selector that picks it.', [IC + 'mode', IC + 'mode-selector']],
   ['menus', 'Menus and Headings', 'Menu rows, the settings rail and rows, headings, the overlay header and the accent divider.', [IC + 'menu-row', IC + 'settings-rail-item', IC + 'settings-row', IC + 'heading', IC + 'overlay-header', IC + 'accent-divider']],
-  ['screen', 'Screen Furniture', 'What every head unit screen carries: the status bar, the climate strip, page dots, the app dock and the curved zone.', [IC + 'status-bar', IC + 'climate-strip', IC + 'page-dots', IC + 'app-dock', IC + 'curved-zone']],
+  ['screen', 'Screen Furniture', 'What every head unit screen carries: the status bar, the climate strip, the page indicator, the app dock and the curved zone.', [IC + 'status-bar', IC + 'climate-strip', IC + 'page-dots', IC + 'app-dock', IC + 'curved-zone']],
   ['light', 'Light and Stage', 'The light behind the screens: lit background, Kombi ambient, light stream, the car stage and the Detox wings.', [IC + 'light-background', IC + 'kombi-ambient', IC + 'light-stream', IC + 'stage', IC + 'detox-wings']],
   ['environment', 'Environment', 'The pieces of the environment screens: dock item, launcher item and hotspot marker.', [IC + 'env-dock-item', IC + 'env-launcher-item', IC + 'env-hotspot-marker']],
 ]

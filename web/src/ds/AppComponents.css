@@ -122,8 +122,9 @@
 .app-car-next{left:366px;top:88px;width:24px;height:24px}
 .app-car-info{left:366px;top:12px;width:22px;height:22px}
 .app-car button::after{content:'';position:absolute;inset:-10px}
-.app-car-dots{position:absolute;left:164px;top:214px;display:flex;gap:8px}
-.app-car-dots i{width:7px;height:7px;border-radius:50%;background:var(--text-primary);opacity:.3;transition:opacity var(--motion-duration-quick,200ms)}
+/* the same page indicator at app size: dashes 16 x 2, gap 4 */
+.app-car-dots{position:absolute;left:0;right:0;top:216px;display:flex;justify-content:center;gap:4px}
+.app-car-dots i{width:16px;height:2px;border-radius:0;background:var(--text-primary);opacity:.3;transition:opacity var(--motion-duration-quick,200ms)}
 .app-car-dots i.on{opacity:1}
 .app-car-img{object-fit:contain}
 

@@ -85,8 +85,11 @@ function KombiAdas({ s }) {
 const HU = [['home', 'Home'], ['menu', 'Menu'], ['settings', 'Settings'], ['alert', 'Alert']]
 const KO = [['park', 'Park'], ['drive', 'Drive'], ['map', 'Map'], ['adas', 'Assisted Driving']]
 const GAP = 40
-export default function InCar() {
+export default function InCar({ shellLight }) {
   const [mode, setMode] = useState('bentley')
+  // Light mode draws the car in its daylight theme, where the drive mode has one (Bentley, Comfort, Sport, Refresh)
+  const DAY = { bentley: 'daylight', comfort: 'daylight-comfort', sport: 'daylight-sport', refresh: 'daylight-refresh' }
+  const theme = shellLight && DAY[mode] ? DAY[mode] : mode
   const [hu, setHu] = useState('home')
   const [ko, setKo] = useState('drive')
   const ref = useRef(null)
@@ -108,8 +111,8 @@ export default function InCar() {
         <Seg label="Drive mode" items={MODES} value={mode} set={setMode} />
       </div>
       <Inspector>
-        <div className="pp-ex pp-car hmi-stage cx-stage" data-theme={mode}><DialDefs />
-          <div ref={ref} className="ctl-stage ctl-car hmi-stage cx-pair" data-theme={mode}>
+        <div className="pp-ex pp-car hmi-stage cx-stage" data-theme={theme}><DialDefs />
+          <div ref={ref} className="ctl-stage ctl-car hmi-stage cx-pair" data-theme={theme}>
             <div className="cx-kombi">{kombi}</div>
             <div className="cx-hu">{head}</div>
           </div>

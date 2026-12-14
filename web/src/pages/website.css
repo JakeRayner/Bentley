@@ -7,3 +7,9 @@
 .wx-own{display:grid;padding:40px 80px 80px;max-width:720px;margin-left:auto;background:var(--surface-canvas)}
 .wx-sticky{position:sticky;top:0;z-index:5}
 .wx .wi-fstack{width:100%}
+
+/* Slices: each part of a page picks its theme. Light is white, Dark is the car's black, Glass is black with the haze. */
+.wx-slice{position:relative;background:var(--surface-canvas);color:var(--text-primary)}
+.wx-slice.wx-dark{background:#040404}
+.wx-slice.wx-glass{background:radial-gradient(60% 80% at 15% 20%,rgb(143 166 208/.30),transparent 70%),radial-gradient(55% 70% at 88% 75%,rgb(230 214 188/.20),transparent 70%),radial-gradient(45% 50% at 45% 105%,rgb(244 246 250/.16),transparent 70%),#050505}
+.wx-slice :is(.wc-intro,.wi-fstack,.wc-foot,.wc-hdr.light,.wx-cards,.wx-own,.wc-anchor){background:transparent!important}

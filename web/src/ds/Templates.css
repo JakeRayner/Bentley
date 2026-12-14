@@ -92,8 +92,8 @@
 .tp-home-search span{flex:1}
 .tp-home-grid{position:absolute;left:64px;top:290px;display:grid;grid-template-columns:repeat(5,300px);grid-auto-rows:295px;gap:12px}
 .tp-home-grid .icc-tile{width:300px;height:295px}
-.tp-home-dots{position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;gap:20px}
-.tp-home-dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.3}
+.tp-home-dots{position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;gap:8px}
+.tp-home-dots i{width:32px;height:4px;border-radius:0;background:var(--text-primary,#fff);opacity:.3}
 .tp-home-dots i.on{opacity:1}
 .tp-home-detox{position:absolute;left:574px;top:1112px;padding:0;background:none}
 .tp-home-detox .ctl-btn{width:520px;height:84px;font-size:30px}

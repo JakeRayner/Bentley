@@ -50,7 +50,11 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **Maps** are the Kombi street map (`StreetMap`), in the Centre View, the Navigation widget and the Map component.
 - **IODs** are dark tiles with a 0.5 px coloured edge and shine.
 - **Climate strip** follows Figma 534:32576.
+- **Car:** Dark and Glass are the designed modes. A light car exists in the examples as a starting point only.
 - **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
+- **Page indicator:** dashes, not dots. In-car 32 x 4 with an 8 gap, app 16 x 2 with a 4 gap, radius 0. The current page is 100% opacity, the others 30%.
+- **Glass never sits on glass.** A button on a glass card, an alert or a frosted panel over an image is the solid white primary (then a white outline, then a flat tint), never a glass button.
+- **The website does not switch mode.** Each slice of a page picks one of the three themes, Light, Dark or Glass, so one page can carry all three. A slice with a glass card over an image takes the solid button.
 - **Everything used in a screen lives in the system.** No private one-off components. If a part is missing, add it to the system first (Figma master and a page on the site), then use it.
 
 ## 5. Site structure

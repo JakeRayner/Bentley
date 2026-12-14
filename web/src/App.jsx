@@ -36,7 +36,8 @@ export default function App({ system = 'brand' }) {
   const [glassOn, setGlassOn] = useState(system === 'glass')
   const setLight = v => { setGlassOn(false); setLightRaw(v) }
   const setGlass = () => { setLightRaw(false); setGlassOn(true) }
-  const glass = glassOn && !light
+  // the website example carries its own themes, slice by slice, so the Glass skin stays off around it
+  const glass = glassOn && !light && read() !== '/prototype/web'
   const [exp, setExpRaw] = useState('brand')
   // Brand or Vehicle on component pages that have both: the choice holds from one component to the next
   const [partExp, setPartExp] = useState('brand')
