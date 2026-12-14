@@ -221,3 +221,32 @@
 .gl-seg,.gl-lens{border-radius:2px;box-shadow:none}
 .gl-lens{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .gl-dial{border-radius:50%}
+
+/* =====================================================================================================
+   Bentley Knurled, 14 Dec (Jake): the drive mode is light in the material, never a coloured line.
+   --kn is the light: white in Bentley mode (with a faint grey in the field), the mode colour otherwise,
+   always very faint. It tints the raised edge, the facets, the field and the glow inside a pressed key,
+   and it changes with everything else: 560 ms, easing out.
+   ===================================================================================================== */
+@property --kn{syntax:'<color>';inherits:true;initial-value:#ffffff}
+[data-cl-mode=bentley]{--kn:#ffffff}
+[data-cl-mode=comfort]{--kn:#e0541e}
+[data-cl-mode=sport]{--kn:#4f8dff}
+[data-cl-mode=refresh]{--kn:#7fc24a}
+.cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--kn:#8a9096}
+[data-cl-mode]{transition:--gw1 560ms cubic-bezier(.2,.8,.2,1),--gw2 560ms cubic-bezier(.2,.8,.2,1),--gw3 560ms cubic-bezier(.2,.8,.2,1),--kn 560ms cubic-bezier(.2,.8,.2,1)}
+.cl-dark{
+  --cl-field:color-mix(in srgb,var(--kn) 3.5%,#050505);--cl-card:color-mix(in srgb,var(--kn) 3%,#0a0a0a);--cl-well:color-mix(in srgb,var(--kn) 2%,#030303);--cl-raised:color-mix(in srgb,var(--kn) 3.5%,#0e0e0e);
+  --cl-f-tl:color-mix(in srgb,var(--kn) 10%,transparent);--cl-f-tr:color-mix(in srgb,var(--kn) 5%,transparent);--cl-f-bl:color-mix(in srgb,var(--kn) 7.5%,transparent);--cl-f-br:color-mix(in srgb,var(--kn) 4%,transparent);
+  --cl-emboss:8px 8px 24px rgba(0,0,0,.7),-4px -4px 16px color-mix(in srgb,var(--kn) 9%,transparent),inset 1px 1px 0 color-mix(in srgb,var(--kn) 16%,transparent),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-6px -6px 22px color-mix(in srgb,var(--kn) 11%,transparent),inset 1px 1px 0 color-mix(in srgb,var(--kn) 20%,transparent),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-deboss:inset 6px 6px 14px rgba(0,0,0,.9),inset -3px -3px 10px color-mix(in srgb,var(--kn) 8%,transparent),inset 0 0 22px color-mix(in srgb,var(--kn) 10%,transparent),0 0 0 1px color-mix(in srgb,var(--kn) 5%,transparent);
+}
+.cl-light{
+  --cl-field:color-mix(in srgb,var(--kn) 4%,#f1f0ec);--cl-card:color-mix(in srgb,var(--kn) 4%,#f6f5f2);--cl-well:color-mix(in srgb,var(--kn) 6%,#eceae5);--cl-raised:color-mix(in srgb,var(--kn) 3%,#faf9f7);
+  --cl-f-tl:color-mix(in srgb,var(--kn) 4%,rgba(0,0,0,.03));--cl-f-br:color-mix(in srgb,var(--kn) 6%,rgba(0,0,0,.07));
+  --cl-emboss:10px 10px 30px color-mix(in srgb,var(--kn) 14%,rgba(0,0,0,.12)),-8px -8px 24px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-emboss-raised:18px 18px 48px color-mix(in srgb,var(--kn) 16%,rgba(0,0,0,.16)),-12px -12px 32px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-deboss:inset 6px 6px 14px color-mix(in srgb,var(--kn) 18%,rgba(0,0,0,.13)),inset -6px -6px 12px #ffffff,inset 0 0 20px color-mix(in srgb,var(--kn) 10%,transparent);
+}
+.cl-emboss{transition:box-shadow 560ms cubic-bezier(.2,.8,.2,1),background-color 560ms cubic-bezier(.2,.8,.2,1)}
