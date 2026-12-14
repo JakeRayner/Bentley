@@ -10,7 +10,7 @@
 
 /* the lit block: every surface in the system. Its glass is drawn in CutLight.css (Bentley Glass): frosted, saturated,
    a specular top edge, lit from within by the drive mode at --g. No outlines. */
-.sl-b{--g:var(--sl-quiet);position:relative;border-radius:4px;color:var(--cl-ink)}
+.sl-b{--g:var(--sl-quiet);position:relative;border-radius:2px;color:var(--cl-ink)}
 .sl-b.lit{--g:var(--sl-lit)}
 .sl-b.focal{--g:var(--sl-focal)}
 @media (prefers-reduced-transparency:reduce){.sl-b{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--cl-sl-solid)}}
@@ -36,11 +36,11 @@
 :is(.cl-light,.cl-dark) :focus-visible{outline:2px solid var(--cl-ink);outline-offset:3px}
 
 /* ---------- button ---------- */
-.sl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;height:56px;padding:0 28px;box-sizing:border-box;border-radius:4px;font-size:14px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:transform var(--motion-duration-instant,100ms) var(--motion-ease-standard,ease),box-shadow var(--motion-duration-quick,200ms)}
+.sl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;height:56px;padding:0 28px;box-sizing:border-box;border-radius:2px;font-size:14px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:transform var(--motion-duration-instant,100ms) var(--motion-ease-standard,ease),box-shadow var(--motion-duration-quick,200ms)}
 .sl-btn.sm{min-width:150px;height:44px;padding:0 20px;font-size:12px}
 .sl-btn.primary{--g:var(--sl-focal)}
 .sl-btn.secondary{--g:var(--sl-quiet)}
-.sl-btn.tertiary{--g:0%;box-shadow:inset 0 1px 1px color-mix(in srgb,var(--gl-spec) 60%,transparent),inset 0 0 0 1px var(--gl-rim);letter-spacing:0;text-transform:none;font-size:16px;font-weight:300}
+.sl-btn.tertiary{--g:0%;box-shadow:none;letter-spacing:0;text-transform:none;font-size:16px;font-weight:300}
 .sl-btn.text{min-width:0;height:32px;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:0;text-transform:none;font-size:16px;font-weight:300;text-decoration:underline;text-underline-offset:4px}
 .sl-btn.icon{min-width:0;width:56px;padding:0}
 .sl-btn.full{width:100%}
@@ -54,7 +54,7 @@
 
 /* ---------- inputs ---------- */
 .sl-field{position:relative;width:320px;max-width:100%}
-.sl-field-box{position:relative;height:64px;border-radius:4px}
+.sl-field-box{position:relative;height:64px;border-radius:2px}
 .sl-field-box.area{height:140px}
 .sl-field input,.sl-field select,.sl-field textarea{display:block;width:100%;height:100%;margin:0;padding:28px 18px 8px;box-sizing:border-box;border:0;outline:0;background:none;color:var(--cl-ink);font:inherit;font-size:17px;line-height:24px;font-weight:300;-webkit-appearance:none;appearance:none;resize:none;border-radius:4px}
 .sl-field.trail input,.sl-field.trail select{padding-right:52px}
@@ -75,7 +75,7 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 /* ---------- switch ---------- */
 .sl-switch{position:relative;width:56px;height:32px;padding:0;border:0;border-radius:16px;cursor:pointer;flex:none}
 .sl-switch::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--sl-knob);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease)}
-.sl-switch[aria-checked=true]{--g:100%;box-shadow:inset 0 1px 1px var(--gl-spec),0 0 18px color-mix(in srgb,var(--gw1) 55%,transparent),var(--gl-drop)}
+.sl-switch[aria-checked=true]{--g:100%;box-shadow:0 0 18px color-mix(in srgb,var(--gw1) 45%,transparent)}
 .sl-switch[aria-checked=true]::after{transform:translateX(24px)}
 .sl-switch:disabled{opacity:.4;cursor:not-allowed}
 
@@ -84,7 +84,7 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .sl-choice input{position:absolute;opacity:0;width:24px;height:24px;margin:0;cursor:pointer}
 .sl-choice i{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%}
 .sl-choice.box i{border-radius:4px}
-.sl-choice input:checked+i{--g:100%;box-shadow:inset 0 1px 1px var(--gl-spec),0 0 14px color-mix(in srgb,var(--gw1) 55%,transparent)}
+.sl-choice input:checked+i{--g:100%;box-shadow:0 0 14px color-mix(in srgb,var(--gw1) 45%,transparent)}
 .sl-choice input:checked+i::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--cl-ink)}
 .sl-choice.box input:checked+i::after{display:none}
 .sl-choice.box i svg{opacity:0}
@@ -93,10 +93,10 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .sl-choice:has(input:disabled){opacity:.4;cursor:not-allowed}
 
 /* ---------- segmented control ---------- */
-.sl-segs{position:relative;display:flex;padding:4px;gap:0;border-radius:999px}
+.sl-segs{position:relative;display:flex;padding:4px;gap:0;border-radius:2px}
 .sl-seg{position:relative;z-index:1;width:120px;height:44px;border:0;background:none;border-radius:4px;font-size:15px;cursor:pointer;transition:color var(--motion-duration-quick,200ms)}
-.sl-seg-thumb{position:absolute;left:4px;top:4px;bottom:4px;width:120px;border-radius:999px;transform:translateX(calc(var(--i) * 120px));transition:transform var(--motion-duration-slow,480ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1))}
-.sl-seg{border-radius:999px}
+.sl-seg-thumb{position:absolute;left:4px;top:4px;bottom:4px;width:120px;border-radius:2px;transform:translateX(calc(var(--i) * 120px));transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
+.sl-seg{border-radius:2px}
 .sl-seg[aria-pressed=true]{font-weight:400}
 
 /* ---------- tabs ---------- */
@@ -164,8 +164,8 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .sl-nav{display:flex;align-items:center;gap:12px;width:390px;max-width:100%;height:60px;padding:0 8px;box-sizing:border-box}
 .sl-nav h3{flex:1;margin:0;font-size:18px;line-height:24px;font-weight:400;text-align:center}
 .sl-ib{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:4px;cursor:pointer}
-.sl-tabbar{display:flex;justify-content:space-around;align-items:center;width:390px;max-width:100%;height:68px;padding:0 10px;box-sizing:border-box;border-radius:999px}
-.sl-tabbar button{border-radius:999px!important}
+.sl-tabbar{display:flex;justify-content:space-around;align-items:center;width:390px;max-width:100%;height:68px;padding:0 10px;box-sizing:border-box;border-radius:2px}
+.sl-tabbar button{border-radius:2px!important}
 .sl-tabbar button{width:56px;height:48px;display:grid;place-items:center;border:0;background:none;border-radius:4px;cursor:pointer}
 .sl-tabbar button[aria-current=page]{--g:var(--sl-focal)}
 
@@ -181,8 +181,8 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .sl-footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:20px;margin-top:4px;box-shadow:inset 0 1px 0 var(--sl-hair);font-size:13px}
 
 /* ---------- drive mode selector, media ---------- */
-.sl-modes{display:flex;gap:10px;padding:8px;border-radius:999px}
-.sl-mode{display:grid;justify-items:center;gap:8px;width:96px;padding:14px 0 12px;border:0;background:none;border-radius:999px;transition:box-shadow var(--motion-duration-slow,480ms) var(--motion-ease-bentley,ease),background var(--motion-duration-slow,480ms);font-size:14px;cursor:pointer}
+.sl-modes{display:flex;gap:10px;padding:8px;border-radius:2px}
+.sl-mode{display:grid;justify-items:center;gap:8px;width:96px;padding:14px 0 12px;border:0;background:none;border-radius:2px;transition:box-shadow 560ms cubic-bezier(.2,.8,.2,1),background 560ms cubic-bezier(.2,.8,.2,1);font-size:14px;cursor:pointer}
 .sl-mode[aria-pressed=true]{--g:var(--sl-focal)}
 .sl-media{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 16px;align-items:center;width:400px;max-width:100%;padding:20px;box-sizing:border-box}
 .sl-media-art{grid-row:1/3;width:64px;height:64px;border-radius:4px;--g:90%}
@@ -218,6 +218,8 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 .cl-dark .sl-btn.primary,.cl-dark .sl-b.focal,.cl-dark .sl-cell[aria-current=true],.cl-dark .sl-tcard[aria-checked=true],.cl-dark .sl-mode[aria-pressed=true],.cl-dark .sl-tabbar button[aria-current=page]{--g:62%}
 
 /* a mode change in Solid Light: the glow cross-fades (CutLight.css), the selection glides, text softens in */
-.sl-swap{animation:gl-swap var(--motion-duration-slow,480ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)) both}
+.sl-swap{animation:gl-swap 560ms cubic-bezier(.2,.8,.2,1) both}
 /* labels above what they name */
 .sl-v>.sl-cap:last-child{order:-1}
+
+/* raised surfaces only carry the edge (CutLight.css); the tertiary button is the same glass with no light */

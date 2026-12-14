@@ -60,6 +60,12 @@ const RAW = {
   '/components/app/status-line': '/components/app/vehicle-name-and-status', '/components/app/section-gap': '/foundations/surfaces', '/components/app/frames': '/foundations/layout',
   '/components/app/template-ios-large-title': '/components/app/templates', '/components/app/template-ios-standard': '/components/app/templates', '/components/app/template-android-large-title': '/components/app/templates', '/components/app/template-android-small-bar': '/components/app/templates',
 }
+// widgets and dials now live on one page each
+for (const p of Object.keys(ALL_PARTS)) {
+  if (/^\/components\/(in-car\/widget-|detox\/widget$)/.test(p)) RAW[p] = '/components/collections/widgets'
+  if (/^\/components\/(kombi\/(speed|power)-dial|detox\/(analogue-dial|chronograph-watch|breathing-ring))$/.test(p)) RAW[p] = '/components/collections/dials'
+}
+RAW['/components/in-car/ambient-light'] = '/components/in-car/light-background'
 // any part route that is no longer catalogued (the crystal parts) opens its section's first page
 for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p] && !RAW[p]) RAW[p] = SH
 export const REDIRECTS = Object.fromEntries(Object.keys(RAW).map(k => { let v = RAW[k], n = 0; while (RAW[v] && RAW[v] !== v && n++ < 5) v = RAW[v]; return [k, v] }))

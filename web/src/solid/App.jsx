@@ -61,6 +61,9 @@ function Colour({ mode, setMode }) {
     <article className="bd pp">
       <header className="pp-head"><h1>Colour</h1><p className="pp-desc">Black, white and the light of the drive mode. Text is black on light and white on dark, never grey. The mode colour is light, never a fill.</p></header>
       <div className="pp-bar"><ModeSeg mode={mode} setMode={setMode} /></div>
+      <section className="bd-sec"><h2 className="bd-h">Brand Colours</h2>
+        <div className="sl-swatches">{[['Bentley Green', '#183319'], ['Heritage White', '#DCD8C0'], ['White', '#FFFFFF'], ['Black', '#040404'], ['Green 50', '#EFF8EF'], ['Green 300', '#8AB18A'], ['Green 500', '#466F47'], ['Green 700', '#254325'], ['Green 900', '#0F2210'], ['Heritage 50', '#FBFAF5'], ['Heritage 100', '#F1EFE3'], ['Heritage 300', '#C2BEAA']].map(([n, h]) => <div key={n} className="sl-sw"><i style={{ background: h, boxShadow: 'inset 0 0 0 1px rgba(4,4,4,.12)' }} /><b>{n}</b><span>{h}</span></div>)}</div>
+      </section>
       <section className="bd-sec"><h2 className="bd-h">Core</h2>
         <div className="sl-swatches">{[['Ink, light', '#040404'], ['Paper, light', '#FFFFFF'], ['Ink, dark', '#FFFFFF'], ['Base, dark', '#050505'], ['Error, light', '#D32021'], ['Error, dark', '#F2453D']].map(([n, h]) => <div key={n} className="sl-sw"><i style={{ background: h, boxShadow: 'inset 0 0 0 1px rgba(4,4,4,.12)' }} /><b>{n}</b><span>{h}</span></div>)}</div>
       </section>
@@ -108,7 +111,7 @@ function Typography({ mode }) {
 function Home({ mode, setMode }) {
   return (
     <article className="bd pp">
-      <header className="pp-head"><h1>Bentley Solid Light</h1><p className="pp-desc">Version 0.1. One design system in one style for the car, the app and the web: blocks of frosted glass, lit from within by the drive mode. Every component in light and dark.</p></header>
+      <header className="pp-head"><h1>Bentley Glass Design System</h1><p className="pp-desc">Version 0.1. One design system in one style for the car, the app and the web: blocks of frosted glass, lit from within by the drive mode. Every component in light and dark.</p></header>
       <div className="pp-bar"><ModeSeg mode={mode} setMode={setMode} /></div>
       <Pair mode={mode}>{dark => (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 12, width: '100%' }}>
@@ -131,16 +134,16 @@ export default function App() {
   useEffect(() => { const on = () => { setPath(read()); setOpen(false); window.scrollTo(0, 0) }; window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   const Page = PAGES[path] || Home
   const meta = FLAT.find(f => f.p === path)
-  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Solid Light' }, [path])
+  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Glass Design System' }, [path])
   const idx = FLAT.findIndex(f => f.p === path), prev = FLAT[idx - 1], next = FLAT[idx + 1]
   return (
     <div className={'shell ds bb on-part' + (open ? ' nav-open' : '')} data-theme={light ? 'daylight' : 'bentley'}>
       <a className="skip" href="#content">Skip to content</a>
       <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
       <aside className="bb-side">
-        <a className="bb-logo" href="#/" aria-label="Bentley Solid Light, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
-        <div className="bb-search"><span style={{ fontSize: 13, color: 'var(--text-primary)' }}>Solid Light, v0.1</span><a className="bb-book" href="./index.html#/">Design System<Icon name="arrowRight" size={14} /></a></div>
-        <nav id="sidenav" className="bb-nav" aria-label="Solid Light">
+        <a className="bb-logo" href="#/" aria-label="Bentley Glass Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
+        <div className="bb-search"><span style={{ fontSize: 13, color: 'var(--text-primary)' }}>Bentley Glass, v0.1</span><a className="bb-book" href="./index.html#/">Bentley Design System<Icon name="arrowRight" size={14} /></a></div>
+        <nav id="sidenav" className="bb-nav" aria-label="Bentley Glass">
           <ul className="bb-l1">
             <li><a className={'bb-top' + (path === '/' ? ' cur' : '')} href="#/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
             {NAV.map(([sec, items]) => (

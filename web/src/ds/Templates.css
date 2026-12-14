@@ -86,3 +86,14 @@
 .tp-divider::after{left:5px;width:2px;background:linear-gradient(180deg,transparent,var(--accent) 5%,color-mix(in srgb,var(--accent) 70%,transparent) 45%,transparent)}
 .tp-guide{box-sizing:border-box;border:1px dashed var(--accent);border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,transparent);overflow:hidden}
 .tp-guide span{position:absolute;left:20px;top:16px;white-space:pre;font-size:24px;line-height:33px;font-weight:400;color:var(--text-primary)}
+
+/* in-car Home (InCarHome) */
+.tp-home-search{position:absolute;left:285px;top:150px;width:1100px;height:88px;display:flex;align-items:center;gap:24px;padding:0 24px;box-sizing:border-box;font-size:30px;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.05));border-radius:var(--car-r,6px)}
+.tp-home-search span{flex:1}
+.tp-home-grid{position:absolute;left:64px;top:290px;display:grid;grid-template-columns:repeat(5,300px);grid-auto-rows:295px;gap:10px}
+.tp-home-grid .icc-tile{width:300px;height:295px}
+.tp-home-dots{position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;gap:20px}
+.tp-home-dots i{width:9px;height:9px;border-radius:50%;background:rgb(255 255 255/.35)}
+.tp-home-dots i.on{background:#fff}
+.tp-home-detox{position:absolute;left:574px;top:1112px;padding:0;background:none}
+.tp-home-detox .ctl-btn{width:520px;height:84px;font-size:30px}

@@ -18,6 +18,7 @@ import * as Kombi from './Kombi.jsx'
 import * as Alerts from './Alerts.jsx'
 import * as Detox from './Detox.jsx'
 import * as Templates from './Templates.jsx'
+import * as Collections from './Collections.jsx'
 export const MODS = {
   '/foundations/colour': Colour,
   '/foundations/surfaces': Surfaces,
@@ -37,5 +38,6 @@ export const MODS = {
   '/components/alerts': Alerts,
   '/components/detox': Detox,
   '/examples/templates': Templates,
+  '/components/collections': Collections,
 }
 export const DS = Object.fromEntries(Object.entries(MODS).map(([p, m]) => [p, m.default]))

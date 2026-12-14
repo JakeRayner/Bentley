@@ -23,7 +23,7 @@ const tone = (shellLight, onDark) => (onDark || shellLight === false ? 'negative
 const cap = s => s[0].toUpperCase() + s.slice(1)
 
 // ---- Web / Header: Theme (Light, Transparent) by Breakpoint (Desktop, Tablet, Mobile) ----
-function Header({ theme = 'light', breakpoint = 'desktop', shellLight }) {
+export function Header({ theme = 'light', breakpoint = 'desktop', shellLight }) {
   const onDark = theme === 'transparent'
   const name = `${theme} ${breakpoint}`
   const cta = <WBtn kind={onDark ? 'ondark' : 'secondary'} small block={breakpoint === 'mobile'}>Request test drive</WBtn>
@@ -82,7 +82,7 @@ function Menu() {
 const MenuPart = ({ shellLight }) => <Stage shellLight={shellLight}><Menu /></Stage>
 
 // ---- Web / Anchor nav: Desktop, Mobile ----
-function AnchorNav({ breakpoint = 'desktop', current, onChange }) {
+export function AnchorNav({ breakpoint = 'desktop', current, onChange }) {
   return (
     <nav className={'wc-anchor ' + breakpoint} aria-label={'On this page, ' + breakpoint}>
       {ANCHORS.map(a => <button type="button" key={a} aria-current={current === a} onClick={() => onChange(a)}>{a}</button>)}
@@ -102,7 +102,7 @@ function AnchorNavPart({ shellLight }) {
 }
 
 // ---- Web / Footer: Desktop, Mobile. On mobile each column is a heading that opens its links. ----
-function Footer({ breakpoint = 'desktop', shellLight }) {
+export function Footer({ breakpoint = 'desktop', shellLight }) {
   const [open, setOpen] = useState('')
   const mobile = breakpoint === 'mobile'
   const logo = <Wings tone={tone(shellLight)} width={96} />
@@ -139,14 +139,14 @@ function FooterPart({ shellLight }) {
 }
 
 // ---- Web / Hero: Desktop, Mobile ----
-function Hero({ breakpoint = 'desktop' }) {
+export function Hero({ breakpoint = 'desktop', title = 'The Torcal Range', sub = 'A new world of automotive craft', action = 'Discover' }) {
   return (
     <div className={'wc-hero ' + breakpoint}>
       <img src="./ds/web/hero.webp" alt="The Torcal in green, driving along a hillside road" width="1696" height="727" />
       <div className="wc-hero-txt">
-        <h4 className="wc-hero-t">The Torcal Range</h4>
-        <p className="wc-hero-s">A new world of automotive craft</p>
-        <WBtn kind="ondark">Discover</WBtn>
+        <h4 className="wc-hero-t">{title}</h4>
+        <p className="wc-hero-s">{sub}</p>
+        <WBtn kind="ondark">{action}</WBtn>
       </div>
     </div>
   )
@@ -164,14 +164,14 @@ const ByBreakpoint = ({ shellLight, Part }) => (
 const HeroPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={Hero} />
 
 // ---- Web / Section intro: Desktop, Mobile ----
-function SectionIntro({ breakpoint = 'desktop' }) {
+export function SectionIntro({ breakpoint = 'desktop', eyebrow = 'The Range', title = 'A choice of two groundbreaking models', body = 'Together, the Torcal and the performance-led Torcal S mark the beginning of a new era, not just in performance, but in craftsmanship and the art of the possible.', actions = ['Enquire to buy', 'Create your own'] }) {
   const mobile = breakpoint === 'mobile'
   return (
     <div className={'wc-intro ' + breakpoint}>
-      <span className="wc-eyebrow">The Range</span>
-      <h4 className="wc-h">A choice of two groundbreaking models</h4>
-      <p className="wc-body">Together, the Torcal and the performance-led Torcal S mark the beginning of a new era, not just in performance, but in craftsmanship and the art of the possible.</p>
-      <div className="wc-actions"><WBtn kind="primary" block={mobile}>Enquire to buy</WBtn><WBtn kind="secondary" block={mobile}>Create your own</WBtn></div>
+      <span className="wc-eyebrow">{eyebrow}</span>
+      <h4 className="wc-h">{title}</h4>
+      <p className="wc-body">{body}</p>
+      {actions && actions.length > 0 && <div className="wc-actions">{actions[0] && <WBtn kind="primary" block={mobile}>{actions[0]}</WBtn>}{actions[1] && <WBtn kind="secondary" block={mobile}>{actions[1]}</WBtn>}</div>}
     </div>
   )
 }
@@ -245,13 +245,13 @@ const FeatureStackPart = ({ shellLight }) => (
 )
 
 // ---- Web / Card ----
-function Card() {
+export function Card({ img = './ds/web/card-models.webp', alt = 'A Bentayga in violet, parked on the drive of a modern house', title = 'Models', body = 'Explore the Bentley Motors model range.' }) {
   return (
     <div className="wc-card">
-      <img src="./ds/web/card-models.webp" alt="A Bentayga in violet, parked on the drive of a modern house" width="432" height="864" loading="lazy" />
+      <img src={img} alt={alt} width="432" height="864" loading="lazy" />
       <div className="wc-card-txt">
-        <h4 className="wc-card-t">Models</h4>
-        <p className="wc-card-b">Explore the Bentley Motors model range.</p>
+        <h4 className="wc-card-t">{title}</h4>
+        <p className="wc-card-b">{body}</p>
       </div>
     </div>
   )
@@ -259,7 +259,7 @@ function Card() {
 const CardPart = ({ shellLight }) => <Stage shellLight={shellLight}><Card /></Stage>
 
 // ---- Accordion (Web / Feature list item) ----
-function Accordion({ title, children }) {
+export function Accordion({ title, children }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   return (

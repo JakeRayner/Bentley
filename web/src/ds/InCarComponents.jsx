@@ -72,12 +72,20 @@ function Fit({ w, h, min = 0, cols = 1, art, children }) {
 
 /* ---------- Car assets ---------- */
 const CAR_FRONT = './ds/incar/car-front.webp', CAR_TOP = './ds/incar/car-top.webp'
+// Every angle we have: the studio front three-quarter and top-down, and the cut-outs from bentleymotors.com,
+// all at 0 saturation with one matching ground shadow. A CAD render at the highest poly count replaces them later.
+const ANGLES = [['Front 3/4', CAR_FRONT, 640, 302], ['Front 3/4, Low', './ds/car/front34.webp', 640, 280], ['Front 3/4, Near', './ds/car/front.webp', 540, 300],
+  ['Side, Left', './ds/car/side-left.webp', 640, 256], ['Side, Right', './ds/car/side-right.webp', 640, 256], ['Rear 3/4', './ds/car/rear34.webp', 600, 287],
+  ['Rear 3/4, High', './ds/car/rear34-high.webp', 570, 302], ['Top-Down', CAR_TOP, 143, 302]]
+const INTERIORS = [1, 2, 3, 4].map(i => './ds/car/interior-' + i + '.webp')
 function CarRender({ shellLight }) {
   return (
     <Stage light={shellLight}>
       <Vars className="icc-cars">
-        <Var name="Front 3/4"><img src={CAR_FRONT} width="640" height="302" alt="Torcal, front three-quarter view" /></Var>
-        <Var name="Top-Down"><img src={CAR_TOP} width="143" height="302" alt="Torcal, seen from above" /></Var>
+        {ANGLES.map(([n, src, w, h]) => <Var key={n} name={n}><img src={src} width={w} height={h} alt={'Torcal, ' + n.toLowerCase()} /></Var>)}
+      </Vars>
+      <Vars className="icc-cars icc-interiors">
+        {INTERIORS.map((src, i) => <Var key={src} name={'Interior ' + (i + 1)}><img src={src} width="480" height="270" alt="Torcal cabin" /></Var>)}
       </Vars>
     </Stage>
   )
@@ -526,7 +534,7 @@ function EnergyWidget({ shellLight }) {
 }
 function AssistantWidget({ shellLight }) {
   return (
-    <Widget light={shellLight} label="Assistant" icon="mic" head="Assistant" h={360} run={52}>
+    <Widget light={shellLight} label="Assistant" icon="mic" head="Assistant" h={360}>
       {/* on the board this line is wider than the widget and runs past its right edge */}
       <span className="icc-l">Good morning, Jake</span>
       <span className="icc-c">Try “Warm my seat” or “Take me home”</span>

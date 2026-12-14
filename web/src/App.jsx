@@ -24,7 +24,8 @@ const PAGES = {
 }
 Object.assign(PAGES, DS)
 Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} entry={r.entry} {...props} /> })
-const FULL = p => p.startsWith('/prototype/') || p === '/deck'
+// examples open inside the shell, with the menu, so every other page is one click away; only the deck is full screen
+const FULL = p => p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
 export default function App() {
@@ -49,7 +50,7 @@ export default function App() {
   useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Design System' }, [known])
   // pages that exist in one theme only open in that theme
   useEffect(() => {
-    if (/^\/(components\/(in-car|kombi|alerts|detox)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
+    if (/^\/(components\/(in-car|kombi|alerts|detox|collections)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLight(true); return 'brand' })
   }, [known])
   // L switches light and dark on every documentation page
@@ -101,10 +102,10 @@ export default function App() {
                       ? items.map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)
                       : [<li key={'g' + k}><A p={items[0][0]} l={g} />{items.some(x => x[0] === known) && <ul className="bb-l3">{items.slice(1).map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)}</ul>}</li>]))}</ul>}
                   </li>) })}
-                <li className="line"><a className="bb-top" href="./solid.html#/"><span>Solid Light System</span><Icon name="arrowRight" size={12} /></a></li>
               </ul>
             )}
           </nav>
+          <a className="bb-book bb-glass" href="./solid.html#/">Bentley Glass Design System<Icon name="arrowRight" size={14} /></a>
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">

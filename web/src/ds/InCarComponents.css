@@ -235,3 +235,7 @@
 .icc-env-hot[aria-pressed=true] i::before{background:#fff}
 .icc-env-hot[aria-pressed=true] i::after{background:#040404}
 .icc-env-hot span{padding:8px 16px;background:#040404;font-size:24px;line-height:32px;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.icc-w .icc-l{white-space:normal;overflow-wrap:break-word}
+.icc-cars img{height:auto;max-width:100%;object-fit:contain}
+.icc-interiors{margin-top:48px}
+.icc-interiors img{object-fit:cover}

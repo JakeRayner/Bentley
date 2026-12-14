@@ -120,3 +120,4 @@
 @media (max-width:900px){.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage){padding:16px}}
 /* fluid web parts keep their full width: the Heritage box shows above and below them, not at the sides */
 .bb[data-theme^=daylight] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll),.bb[data-theme^=daylight] .pp-ex .bd-stage.wc-r:has(.wc-hdr,.wc-foot){padding:24px 0}
+.bb .bb-glass{display:flex;justify-content:space-between;align-items:center;margin:24px 28px 0;padding:14px 0;border-top:1px solid var(--stroke-hairline);color:var(--text-primary);text-decoration:none;font-size:14px}

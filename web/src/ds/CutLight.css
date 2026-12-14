@@ -155,9 +155,11 @@
 [data-cl-mode=sport]{--gw1:#3d6bff;--gw2:#5aa5f2;--gw3:#6a3dff}
 [data-cl-mode=refresh]{--gw1:#6fbf3a;--gw2:#c4e06a;--gw3:#1f9e7a}
 .cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--gw1:#6f9a70;--gw2:#c2beaa;--gw3:#a8c0d8}
-.cl-dark{--gw-a:.9;--gw-streak:.55;--gl-hi:rgba(255,255,255,.13);--gl-lo:rgba(255,255,255,.035);--gl-spec:rgba(255,255,255,.42);--gl-rim:rgba(255,255,255,.10);--gl-drop:0 16px 48px rgba(0,0,0,.45);--gl-lens:rgba(255,255,255,.20);--gl-lens-ink:#ffffff}
-.cl-light{--gw-a:.55;--gw-streak:.35;--gl-hi:rgba(255,255,255,.78);--gl-lo:rgba(255,255,255,.42);--gl-spec:rgba(255,255,255,1);--gl-rim:rgba(255,255,255,.65);--gl-drop:0 16px 48px rgba(4,4,4,.10);--gl-lens:rgba(255,255,255,.95);--gl-lens-ink:#040404}
-.cl-ambient,.cl-solid-light,.sl-b{transition:--gw1 var(--motion-duration-ambient,1200ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)),--gw2 var(--motion-duration-ambient,1200ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)),--gw3 var(--motion-duration-ambient,1200ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1))}
+.cl-dark{--gw-a:.55;--gw-streak:.28;--gl-hi:rgba(255,255,255,.13);--gl-lo:rgba(255,255,255,.035);--gl-spec:rgba(255,255,255,.42);--gl-rim:rgba(255,255,255,.10);--gl-drop:0 16px 48px rgba(0,0,0,.45);--gl-lens:rgba(255,255,255,.20);--gl-lens-ink:#ffffff}
+.cl-light{--gw-a:.38;--gw-streak:.18;--gl-hi:rgba(255,255,255,.78);--gl-lo:rgba(255,255,255,.42);--gl-spec:rgba(255,255,255,1);--gl-rim:rgba(255,255,255,.65);--gl-drop:0 16px 48px rgba(4,4,4,.10);--gl-lens:rgba(255,255,255,.95);--gl-lens-ink:#040404}
+/* one change, one timing: the light, the lens and the values all move together, 560 ms, easing out.
+   The colours animate only where the mode is set; everything inside inherits the moving value, so nothing lags behind. */
+[data-cl-mode]{transition:--gw1 560ms cubic-bezier(.2,.8,.2,1),--gw2 560ms cubic-bezier(.2,.8,.2,1),--gw3 560ms cubic-bezier(.2,.8,.2,1)}
 
 /* the base and its light */
 .cl-ambient{background:var(--cl-base)}
@@ -177,7 +179,7 @@
 /* the glass panel */
 .cl-solid-light,.sl-b{
   background:
-    radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--gw1) calc(var(--cl-g,var(--g,18%)) * .8),transparent) 0%,transparent 70%),
+    radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--gw1) calc(var(--cl-g,var(--g,18%)) * .5),transparent) 0%,transparent 70%),
     linear-gradient(160deg,var(--gl-hi) 0%,var(--gl-lo) 62%);
   -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
   box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 -1px 1px color-mix(in srgb,var(--gl-spec) 25%,transparent),inset 0 0 0 1px var(--gl-rim),inset 0 0 24px color-mix(in srgb,var(--gl-spec) 8%,transparent),var(--gl-drop)}
@@ -192,18 +194,30 @@
 .gl-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / var(--n));border-radius:999px;transform:translateX(calc(var(--i) * 100%));
   background:linear-gradient(180deg,var(--gl-lens),color-mix(in srgb,var(--gl-lens) 70%,transparent));
   box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 -1px 2px color-mix(in srgb,var(--gw1) 40%,transparent),0 4px 14px rgba(0,0,0,.25),0 0 22px color-mix(in srgb,var(--gw1) 35%,transparent);
-  transition:transform var(--motion-duration-slow,480ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)),box-shadow var(--motion-duration-ambient,1200ms)}
-.gl-seg .gl-seg-b{position:relative;z-index:1;background:none!important;color:inherit;transition:color var(--motion-duration-base,320ms),font-weight var(--motion-duration-base,320ms)}
+  transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
+.gl-seg .gl-seg-b{position:relative;z-index:1;background:none!important;color:inherit;transition:color 560ms cubic-bezier(.2,.8,.2,1)}
 .clp .gl-seg .gl-seg-b[aria-pressed=true],.gl-seg .gl-seg-b[aria-pressed=true]{color:var(--gl-lens-ink);background:none}
 
 /* the dial: round glass */
 .gl-dial{border-radius:50%}
 
 /* values soften in when the mode changes */
-.gl-swap{animation:gl-swap var(--motion-duration-slow,480ms) var(--motion-ease-bentley,cubic-bezier(.6,0,.1,1)) both}
-@keyframes gl-swap{from{opacity:0;filter:blur(10px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.gl-swap{animation:gl-swap 560ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes gl-swap{from{opacity:0;filter:blur(6px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .gl-lens{transition:none}.gl-swap{animation:gl-fade 200ms both}
   .cl-ambient,.cl-solid-light,.sl-b{transition-duration:320ms}
 }
 @keyframes gl-fade{from{opacity:0}to{opacity:1}}
+
+/* the dial arc takes the same moving light, so it changes with everything else */
+.gl-dial .clp-arc{background:conic-gradient(from 225deg,var(--gw1) 0 232deg,var(--cl-hair) 0 270deg,transparent 0)}
+
+/* Bentley Glass, 14 Dec (Jake): solid glass, like the web Frosted Panel. 2 px corners.
+   No outline on cards, buttons or controls: just the frosted fill and the light inside. Only a raised card carries an edge. */
+.cl-solid-light,.sl-b{border-radius:2px;box-shadow:var(--gl-drop)}
+.cl-solid-light::after{display:none}
+.cl-solid-light.is-raised,.sl-b.raised{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gl-spec) 55%,transparent),inset 0 0 0 1px var(--gl-rim),0 28px 70px rgba(0,0,0,.35)}
+.gl-seg,.gl-lens{border-radius:2px;box-shadow:none}
+.gl-lens{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gl-dial{border-radius:50%}

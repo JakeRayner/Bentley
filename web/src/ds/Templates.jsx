@@ -2,6 +2,9 @@ import React from 'react'
 import './board.css'
 import './Kombi.css'
 import './Templates.css'
+import './InCarComponents.css'
+import './Controls.css'
+import './Inputs.css'
 import { Icon } from '../icons.jsx'
 import { CrystalDial, DialDefs, Telltale } from './Kombi.dial.jsx'
 import { MapBackground } from './Kombi.views.jsx'
@@ -12,10 +15,10 @@ import { Spec, Vars, Var } from './Controls.kit.jsx'
 // Board 05 Templates, head unit and Kombi (Figma 353:25835). In-car only.
 // Every screen is built at its true size (head unit 1668 x 1592, Kombi 1920 x 506) and scaled down to fit.
 const S = 0.25
-function Screen({ w, h, label, className = '', children }) {
+function Screen({ w, h, label, className = '', s: k = S, children }) {
   return (
-    <div className="tp-fit" style={{ width: w * S, height: h * S }}>
-      <div className={'tp-screen ' + className} style={{ width: w, height: h, transform: `scale(${S})` }} role="img" aria-label={label}>{children}</div>
+    <div className="tp-fit" style={{ width: w * k, height: h * k }}>
+      <div className={'tp-screen ' + className} style={{ width: w, height: h, transform: `scale(${k})` }} role="img" aria-label={label}>{children}</div>
     </div>
   )
 }
@@ -99,9 +102,9 @@ function ClimateStrip() {
   )
 }
 const Guide = ({ x, w, label, y = 124, h = 1296 }) => <div className="tp-guide" style={{ left: x, top: y, width: w, height: h }}><span>{label}</span></div>
-function HeadUnit({ label, children, header, divider }) {
+export function HeadUnit({ label, children, header, divider, s }) {
   return (
-    <Screen w={1668} h={1592} label={label} className="tp-hu">
+    <Screen w={1668} h={1592} label={label} className="tp-hu" s={s}>
       <div className="tp-hu-amb" />
       {header || <StatusBar />}
       <ClimateStrip />
@@ -230,5 +233,19 @@ export default function Templates({ shellLight }) {
         </div>
       </section>
     </article>
+  )
+}
+
+// The in-car Home, as the Figma screen "In-car / Home" (1 Car, Now, Design System Applied):
+// voice search, ten glass app tiles in two rows, page dots, the Detox button (Tertiary), the climate strip.
+const HOME_APPS = [['nav', 'Navigation'], ['play', 'Media'], ['phone', 'Phone'], ['car', 'Car'], ['heart', 'Wellbeing Coach'], ['route', 'Android Auto'], ['volume', 'Sound'], ['appStudio', 'App Studio'], ['smartphone', 'Devices'], ['radio', 'Radio']]
+export function InCarHome({ onApp, s = .62 }) {
+  return (
+    <HeadUnit label="In-car Home" s={s}>
+      <div className="tp-home-search inp-voice" role="search"><Icon name="search" size={32} /><span>Search</span><Icon name="mic" size={32} /></div>
+      <div className="tp-home-grid">{HOME_APPS.map(([i, l]) => <button key={l} type="button" className="icc-tile icc-glass" onClick={() => onApp && onApp(l)}><Icon name={i} size={84} /><span>{l}</span></button>)}</div>
+      <div className="tp-home-dots" aria-hidden="true"><i className="on" /><i /><i /></div>
+      <div className="tp-home-detox ctl-stage ctl-car hmi-stage"><button type="button" className="ctl-btn tertiary lg"><span>Detox</span></button></div>
+    </HeadUnit>
   )
 }
