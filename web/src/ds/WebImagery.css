@@ -50,3 +50,7 @@
 .wi-fstack.mobile .wi-fstack-txt{order:2}
 .wi-fstack.mobile .wi-fstack-h{font-size:28px;line-height:38px}
 @media (prefers-reduced-motion:reduce){.wi-stack img,.wi-mosaic img{transform:none!important;transition:none}}
+/* the pane behind is cut out by the panel on top: only the part that sticks out shows (Jake, 14 Dec).
+   Left and right: an L along the top and the left edge. Centre: a strip above the panel. */
+.wi-frost-tab{clip-path:polygon(0 0,100% 0,100% 32px,14.3% 32px,14.3% 100%,0 100%)}
+.wi-frost.centre .wi-frost-tab{height:32px;clip-path:none}
