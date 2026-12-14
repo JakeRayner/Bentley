@@ -3,7 +3,7 @@ import '../deck.css'
 import { Icon } from '../icons.jsx'
 import { checks } from '../directions.js'
 
-// Nineteen slides, 15 minutes, 1920 x 1080, then an appendix for questions.
+// Twenty-one slides, 15 minutes, 1920 x 1080, then an appendix for questions.
 // The story: the brief, the Brand Book, research, exploration, the design system (light, dark and glass), Bentley Glass, the platform, beyond, how it ships.
 // Every picture is a full-size export of a real Figma frame (public/deck/g), never a mock-up made for the deck.
 const g = n => `./deck/g/${n}.jpg`
@@ -206,6 +206,32 @@ const SLIDES = [
     </>),
   },
   {
+    tone: 'dark', section: 'Renders', title: 'Modern vehicle experiences are render driven', time: '0:40',
+    notes: ['Modern vehicle experiences are very render driven. The car is on the screen, and you interact with the car.', 'Whether that’s in the app or in the HMI, we need 3D renders of the vehicle, and all of the interaction should be based on them.'],
+    render: s => (<>
+      <K>Renders</K>
+      <h1>{s.title}</h1>
+      <Shot n="w-home" l={120} t={330} w={540} h={515} cls="ol" alt="The car on the HMI home" />
+      <Phone n="sl-app-dark" l={720} t={330} h={515} alt="The car in the app" />
+      <Shot n="sl-web-dark" l={1020} t={330} w={780} h={515} pos="60% 100%" cls="ol" alt="The car on the website" />
+      <p className="foot-line">In the HMI or the app, the interaction is based on the car.</p>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'Renders', title: 'From the design team’s CAD to the screen', time: '0:50',
+    notes: ['What we need to be doing is taking the CAD from the design team and working with the right people to get a 3D render of the vehicle into the car.', 'As high a poly count as the hardware can hold, and as many frames as possible between each stop, so it turns smoothly.', 'For this presentation I’ve manipulated and regenerated assets to stand in.', 'In real life we would have 3D renders of the vehicle loaded in.'],
+    render: s => (<>
+      <K>Renders</K>
+      <h1>{s.title}</h1>
+      <div className="s8-cols" style={{ top: 400 }}>
+        {[['CAD', 'From the design team'], ['A 3D car', 'As high a poly count as the hardware can hold'], ['Smooth to turn', 'As many frames as possible between each stop'], ['Loaded in', 'The same car in the HMI and the app']].map(([h, t]) => (
+          <div key={h} className="rc"><h3>{h}</h3><p>{t}</p></div>
+        ))}
+      </div>
+      <p className="foot-line">Here the assets are stand-ins. In real life, the 3D car is loaded in.</p>
+    </>),
+  },
+  {
     tone: 'dark', section: 'Bentley Glass', title: 'Yours to arrange, ready before you are', time: '1:20',
     notes: ['Tap and hold to rearrange, as you would on a phone: lift, drag, drop, or add from a library in three sizes.', 'You can do it from the sofa on your phone, and the layout is waiting in the car.', 'Prepare my Torcal: pick a time and a mood. Cabin, scent, crystal light, seat and drive mode are set before you get in.', 'Ask Bentley is one assistant in the car and the app. Voice first in the car, tap first on the phone.'],
     render: s => (<>
@@ -367,7 +393,7 @@ export default function Deck() {
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); go(i + (e.clientX - r.left < r.width * 0.25 ? -1 : 1)) }
   const s = SLIDES[i]
   return (
-    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, nineteen slides and an appendix">
+    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, 21 slides and an appendix">
       <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale }}>
         {SLIDES.map((x, n) => (
           <section key={n} className={'dk-slide ' + x.tone + (x.kind ? ' k-' + x.kind : '') + (n === i ? ' on' : '')} aria-hidden={n !== i} aria-label={`Slide ${label(n)}: ${x.title}`}>

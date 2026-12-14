@@ -1,4 +1,4 @@
-# Deck outline: draft 3, 14 Dec (working order, built from the owner's dictation; 19 slides, about 15:45, to be cut once the order settles)
+# Deck outline: draft 3, 14 Dec (working order, built from the owner's dictation; 21 slides, about 17:15, to be cut once the order settles)
 
 Copy follows the `bentley-writing` skill: the owner's own words first, the Brand Book voice, one idea per slide. Deck at `#/deck` (N for notes). Run sheet: `#/presenter`.
 
@@ -19,13 +19,15 @@ Copy follows the `bentley-writing` skill: the owner's own words first, the Brand
 12. Part two opener: further into glass, and the knurled effect
 13. Glass, lit from within
 14. The same home, car and phone
-15. Yours to arrange, ready before you are
-16. Share the platform. Own the feel.
-17. Three directions from here
-18. How it ships
-19. Product and brand should shape each other
+15. Renders: modern vehicle experiences are render driven
+16. Renders: from the design team's CAD to the screen
+17. Yours to arrange, ready before you are
+18. Share the platform. Own the feel.
+19. Three directions from here
+20. How it ships
+21. Product and brand should shape each other
 
-Appendix A1 to A6 as before (slides 20 to 25).
+Appendix A1 to A6 as before (slides 22 to 27).
 
 ## Still to come from the owner
 - The two cover screens; the knurled effect screens and further glass options for part two; the platform-led home; the crystal assistant frame.
