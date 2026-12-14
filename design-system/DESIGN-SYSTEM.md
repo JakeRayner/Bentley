@@ -10,7 +10,7 @@ One design system for the car, the app and the website. This file is the referen
 
 Consistency is the point of the task. The brand book is light and the car is dark, so the system has to make both feel like one family.
 
-- **Three modes:** Light, Dark and Glass. The switch is sun, moon, prism (Icon / Crystal). Glass is dark only.
+- **Three modes:** Light, Dark and Bentley Glass (Glass for short). The switch is sun, moon and the Bentley B. Glass is dark only.
 - **Two experiences, not touch points:** Brand is choosing a Bentley (brochure, website, configurator). Vehicle is owning one (HMI and Kombi, the connected car app, the watch, phone widgets).
 - **One rule ties them:** anything dark uses the car's components and surfaces. Put the app or the website into Dark and it matches the car. Light uses the brand components. There is no Brand / Vehicle toggle.
 

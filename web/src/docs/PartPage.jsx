@@ -68,10 +68,10 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
     <article className="bd pp">
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
       <div className="pp-bar">
-        <div className="pp-seg" role="group" aria-label="Light, dark or glass">
+        <div className="pp-seg" role="group" aria-label="Light, Dark or Bentley Glass">
           <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
           <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
-          {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Glass" title="Glass (G)" onClick={setGlass}><Icon name="crystal" size={18} /></button>}
+          {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Bentley Glass" title="Bentley Glass (G)" onClick={setGlass}><Icon name="b" size={18} /></button>}
         </div>
         {part.Example && (
           <div className="pp-seg" role="group" aria-label="Component or example">

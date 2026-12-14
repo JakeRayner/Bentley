@@ -120,7 +120,7 @@ export default function App({ system = 'brand' }) {
         <div className="bb-switch">
           <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
           <button className="bb-ic" aria-pressed={!light && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>
-          <button className="bb-ic" aria-pressed={glass} aria-label="Glass" title="Glass (G)" onClick={setGlass}><Icon name="crystal" size={18} /></button>
+          <button className="bb-ic" aria-pressed={glass} aria-label="Bentley Glass" title="Bentley Glass (G)" onClick={setGlass}><Icon name="b" size={18} /></button>
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>
