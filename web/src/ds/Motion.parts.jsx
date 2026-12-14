@@ -6,6 +6,7 @@ import { Icon } from '../icons.jsx'
 import { Spinner, Stage } from './Controls.kit.jsx'
 import './Controls.css'
 import './Inputs.css'
+import { ImageStack } from './WebImagery.jsx'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const tok = (el, kind, n) => {
@@ -190,7 +191,18 @@ function ModeMotion(p) {
   )
 }
 
-const ALL = [ButtonMotion, SwitchMotion, SegmentedMotion, TabsMotion, InputMotion, AccordionMotion, ToastMotion, AlertMotion, SheetMotion, ModeMotion]
+// 11. Parallax: an image stack opens a few pixels as the page scrolls past it
+function ParallaxMotion(p) {
+  const box = useRef(null)
+  const play = () => { const el = box.current; if (!el) return; el.scrollTo({ top: 0 }); setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }), 80) }
+  return (
+    <Card {...p} title="Parallax" onPlay={play} spec={[['Back image', 'up 14 px across the window'], ['Front image', 'down 8 px'], ['Rule', 'a few pixels only, tied to scroll; none with reduced motion']]}>
+      <div ref={box} className="mc-scroll"><div className="mc-scroll-in"><div className="mc-scroll-stack"><ImageStack side="right" /></div></div></div>
+    </Card>
+  )
+}
+
+const ALL = [ButtonMotion, SwitchMotion, SegmentedMotion, TabsMotion, InputMotion, AccordionMotion, ToastMotion, AlertMotion, SheetMotion, ModeMotion, ParallaxMotion]
 export function ComponentsInMotion({ shellLight }) {
   const [car, setCar] = useState(false)
   return (

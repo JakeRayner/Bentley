@@ -3,6 +3,7 @@ import { Icon, PlusMinus } from '../icons.jsx'
 import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './WebComponents.css'
+import { ImageStack, ImageMosaic, ImageGrid, FrostedPanel, FeatureStack } from './WebImagery.jsx'
 
 // Web components, built live after the Figma board "10 Web components" (light 118:1615, dark 408:24928).
 // Brand only. Light and dark come from the tokens with the same markup.
@@ -205,20 +206,43 @@ const FeatureSplitPart = ({ shellLight }) => {
   )
 }
 
-// ---- Web / Banner: Desktop, Mobile ----
-function Banner({ breakpoint = 'desktop' }) {
-  return (
-    <div className={'wc-banner ' + breakpoint}>
-      <div className="wc-banner-txt">
-        <span className="wc-eyebrow">Explore</span>
-        <h4 className="wc-h">Configure your perfect car</h4>
-        <p className="wc-body">Limited only by your imagination, configure your perfect Bentley with the official Bentley configurator.</p>
-        <WBtn kind="ondark">Create your own</WBtn>
-      </div>
-    </div>
-  )
-}
-const BannerPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={Banner} />
+// ---- Web / Banner: the frosted panel over an image (WebImagery.jsx), left, centre or right, desktop and mobile ----
+const BannerPart = ({ shellLight }) => (
+  <Stage fill shellLight={shellLight}>
+    <Vars col>
+      <Var name="Centre, Desktop"><FrostedPanel align="centre" image="hero" /></Var>
+      <Var name="Left, Desktop"><FrostedPanel align="left" image="webHero" eyebrow="Explore" title="Mulliner" body="This is the bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></Var>
+      <Var name="Right, Desktop"><FrostedPanel align="right" image="owner" eyebrow="Explore" title="Ownership" body="Discover a connected and extraordinary ownership experience." action="Explore" /></Var>
+      <Var name="Mobile"><FrostedPanel align="centre" image="hero" breakpoint="mobile" /></Var>
+    </Vars>
+  </Stage>
+)
+const StackPart = ({ shellLight }) => (
+  <Stage fill shellLight={shellLight}>
+    <Vars>
+      <Var name="Back Right"><div style={{ width: 520 }}><ImageStack side="right" /></div></Var>
+      <Var name="Back Left"><div style={{ width: 520 }}><ImageStack side="left" back="green" front="silver" /></div></Var>
+    </Vars>
+  </Stage>
+)
+const MosaicPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Mosaic"><div style={{ width: '100%', maxWidth: 1100 }}><ImageMosaic /></div></Var></Vars></Stage>
+const GridPart = ({ shellLight }) => (
+  <Stage fill shellLight={shellLight}>
+    <Vars col>
+      <Var name="Feature"><div style={{ width: '100%', maxWidth: 1100 }}><ImageGrid layout="feature" /></div></Var>
+      <Var name="Row"><div style={{ width: '100%', maxWidth: 1100 }}><ImageGrid layout="row" /></div></Var>
+    </Vars>
+  </Stage>
+)
+const FeatureStackPart = ({ shellLight }) => (
+  <Stage scroll shellLight={shellLight}>
+    <Vars col>
+      <Var name="Image Right, Desktop"><FeatureStack image="right" /></Var>
+      <Var name="Image Left, Desktop"><FeatureStack image="left" title="Supersports" body="Responsive, raw and incredibly exhilarating, this is a car that looks, sounds and feels like nothing else on the road." /></Var>
+      <Var name="Mobile"><FeatureStack image="right" breakpoint="mobile" /></Var>
+    </Vars>
+  </Stage>
+)
 
 // ---- Web / Card ----
 function Card() {
@@ -307,11 +331,29 @@ export const PARTS = [
   },
   {
     id: 'banner', wide: true, title: 'Web / Banner', label: 'Web / Banner', group: 'Page Sections', Render: BannerPart,
-    code: `<Banner
-  eyebrow="Explore"
-  title="Configure your perfect car"
-  action="Create your own"
-/>`,
+    code: `<Banner align="centre" image={configurator} eyebrow="Explore" title="Configure your perfect car"
+  body="Limited only by your imagination…" action="Create your own" />
+<Banner align="left" image={mulliner} title="Mulliner" action="Explore" />
+<Banner align="right" image={ownership} title="Ownership" action="Explore" />`,
+  },
+  {
+    id: 'feature-stack', wide: true, title: 'Web / Feature Stack', label: 'Web / Feature stack', group: 'Page Sections', Render: FeatureStackPart,
+    code: `<FeatureStack image="right" title="The all new Torcal" body="…" action="Explore">
+  <ImageStack back={detail} front={hero} side="right" />
+</FeatureStack>`,
+  },
+  {
+    id: 'image-stack', wide: true, title: 'Web / Image Stack', label: 'Web / Image stack', group: 'Imagery', Render: StackPart,
+    code: `<ImageStack back={detail} front={hero} side="right" />   {/* drifts apart on scroll, a few pixels */}`,
+  },
+  {
+    id: 'image-mosaic', wide: true, title: 'Web / Image Mosaic', label: 'Web / Image mosaic', group: 'Imagery', Render: MosaicPart,
+    code: `<ImageMosaic main={hero} detail={headlight} strip={grille} />`,
+  },
+  {
+    id: 'image-grid', wide: true, title: 'Web / Image Grid', label: 'Web / Image grid', group: 'Imagery', Render: GridPart,
+    code: `<ImageGrid layout="feature" images={[hero, detail, interior]} />
+<ImageGrid layout="row" images={[a, b, c]} />`,
   },
   {
     id: 'card', title: 'Web / Card', label: 'Web / Card', group: 'Cards and Lists', Render: CardPart,

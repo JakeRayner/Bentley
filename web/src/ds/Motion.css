@@ -170,3 +170,8 @@
 .mc .mc-inp{width:100%;max-width:300px}
 .mc .mc-segs .ctl-seg{width:100px}
 .mc .mc-thumb{width:100px;transform:translateX(calc(var(--mc-i) * 100px))}
+
+.mc-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin}
+.mc-scroll-in{height:560px;display:grid;align-items:center;padding:0 40px}
+.mc-scroll-stack{width:100%;--d:28px}
+.mc-scroll-stack .wi-stack{--d:22px}

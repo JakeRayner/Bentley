@@ -35,12 +35,16 @@ export const CATALOGUE = [
   ['Web Components', {
     '/components/web/header': { t: 'Header', o: 1, d: 'The site header: menu, logo and the main actions.' },
     '/components/web/menu': { t: 'Menu', d: 'The menu opened from the header.' },
-    '/components/web/anchor-nav': { t: 'Anchor Nav', d: 'Jumps between the sections of a long page.' },
+    '/components/web/anchor-nav': { t: 'Anchor Nav', d: 'Jumps between the sections of a long page. The current section is solid with an underline; the rest sit back at lower opacity.' },
     '/components/web/footer': { t: 'Footer', o: 2, d: 'Links and legal at the foot of every page.' },
     '/components/web/hero': { t: 'Hero', d: 'The opening image and title of a page.' },
     '/components/web/section-intro': { t: 'Section Intro', d: 'A title and short text that open a section.' },
     '/components/web/feature-split': { t: 'Feature Split', d: 'An image beside text, for one feature.' },
-    '/components/web/banner': { t: 'Banner', d: 'A wide image with a message and an action.' },
+    '/components/web/banner': { t: 'Banner', d: 'A frosted glass panel over an image: the photograph bleeds through, a lighter pane sits behind it. Left, centre or right.' },
+    '/components/web/feature-stack': { t: 'Feature Stack', d: 'Text beside an image stack, the image on either side.' },
+    '/components/web/image-stack': { t: 'Image Stack', d: 'Two images stacked: one offset behind, one in front. They drift apart a few pixels as the page scrolls.' },
+    '/components/web/image-mosaic': { t: 'Image Mosaic', d: 'A large image with a tall detail beside it and a strip tucked underneath, overlapping.' },
+    '/components/web/image-grid': { t: 'Image Grid', d: 'Images tiled on the grid: one large with two small, or three in a row.' },
     '/components/web/card': { t: 'Card', d: 'An image and a title that link to more.' },
   }],
   ['Configurator Components', {

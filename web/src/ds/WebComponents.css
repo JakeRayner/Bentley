@@ -63,9 +63,10 @@
 .wc-menu-rule{height:1px;background:var(--stroke-hairline)}
 
 /* ---- Web / Anchor nav ---- */
-.wc-anchor{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:1440px;height:72px;background:var(--surface-canvas);box-shadow:inset 0 1px 0 var(--stroke-hairline),inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
-.wc-anchor button{flex:none;height:40px;padding:8px 0 10px;font-size:16px;font-weight:300;line-height:22px;white-space:nowrap}
-.wc-anchor button[aria-current=true]{box-shadow:inset 0 -2px 0 var(--accent)}
+.wc-anchor{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:1440px;height:72px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-anchor button{flex:none;height:40px;padding:8px 0 10px;font-size:16px;font-weight:300;line-height:22px;white-space:nowrap;opacity:.55;transition:opacity var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease),box-shadow var(--motion-duration-quick,200ms)}
+.wc-anchor button:hover{opacity:.8}
+.wc-anchor button[aria-current=true]{opacity:1;font-weight:400;box-shadow:inset 0 -1px 0 var(--text-primary)}
 .wc-anchor.mobile{justify-content:flex-start;gap:24px;width:390px;height:56px;padding-left:16px;overflow-x:auto;scrollbar-width:none}
 .wc-anchor.mobile::-webkit-scrollbar{display:none}
 
@@ -89,7 +90,7 @@
 /* ---- shared type for page sections ---- */
 .wc-eyebrow{margin-right:-.15em;font-size:13px;font-weight:400;line-height:18px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
 .wc-r .wc-h{font-size:44px;line-height:60px}
-.wc-body{font-size:18px;font-weight:300;line-height:1.6;color:var(--text-secondary)}
+.wc-body{font-size:18px;font-weight:300;line-height:1.6;color:var(--text-primary)}
 
 /* ---- Web / Hero ---- */
 .wc-hero{position:relative;width:100%;max-width:1440px;height:760px;overflow:hidden;background:var(--c-core-black);color:var(--c-core-white)}
