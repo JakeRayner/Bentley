@@ -6,9 +6,9 @@ The script is `deck/script.md`, generated from `web/src/deck-script.js` (the sam
 1. A design system for the Torcal (cover: Dashboard, home with widgets 718:3743)
 2. The ask, and how I approached it
 3. The gap today: light on the web, dark in the car, the app sat in the middle
-4. One design system, three themes (EXAMPLES head unit home: Light 742:4970, Dark 742:6918; Glass home 743:4845)
+4. One design system, three themes (EXAMPLES head unit home: Light 742:4970, Dark 742:6918; Glass home 854:188939)
 5. The design system: everything in one place, then live (Buttons boards 778:10819, 778:11138, 778:11457)
-6. Task one: car, app and web, from one system, then live (743:4845, 754:5104, 746:6567)
+6. Task one: car, app and web, from one system, then live (854:188939, 754:5104, 746:6567)
 7. Customise the content, not the brand (edit widgets 743:6294, Sport 716:2659)
 
 ## Part two: future design direction
