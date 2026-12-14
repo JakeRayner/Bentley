@@ -3,7 +3,7 @@
 One design system for the car, the app and the website. This file is the reference for anyone, person or agent, building with it. If a request breaks a rule here, say so before building (see "When a request breaks the system").
 
 - Site: https://jakerayner.github.io/Bentley/ (source: `web/src`, branch `presentation-16-dec`)
-- Figma: BY-26, file `b1439ZjOEc1e7kGeahpbtl`. Masters on page "Design System" (0:1). The site's pages are mirrored on "9 Design System, as on the web" (688:17904).
+- Figma: BY-26, file `b1439ZjOEc1e7kGeahpbtl`. Everything is on one page, "FINAL Design System" (735:112575), laid out in the same order as the site menu (see "Figma structure").
 - Check: `python3 scripts/ds-audit.py` reports anything off the radius and spacing rules. `--fix` corrects it.
 
 ## 1. The idea
@@ -23,7 +23,7 @@ Consistency is the point of the task. The brand book is light and the car is dar
 | **Colour** | Bentley Green `#183319`, Heritage White `#DCD8C0`, White `#FFFFFF`, Black `#040404` (never `#000000`). Heritage 50 `#FBFAF5` is the box behind specimens in Light. |
 | **Text colour** | Black on light, white on dark. No grey for labels, values or descriptions: build hierarchy with size and weight. |
 | **Type** | Bentley (Light and Regular), Bentley Expanded for small caps labels. Web: Display 104/104, H1 64/68, H2 40/46, H3 24/32, Body 18/28, Label 14/20 caps. App: Display 44/48, H1 32/38, H2 20/26, Body 17/24, Label 13/16 caps. In-car: Display 112/120, H1 64/72, H2 44/52, Body 32/44, Label 28/36 caps. |
-| **Icons** | The library only (`web/src/icon-paths.js`, Figma "04 Icons and telltales"). 24 px box, 1 px line at any size. Add to the Figma library first, then the site. |
+| **Icons** | The library only (`web/src/icon-paths.js`, Figma "Icon Library" board on the FINAL Design System page). 24 px box, 1 px line at any size. Add to the Figma library first, then the site. |
 | **Motion** | Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, bentley, linear. Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade. |
 
 ## 3. Surfaces: three cards
@@ -65,11 +65,26 @@ Foundations (Colour, Surfaces, Typography, Layout and Frames, Motion, Icon Libra
 
 Page rules: one page per component or group, labels above components, specimens sit in a box in every mode, the page's own cards follow the mode, examples are built only from system components.
 
-## 6. Writing
+## 6. Figma structure
+
+One page, "FINAL Design System" (735:112575). It matches the site one to one: same order, same names, same three modes.
+
+- **Rows, in menu order:** Foundations, Components, Vehicle Components (In-Car, then App), Brand Components, Examples. One board per site page and mode, named `Section / Page / Mode`.
+- **Components:** named as the site page, with a prefix for where they belong (`In-Car /`, `App /`, `Web /`, none for the shared set) and the mode at the end (`Button / Light`, `Button / Dark`, `Button / Glass`). Pick the mode by picking the component: Light for brand screens, Dark and Glass for anything dark.
+- **Variables, four collections only:** Colour (the Colour page, same names), Mode (Light, Dark, Glass: Surface/Background, Surface/Card, Text/Primary, Action/Primary, Action/Text, Line/Hairline), Spacing (Space/2 to Space/96), Radius (None, Full).
+- **Text styles:** the Typography page, per platform: `Web/`, `App/`, `In-Car/` then Display, H1, H2, H3 (web only), Body, Label, Caption.
+- **Effect styles:** the three cards and their raised states: `Card/White`, `Card/Black`, `Card/Glass`, each with `raised`.
+- **Icons and logos:** the Icon Library and Logos boards on the same page. Every icon in a component is an instance of a library icon.
+- **Examples** are built from component instances where the screen uses a component at its own size.
+- **Text in components** is auto width when it is one line, so changing the words never wraps at the old width.
+- Collections named "zz Old, ..." are the previous variables. They are hidden from the pickers and stay only because the NEW DESIGNS screens are still bound to them. Do not use them. The page "Old masters, still used by NEW DESIGNS" (806:25657) holds 21 previous masters for the same reason.
+- To refresh Figma from the site: `scripts/figma-capture/` (freeze the built site, import, then run the processor).
+
+## 7. Writing
 
 British English. No em dashes. No middle dots as separators. Bentley voice: simple, confident, authentic (skill: `bentley-writing`).
 
-## 7. When a request breaks the system
+## 8. When a request breaks the system
 
 The system is the brief. Before building anything:
 
@@ -78,7 +93,7 @@ The system is the brief. Before building anything:
 3. If the answer is to change it, change the rule here, the token, the site and Figma together, then run the audit. Never apply a one-off.
 4. If a request is silent on something the system covers (corner, spacing, colour, button, card), use the system's value without asking.
 
-## 8. Before saying anything is done
+## 9. Before saying anything is done
 
 - `python3 scripts/ds-audit.py` reports 0.
 - The page is checked in Light, Dark and Glass.

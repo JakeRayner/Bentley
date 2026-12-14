@@ -9,7 +9,7 @@ export const ICON_SOURCE = n => ALIAS[n] || 'drawn, not in the library'
 export function Icon({ name, size = 24, title }) {
   const parts = LIB[ALIAS[name]] || LIB[name]
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title} style={{ flex: 'none', display: 'block' }}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title} data-icon={parts ? (ALIAS[name] || name) : undefined} style={{ flex: 'none', display: 'block' }}>
       {parts
         ? parts.map(([d, x, y, k], i) => k === 'f'
           ? <path key={i} d={d} transform={`translate(${x} ${y})`} fill="currentColor" fillRule="evenodd" />

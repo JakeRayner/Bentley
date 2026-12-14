@@ -35,7 +35,7 @@ If Jake decides to change a rule, change it everywhere in one go: the rules file
 
 - Use existing components and tokens. No private copies, no local restyling.
 - Site: `web/src` (Vite + React). Tokens in `tokens/tokens.css`, cards in `web/src/bb.css`, glass in `web/src/solid/glass-system.css`.
-- Figma: file `b1439ZjOEc1e7kGeahpbtl`, masters on "Design System" (0:1). Build screens from instances.
+- Figma: file `b1439ZjOEc1e7kGeahpbtl`, everything on the page "FINAL Design System" (735:112575), in the same order as the site. Build screens from instances of its components; pick Light, Dark or Glass by picking the component. Use only the Colour, Mode, Spacing and Radius variables, the Web / App / In-Car text styles and the Card effect styles. Never the "zz Old" collections.
 
 ## Step 4: verify before saying done
 
