@@ -224,3 +224,14 @@
 .icc-lanes .icc-ego{position:absolute;left:192px;top:198px}
 
 @media (prefers-reduced-motion:reduce){.icc-switch,.icc-switch::after{transition:none}}
+
+/* Environment home (new ideas): sizes as Figma, 1 px = 1 px */
+.icc-env-dock{display:flex;align-items:center;gap:16px;height:104px;padding:28px 0;color:var(--text-primary);font-size:32px;line-height:44px;font-weight:400}
+.icc-env-launch{display:grid;justify-items:center;gap:8px;width:144px;height:112px;padding-top:12px;color:var(--text-primary);font-size:24px;line-height:32px;font-weight:400}
+.icc-env-hot{position:relative;display:flex;align-items:center;height:88px;color:#fff}
+.icc-env-hot i{position:relative;width:88px;height:88px;flex:none}
+.icc-env-hot i::before{content:'';position:absolute;left:28px;top:28px;width:32px;height:32px;box-sizing:border-box;border:1px solid #fff;background:#040404;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.icc-env-hot i::after{content:'';position:absolute;left:40px;top:40px;width:8px;height:8px;background:#fff}
+.icc-env-hot[aria-pressed=true] i::before{background:#fff}
+.icc-env-hot[aria-pressed=true] i::after{background:#040404}
+.icc-env-hot span{padding:8px 16px;background:#040404;font-size:24px;line-height:32px;box-shadow:0 4px 8px rgba(0,0,0,.4)}

@@ -560,6 +560,18 @@ function SeatsWidget({ shellLight }) {
 
 // One entry per component on the board, in board order. title is the name in Title Case, label is the
 // wording on the Figma board, code is how the component would be used.
+/* ---------- Environment home (new ideas): dock item, launcher item, hotspot marker. Figma: 12 In-car components, Environment home ---------- */
+function EnvDock({ shellLight }) {
+  return <Stage light={shellLight}><Vars>{[['nav', 'Navigation'], ['music', 'Media'], ['phone', 'Phone']].map(([i, l]) => <Var key={l} name={l}><button type="button" className="icc-env-dock"><Icon name={i} size={48} /><span>{l}</span></button></Var>)}</Vars></Stage>
+}
+function EnvLauncher({ shellLight }) {
+  return <Stage light={shellLight}><Vars>{[['nav', 'Navigation'], ['car', 'Car'], ['fan', 'Climate']].map(([i, l]) => <Var key={l} name={l}><button type="button" className="icc-env-launch"><Icon name={i} size={48} /><span>{l}</span></button></Var>)}</Vars></Stage>
+}
+function EnvHotspot({ shellLight }) {
+  const [on, setOn] = useState(1)
+  return <Stage light={shellLight}><Vars>{['Default', 'Pressed'].map((n, k) => <Var key={n} name={n}><button type="button" className="icc-env-hot" aria-pressed={on === k} onClick={() => setOn(on === k ? -1 : k)}><i aria-hidden="true" /><span>Charge port</span></button></Var>)}</Vars></Stage>
+}
+
 const part = (id, title, label, group, Render, code) => ({ id, title, label, group, Render, code })
 export const PARTS = [
   part('car-render', 'Car Render', 'Car / Render', 'Car Assets', CarRender, `<CarRender view="front-three-quarter" />
@@ -744,7 +756,10 @@ export const PARTS = [
   intensity={3}
   of={5}
   left="12 min"
-/>`),
+/>`),,
+  part('env-dock-item', 'Dock Item', 'Environment / Dock item', 'Environment Home', EnvDock, `<DockItem icon="navigate" label="Navigation" />`),
+  part('env-launcher-item', 'Launcher Item', 'Environment / Launcher item', 'Environment Home', EnvLauncher, `<LauncherItem icon="navigate" label="Navigation" />`),
+  part('env-hotspot-marker', 'Hotspot Marker', 'Environment / Hotspot marker', 'Environment Home', EnvHotspot, `<HotspotMarker label="Charge port" pressed={open} onPress={toggle} />`)
 ]
 
 export default function InCarComponents(props) {

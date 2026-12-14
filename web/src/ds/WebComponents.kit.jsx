@@ -1,5 +1,6 @@
 import React from 'react'
 import './board.css'
+import './Controls.css'
 import './WebComponents.css'
 import { Vars, Var, Spec } from './Controls.kit.jsx'
 import { Wings } from './WebComponents.logo.jsx'
@@ -8,9 +9,17 @@ import { Wings } from './WebComponents.logo.jsx'
 // Page layout (specimens, stages, variants, captions) is the shared pattern: board.css and Controls.kit.jsx.
 export { Wings, Vars, Var }
 
-// Web / Button. kind: primary, secondary, ondark, link.
+// The web components use the design system Button (Controls: ctl-btn), never a button of their own.
+// kind: primary, secondary, link (the Text button), ondark (Secondary on dark, for buttons over imagery).
+// The span names the Brand theme the button takes its colours from: dark over imagery, the page theme otherwise.
 export function WBtn({ kind = 'secondary', small, block, children, ...rest }) {
-  return <button type="button" className={'wc-btn ' + kind + (small ? ' sm' : '') + (block ? ' block' : '')} {...rest}>{children}</button>
+  const dark = kind === 'ondark'
+  const k = dark ? 'secondary' : kind === 'link' ? 'text' : kind
+  return (
+    <span className="ctl-stage ctl-brand wc-dsbtn" data-theme={dark ? 'bentley' : undefined}>
+      <button type="button" className={'ctl-btn ' + k + (small ? ' sm' : ' lg') + (block ? ' full' : '')} {...rest}><span>{children}</span></button>
+    </span>
+  )
 }
 
 // The stage a part sits in: the soft shadow box, as wide as its content.

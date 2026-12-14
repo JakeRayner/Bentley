@@ -145,3 +145,8 @@
 .wc-acc-ans p{margin:0;padding:0 0 24px;font-size:16px;line-height:1.6;color:var(--text-primary)}
 @media (prefers-reduced-motion:reduce){.wc-acc-ans,.wc-acc .pm path,.wc-btn{transition:none!important}}
 .wc-acc-list{display:grid;width:560px;max-width:100%}
+
+/* the design system Button inside web and configurator parts: the wrapper only carries the theme */
+.wc-dsbtn{display:inline-flex;min-width:0;background:none;padding:0;box-shadow:none}
+.wc-dsbtn:has(.full){display:flex;width:100%}
+.wc-dsbtn[data-theme=bentley] .ctl-btn.secondary{background:none}
