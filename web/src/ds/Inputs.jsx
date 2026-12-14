@@ -8,7 +8,7 @@ import './board.css'
 import './Controls.css'
 import './Inputs.css'
 import { Icon } from '../icons.jsx'
-import { XIcon, Stage, Vars, Var, Spec, Groups, Group } from './Controls.kit.jsx'
+import { XIcon, Stage, Vars, Var, Spec, Groups, Group, TypeGrid } from './Controls.kit.jsx'
 
 const isCar = exp => exp === 'car'
 // In-Car is dark only, whatever the light and dark switch says.
@@ -80,7 +80,7 @@ const RAW = {
   password: { label: 'Label', value: '0123456789', error: 'Error message' },
   select: { label: 'Label', value: 'Option', error: 'Error message' },
   area: { label: 'Label', value: 'Text', error: 'Error message' },
-  date: { label: 'Label', value: 'DD / MM / YYYY', error: 'Error message' },
+  date: { label: 'Label', value: 'DD/MM/YYYY', error: 'Error message' },
   search: { label: 'Label', value: 'Text', error: 'Error message' },
 }
 // The example: each field in a short form, Brand and In-Car. field = [kind, label, value, options]
@@ -135,10 +135,10 @@ function Field({ row, state, car, data }) {
         )}
         {kind === 'password' && (
           <button type="button" className="inp-eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} disabled={off} onClick={() => setShow(!show)}>
-            <XIcon name={show ? 'eye' : 'eyeOff'} size={car ? 28 : 24} />
+            <XIcon name={show ? 'eye' : 'eyeOff'} size={24} />
           </button>
         )}
-        {trail && <span className="inp-trail"><XIcon name={trail} size={car ? 28 : 24} /></span>}
+        {trail && <span className="inp-trail"><XIcon name={trail} size={24} /></span>}
       </div>
       {error && <p id={id + 'e'} className="inp-msg">{d.error}</p>}
       {kind === 'area' && !error && <p id={id + 'h'} className="inp-help">{edited ? LIMIT - val.length : LIMIT} characters left</p>}
@@ -151,32 +151,24 @@ function Voice() {
   const [q, setQ] = useState('')
   return (
     <div className="inp-voice" role="search">
-      <Icon name="search" size={32} />
+      <Icon name="search" size={24} />
       <input type="search" aria-label="Search" placeholder="Search" autoComplete="off" spellCheck={false} value={q} onChange={e => setQ(e.target.value)} />
-      <button type="button" aria-label="Search by voice"><Icon name="mic" size={36} /></button>
+      <button type="button" aria-label="Search by voice"><Icon name="mic" size={24} /></button>
     </div>
   )
 }
 
-// Every kind of input, one group each: its states in a row, each named above the field (the field grows a message underneath).
-// Voice search is a kind of search, in-car only, so it sits in the Search group.
+// Laid out as the Figma boards: one row per type of input, one column per state, so every type stays on one line.
+// Voice search is a kind of search, in-car only: it sits under the grid.
 function Kinds({ exp, shellLight, raw }) {
   const car = isCar(exp)
+  const byId = Object.fromEntries(ROWS.map(r => [r.id, r]))
+  const cell = (rid, k) => { const row = byId[rid]; return <Field key={(car ? 'c' : 'b') + (raw ? 'r' : 'e') + k} row={row} state={k} car={car} data={raw ? RAW[row.kind] : undefined} /> }
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        {ROWS.map(row => (
-          <Group key={row.id} title={row.title}>
-            <div className="inp-set">
-              <Vars role="group" aria-label={row.title + ', by state'}>
-                {STATES.map(([k, n]) => (
-                  <Var key={k} top name={n}><Field key={(car ? 'c' : 'b') + (raw ? 'r' : 'e') + k} row={row} state={k} car={car} data={raw ? RAW[row.kind] : undefined} /></Var>
-                ))}
-              </Vars>
-              {row.kind === 'search' && car && <Vars><Var top name="Voice"><Voice /></Var></Vars>}
-            </div>
-          </Group>
-        ))}
+        <Group title="Inputs"><TypeGrid className="inp-grid" label="Inputs, by type and state" cols={STATES} rows={ROWS.map(r => [r.id, r.title])} cell={cell} min={140} labelW={116} /></Group>
+        {car && <Group title="Voice Search"><Voice /></Group>}
       </Groups>
     </St>
   )

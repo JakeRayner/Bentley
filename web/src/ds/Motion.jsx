@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react'
 import './board.css'
 import './Motion.css'
+import { ComponentsInMotion } from './Motion.parts.jsx'
 
 // [name, ms, use]
 export const DURATIONS = [
@@ -169,10 +170,16 @@ const CAR = [
   ['Depth', 'No parallax'],
 ]
 
-export default function Motion() {
+export default function Motion({ shellLight }) {
   return (
     <article className="bd mo">
       <header><h1>Motion</h1></header>
+
+      <section className="bd-sec">
+        <h2 className="bd-h">In Use</h2>
+        <ComponentsInMotion shellLight={shellLight} />
+      </section>
+
 
       <section className="bd-sec">
         <h2 className="bd-h">Duration</h2>
@@ -198,17 +205,6 @@ export default function Motion() {
               <Track dur="slow" ease={n} label={n + ' easing'} />
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="bd-sec">
-        <h2 className="bd-h">Patterns</h2>
-        <div className="bd-specs">
-          <div className="bd-spec"><h3>State Change</h3><div className="mo-box"><SwitchDemo /></div></div>
-          <div className="bd-spec"><h3>Sheet</h3><div className="mo-box"><SheetDemo /></div></div>
-          <div className="bd-spec"><h3>Toast and Alert</h3><div className="mo-box"><ToastDemo /></div></div>
-          <div className="bd-spec"><h3>Navigation</h3><div className="mo-box"><PageDemo /></div></div>
-          <div className="bd-spec"><h3>Drive Mode</h3><div className="mo-box"><ModeDemo /></div></div>
         </div>
       </section>
 

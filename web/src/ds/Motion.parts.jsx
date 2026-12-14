@@ -1,0 +1,204 @@
+// Motion, in use: the real design system components, animated with the motion tokens.
+// Each card is the live component (press it, or press Play for the whole sequence) and its timings underneath.
+// The Brand | In-Car switch shows the same motion on both: one set of timings for car, web and app.
+import React, { useEffect, useRef, useState } from 'react'
+import { Icon } from '../icons.jsx'
+import { Spinner, Stage } from './Controls.kit.jsx'
+import './Controls.css'
+import './Inputs.css'
+
+const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const tok = (el, kind, n) => {
+  const v = getComputedStyle(el).getPropertyValue(`--motion-${kind}-${n}`).trim()
+  if (kind === 'ease') return v || 'linear'
+  return reduced() ? Math.min(parseFloat(v) || 200, 200) : (parseFloat(v) || 200)
+}
+const wait = ms => new Promise(r => setTimeout(r, ms))
+// run keyframes on el with a duration and easing token
+const anim = (el, frames, d, e, extra = {}) => el ? el.animate(reduced() ? frames.map(f => ({ opacity: f.opacity ?? 1 })) : frames, { duration: tok(el, 'duration', d), easing: tok(el, 'ease', e), fill: 'both', ...extra }).finished.catch(() => {}) : Promise.resolve()
+
+function Card({ title, spec, onPlay, children, car, light }) {
+  return (
+    <figure className="mc">
+      <figcaption className="mc-h"><h3>{title}</h3>{onPlay && <button type="button" className="mo-play" onClick={onPlay} aria-label={'Play ' + title}>Play</button>}</figcaption>
+      <Stage exp={car ? 'car' : 'brand'} shellLight={car ? false : light} cls="ctl"><div className={'mc-stage inp-stage ' + (car ? 'inp-car' : 'inp-brand')}>{children}</div></Stage>
+      <dl className="mc-spec">{spec.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </figure>
+  )
+}
+
+// 1. Button: press, loading, success, back to rest
+function ButtonMotion(p) {
+  const [st, setSt] = useState('rest')
+  const b = useRef(null), run = useRef(0)
+  const play = async () => {
+    const id = ++run.current
+    await anim(b.current, [{ transform: 'scale(1)' }, { transform: 'scale(.97)' }, { transform: 'scale(1)' }], 'instant', 'standard')
+    setSt('loading'); await wait(1400); if (id !== run.current) return
+    setSt('done'); await wait(1600); if (id !== run.current) return
+    setSt('rest')
+  }
+  useEffect(() => { const el = b.current && b.current.firstChild; anim(el, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 'quick', 'enter') }, [st])
+  return (
+    <Card {...p} title="Button" onPlay={play} spec={[['Press', 'instant, standard, scale to 97%'], ['Label to spinner', 'quick, enter'], ['Spinner to tick', 'quick, enter'], ['Back to rest', 'after 1.6 s, quick']]}>
+      <button ref={b} type="button" className="ctl-btn primary lg" aria-busy={st === 'loading'} onClick={play}>
+        {st === 'loading' ? <span className="mc-in"><Spinner size={22} /></span> : st === 'done' ? <span className="mc-in"><Icon name="check" size={20} />Saved</span> : <span className="mc-in">{p.car ? 'Start Detox' : 'Create your own'}</span>}
+      </button>
+    </Card>
+  )
+}
+
+// 2. Switch: the knob slides, the track takes the on colour
+function SwitchMotion(p) {
+  const [on, setOn] = useState(false)
+  const play = async () => { setOn(true); await wait(1000); setOn(false) }
+  return (
+    <Card {...p} title="Switch" onPlay={play} spec={[['Knob', 'quick, standard, 20 px'], ['Track colour', 'quick, standard'], ['Press', 'instant']]}>
+      <button type="button" role="switch" className="ctl-swbtn mc-sw" aria-label="Speed warning" aria-checked={on} onClick={() => setOn(!on)}><span className="ctl-sw" data-on={on} /></button>
+    </Card>
+  )
+}
+
+// 3. Segmented control: the selected fill slides to the new segment
+const SEGS = ['Off', 'On', 'Auto']
+function SegmentedMotion(p) {
+  const [sel, setSel] = useState(0)
+  const play = async () => { for (const i of [1, 2, 0]) { setSel(i); await wait(700) } }
+  return (
+    <Card {...p} title="Segmented Control" onPlay={play} spec={[['Selection', 'quick, standard, slides'], ['Label colour', 'quick, standard']]}>
+      <div className="ctl-segs mc-segs" role="group" aria-label="Headlights" style={{ '--mc-i': sel }}>
+        <i className="mc-thumb" aria-hidden="true" />
+        {SEGS.map((t, i) => <button key={t} type="button" className="ctl-seg" aria-pressed={sel === i} onClick={() => setSel(i)}><span>{t}</span></button>)}
+      </div>
+    </Card>
+  )
+}
+
+// 4. Tabs: the line slides under the new tab
+const TABS = ['Driving', 'Comfort', 'Lighting']
+function TabsMotion(p) {
+  const [sel, setSel] = useState(0)
+  const play = async () => { for (const i of [1, 2, 0]) { setSel(i); await wait(700) } }
+  return (
+    <Card {...p} title="Tabs" onPlay={play} spec={[['Line', 'quick, standard, slides'], ['Panel', 'quick, fade']]}>
+      <div className="ctl-tabs mc-tabs" role="tablist" aria-label="Settings" style={{ '--mc-i': sel }}>
+        {TABS.map((t, i) => <button key={t} type="button" role="tab" className="ctl-tab" aria-selected={sel === i} onClick={() => setSel(i)}><span>{t}</span></button>)}
+        <i className="mc-line" aria-hidden="true" />
+      </div>
+    </Card>
+  )
+}
+
+// 5. Input: focus lifts the label and draws the line
+function InputMotion(p) {
+  const r = useRef(null)
+  const [v, setV] = useState('')
+  const play = async () => { const el = r.current; el.focus(); setV(''); for (const ch of 'Crewe') { await wait(140); setV(s => s + ch) } await wait(900); el.blur() }
+  return (
+    <Card {...p} title="Input" onPlay={play} spec={[['Label', 'quick, standard, rises and shrinks'], ['Line or outline', 'quick, standard'], ['Error message', 'quick, enter, fades in']]}>
+      <div className="inp-wrap inp-text mc-inp">
+        <div className="inp-field" data-empty={v === ''}>
+          <input ref={r} id="mc-inp" className="inp-ctl" value={v} onChange={e => setV(e.target.value)} autoComplete="off" />
+          <label htmlFor="mc-inp" className="inp-label">Destination</label>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+// 6. Accordion: the body opens above the line, plus folds into minus
+function AccordionMotion(p) {
+  const [open, setOpen] = useState(false)
+  const play = async () => { setOpen(true); await wait(1500); setOpen(false) }
+  return (
+    <Card {...p} title="Accordion" onPlay={play} spec={[['Open', 'base, enter, height and fade'], ['Close', 'quick, exit'], ['Plus to minus', 'quick, standard']]}>
+      <div className="mc-acc" data-open={open}>
+        <button type="button" className="mc-acc-h" aria-expanded={open} onClick={() => setOpen(!open)}><span>Charging made easy</span><i aria-hidden="true" /></button>
+        <div className="mc-acc-b"><div><p>Charge at home overnight, or at over 400,000 public points.</p></div></div>
+      </div>
+    </Card>
+  )
+}
+
+// 7. Toast: rises in, holds, leaves by itself
+function ToastMotion(p) {
+  const t = useRef(null), busy = useRef(false)
+  const play = async () => {
+    if (busy.current) return; busy.current = true
+    const el = t.current; el.hidden = false
+    await anim(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 'base', 'enter')
+    await wait(2000)
+    await anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], 'quick', 'exit')
+    el.hidden = true; busy.current = false
+  }
+  return (
+    <Card {...p} title="Toast" onPlay={play} spec={[['Enter', 'base, enter, 16 px up and fade'], ['Hold', '4 s (2 s here)'], ['Exit', 'quick, exit']]}>
+      <div className="mc-screen">
+        <div ref={t} className="mc-toast" role="status" hidden><Icon name="check" size={20} /><span>Cabin ready by 07:30</span></div>
+      </div>
+    </Card>
+  )
+}
+
+// 8. Alert: the scrim fades, the alert settles from 96%
+function AlertMotion(p) {
+  const s = useRef(null), a = useRef(null)
+  const [show, setShow] = useState(false)
+  const open = async () => { setShow(true); await wait(0); anim(s.current, [{ opacity: 0 }, { opacity: 1 }], 'quick', 'standard'); await anim(a.current, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], 'base', 'enter') }
+  const close = async () => { anim(s.current, [{ opacity: 1 }, { opacity: 0 }], 'quick', 'exit'); await anim(a.current, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], 'quick', 'exit'); setShow(false) }
+  const play = async () => { await open(); await wait(1600); await close() }
+  return (
+    <Card {...p} title="Alert" onPlay={play} spec={[['Scrim', 'quick, standard'], ['Enter', 'base, enter, from 96%'], ['Exit', 'quick, exit'], ['In-car', 'fully on screen within 320 ms']]}>
+      <div className="mc-screen">
+        {show && <><div ref={s} className="mc-scrim" /><div ref={a} className="mc-alert" role="alertdialog" aria-label="Tyre pressure"><b>Tyre pressure</b><span>Front left is low. Check soon.</span><button type="button" className="ctl-btn primary sm" onClick={close}><span>OK</span></button></div></>}
+      </div>
+    </Card>
+  )
+}
+
+// 9. Sheet: slides up from the foot, slides back down
+function SheetMotion(p) {
+  const r = useRef(null), busy = useRef(false)
+  const play = async () => {
+    if (busy.current) return; busy.current = true
+    const el = r.current; el.hidden = false
+    await anim(el, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 'base', 'enter')
+    await wait(1400)
+    await anim(el, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 'quick', 'exit')
+    el.hidden = true; busy.current = false
+  }
+  return (
+    <Card {...p} title="Sheet" onPlay={play} spec={[['Enter', 'base, enter, from the foot'], ['Exit', 'quick, exit'], ['Large panels', 'slow, enter']]}>
+      <div className="mc-screen"><div ref={r} className="mc-sheet" hidden><i /><b>Climate</b><span>21.5°, Automatic</span></div></div>
+    </Card>
+  )
+}
+
+// 10. Drive mode: colour and light cross-fade, nothing moves
+const MODE_C = [['Bentley', '#F2F4F7'], ['Comfort', '#E0541E'], ['Sport', '#5AA5F2'], ['Refresh', '#9CC46A']]
+function ModeMotion(p) {
+  const [i, setI] = useState(0)
+  const play = async () => { for (const n of [1, 2, 3, 0]) { setI(n); await wait(1500) } }
+  return (
+    <Card {...p} title="Drive Mode" onPlay={play} spec={[['Light and colour', 'ambient, bentley, cross-fade'], ['Movement', 'none']]}>
+      <div className="mc-screen mc-mode" style={{ '--mc-c': MODE_C[i][1] }}>
+        <span className="mc-mode-l" aria-hidden="true" />
+        <b>{MODE_C[i][0]}</b>
+        <div className="mc-mode-b">{MODE_C.map(([n], k) => <button key={n} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{n}</button>)}</div>
+      </div>
+    </Card>
+  )
+}
+
+const ALL = [ButtonMotion, SwitchMotion, SegmentedMotion, TabsMotion, InputMotion, AccordionMotion, ToastMotion, AlertMotion, SheetMotion, ModeMotion]
+export function ComponentsInMotion({ shellLight }) {
+  const [car, setCar] = useState(false)
+  return (
+    <div className="mc-wrap">
+      <div className="pp-seg" role="group" aria-label="Brand or In-Car">
+        {[[false, 'Brand'], [true, 'In-Car']].map(([v, l]) => <button key={l} type="button" aria-pressed={car === v} onClick={() => setCar(v)}>{l}</button>)}
+      </div>
+      <div className="mc-grid">{ALL.map((C, k) => <C key={k + String(car)} car={car} light={shellLight} />)}</div>
+    </div>
+  )
+}

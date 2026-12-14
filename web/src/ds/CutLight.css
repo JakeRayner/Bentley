@@ -130,3 +130,10 @@
 @media (prefers-reduced-motion:reduce){
   .cl-emboss{transition:none}
 }
+
+/* ---------- surfaces of the two directions (Surfaces page) ----------
+   Bentley Knurled: background = .cl-facet-field, card = .cl-emboss, raised card = .cl-emboss.is-raised.
+   Bentley Glass: background = .cl-ambient, card = .cl-solid-light.is-quiet, raised card = .cl-solid-light. */
+.cl-dark{--cl-raised:#0e0e0e;--cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-6px -6px 22px rgba(255,255,255,.09),inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(0,0,0,.6)}
+.cl-light{--cl-raised:#faf9f7;--cl-emboss-raised:18px 18px 48px rgba(0,0,0,.16),-12px -12px 32px #ffffff,inset 1px 1px 0 #ffffff}
+.cl-emboss.is-raised{background:var(--cl-raised);box-shadow:var(--cl-emboss-raised)}

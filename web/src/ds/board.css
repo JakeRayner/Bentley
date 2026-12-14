@@ -45,3 +45,15 @@
   .bd{padding:24px 16px 56px}.bd-row{grid-template-columns:1fr;gap:8px}
   .bd-stage{padding:16px}.bd-specs{gap:24px 16px}
 }
+
+/* ---------- Type grid (TypeGrid in Controls.kit.jsx): types down the side, states across the top, as the Figma boards ---------- */
+.bd-stage:has(>.tg-scroll),.bd-stage:has(>.ctl-groups>.bd-spec>.tg-scroll){width:100%}
+.tg-scroll{width:100%;max-width:100%;overflow-x:auto;min-width:0}
+.tg{display:grid;gap:28px 24px;align-items:center;justify-items:center;width:100%;min-width:max-content}
+.tg-r{display:contents}
+.tg-h,.tg-l{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap;color:var(--text-primary)}
+.tg-h{font-size:12px;line-height:16px;letter-spacing:.16em;justify-self:start;padding-bottom:8px}
+.tg-l{font-size:12px;line-height:16px;letter-spacing:.16em;justify-self:start}
+.tg-c{width:100%;justify-items:start}
+.tg.top{align-items:start}
+.tg.top .tg-l{padding-top:22px}

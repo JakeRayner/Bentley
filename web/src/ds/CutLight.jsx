@@ -157,7 +157,7 @@ const SECTIONS = [
   },
 ]
 
-const TOGETHER = [
+export const TOGETHER = [
   {
     id: 'lightrim', name: 'Solid Light and Chrome Rim',
     Stage: ({ mode, setMode }) => (
@@ -283,7 +283,7 @@ const ModeSeg = ({ mode, setMode }) => (
 )
 
 // One composition: its own sun and moon (it follows the page until it is used), and the drive mode switch
-function Together({ t, shellLight, mode, setMode }) {
+export function Together({ t, shellLight, mode, setMode }) {
   const [own, setOwn] = useState(null)
   const light = own === null ? !!shellLight : own
   return (

@@ -4,7 +4,7 @@ import { MODS } from '../ds/index.js'
 import { CATALOGUE } from './catalogue.js'
 
 const T = {
-  '/foundations/colour': 'Colour', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/motion': 'Motion', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
+  '/foundations/colour': 'Colour', '/foundations/surfaces': 'Surfaces', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/motion': 'Motion', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
   '/examples/templates': 'Templates',
 }
 const has = p => !!MODS[p]
@@ -26,7 +26,7 @@ const sections = CATALOGUE.map(([sec, entries]) => {
 })
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes'], ['/foundations/materials', 'Materials'], ['/foundations/cut-light', 'Cut Light Patterns']]],
+    [null, [...['/foundations/colour', '/foundations/surfaces', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes']]],
   ]],
   ...sections,
   ['Examples', [
@@ -40,7 +40,7 @@ const route = (sec, t) => { const s = NAV.find(n => n[0] === sec); const hit = s
 const RAW = {
   '/brand': '/foundations/colour', '/brand/colour': '/foundations/colour', '/brand/typography': '/foundations/typography', '/brand/logo': '/foundations/logos', '/brand/icons': '/foundations/icons', '/brand/imagery': '/foundations/imagery', '/brand/tone': '/foundations/typography',
   '/tokens': '/foundations/tokens', '/accessibility': '/foundations/accessibility', '/icons': '/foundations/icons', '/logos': '/foundations/logos',
-  '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/materials', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',
+  '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/surfaces', '/foundations/materials': '/foundations/surfaces', '/foundations/cut-light': '/foundations/surfaces', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',
   '/hmi/menu-row': '/components/in-car/menu-row', '/hmi/cell': '/components/in-car/settings-row', '/hmi/mode-selector': '/components/in-car/mode-selector', '/hmi/gauge': '/components/kombi/speed-dial', '/hmi/climate-bar': '/components/in-car/climate-strip',
   // the whole-board pages are gone: each opens its first component
   '/components': SH, '/components/controls': SH, '/components/inputs': '/components/inputs/input',
@@ -57,7 +57,7 @@ const RAW = {
   '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': '/components/app/tab-bar', '/components/navigation-bar': '/components/app/tab-bar',
   // app components are no longer split by platform, the status line is part of Vehicle Name And Status, and the section gap is the page background (Colour, Surfaces)
   '/components/app/header': '/components/app/nav-bar', '/components/app/top-app-bar': '/components/app/nav-bar', '/components/app/navigation-bar': '/components/app/tab-bar',
-  '/components/app/status-line': '/components/app/vehicle-name-and-status', '/components/app/section-gap': '/foundations/colour',
+  '/components/app/status-line': '/components/app/vehicle-name-and-status', '/components/app/section-gap': '/foundations/surfaces', '/components/app/frames': '/foundations/layout',
   '/components/app/template-ios-large-title': '/components/app/templates', '/components/app/template-ios-standard': '/components/app/templates', '/components/app/template-android-large-title': '/components/app/templates', '/components/app/template-android-small-bar': '/components/app/templates',
 }
 // any part route that is no longer catalogued (the crystal parts) opens its section's first page

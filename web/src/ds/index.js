@@ -1,6 +1,7 @@
 // One file per design system page: live components laid out as the matching Figma board.
 // Only finished pages are listed here. A page may also export PARTS: its components one by one.
 import * as Colour from './Colour.jsx'
+import * as Surfaces from './Surfaces.jsx'
 import * as Typography from './Typography.jsx'
 import * as Layout from './Layout.jsx'
 import * as Motion from './Motion.jsx'
@@ -19,6 +20,7 @@ import * as Detox from './Detox.jsx'
 import * as Templates from './Templates.jsx'
 export const MODS = {
   '/foundations/colour': Colour,
+  '/foundations/surfaces': Surfaces,
   '/foundations/typography': Typography,
   '/foundations/layout': Layout,
   '/foundations/motion': Motion,

@@ -134,3 +134,26 @@ export function Matrix({ exp, shellLight, cls, label, cols, rows, colW, labelW =
     </Stage>
   )
 }
+
+// A type grid, laid out as the Figma button and input boards: one row per type (the name on the left, in caps),
+// one column per state (the names along the top). Columns share the width of the page, so a row never wraps:
+// every type stays on one line, and the grid scrolls sideways only when the page is narrower than its columns.
+// cols, rows: [key, name]. cell(row, col) draws one component. min: the narrowest a column may get.
+export function TypeGrid({ label, cols, rows, cell, min = 160, labelW = 150, className }) {
+  return (
+    <div className={'tg-scroll' + (className ? ' ' + className : '')}>
+      <div className="tg" role="table" aria-label={label} style={{ gridTemplateColumns: `${labelW}px repeat(${cols.length},minmax(${min}px,1fr))` }}>
+        <div className="tg-r" role="row">
+          <span role="columnheader"><span className="bd-sr">Type</span></span>
+          {cols.map(([k, n]) => <span key={k} className="tg-h" role="columnheader">{n}</span>)}
+        </div>
+        {rows.map(([rk, rn]) => (
+          <div key={rk} className="tg-r" role="row">
+            <span className="tg-l" role="rowheader">{rn}</span>
+            {cols.map(([ck]) => <div key={ck} className="bd-var tg-c" role="cell">{cell(rk, ck)}</div>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

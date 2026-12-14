@@ -1,7 +1,8 @@
 // The component menu: one page per component.
 // Components = the shared set, used on web, app, configurator and in-car (shown in its Brand and HMI versions).
 // Below it, one section per platform for the parts only that platform uses. Each list runs A to Z,
-// unless its entries carry o (their place in the menu): Components runs Buttons, Inputs, then the other controls.
+// unless its entries carry o (their place in the menu): Components runs Buttons, Inputs, then the other controls;
+// App Components runs Nav Bar, Tab Bar, Templates, then A to Z; Web Components runs Header, Footer, then A to Z.
 // Key = the part's route (board path + part id). t = menu name and page title, d = the line under the title.
 // A part with a Brand and an In-Car version says so itself (themes: true in its PARTS entry), not here.
 export const CATALOGUE = [
@@ -17,10 +18,9 @@ export const CATALOGUE = [
     '/components/web/accordion': { t: 'Accordion', o: 9, d: 'Keeps detail under a heading until it is needed.' },
   }],
   ['App Components', {
-    '/components/app/frames': { t: 'Device Frames', d: 'The iPhone and Android screens the app is designed for.' },
-    '/components/app/nav-bar': { t: 'Nav Bar', d: 'The bar at the top of a screen, with the title, back and actions: the iOS nav bar, the Android top app bar and the app header.' },
+    '/components/app/nav-bar': { t: 'Nav Bar', o: 1, d: 'The bar at the top of a screen, with the title, back and actions: the iOS nav bar, the Android top app bar and the app header.' },
     '/components/app/tabs': { t: 'Header Tabs', d: 'Tabs under the app header.' },
-    '/components/app/tab-bar': { t: 'Tab Bar', d: 'The five tabs at the foot of the screen: the glass tab bar on iOS, the navigation bar on Android. The selected tab is filled.' },
+    '/components/app/tab-bar': { t: 'Tab Bar', o: 2, d: 'The five tabs at the foot of the screen: the glass tab bar on iOS, the navigation bar on Android. The selected tab is filled.' },
     '/components/app/car-carousel': { t: 'Car Carousel', d: 'Swipes between the cars in the garage.' },
     '/components/app/greeting': { t: 'Greeting', d: 'The personal greeting and the date at the top of Home.' },
     '/components/app/vehicle-name-and-status': { t: 'Vehicle Name And Status', d: 'The name of the car, when it was last in contact and its state.' },
@@ -30,13 +30,13 @@ export const CATALOGUE = [
     '/components/app/remote-card': { t: 'Remote Card', d: 'Starts a remote action, such as climate, and shows its state.' },
     '/components/app/banner': { t: 'Banner', d: 'A message across the screen.' },
     '/components/app/notification-row': { t: 'Notification Row', d: 'One notification in the list.' },
-    '/components/app/templates': { t: 'Templates', d: 'iOS and Android screens to start from.' },
+    '/components/app/templates': { t: 'Templates', o: 3, d: 'iOS and Android screens to start from.' },
   }],
   ['Web Components', {
-    '/components/web/header': { t: 'Header', d: 'The site header: menu, logo and the main actions.' },
+    '/components/web/header': { t: 'Header', o: 1, d: 'The site header: menu, logo and the main actions.' },
     '/components/web/menu': { t: 'Menu', d: 'The menu opened from the header.' },
     '/components/web/anchor-nav': { t: 'Anchor Nav', d: 'Jumps between the sections of a long page.' },
-    '/components/web/footer': { t: 'Footer', d: 'Links and legal at the foot of every page.' },
+    '/components/web/footer': { t: 'Footer', o: 2, d: 'Links and legal at the foot of every page.' },
     '/components/web/hero': { t: 'Hero', d: 'The opening image and title of a page.' },
     '/components/web/section-intro': { t: 'Section Intro', d: 'A title and short text that open a section.' },
     '/components/web/feature-split': { t: 'Feature Split', d: 'An image beside text, for one feature.' },

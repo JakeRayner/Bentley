@@ -7,6 +7,8 @@ import { Icon } from '../icons.jsx'
 // Component = the raw control with placeholder words. Example = the control in a use case.
 // React is the component's own code. HTML is the markup the example on this page renders.
 //
+// In-Car is dark only, so choosing it turns the page dark and the sun goes back to Brand: the component then sits
+// straight on the page, laid out and sized as the Brand version; only the styling changes.
 // Brand or In-Car: a part that has both versions sets `themes: true` on its PARTS entry. The page then shows the
 // Brand | In-Car switch (second, between light and dark and Component and Example) and hands the choice to the
 // part as `exp` ('brand' or 'car'); the part draws only that version. In-Car is dark only, so while it is chosen
@@ -68,12 +70,12 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, partE
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
       <div className="pp-bar">
         <div className="pp-seg" role="group" aria-label="Light or dark">
-          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
+          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => { if (setLight) setLight(true); if (themed && exp === 'car') setPick('brand') }}><Icon name="sun" size={18} /></button>
           <button type="button" aria-pressed={!shellLight} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
         </div>
         {themed && (
           <div className="pp-seg" role="group" aria-label="Brand or In-Car">
-            {EXPS.map(([id, l]) => <button key={id} type="button" aria-pressed={exp === id} onClick={() => setPick(id)}>{l}</button>)}
+            {EXPS.map(([id, l]) => <button key={id} type="button" aria-pressed={exp === id} onClick={() => { setPick(id); if (setLight) setLight(id !== 'car') }}>{l}</button>)}
           </div>
         )}
         {part.Example && (
