@@ -19,5 +19,12 @@
 .cx-slider{width:948px}
 .cx-stack{position:relative;display:inline-block}
 .cx-scrim{position:absolute;inset:0;background:rgb(0 0 0/.45)}
-.cx-alert{position:absolute;left:50%;top:22%;transform:translateX(-50%) scale(.62);transform-origin:top center}
+.cx-alert{position:absolute;left:50%;top:22%;transform-origin:top center}
 .cx-kc{position:absolute;left:700px;top:40px;width:520px;height:426px;overflow:hidden}
+.cx-bar{display:grid;gap:16px;justify-items:start}
+.cx-ctl{display:grid;gap:8px}
+.cx-lab{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.cx-pair{display:flex;align-items:flex-start;gap:40px;width:100%}
+.cx-kombi{flex:none;padding-top:2%}
+.cx-hu{flex:none}
+.cx-pair .tp-crease{display:none}
