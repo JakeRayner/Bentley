@@ -3,7 +3,7 @@ import '../deck.css'
 import { Icon } from '../icons.jsx'
 import { checks } from '../directions.js'
 
-// Fourteen slides, 15 minutes, 1920 x 1080, then an appendix for questions.
+// Nineteen slides, 15 minutes, 1920 x 1080, then an appendix for questions.
 // The story: the brief, the Brand Book, research, exploration, the design system (light, dark and glass), Bentley Glass, the platform, beyond, how it ships.
 // Every picture is a full-size export of a real Figma frame (public/deck/g), never a mock-up made for the deck.
 const g = n => `./deck/g/${n}.jpg`
@@ -41,86 +41,142 @@ const SLIDES = [
     </>),
   },
   {
-    tone: 'light', section: 'The brief', title: 'Two tasks', time: '0:50',
-    notes: ['Task one: one design system from the Brand Book, with car, app and web screens made from it.', 'Task two: one direction with no constraints.', 'You also asked for the process, the sign-off, a critique and how I used AI. I’ll cover each as we go.'],
-    render: s => (<>
-      <K>The brief</K>
-      <h1>{s.title}</h1>
-      <div className="duo" style={{ top: 400 }}>
-        <div><span className="num">01</span><p>One design system from the Brand Book, for car, app and web</p></div>
-        <div><span className="num">02</span><p>One direction with no constraints</p></div>
-      </div>
-      <p className="foot-line">Plus the process, the sign-off, a critique and how I used AI.</p>
+    tone: 'light', kind: 'say', section: 'The ask', title: 'A single design system for the car, the web and mobile', time: '0:40',
+    notes: ['The ask was to create a single design system for all areas of the business, covering the car, the web and mobile.', 'It had to account for all the different use cases and align to the Bentley Brand Book.', 'I’ll take you through how I got there, then where I’d take it next.'],
+    render: () => (<>
+      <K>The ask</K>
+      <h1>A single design system for<br />the car, the web and mobile</h1>
+      <p className="lede">Every use case, aligned to the Bentley Brand Book.</p>
     </>),
   },
   {
-    tone: 'light', section: 'Brand Book', title: 'I started with the Brand Book', time: '1:00',
-    notes: ['Step one. I read the Brand Book end to end before drawing anything.', 'Four colours, one typeface, and a voice that is simple, confident and authentic.', 'It is written for print and the web. It is light, flat and square. Nothing in the public book covers an interface in the dark.', 'Brand and product should work hand in hand, so the book steers colour, type and tone, and the product shapes the rest.'],
+    tone: 'light', section: 'Brand Book', title: 'The Brand Book feeds the design system', time: '0:50',
+    notes: ['The first thing I did was research the Bentley Brand Book, to make sure I fully understood the fundamentals.', 'A design system should feed from the brand guidelines, and it should consider the brand direction.', 'So the Brand Book feeds the design system: the colours, the typeface, the tone.'],
     render: s => (<>
-      <K>01 Brand Book</K>
+      <K>Step one</K>
       <h1>{s.title}</h1>
       <div className="swatches">
         {[['Bentley Green', '#183319', '#183319', '#fff'], ['Heritage White', '#DCD8C0', '#DCD8C0', '#040404'], ['White', '#FFFFFF', '#ffffff', '#040404'], ['Black', '#040404', '#040404', '#fff']].map(([n, hex, bg, fg]) => (
           <div key={n} style={{ background: bg, color: fg }}><b>{n}</b><span>{hex}</span></div>
         ))}
       </div>
-      <p className="foot-line">Four colours, one typeface, one voice.</p>
+      <p className="foot-line">I read it first, to fully understand the fundamentals.</p>
     </>),
   },
   {
-    tone: 'light', kind: 's3', section: 'Research', title: 'The Brand Book is light. The car is dark.', time: '1:10',
-    notes: ['Step two. I studied the Torcal’s infotainment, and the web and app as they are today.', 'The web follows the Brand Book: white, flat, square. The app follows it loosely and has no dark mode.', 'The car is dark, and it has to be: glare, night driving, the industry standard.', 'The car already speaks glass: shine, blur and light. A different language from the book.', 'That gap is the problem I set out to solve.'],
+    tone: 'light', section: 'Audit', title: 'Then I audited the Bentley estate', time: '0:50',
+    notes: ['Then I audited the Bentley estate as it is today.', 'I’ve watched a lot of content on the Torcal and studied that infotainment system as much as I can.', 'I did the same for the current Bentley app and the website.'],
+    render: s => (<>
+      <K>Step two</K>
+      <h1>{s.title}</h1>
+      <Shot n="web-today" l={120} t={330} w={640} h={515} alt="The website today" />
+      <Phone n="app-today" l={850} t={330} h={515} alt="The app today" />
+      <Shot n="car-today" l={1180} t={330} w={540} h={515} cls="ol" alt="The Torcal infotainment today" />
+      <Cap l={120} t={866}>The website</Cap>
+      <Cap l={850} t={866}>The app</Cap>
+      <Cap l={1180} t={866}>The Torcal infotainment</Cap>
+    </>),
+  },
+  {
+    tone: 'light', kind: 's3', section: 'The issue', title: 'Light on the web. Dark in the car.', time: '0:50',
+    notes: ['The issue, and I think you know it already: there is a light theme on the web and a dark theme in the car, and the two don’t really match up.', 'Then you’ve got the app, sat in the middle.', 'The estate needs to be consistent.'],
     render: () => (<>
       <div className="s3-dark" aria-hidden="true" />
-      <K>02 Research</K>
-      <h1>The Brand Book is light.<br />The car is dark.</h1>
+      <K>The issue</K>
+      <h1>Light on the web.<br />Dark in the car.</h1>
       <Shot n="web-today" l={120} t={400} w={560} h={475} alt="Website today" />
       <Phone n="app-today" l={730} t={400} h={475} alt="App today" />
       <Shot n="car-today" l={1104} t={236} w={670} h={639} cls="ol" alt="In-car display today" />
-      <Cap l={120} t={896}>Web</Cap>
-      <Cap l={730} t={896}>App</Cap>
-      <div className="cap on-dark" style={{ left: 1104, top: 896 }}><b>In-car</b></div>
+      <Cap l={120} t={896}>The web</Cap>
+      <div className="cap" style={{ left: 730, top: 896 }}><b>The app</b><span>Sat in the middle</span></div>
+      <div className="cap on-dark" style={{ left: 1104, top: 896 }}><b>The car</b></div>
     </>),
   },
   {
-    tone: 'dark', section: 'Exploration', title: 'Ten themes, six patterns, three kept', time: '0:50',
-    notes: ['Step three. I never go with the first version.', 'Ten free themes for the car and the app. Then six surface patterns from a crystal mood board.', 'I tested each for contrast and kept three: Facet Field, Solid Light and Chrome Rim.', 'The rest were too decorative, or too close to the glass a phone already gives you.'],
+    tone: 'dark', kind: 'say', section: 'The challenge', title: 'Where to draw the alignment', time: '0:40',
+    notes: ['The biggest challenge I faced initially was where to draw that alignment between the three.', 'The website is predominantly white. There are dark sections and photography-driven sections.', 'The HMI is predominantly black, as it should be. I think it suits the brand better to be dark.', 'Dark creates a much more intimate experience, and that lets things like the Curation Engine come through better.'],
     render: s => (<>
-      <K>03 Exploration</K>
+      <K>The challenge</K>
+      <h1>{s.title}</h1>
+      <p className="lede">The website is predominantly white.<br />The HMI is predominantly black, as it should be.</p>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'The answer', title: 'One design system, three themes', time: '1:00',
+    notes: ['What I came up with is one design system with three themes: a light theme, a dark theme and a glass theme. I’ll touch more on glass later.', 'Each platform can have the theme that is optimised for it.', 'You don’t want to force the HMI to be white. You don’t want to force the website to be black, or the app, if the user wants to use it in light mode.', 'Aligning everything to a single colour palette and a single theme, I didn’t think was suitable.'],
+    render: s => (<>
+      <K>The answer</K>
+      <h1>{s.title}</h1>
+      {[['ds-colour', 'Light'], ['b1-parked', 'Dark'], ['w-home', 'Glass']].map(([n, h], i) => (
+        <div key={h} className="trio" style={{ left: 120 + i * 570 }}>
+          <div className="win"><img src={g(n)} alt={h} /></div>
+          <b>{h}</b>
+        </div>
+      ))}
+      <p className="foot-line">Each platform has the theme that is optimised for it.</p>
+    </>),
+  },
+  {
+    tone: 'light', section: 'The design system', title: 'Everything in one place', time: '2:30',
+    notes: ['This is the design system. I’ll share my screen and walk you through it.', 'Foundations first: the colour palette, type, layout. Then all the components.', 'It covers animation. It covers photography and parallax from the web, and layout, alongside the animations. It’s all in one place.', 'You can copy the code. There is a matching Figma file: a working level file, and then the documentation.', 'It becomes the Bible.'],
+    render: s => (<>
+      <K>The design system</K>
+      <h1>{s.title}</h1>
+      <Shot n="ds-home" l={120} t={330} w={880} h={550} alt="The Bentley Design System" />
+      <ul className="six" style={{ left: 1060, top: 330, width: 740 }}>
+        {['Foundations', 'Components', 'Motion', 'Photography and layout', 'Code to copy', 'A matching Figma file'].map(t => <li key={t}>{t}</li>)}
+      </ul>
+      <Go href="#/" style={{ left: 1060, top: 824 }}>Open the design system</Go>
+    </>),
+  },
+  {
+    tone: 'light', section: 'How it is built', title: 'Fundamentals first, then everything nests', time: '0:50',
+    notes: ['You’ve got the fundamentals first: the variables for colour, type and spacing.', 'Then the switches, the input fields and so on. Then you use those within the cards and the components, and those make the screens.', 'Things are nested inside each other. It’s essentially a big box of Lego bricks to build different things with.', 'It’s also a two-way street: the people who use it also maintain it.'],
+    render: s => (<>
+      <K>How it is built</K>
+      <h1>{s.title}</h1>
+      {[['ds-tokens', 'Variables', 'Colour, type and spacing'], ['ds-toggle', 'Controls', 'Switches and input fields'], ['ds-widgets', 'Components', 'Cards and widgets'], ['b1-parked', 'Screens', 'The car, the app and the web']].map(([n, h, t], i) => (
+        <div key={h} className="trio nest" style={{ left: 120 + i * 428 }}>
+          <div className="win"><img src={g(n)} alt={h} /></div>
+          <b>{h}</b><span>{t}</span>
+        </div>
+      ))}
+      <p className="foot-line">A two-way street: the people who use it also maintain it.</p>
+    </>),
+  },
+  {
+    tone: 'dark', section: 'Design exploration', title: 'Ten themes, six patterns, three kept', time: '0:40',
+    notes: ['A decent amount of design exploration went into this before I defined the styles.', 'Ten themes for the car and the app. Then six surface patterns.', 'I kept three.'],
+    render: s => (<>
+      <K>Design exploration</K>
       <h1>{s.title}</h1>
       <Shot n="x-concepts" l={120} t={330} w={820} h={560} pos="0% 0%" alt="Ten concept themes" />
       <Shot n="x-patterns" l={980} t={330} w={820} h={560} pos="0% 0%" alt="Six surface patterns" />
     </>),
   },
   {
-    tone: 'dark', section: 'The design system', title: 'Light, dark and glass', time: '2:10',
-    notes: ['One design system, three modes, serving two experiences.', 'Brand is choosing a Bentley: the brochure, the website, the configurator. Vehicle is owning one: the car, the app, the watch.', 'Light is the Brand Book as it stands. Dark is the same system for the car. Glass is the new direction.', 'Live, about 90 seconds: Colour, Drive Modes, In-Car Components. Every colour is labelled Brand Book or proposal, and every text pair passes AA.', 'Light was the easy part. Defining dark was the hard part.'],
+    tone: 'dark', section: 'Built from it', title: 'Car, app and web, from one system', time: '1:00',
+    notes: ['Here are the screens and the prototypes that use it: the car, the app in light and dark, and the website.', 'That is the first part of the brief. I built the design system, here is everything designed with it, and here is the consistency.'],
     render: s => (<>
-      <K>The design system</K>
-      <h1>{s.title}</h1>
-      {[['ds1-colour', 'Light', 'The Brand Book, as it stands'], ['b1-parked', 'Dark', 'The same system, for the car'], ['w-home', 'Glass', 'Dark first, lit by the drive mode']].map(([n, h, t], i) => (
-        <div key={h} className="trio" style={{ left: 120 + i * 570 }}>
-          <div className="win"><img src={g(n)} alt={h} /></div>
-          <b>{h}</b><span>{t}</span>
-        </div>
-      ))}
-      <Go href="#/foundations/colour" style={{ left: 120, top: 890 }}>Open light and dark</Go>
-      <Go href="./solid.html" style={{ left: 470, top: 890 }}>Open Bentley Glass</Go>
-    </>),
-  },
-  {
-    tone: 'dark', section: 'Light and dark', title: 'It works. In the dark, it falls flat.', time: '1:10',
-    notes: ['These are the task one screens: car, app in light and dark, and web. One set of tokens and components.', 'It works. One system, every platform, AA everywhere.', 'But a straight dark version of the brand is white on black. It goes flat, and the car and the brand still look like two families.', 'That is the case for glass.'],
-    render: s => (<>
-      <K>Light and dark</K>
+      <K>Built from it</K>
       <h1>{s.title}</h1>
       <Shot n="b1-parked" l={120} t={330} w={540} h={515} cls="ol" alt="In-car home, dark" />
       <Phone n="app-today" l={700} t={330} h={515} alt="App, light" />
       <Phone n="app-dark" l={965} t={330} h={515} alt="App, dark" />
       <Shot n="web-torcal" l={1240} t={330} w={560} h={515} pos="0% 0%" cls="bleed" alt="Web, the Torcal range" />
-      <Cap l={120} t={866}>In-car</Cap>
-      <Cap l={700} t={866}>App</Cap>
-      <Cap l={1240} t={866}>Web</Cap>
+      <Go href="./?demo=1#/prototype/in-car" style={{ left: 120, top: 884 }}>Open the car</Go>
+      <Go href="#/prototype/app" style={{ left: 700, top: 884 }}>Open the app</Go>
+      <Go href="#/prototype/web" style={{ left: 1240, top: 884 }}>Open the website</Go>
+    </>),
+  },
+  {
+    tone: 'dark', kind: 'say', section: 'Part two', title: 'Future design direction', time: '0:15',
+    notes: ['That wraps up part one. Part two is the future design direction.', 'This is where I lean further into the glass, and the knurled effect.'],
+    render: s => (<>
+      <div className="bgi dim"><img src={g('bg-inlay')} alt="" /></div>
+      <K>Part two</K>
+      <h1>{s.title}</h1>
+      <p className="lede">Further into glass, and the knurled effect.</p>
     </>),
   },
   {
@@ -311,7 +367,7 @@ export default function Deck() {
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); go(i + (e.clientX - r.left < r.width * 0.25 ? -1 : 1)) }
   const s = SLIDES[i]
   return (
-    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, fourteen slides and an appendix">
+    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, nineteen slides and an appendix">
       <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale }}>
         {SLIDES.map((x, n) => (
           <section key={n} className={'dk-slide ' + x.tone + (x.kind ? ' k-' + x.kind : '') + (n === i ? ' on' : '')} aria-hidden={n !== i} aria-label={`Slide ${label(n)}: ${x.title}`}>

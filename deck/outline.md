@@ -1,35 +1,32 @@
-# Deck outline: 14 slides and a 6 slide appendix, 15 minutes, Teams, Wed 16 Dec (draft 2, 14 Dec)
+# Deck outline: draft 3, 14 Dec (working order, built from the owner's dictation; 19 slides, about 15:45, to be cut once the order settles)
 
-Thesis: product and brand should shape each other. Path: the brief, the Brand Book, research on the Torcal, exploration, then one design system in three themes (light, dark and glass), Bentley Glass in use, the shared platform, what comes next and how it ships.
+Copy follows the `bentley-writing` skill: the owner's own words first, the Brand Book voice, one idea per slide. Deck at `#/deck` (N for notes). Run sheet: `#/presenter`.
 
-Copy follows the `bentley-writing` skill (`.claude/skills/bentley-writing/SKILL.md`): one idea per slide, a short headline, at most three labels, everything else in the notes. Browser deck at `#/deck` (`?slide=3#/deck`; N for notes). Run sheet: `#/presenter`.
+## Part one: the design system
+1. A design system for the Torcal (cover; two final screens to come)
+2. The ask: a single design system for the car, the web and mobile
+3. Step one: the Brand Book feeds the design system
+4. Step two: then I audited the Bentley estate
+5. The issue: light on the web, dark in the car, the app sat in the middle
+6. The challenge: where to draw the alignment
+7. The answer: one design system, three themes (light, dark, glass)
+8. The design system: everything in one place, then the live walkthrough
+9. How it is built: fundamentals first, then everything nests; a two-way street
+10. Design exploration: ten themes, six patterns, three kept
+11. Built from it: car, app and web, from one system (links to the three prototypes)
 
-| # | Start | Time | Headline | On the slide | Live |
-|---|---|---|---|---|---|
-| 1 | 0:00 | 0:20 | A design system for the Torcal | Name, date, car home and app home (to be swapped for the final two screens) | |
-| 2 | 0:20 | 0:50 | Two tasks | The two tasks, and the extras in one line | |
-| 3 | 1:10 | 1:00 | I started with the Brand Book | The four brand colours | |
-| 4 | 2:10 | 1:10 | The Brand Book is light. The car is dark. | Web and app on white, the car on black | |
-| 5 | 3:20 | 0:50 | Ten themes, six patterns, three kept | The two exploration boards | |
-| 6 | 4:10 | 2:10 | Light, dark and glass | One system, three themes | Light and dark, 90 s |
-| 7 | 6:20 | 1:10 | It works. In the dark, it falls flat. | Car, app light and dark, web | |
-| 8 | 7:30 | 1:20 | Glass, lit from within | The crystal inlay photograph, full screen | Bentley Glass, 60 s |
-| 9 | 8:50 | 1:30 | The same home, car and phone | Car home, app home, three points | |
-| 10 | 10:20 | 1:20 | Yours to arrange, ready before you are | Hold to edit, drag to move, Prepare my Torcal | |
-| 11 | 11:40 | 1:10 | Share the platform. Own the feel. | Carry over, make it Bentley, the platform-led home | |
-| 12 | 12:50 | 0:50 | Three directions from here | Crystal light, faceted calm, the Bentley companion | |
-| 13 | 13:40 | 1:00 | How it ships | One 3D car, a performance budget, prototype and test, sign-off | |
-| 14 | 14:40 | 0:20 | Product and brand should shape each other. | The closing line | |
+## Part two: future design direction
+12. Part two opener: further into glass, and the knurled effect
+13. Glass, lit from within
+14. The same home, car and phone
+15. Yours to arrange, ready before you are
+16. Share the platform. Own the feel.
+17. Three directions from here
+18. How it ships
+19. Product and brand should shape each other
 
-Total 15:00, about 2:30 of it live. Then ten minutes of questions.
-
-Appendix: A1 The light follows the drive mode. A2 Both styles on the app. A3 Ten themes and six patterns. A4 Why not platform glass. A5 System one: parked, driving and edit. A6 The widget library.
+Appendix A1 to A6 as before (slides 20 to 25).
 
 ## Still to come from the owner
-- Slide 1: the two final screens for the cover.
-- Slide 9: the final car home and app home.
-- Slide 11: the platform-led home on the shared start screen.
-- Slide 12: the crystal assistant frame.
-
-## Speaker notes
-The script for every slide is in the deck (press N).
+- The two cover screens; the knurled effect screens and further glass options for part two; the platform-led home; the crystal assistant frame.
+- A Figma screenshot for slide 8, if wanted on the slide and not only shown live.

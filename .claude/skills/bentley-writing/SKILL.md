@@ -5,7 +5,7 @@ description: Write, edit or check any copy for the Bentley assessment (deck slid
 
 # Bentley writing
 
-Two jobs in one pass: write in the Bentley voice (Brand Book, Basics, Tone of Voice, read 14 Dec 2026), then check grammar, logic and flow. Source text of the Brand Book: `reference/bentley-brand-book.pdf` and `reference/brand-book-pages/`.
+Three things in one pass: keep Jake's own words, write in the Bentley voice (Brand Book, Basics, Tone of Voice, read 14 Dec 2026), then check grammar, logic and flow. Source text of the Brand Book: `reference/bentley-brand-book.pdf` and `reference/brand-book-pages/`.
 
 ## The voice
 
@@ -29,6 +29,20 @@ Headline patterns the Brand Book uses (copy the shape, not the words):
 - A plain statement with one twist: "Monterey Car Week 2025, the Bentley way."
 
 From the experience principles: reveal in layers and let curiosity build. Never overload up front; "excessive details dilute the emotional impact". Leave people "intrigued yet never overwhelmed".
+
+## The owner's voice (Jake)
+
+The deck and its script are Jake speaking. Keep his words and his order; only fix grammar and trim. Do not swap his terms for more polished ones.
+
+His terms, word for word:
+- "The ask" (not "the brief"). "The Bentley estate" (web, app and car together). "The HMI" and "the Torcal infotainment".
+- "Predominantly white", "predominantly black, as it should be". The app "sat in the middle". "Where to draw the alignment."
+- Dark "suits the brand better", "a much more intimate experience", lets "the Curation Engine come through".
+- "Three themes": light, dark and glass (themes, not modes). Each platform has the theme "optimised for it". "You don't want to force the HMI to be white."
+- The design system: "the fundamentals", "it's all in one place", "a working level file", "copy the code", "it becomes the Bible", "a big box of Lego bricks", "a two-way street".
+- "Future design direction", "the knurled effect".
+
+How he speaks: first person, plain, direct. "The first thing I did was…", "Then I…", "What I came up with is…". Short claims with a reason after them. No management language.
 
 ## Hard rules
 
