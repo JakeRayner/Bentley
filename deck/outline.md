@@ -1,109 +1,43 @@
-# Deck outline: 8 slides and a 4 slide appendix, 15 minutes, Teams, Wed 16 Dec
+# Deck outline: 11 slides and a 6 slide appendix, 15 minutes, Teams, Wed 16 Dec (draft 14 Dec, for the owner's feedback)
 
-Thesis: from my time at Bentley, the brand playbook and the in-car UI pulled in different directions. Product and brand should shape each other; the interface is where most owners meet the brand. Path: align the app to the car, formalise the in-car UI with brand DNA, then let the brand book learn from the car.
-Tone: build on the brand book, never "fix" it. "I kept the DNA (colour, type, tone) and let the product lead the visual treatment, working with the brand team."
+Thesis: product and brand should shape each other. The interface is where most owners meet the brand. Path: build the system the brand book asks for, show where it falls short (light brand, dark car), then a second system built around the car, dark first.
 
-The story runs in three acts, shown top right on the slides: **1 The gap today**, **2 One system**, **3 Where it goes next**. One point per slide, and the headline is the point. Every picture is a full-size export of a real screen from the Figma file. Notes are prompts, not a script.
+Three acts, shown top right: **1 Today** (slides 3 to 5), **2 The new direction** (6 to 8), **3 Beyond** (9 and 10). Browser deck at `#/deck` (`?slide=3#/deck`; N for notes). Run sheet with links: `#/presenter`.
 
-The browser deck is at `#/deck` on the site (`?slide=3#/deck` for a slide; press N for notes), 1920 x 1080. Slide images: `deck/images/slide-01.png` to `slide-08.png`, appendix `slide-A1.png` to `slide-A4.png`. Run sheet: `DEMO.md`.
+| # | Act | Start | Time | Headline | On the slide | Live |
+|---|---|---|---|---|---|---|
+| 1 | | 0:00 | 0:20 | One Bentley, every screen | Name, date, the new car home and app | |
+| 2 | | 0:20 | 1:10 | The ask, and how I worked | Task 1, Task 2, the extras; discover, explore, test, review, refine, each with "in reality" | |
+| 3 | 1 | 1:30 | 1:20 | The brand book is light. The car is dark. | Web and app on white, the car on black | |
+| 4 | 1 | 2:50 | 2:00 | System one: built from the brand book | The live site: foundations, drive modes, in-car components | System one, 90 s |
+| 5 | 1 | 4:50 | 1:20 | What system one makes | Car, app light and dark, web; works and falls short | |
+| 6 | 2 | 6:10 | 2:00 | System two: Bentley Glass | The live Bentley Glass site, the crystal inlay light | System two, 90 s |
+| 7 | 2 | 8:10 | 1:45 | One car, the same widgets | New car home and app home, five rules | |
+| 8 | 2 | 9:55 | 1:30 | Yours, and ready before you are | Rearrange, Prepare my Torcal, doors, remote parking, home from the sofa, Ask Bentley | |
+| 9 | 3 | 11:25 | 1:30 | One platform, a Bentley seat at the table | Carry over vs make it Bentley; platform-led vs Bentley-led | |
+| 10 | 3 | 12:55 | 1:00 | Three directions beyond | Crystal light, faceted calm, the Bentley companion; then configurator, Watch, iOS widgets, Vision Pro | |
+| 11 | | 13:55 | 1:05 | Making it real | One 3D car, performance, prototype, sign-off, AI, more time, the thesis | |
 
-Opening line: "When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I'd close that gap."
+Total 15:00, with about 3:00 of live demo. Then 10 minutes of questions.
 
-| # | Act | Time | Headline (the one point) | On the slide | Live |
-|---|---|---|---|---|---|
-| 1 | | 0:30 | Closing the gap | Opening line, the three acts, the new in-car home and app | |
-| 2 | | 1:30 | The ask, and how I approached it | Task 1, Task 2 and the extras; discover, explore, test, review, refine, each with a real picture of the work and what happens in reality | |
-| 3 | 1 | 1:30 | Two visual languages that do not talk to each other | The slide is split: web and app on white, the car on black | |
-| 4 | 2 | 2:00 | One system, four materials | Four real screens in a row: flat paper, black glass, embossed facets, Solid Light, standing on one system | Design system, 45 s |
-| 5 | 2 | 3:00 | Task 1: car, app and web from one system | In-car home large, app in light and dark, web page | In-car prototype, 1:15 |
-| 6 | 3 | 2:30 | Where it goes next: Cut Light | Solid Light and Chrome Rim on the car in its environment, the web and the app | Cut Light Patterns, 1:15 |
-| 7 | 3 | 1:30 | Cut, not frosted | The light counterpart: Facet Field with embossed cards on web, app and car; capture room to darkroom to material | |
-| 8 | | 2:30 | How it ships, and what I would improve | Sign-off path, customisation, accessibility, AI, more time, the thesis to close | |
+Appendix: A1 The light follows the drive mode. A2 Both styles on the app. A3 Ten themes and six patterns. A4 Why not platform glass. A5 System one: parked, driving and edit. A6 The widget library.
 
-Total: 15:00, with 3:15 of live demo inside it. Then 10 minutes of questions.
-
-Appendix, for questions: A1 The light follows the drive mode. A2 Both styles, light and dark, on the app. A3 Ten themes and six patterns, to reach three. A4 Why not platform glass (the three app routes, with the app prototype).
+## Still to come from the owner
+- Slide 7: the final car home and app home (the current frames are the widget page drafts).
+- Slide 9: the platform-led design on the shared start screen, car and app.
+- Slide 10: the crystal assistant frame.
+- Slide 6: crystal photographs from the capture room and darkroom, if there is time.
 
 ## Speaker notes
-
-### 1. Closing the gap (0:30)
-- Say the opening line. It is the whole talk.
-- Three acts: the gap today, one system, where it goes next.
-- Product and brand shape each other. The interface is where most owners meet the brand.
-
-### 2. The ask, and how I approached it (1:30)
-- Task 1: a global system from the brand book, plus in-car home, app landing, web page.
-- Task 2: one app concept, unconstrained.
-- Also asked: sign-off across teams, critique, AI use, what I'd improve.
-- The process is the real one, compressed. Never one version straight out: ten themes, six patterns, three kept.
-- In reality each step runs with the brand team, and testing is with owners.
-
-### 3. Two visual languages that do not talk to each other (1:30)
-- Web follows the brand book. The app follows it loosely, with no dark mode.
-- The brand book is light first. The car has to be dark: glare, night driving, industry standard.
-- The car speaks glass, a different language.
-- A straight dark version of a light brand goes flat. Not where the industry, or the Torcal, is heading.
-- These are my rebuilds of the live site, the app and the production display.
-
-### 4. One system, four materials (2:00)
-- Underneath, one system: tokens, type, icons, grid, component behaviour.
-- The material is a switchable layer on top. Components never change structure.
-- Today: flat paper for web and app, black glass for the car.
-- Next: embossed facets in light, Solid Light in dark. Slides 6 and 7.
-- Dark is white text with Bentley Green as the accent, never a plain inversion. The car only ships dark.
-- Evidence of rigour: my own first pass broke the brand book in places; I found and fixed them.
-- Live, 45 s: the design system site. Toggle light and dark, then the material.
-
-### 5. Task 1: car, app and web from one system (3:00)
-- In-car home: climate status, range, destination, Curation mood. Nothing across the crease.
-- Climate is status only: the controls are physical.
-- Customisation: content yes (widgets, order). Brand no (colour, type), apart from Curation moods.
-- App landing and web page come from the same tokens and components.
-- VW Group shared apps sit inside our tokens and frame. Not restyled.
-- Demo, 1:15: S mode switch, M to change mode. Colour changes, structure does not. L for light.
-
-### 6. Where it goes next: Cut Light (2:30)
-- Cut Light: light held in real cut crystal. Three patterns, kept from six: Solid Light, Chrome Rim, Facet Field.
-- Solid Light: frosted blocks lit from within. The drive mode colour is diffused through the whole scene, never a spot.
-- Chrome Rim: only on round controls, so the eye finds what can be pressed.
-- The car sits in its environment, and the same material carries to the app and the web. That is the gap closed.
-- Key line: "A Bentley-owned material works the same in the car, on iOS, on Android and on the web. Platform glass does not."
-- Live, 1:15: Cut Light Patterns, the Together section. Switch the drive mode, then light and dark.
-- If asked why not platform glass: appendix A4, and the app prototype with 1, 2, 3.
-
-### 7. Cut, not frosted (1:30)
-- Everyone has frosted glass. Bentley already has hand-cut crystal.
-- The light counterpart: a faceted field as the background, flat cards embossed out of it. Calm and tactile.
-- Surfaces shot in a capture room and a darkroom, then recreated as interface materials.
-- The Torcal screens were made by filming light through Cumbria Crystal. Same idea, carried to every screen.
-- Text never sits on texture, so it holds AA.
-- Land the thesis: the brand book learning from the car.
-
-### 8. How it ships, and what I would improve (2:30)
-- Sign-off: Brand Communications for the brand layer; UX/UI Forum then vehicle validation for the car; platform lead for engineering; VW Group for shared apps.
-- Customisation risks: distraction, inconsistency, dilution.
-- Accessibility: AA on every surface, text never on texture, solid fallback for reduced transparency.
-- AI: assets, batch work, pace. Not ideation.
-- With more time: a driving simulator, contrast measured on devices outdoors, light themes for the last two drive modes.
-- Close on the thesis line on the slide.
-
-## Run sheet
-| Slide | Starts | Length | Live inside it |
-|---|---|---|---|
-| 1 | 0:00 | 0:30 | |
-| 2 | 0:30 | 1:30 | |
-| 3 | 2:00 | 1:30 | |
-| 4 | 3:30 | 2:00 | Design system, 45 s |
-| 5 | 5:30 | 3:00 | In-car, 1:15 |
-| 6 | 8:30 | 2:30 | Cut Light Patterns, 1:15 |
-| 7 | 11:00 | 1:30 | |
-| 8 | 12:30 | 2:30 | |
-| Questions | 15:00 | 10:00 | Appendix A1 to A4 |
-
-`DEMO.md` follows this run sheet.
-
-## Still needed from you
-- Your own crystal photographs: two for slide 7 (capture room, darkroom; the slots are labelled placeholders) and the three for the surfaces (`web/public/assets/glass-capture/README.md`: `facet.jpg`, `edge.jpg`, `caustic.jpg`).
-- Check the slide 2 process strip: the top line under each step says what I did, so make sure each is true to your work.
-- Check the slide 3 annotations against what you know of the live site and app.
-- Contrast figures on appendix A4 are calculated, not measured on a phone.
+The notes for every slide are in the deck (press N). Summary:
+1. Name, role, 15 minutes, questions after.
+2. Two tasks and the extras. Product and brand hand in hand: the brand book steers ethos, colour and type. Never one version: explore several, test, review.
+3. The brand book and web are white and flat; the app follows loosely, no dark mode. The car will not go light: glare, night, the standard. The car speaks glass. A straight dark version goes flat.
+4. Live: Colour, Drive Modes, In-Car Components, Examples. Light is easy; dark is the hard part.
+5. It works: one system, AA everywhere. It falls short: dark is white on black, two families.
+6. Dark first, light equivalent for app and web. The light comes from the car: the crystal inlays and the Cumbria Crystal footage. Capture room and darkroom. Bentley-owned, so the same on iOS, Android and the head unit. Live: drive mode, dark and light.
+7. The car is the focus and its hotspots are controls. Parked vs driving. Same car, same widgets on the phone. Climate is status. Content yes, brand no.
+8. Tap and hold to rearrange. Prepare my Torcal: time and mood set cabin, scent, light, seat, drive mode. Doors, remote parking, home from the sofa. Ask Bentley: one assistant in car and app, voice first in the car.
+9. The shared platform and the VW Group operating model, said frankly. Porsche's system is very good. Carry over the plumbing, own the material and the feel. Bentley as a partner, not a reskin.
+10. Three directions with their own features. A nod to the EXP 100 GT for the companion.
+11. One 3D model from CAD everywhere; a performance budget with a static fallback; prototype and test; sign-off path. AI for assets and pace. Close on the thesis.

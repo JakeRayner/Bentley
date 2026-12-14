@@ -143,6 +143,33 @@
 .s8-flow div:not(:last-child)::after{content:'';position:absolute;left:100%;top:50%;width:24px;border-top:1px solid rgba(255,255,255,.7)}
 .s8-cols{left:120px;top:480px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
 
+
+/* shared: points with a rule on top, verdict rows, feature columns */
+.dk .pts{display:grid;gap:20px;align-content:start}
+.dk .pts li{font-size:24px;line-height:32px;border-top:1px solid var(--line);padding-top:14px}
+.dk .pts b{display:block;font-weight:400;font-size:28px;line-height:36px}
+.dk .vrd{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.dk .vrd>div{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px}
+.dk .vrd .ey{font-size:14px}
+.dk .vrd p{font-size:30px;line-height:40px}
+.dk .feat{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.dk .feat>div{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px;align-content:start}
+.dk .feat b{font-size:28px;line-height:36px;font-weight:400}
+.dk .feat span{font-size:22px;line-height:30px}
+/* 9 the platform */
+.dk .co{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.dk .vcard{width:420px;height:400px;overflow:hidden;background:#0b0b0b;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+.dk .vcard img{width:100%;height:100%;object-fit:cover;display:block}
+/* 10 three directions */
+.dk .dirc{top:236px;width:540px;display:grid;align-content:start}
+.dk .dirc .win{height:440px;overflow:hidden;background:#0b0b0b;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+.dk .dirc .win img{width:100%;height:100%;object-fit:cover;display:block}
+.dk .dirc .ey{font-size:14px;margin-top:22px}
+.dk .dirc b{font-size:34px;line-height:44px;font-weight:400;margin-top:6px}
+.dk .dirc>span:last-child{font-size:24px;line-height:32px}
+.k-cover h1{top:176px}
+.k-cover .meta{top:860px}
+
 /* reveal */
 .dk-slide.on .dk-in>*{animation:dk-up .7s cubic-bezier(.2,.7,.2,1) both}
 .dk-slide.on .dk-in>.bg,.dk-slide.on .dk-in>h1{animation-name:dk-fade}

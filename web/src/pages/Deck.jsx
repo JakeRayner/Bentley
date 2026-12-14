@@ -3,8 +3,8 @@ import '../deck.css'
 import { Icon } from '../icons.jsx'
 import { checks } from '../directions.js'
 
-// Eight slides, 15 minutes, 1920 x 1080, then an appendix for questions.
-// The story runs in three acts, shown top right on every slide: the gap today, one system, where it goes next.
+// Eleven slides, 15 minutes, 1920 x 1080, then an appendix for questions.
+// The story runs in three acts, shown top right: today (the brand book system), the new direction (Bentley Glass), beyond.
 // Every picture is a full-size export of a real Figma frame (public/deck/g), never a mock-up made for the deck.
 const g = n => `./deck/g/${n}.jpg`
 const Shot = ({ n, alt = '', l, t, w, h, pos = 'top', cls = '', tag, tagInv }) => (
@@ -23,37 +23,35 @@ const Go = ({ href, children, style }) => <a className="dbtn" href={href} style=
 const Ph = ({ title, sub, style }) => <div className="ph" style={style}><b>{title}</b>{sub && <span>{sub}</span>}</div>
 const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(o, true)[1].outdoors; const ok = d >= 4.5 && l >= 4.5; return <span className={'vd ' + (ok ? 'ok' : 'no')}>Outdoors: {d.toFixed(1)} dark, {l.toFixed(1)} light. {ok ? 'Passes AA' : 'Fails AA'}</span> }
 
-const ACTS = ['The gap today', 'One system', 'Where it goes next']
+const ACTS = ['Today', 'The new direction', 'Beyond']
 
 const SLIDES = [
   {
-    tone: 'dark', kind: 'cover', section: 'Introduction', title: 'Closing the gap', time: '0:30',
-    notes: ['Say the opening line. It is the whole talk.', 'Three acts: the gap today, one system, where it goes next.', 'Product and brand should shape each other. The interface is where most owners meet the brand.'],
+    tone: 'dark', kind: 'cover', section: 'Introduction', title: 'One Bentley, every screen', time: '0:20',
+    notes: ['Name, role, 15 minutes, questions after.', 'One line: a design system for car, app and web, then where I would take it next.'],
     render: () => (<>
       <span className="ey top">Senior UX Designer assessment</span>
-      <h1>Closing<br />the gap</h1>
-      <p className="open">“When I was here in 2019, the playbook and the in-car UI were always pulling in different directions. This is how I’d close that gap.”</p>
-      <ol className="acts-big">{ACTS.map((t, i) => <li key={t}><span className="ey">{'0' + (i + 1)}</span>{t}</li>)}</ol>
+      <h1>One Bentley,<br />every screen</h1>
       <div className="meta ey"><span>Jake Rayner</span><span>16 December 2026</span></div>
-      <Shot n="sl-car-sport" l={930} t={96} w={930} h={888} cls="ol" alt="In-car home, the car in its environment, Solid Light" />
-      <Phone n="sl-app-dark" l={792} t={390} h={594} alt="App home, Solid Light, dark" />
+      <Shot n="w-home" l={1000} t={110} w={860} h={821} cls="ol" alt="In-car home, Bentley Glass, Comfort" />
+      <Phone n="sl-app-dark" l={860} t={440} h={516} alt="App home, Bentley Glass, dark" />
     </>),
   },
   {
-    tone: 'light', section: 'The ask', title: 'The ask, and how I approached it', time: '1:30',
-    notes: ['Task 1: a global system from the brand book, plus three screens.', 'Task 2: one app concept, unconstrained.', 'Also asked: sign-off across teams, critique, AI use, what I would improve.', 'The process is the real one, compressed. Never one version straight out: ten themes, six patterns, three kept.', 'In reality every step happens with the brand team and with owners.'],
+    tone: 'light', section: 'The ask', title: 'The ask, and how I worked', time: '1:10',
+    notes: ['Task 1: one design system from the brand book, and car, app and web screens from it.', 'Task 2: one unconstrained direction, free of the brand book.', 'Also asked: sign-off across teams, critique, how I used AI, what I would improve.', 'Product and brand work hand in hand. The brand book steers the ethos, colour and type. The product shapes the rest.', 'Never one version straight out: discover, explore several, test, review, refine.'],
     render: s => (<>
       <h1>{s.title}</h1>
       <div className="s2-asks">
-        <div><span className="ey">Task 1</span><p>A global design system from the brand book, with an in-car home, an app landing and a web page</p></div>
-        <div><span className="ey">Task 2</span><p>One app concept, unconstrained</p></div>
-        <div><span className="ey">Also</span><p>Sign-off across teams, critical analysis, AI use, what I’d improve</p></div>
+        <div><span className="ey">Task 1</span><p>One design system from the brand book, with car, app and web screens</p></div>
+        <div><span className="ey">Task 2</span><p>One direction, unconstrained</p></div>
+        <div><span className="ey">Also</span><p>Sign-off across teams, critique, AI use, what I’d improve</p></div>
       </div>
       <div className="s2-proc">
         {[
-          ['Discover', 'p-discover', 'Brand book, today’s web, app and car', 'Plus research with owners'],
-          ['Explore', 'p-explore', 'Ten themes, six surface patterns', 'With the brand team'],
-          ['Test', 'p-test', 'Contrast measured on every surface', 'With owners, in a simulator'],
+          ['Discover', 'p-discover', 'Brand book, today’s web, app and car, benchmarks', 'With owners and the brand team'],
+          ['Explore', 'p-explore', 'Ten themes, six surface patterns', 'Hand in hand with brand'],
+          ['Test', 'p-test', 'Contrast measured on every surface', 'Owners, in a simulator'],
           ['Review', 'p-review', 'My own critique, breaches fixed', 'Brand, HMI and engineering'],
           ['Refine', 'p-refine', 'Three patterns kept, one direction', 'Until sign-off'],
         ].map(([t, img, here, real], i) => (
@@ -69,102 +67,144 @@ const SLIDES = [
     </>),
   },
   {
-    tone: 'light', kind: 's3', act: 0, section: 'The gap today', title: 'Two visual languages that do not talk to each other', time: '1:30',
-    notes: ['Web follows the brand book. The app follows it loosely, with no dark mode.', 'The brand book is built for light. The car has to be dark: glare, night driving, the industry standard.', 'The car speaks glass, not the brand book.', 'A straight dark version of a light brand goes flat. That is not where the industry or the Torcal is heading.', 'These are my rebuilds of the live site, the app and the production display.'],
+    tone: 'light', kind: 's3', act: 0, section: 'The problem', title: 'The brand book is light. The car is dark.', time: '1:20',
+    notes: ['The brand book and the web are white, flat and square. The app follows it loosely and has no dark mode.', 'The car will not go light any time soon: glare, night driving, the industry standard.', 'The car already speaks glass: shine, blur, refraction. A different language to the brand book.', 'A straight dark version of the brand is white on black. It goes flat and generic, which is not where the industry or the Torcal is heading.', 'From my time at Bentley: the playbook and the in-car UI always pulled in different directions.'],
     render: () => (<>
       <div className="s3-dark" aria-hidden="true" />
-      <h1>Two visual languages<br />that do not talk to each other</h1>
+      <h1>The brand book is light.<br />The car is dark.</h1>
       <Shot n="web-today" l={120} t={330} w={600} h={509} alt="Website today" tag="Light, flat and square" />
       <Phone n="app-today" l={756} t={330} h={509} alt="App today" tag="No dark mode" />
-      <Shot n="car-today" l={1104} t={190} w={696} h={664} cls="ol" alt="In-car display today" tag="Dark glass, no Bentley Green" tagInv />
+      <Shot n="car-today" l={1104} t={190} w={696} h={664} cls="ol" alt="In-car display today" tag="Dark glass" tagInv />
       <div className="cap" style={{ left: 120, top: 866 }}><b>Web</b><span>Follows the brand book</span></div>
       <div className="cap" style={{ left: 756, top: 866 }}><b>App</b><span>Follows it loosely</span></div>
       <div className="cap on-dark" style={{ left: 1104, top: 872 }}><b>In-car</b><span>A different language</span></div>
     </>),
   },
   {
-    tone: 'dark', act: 1, section: 'One system, four materials', title: 'One system, four materials', time: '2:00',
-    notes: ['One system underneath: tokens, type, icons, grid, component behaviour.', 'The material is a switchable layer on top. Components never change structure.', 'Today: flat paper for web and app, black glass for the car.', 'Next: an embossed facet field in light, Solid Light in dark. Slides 6 and 7.', 'Dark is white text with Bentley Green as the accent, never a plain inversion. The car only ships dark.', 'My own first pass broke the brand book in places. I found them and fixed them.', 'Live, 45 s: the design system site, toggle light and dark, then the material.'],
+    tone: 'light', act: 0, section: 'System one', title: 'System one: built from the brand book', time: '2:00',
+    notes: ['Task 1, done by the book: brand colours, type and ethos turned into tokens and components.', 'Live, about 90 s. Colour, then Drive Modes (light and dark), then In-Car Components, then Examples.', 'Every colour token is labelled brand book or proposal. Every text pair passes AA in every mode.', 'Building the light version is easy. Defining dark is the hard part.'],
     render: s => (<>
       <h1>{s.title}</h1>
-      {[
-        ['Flat paper', 'Web and app, light', 'app-today', 'top', 'Today'],
-        ['Black glass', 'In-car, dark', 'car-home', '18% 0%', 'Today'],
-        ['Embossed facets', 'Web and app, light', 'ff-app-light', 'top', 'Next'],
-        ['Solid Light', 'In-car and app, dark', 'sl-car-sport', '22% 0%', 'Next'],
-      ].map(([name, where, img, pos, when], i) => (
-        <div key={name} className={'s4-card' + (when === 'Next' ? ' next' : '')} style={{ left: 120 + i * 428 }}>
-          <span className="when ey">{when}</span>
-          <div className="win"><img src={g(img)} alt={`${name}: ${where}`} style={{ objectPosition: pos }} /></div>
-          <b>{name}</b><span>{where}</span>
+      <p className="sub">Brand book colour, type and ethos, as tokens and components for car, app and web, light and dark</p>
+      <Shot n="ds1-colour" l={120} t={300} w={840} h={525} alt="Design system one, colour" tag="Foundations" />
+      <Shot n="ds1-modes" l={990} t={300} w={405} h={253} alt="Design system one, drive modes" tag="Drive modes" />
+      <Shot n="ds1-widgets" l={990} t={572} w={405} h={253} alt="Design system one, in-car widgets" tag="In-car components" />
+      <ul className="pts" style={{ left: 1435, top: 300, width: 365 }}>
+        <li><b>Foundations</b>Colour, type, layout, motion, icons</li>
+        <li><b>Shared components</b>One set for every platform</li>
+        <li><b>Per platform</b>In-car, app, web, configurator</li>
+        <li><b>Every mode</b>Light and dark, AA throughout</li>
+      </ul>
+      <Go href="#/foundations/colour" style={{ left: 120, top: 868 }}>Open system one</Go>
+    </>),
+  },
+  {
+    tone: 'dark', act: 0, section: 'System one', title: 'What system one makes', time: '1:20',
+    notes: ['Task 1 screens: in-car home, app landing light and dark, web page. All from the same tokens and components.', 'It works: one system, every platform, AA everywhere.', 'But dark is white on black. It goes flat, and the car and the brand still look like two families.', 'That is the case for system two.', 'If asked: the widget home parked, driving and in edit mode is appendix A5.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <Shot n="b1-parked" l={120} t={236} w={540} h={515} cls="ol" alt="In-car home on system one" tag="In-car" tagInv />
+      <Phone n="app-today" l={696} t={236} h={515} alt="App landing, light" tag="App" />
+      <Phone n="app-dark" l={957} t={236} h={515} alt="App landing, dark" />
+      <Shot n="web-torcal" l={1230} t={236} w={570} h={515} pos="0% 0%" cls="bleed" alt="Web page, the Torcal range" tag="Web" />
+      <div className="vrd" style={{ left: 120, top: 790, width: 1680 }}>
+        <div><span className="ey">Works</span><p>One system, every platform, AA everywhere</p></div>
+        <div><span className="ey">Falls short</span><p>Dark is white on black, so it goes flat. Car and brand still look like two families.</p></div>
+      </div>
+    </>),
+  },
+  {
+    tone: 'dark', kind: 's6', act: 1, section: 'System two', title: 'System two: Bentley Glass', time: '2:00',
+    notes: ['My recommendation: align everything around dark, then make a light equivalent for app and web where needed.', 'One style for car, app and web. No platform split. Lit by the drive mode.', 'The light comes from the car itself: the crystal inlays in the doors, and the Torcal screens made by filming light through Cumbria Crystal.', 'In reality: shoot real crystal in a capture room and a darkroom, and rebuild the surfaces as interface materials.', 'Bentley-owned, so it is the same on iOS, Android and the head unit. Platform glass is iOS only.', 'Live, about 90 s: switch the drive mode, then dark and light.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <p className="sub">Dark first, with a light equivalent for app and web. Frosted blocks lit from within by the drive mode.</p>
+      <Shot n="ds2-home" l={120} t={300} w={880} h={550} cls="ol" alt="Bentley Glass Design System" tag="Bentley Glass Design System" tagInv />
+      <Shot n="inlay-photo" l={1040} t={300} w={760} h={436} cls="ol" alt="The crystal inlay lighting in the car" tag="Where the light comes from" tagInv />
+      <ul className="pts" style={{ left: 1040, top: 766, width: 760 }}>
+        <li>Captured from real crystal, not drawn</li>
+        <li>The same on iOS, Android and the head unit</li>
+      </ul>
+      <Go href="./solid.html" style={{ left: 120, top: 880 }}>Open system two</Go>
+    </>),
+  },
+  {
+    tone: 'dark', act: 1, section: 'System two', title: 'One car, the same widgets', time: '1:45',
+    notes: ['The car is the focal point. Its hotspots (charge port, doors, boot) are the controls.', 'Parked: up to four widgets. Driving: the car shrinks, navigation and media lead.', 'The app shows the same car and the same widgets in the same order, so the two read as one family.', 'Climate is status only. The controls stay physical.', 'Customisation: content yes, brand no, apart from Curation moods.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <Shot n="w-home" l={120} t={236} w={720} h={687} cls="ol" alt="In-car home, Bentley Glass" tag="In-car home" tagInv />
+      <Phone n="sl-app-dark" l={880} t={236} h={687} alt="App home, Bentley Glass" tag="App home" tagInv />
+      <ul className="pts" style={{ left: 1260, top: 236, width: 540 }}>
+        <li><b>The car is the focus</b>Its hotspots are the controls</li>
+        <li><b>Parked and driving</b>Driving, the car shrinks and navigation leads</li>
+        <li><b>Same on the phone</b>Same car, same widgets, same order</li>
+        <li><b>Climate is status</b>The controls stay physical</li>
+        <li><b>Content yes, brand no</b>Apart from Curation moods</li>
+      </ul>
+    </>),
+  },
+  {
+    tone: 'dark', act: 1, section: 'System two', title: 'Yours, and ready before you are', time: '1:30',
+    notes: ['Tap and hold to rearrange, like phone widgets: lift, drag, drop, add from a library in three sizes.', 'Prepare my Torcal: pick a time and a mood. Temperature, scent, crystal light, seat and drive mode are set before you get in. One step beyond pre-heating.', 'Powered doors open from the phone as you walk up. Remote parking: the phone as a remote, hold to move.', 'Rearrange the car home on the phone on the sofa, and it is waiting in the car.', 'Ask Bentley: one assistant in the car and the app. Warm it for 8, Comfort. What is my charge. Voice first in the car, tap first on the phone.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <Shot n="w-edit" l={120} t={236} w={400} h={382} cls="ol" alt="Hold to edit the home screen" tag="Hold to edit" tagInv />
+      <Shot n="w-drag" l={544} t={236} w={400} h={382} cls="ol" alt="Drag a widget to move it" tag="Drag to move" tagInv />
+      <Shot n="w-prepare" l={968} t={236} w={382} h={382} cls="ol" alt="Prepare my Torcal widget" tag="Prepare my Torcal" tagInv />
+      <Shot n="w-layout" l={1380} t={236} w={420} h={214} cls="ol" alt="A new home layout sent from the phone" />
+      <Shot n="w-ready" l={1380} t={460} w={420} h={214} cls="ol" alt="The cabin getting ready" />
+      <div className="feat" style={{ left: 120, top: 712, width: 1680 }}>
+        {[['Prepare my Torcal', 'A time and a mood set cabin, scent, light, seat and drive mode'], ['Doors', 'Powered doors open from the phone as you walk up'], ['Remote parking', 'The phone as a remote, hold to move'], ['Home from the sofa', 'Rearrange the car’s widgets on the phone'], ['Ask Bentley', 'One assistant in the car and the app']].map(([h, t]) => <div key={h}><b>{h}</b><span>{t}</span></div>)}
+      </div>
+    </>),
+  },
+  {
+    tone: 'dark', act: 2, section: 'The platform', title: 'One platform, a Bentley seat at the table', time: '1:30',
+    notes: ['A frank point: the Torcal is widely reported to share its platform with Porsche, inside the VW Group operating model.', 'Porsche’s design system and infotainment are very good. Use what is shared, own what makes it Bentley.', 'Two versions, car and app: platform-led on the shared start screen, or Bentley-led with more freedom.', 'Platform-led: faster, cheaper, shared updates. Bentley-led: more distinct, more to maintain.', 'The aim: Bentley working with Porsche on UX as a partner, the flagship variant of a shared system, not a reskin at the end.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <p className="sub">Use what is shared. Own what makes it Bentley.</p>
+      <div className="co" style={{ left: 120, top: 320, width: 760 }}>
+        <div className="rc"><h3>Carry over</h3><ul>{['Operating system and apps', 'Maps, voice and services', 'Safety-critical HMI', 'Layout grid and widgets'].map(t => <li key={t}>{t}</li>)}</ul></div>
+        <div className="rc"><h3>Make it Bentley</h3><ul>{['Material and light', 'Type, colour and Wings', 'Curation and drive modes', 'The car and its scene', 'Sound and motion'].map(t => <li key={t}>{t}</li>)}</ul></div>
+      </div>
+      <figure className="vcard" style={{ left: 940, top: 320 }}><Ph title="Platform-led" sub="Bentley on the shared start screen, design to come" /></figure>
+      <figure className="vcard" style={{ left: 1380, top: 320 }}><img src={g('w-home')} alt="Bentley-led in-car home" /></figure>
+      <div className="cap" style={{ left: 940, top: 744, width: 420 }}><b>Platform-led</b><span>Faster, shared updates</span></div>
+      <div className="cap" style={{ left: 1380, top: 744, width: 420 }}><b>Bentley-led</b><span>More freedom, more to maintain</span></div>
+      <p className="foot-line" style={{ top: 868, fontSize: 30, lineHeight: '40px' }}>Bentley as a partner on the shared system, not a reskin at the end.</p>
+    </>),
+  },
+  {
+    tone: 'dark', act: 2, section: 'Beyond', title: 'Three directions beyond', time: '1:00',
+    notes: ['Three directions we could take next, each with its own features.', 'Crystal light: the background lit like the door inlays, in the drive mode colour.', 'Faceted calm: Facet Field with embossed flat cards. Tactile and quiet, strongest in light mode.', 'The Bentley companion: an AI assistant with a crystal form, the same in the car, app, watch and headset. A nod to the EXP 100 GT concept.', 'Then the rest of the ecosystem: configurator, Apple Watch, iOS widgets, Vision Pro.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      {[['bg-inlay', 'Crystal light', 'The background lit like the door inlays'], ['ff-car-dark', 'Faceted calm', 'Embossed flat cards on a faceted field'], [null, 'The Bentley companion', 'A crystal AI assistant in car, app and beyond']].map(([img, h, t], i) => (
+        <div key={h} className="dirc" style={{ left: 120 + i * 570 }}>
+          <div className="win">{img ? <img src={g(img)} alt={h} /> : <Ph title="Crystal assistant" sub="Design to come" />}</div>
+          <span className="ey">{'0' + (i + 1)}</span><b>{h}</b><span>{t}</span>
         </div>
       ))}
-      <div className="s4-base"><b>One system underneath</b>{['Tokens', 'Type', 'Icons', 'Grid', 'Component behaviour'].map(t => <span key={t}>{t}</span>)}<Go href="#/foundations/materials">Open the design system</Go></div>
+      <p className="foot-line" style={{ top: 888, fontSize: 28, lineHeight: '38px' }}>Then: configurator, Apple Watch, iOS widgets and Vision Pro</p>
     </>),
   },
   {
-    tone: 'dark', act: 1, section: 'Task 1, the screens', title: 'Task 1: car, app and web from one system', time: '3:00',
-    notes: ['In-car home: climate status, range, destination and Curation mood. Nothing across the crease.', 'Climate is status only: the controls are physical.', 'Customisation: content yes (widgets, order). Brand no (colour, type), apart from Curation moods.', 'App landing and web page come from the same tokens and components.', 'VW Group shared apps sit inside our tokens and frame. Not restyled.', 'Demo, 1:15: S for the mode switch, M to change mode. Colour changes, structure does not. L for light.'],
+    tone: 'light', section: 'Making it real', title: 'Making it real', time: '1:05',
+    notes: ['One 3D car from CAD: the same real-time model in the configurator, the app and the car. Interactive, not a picture.', 'A performance budget: latency, frame rate and resolution on the head unit. Blur and real-time 3D cost processing power, so there is a static fallback.', 'Prototype and test: in-car and app prototypes, owners in a driving simulator.', 'Sign-off: Brand Communications, the UX/UI Forum, vehicle validation, the platform lead, VW Group and Porsche for shared parts.', 'AI: assets, batch work and pace. Not ideation.', 'Close on the thesis.'],
     render: s => (<>
       <h1>{s.title}</h1>
-      <Shot n="car-home" l={120} t={236} w={744} h={710} cls="ol" alt="In-car home" tag="In-car home" tagInv />
-      <Phone n="app-today" l={904} t={236} h={548} alt="App landing, light" tag="App" />
-      <Phone n="app-dark" l={1176} t={236} h={548} alt="App landing, dark" />
-      <Shot n="web-torcal" l={1448} t={236} w={472} h={548} pos="0% 0%" cls="bleed" alt="Web page, the Torcal range" tag="Web" />
-      <ul className="s5-pts">
-        <li><b>Customise content, not brand</b> apart from Curation moods</li>
-        <li><b>VW Group apps</b> wrapped in our tokens, not restyled</li>
-      </ul>
-      <Go href="./?demo=1#/prototype/in-car" style={{ left: 1448, top: 852 }}>Run the in-car demo</Go>
-    </>),
-  },
-  {
-    tone: 'dark', kind: 's6', act: 2, section: 'Task 2, where it goes next', title: 'Where it goes next: Cut Light', time: '2:30',
-    notes: ['Cut Light: light held in real cut crystal. Three patterns, kept from six: Solid Light, Chrome Rim, Facet Field.', 'Solid Light: frosted blocks lit from within. The drive mode colour is diffused through the whole scene, never a spot.', 'Chrome Rim: only on round controls, so the eye finds what can be pressed.', 'The same material on the car, the app and the web. That is the gap closed.', 'Why not platform glass: Liquid Glass is iOS only, so Android owners would get a different Bentley. Say the key line.', 'Live, 1:15: Cut Light Patterns, the Together section. Switch the drive mode, then light and dark.', 'If asked why not platform glass: appendix A4, and the app prototype with 1, 2, 3.'],
-    render: () => (<>
-      <h1>Where it goes next: Cut Light</h1>
-      <p className="sub">Frosted blocks lit from within, a chrome rim on every control, the drive mode colour diffused through the whole scene</p>
-      <Shot n="sl-car-sport" l={120} t={330} w={640} h={611} cls="ol" alt="In-car home, Solid Light, Sport" tag="In-car" tagInv />
-      <Shot n="sl-web-dark" l={800} t={330} w={700} h={438} cls="ol" alt="Website, Solid Light, dark" tag="Web" tagInv />
-      <Phone n="sl-app-dark" l={1540} t={330} h={520} alt="App home, Solid Light, dark" />
-      <Go href="#/foundations/cut-light" style={{ left: 1540, top: 884 }}>See it live</Go>
-      <p className="s6-key">A Bentley-owned material works the same in the car, on iOS, on Android and on the web. Platform glass does not.</p>
-    </>),
-  },
-  {
-    tone: 'light', act: 2, section: 'Task 2, where it goes next', title: 'Cut, not frosted', time: '1:30',
-    notes: ['Everyone has frosted glass. Bentley already has hand-cut crystal.', 'The light-mode counterpart: a faceted field as the background, flat cards embossed out of it. Calm and tactile.', 'Surfaces are shot in a capture room and a darkroom, then recreated as interface materials.', 'The Torcal screens were made by filming light through Cumbria Crystal. Same idea, carried to every screen.', 'Text never sits on texture, so it holds AA.', 'Land the thesis: this is the brand book learning from the car.'],
-    render: s => (<>
-      <h1>{s.title}</h1>
-      <p className="sub">In light, the same crystal becomes a faceted field with flat cards embossed out of it</p>
-      <Shot n="ff-web-light" l={120} t={330} w={680} h={450} alt="Website, Facet Field, light" tag="Web" />
-      <Phone n="ff-app-light" l={836} t={330} h={450} alt="App home, Facet Field, light" />
-      <Phone n="sl-app-light" l={1079} t={330} h={450} alt="App home, Solid Light, light" />
-      <Shot n="ff-car-day" l={1322} t={330} w={471} h={450} alt="In-car home, Facet Field, daylight study" tag="In-car, daylight study" />
-      <div className="s7-flow">
-        <span className="ey">How it is made</span>
-        <figure><Ph title="Capture room" sub="My own crystal photo, to come" /></figure>
-        <figure><Ph title="Darkroom" sub="My own crystal photo, to come" /></figure>
-        <figure><img src={g('p-material')} alt="The interface material" /></figure>
-        <p>The Torcal’s screens were made by filming light through Cumbria Crystal. The same idea, carried to every screen.</p>
-      </div>
-    </>),
-  },
-  {
-    tone: 'dark', section: 'How it ships', title: 'How it ships, and what I would improve', time: '2:30',
-    notes: ['Sign-off: Brand Communications for the brand layer, the UX/UI Forum then vehicle validation for the car, the platform lead for engineering, VW Group for shared apps.', 'Customisation risks: distraction, inconsistency, dilution. Content yes, brand no.', 'Accessibility: AA on every surface, text never on texture, a solid fallback for reduced transparency.', 'AI: assets, batch work and pace. Not ideation.', 'With more time: a driving simulator, contrast measured on devices outdoors, light themes for the last two drive modes.', 'Close on the thesis: product and brand shaping each other.'],
-    render: s => (<>
-      <h1>{s.title}</h1>
-      <div className="s8-flow">
-        <span className="ey">Sign-off</span>
-        {[['Brand Communications', 'The brand layer'], ['UX/UI Forum', 'The in-car experience'], ['Vehicle validation', 'Safe to drive with'], ['Platform lead', 'Engineering'], ['VW Group', 'Shared apps']].map(([a, b]) => <div key={a}><b>{a}</b><span>{b}</span></div>)}
-      </div>
-      <p className="s8-close">Product and brand should shape each other. The interface is where most owners meet the brand.</p>
-      <div className="s8-cols">
-        {[['Customisation', ['Content yes, brand no', 'Risks: distraction, inconsistency, dilution']], ['Accessibility', ['AA on every surface', 'Text never sits on texture', 'Solid fallback for reduced transparency']], ['AI', ['Assets, batch work and pace', 'Not ideation']], ['With more time', ['A driving simulator', 'Contrast measured outdoors, on devices', 'Light themes for two more drive modes']]].map(([h, items]) => (
+      <div className="s8-cols" style={{ top: 250 }}>
+        {[['One 3D car', ['From CAD, one real-time model', 'Configurator, app and car', 'Interactive, not a picture']], ['Performance', ['Latency and frame rate', 'Resolution and processing power', 'A static fallback']], ['Prototype', ['In-car and app prototypes', 'Owners in a simulator', 'Contrast measured outdoors']], ['Sign-off', ['Brand Communications', 'UX/UI Forum, vehicle validation', 'Platform lead, VW Group, Porsche']]].map(([h, items]) => (
           <div key={h} className="rc"><h3>{h}</h3><ul>{items.map(t => <li key={t}>{t}</li>)}</ul></div>
         ))}
       </div>
+      <div className="vrd lt" style={{ left: 120, top: 600, width: 1680 }}>
+        <div><span className="ey">AI</span><p>Assets, batch work and pace. Not ideation.</p></div>
+        <div><span className="ey">With more time</span><p>A driving simulator, light themes for every mode</p></div>
+      </div>
+      <p className="s8-close" style={{ top: 800 }}>Product and brand should shape each other. The interface is where most owners meet the brand.</p>
     </>),
   },
   // Appendix, for questions
@@ -213,6 +253,24 @@ const SLIDES = [
       <Go href="./?opt=3#/prototype/app" style={{ left: 1500, top: 880 }}>Run the app demo</Go>
     </>),
   },
+  {
+    tone: 'dark', appendix: 'A5', section: 'Appendix', title: 'System one: parked, driving and edit', time: 'Q&A',
+    notes: ['The widget home on system one, black glass. Parked, driving (the car steps back, navigation leads) and edit mode.', 'Run the in-car demo if asked: S for the mode switch, M to change mode.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      {[['b1-parked', 'Parked'], ['b1-driving', 'Driving'], ['b1-edit', 'Edit']].map(([n, t], i) => <Shot key={n} n={n} l={120 + i * 570} t={264} w={540} h={515} cls="ol" alt={t} tag={t} tagInv />)}
+      <Go href="./?demo=1#/prototype/in-car" style={{ left: 120, top: 860 }}>Run the in-car demo</Go>
+    </>),
+  },
+  {
+    tone: 'dark', appendix: 'A6', section: 'Appendix', title: 'The widget library', time: 'Q&A',
+    notes: ['Three tiers. Fixed: status, climate, lock. Picked by the owner: the library. Shows up when needed: charging complete, door open, cabin ready, incoming call, low range, a layout from the phone.', 'Three sizes on a four-column grid: 1 x 1, 2 x 1, 2 x 2.'],
+    render: s => (<>
+      <h1>{s.title}</h1>
+      <Shot n="w-small" l={120} t={236} w={680} h={713} cls="ol" alt="Small widgets" tag="Picked by the owner" tagInv />
+      <Shot n="w-ctx" l={840} t={236} w={880} h={711} cls="ol" alt="Contextual widgets" tag="Shows up when needed" tagInv />
+    </>),
+  },
 ]
 const MAIN = SLIDES.filter(s => !s.appendix).length
 const label = n => (SLIDES[n].appendix ? SLIDES[n].appendix : String(n + 1).padStart(2, '0') + ' / ' + String(MAIN).padStart(2, '0'))
@@ -246,7 +304,7 @@ export default function Deck() {
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); go(i + (e.clientX - r.left < r.width * 0.25 ? -1 : 1)) }
   const s = SLIDES[i]
   return (
-    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, eight slides and an appendix">
+    <div className="dk" onClick={click} role="group" aria-roledescription="presentation" aria-label="Presentation, eleven slides and an appendix">
       <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale }}>
         {SLIDES.map((x, n) => (
           <section key={n} className={'dk-slide ' + x.tone + (x.kind ? ' k-' + x.kind : '') + (n === i ? ' on' : '')} aria-hidden={n !== i} aria-label={`Slide ${label(n)}: ${x.title}`}>
