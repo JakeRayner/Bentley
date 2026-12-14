@@ -1,0 +1,81 @@
+# Bentley Design System: the rules
+
+One design system for the car, the app and the website. This file is the reference for anyone, person or agent, building with it. If a request breaks a rule here, say so before building (see "When a request breaks the system").
+
+- Site: https://jakerayner.github.io/Bentley/ (source: `web/src`, branch `presentation-16-dec`)
+- Figma: BY-26, file `b1439ZjOEc1e7kGeahpbtl`. Masters on page "Design System" (0:1). The site's pages are mirrored on "9 Design System, as on the web" (688:17904).
+- Check: `python3 scripts/ds-audit.py` reports anything off the radius and spacing rules. `--fix` corrects it.
+
+## 1. The idea
+
+Consistency is the point of the task. The brand book is light and the car is dark, so the system has to make both feel like one family.
+
+- **Three modes:** Light, Dark and Glass. The switch is sun, moon, prism (Icon / Crystal). Glass is dark only.
+- **Two experiences, not touch points:** Brand is choosing a Bentley (brochure, website, configurator). Vehicle is owning one (HMI and Kombi, the connected car app, the watch, phone widgets).
+- **One rule ties them:** anything dark uses the car's components and surfaces. Put the app or the website into Dark and it matches the car. Light uses the brand components. There is no Brand / Vehicle toggle.
+
+## 2. Primitives
+
+| Primitive | Rule |
+|---|---|
+| **Radius** | **0.** Every surface and control is sharp: cards, buttons, inputs, tiles, widgets, sheets, imagery, in every mode. The only other value is **full**: circles, switches, radios, dots. Native iOS and Android chrome and device frames keep their platform's corners. |
+| **Spacing** | **4 px base.** Steps: 2 (hairline gaps only), 4, 8, 12, 16, 24, 32, 48, 64, 96. Every padding, margin and gap is a multiple of 4. |
+| **Colour** | Bentley Green `#183319`, Heritage White `#DCD8C0`, White `#FFFFFF`, Black `#040404` (never `#000000`). Heritage 50 `#FBFAF5` is the box behind specimens in Light. |
+| **Text colour** | Black on light, white on dark. No grey for labels, values or descriptions: build hierarchy with size and weight. |
+| **Type** | Bentley (Light and Regular), Bentley Expanded for small caps labels. Web: Display 104/104, H1 64/68, H2 40/46, H3 24/32, Body 18/28, Label 14/20 caps. App: Display 44/48, H1 32/38, H2 20/26, Body 17/24, Label 13/16 caps. In-car: Display 112/120, H1 64/72, H2 44/52, Body 32/44, Label 28/36 caps. |
+| **Icons** | The library only (`web/src/icon-paths.js`, Figma "04 Icons and telltales"). 24 px box, 1 px line at any size. Add to the Figma library first, then the site. |
+| **Motion** | Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, bentley, linear. Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade. |
+
+## 3. Surfaces: three cards
+
+One card per mode. Every card in the system draws from the same tokens (`--card-bg`, `--card-shadow`, `--card-raised-shadow`, `--card-blur` in `web/src/bb.css`).
+
+| Mode | Background | Card | Card raised |
+|---|---|---|---|
+| **White** | `#FFFFFF` | White on white, with a shadow: `0 1 2 #040404 3%, 0 8 24 #040404 5%` | Deeper shadow: `0 2 4 3%, 0 16 48 7%` |
+| **Black** | `#040404`, lit by the drive mode | The dark tile, the car's card: white 7% to 2% top to bottom, blur 24, a shine along the top edge | The same tile with a stronger shine |
+| **Glass** | `#050505` with the haze: heavy blurred light behind everything | Frosted block: white 13% to 3.5%, blur 28, saturate 160%, a subtle top shine | The same block with a stronger shine |
+
+Glass rules: light bleeds through every block, so there is always some transparency. No outlines, no dark ring around a block, the shadow falls below only. White is the only flat app.
+
+## 4. Components
+
+- **Buttons: one set, everywhere.** Primary, Secondary, Tertiary, Text; Large 320 x 56 and Small 240 x 44; all caps, 0.12em tracking; radius 0.
+  - Light: Primary Bentley Green, Secondary outline, Tertiary Heritage fill.
+  - Dark: Primary solid white, Secondary white outline, Tertiary subtle fill. The old in-car glass buttons are retired.
+  - Glass: Primary the bright glass block, Secondary the quieter grey glass (as the HMI uses today), Tertiary clear glass.
+  - Every button has a pressed (touchdown) state that looks different from default, in every mode.
+- **Controls in Dark and Glass are the vehicle's:** segmented control, tabs, cells, toggle cards, switches, inputs. The flat outlined dark segmented control and tabs are retired.
+- **One switch.** Green when on in Light, the lighter fill in Dark, white in Glass. Widgets use the same one.
+- **Maps** are the Kombi street map (`StreetMap`), in the Centre View, the Navigation widget and the Map component.
+- **IODs** are dark tiles with a 0.5 px coloured edge and shine.
+- **Climate strip** follows Figma 534:32576.
+- **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
+- **Everything used in a screen lives in the system.** No private one-off components. If a part is missing, add it to the system first (Figma master and a page on the site), then use it.
+
+## 5. Site structure
+
+Foundations (Colour, Surfaces, Typography, Layout and Frames, Motion, Icon Library, Logos, Imagery, Drive Modes), Components (the shared set), Vehicle Components (In-Car, App), Brand Components (Website and Configurator), Examples (In-Car, App, Website).
+
+Page rules: one page per component or group, labels above components, specimens sit in a box in every mode, the page's own cards follow the mode, examples are built only from system components.
+
+## 6. Writing
+
+British English. No em dashes. No middle dots as separators. Bentley voice: simple, confident, authentic (skill: `bentley-writing`).
+
+## 7. When a request breaks the system
+
+The system is the brief. Before building anything:
+
+1. Check the request against sections 2 to 4.
+2. If it contradicts a rule, say so in the first line, with the rule and where it lives. Example: "The system sets radius to 0 (Layout and Frames). You're asking for 2. Change the system, or keep 0?"
+3. If the answer is to change it, change the rule here, the token, the site and Figma together, then run the audit. Never apply a one-off.
+4. If a request is silent on something the system covers (corner, spacing, colour, button, card), use the system's value without asking.
+
+## 8. Before saying anything is done
+
+- `python3 scripts/ds-audit.py` reports 0.
+- The page is checked in Light, Dark and Glass.
+- Motion is checked in the built site, not only in dev (the build rewrites `320ms` as `.32s`).
+- Icons are library icons at 1 px; close buttons are 16 px.
+- The same change is in Figma, or listed as still open.
