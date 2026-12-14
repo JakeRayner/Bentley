@@ -1,5 +1,5 @@
 // Example: the car, built only from design system parts, as the Figma screens on 1 Car (Now, Design System Applied):
-// The Kombi (left) and the head unit (right), always together as in the car. Kombi: Park, Drive, Map, Assisted Driving; head unit: Home, Menu, Settings, Alert.
+// The Kombi (left) and the head unit (right), always together as in the car. Kombi: Park, Drive, Map, Assisted Driving; head unit: Home, Settings, Alert.
 // The drive mode switch relights every screen. Inspect: click any part to see what it is and open its page.
 import React, { useState, useRef, useLayoutEffect } from 'react'
 import '../ds/board.css'
@@ -82,7 +82,7 @@ function KombiAdas({ s }) {
   )
 }
 
-const HU = [['home', 'Home'], ['menu', 'Menu'], ['settings', 'Settings'], ['alert', 'Alert']]
+const HU = [['home', 'Home'], ['settings', 'Settings'], ['alert', 'Alert']]
 const KO = [['park', 'Park'], ['drive', 'Drive'], ['map', 'Map'], ['adas', 'Assisted Driving']]
 const GAP = 40
 export default function InCar({ shellLight }) {

@@ -45,7 +45,7 @@ const ArrowLeft = () => (
 
 /* ---------- Status bars, drawn simply ---------- */
 
-const IosStatus = ({ island = true }) => (
+export const IosStatus = ({ island = true }) => (
   <div className="app-istat" aria-hidden="true">
     <span className="app-istat-time">9:41</span>
     {island && <span className="app-istat-island" />}

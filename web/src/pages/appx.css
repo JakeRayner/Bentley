@@ -11,3 +11,7 @@
 .ax-cells{display:flex}
 
 .ax-body{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent calc(100% - 96px));mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent calc(100% - 96px))}
+
+/* Dashboard has no header: the status bar only, and the content starts under it */
+.app-inav.ax-bare{height:62px}
+.ax-screen.no-bar .ax-body{top:62px}

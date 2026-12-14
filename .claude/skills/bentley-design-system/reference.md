@@ -51,6 +51,7 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **IODs** are dark tiles with a 0.5 px coloured edge and shine.
 - **Climate strip** follows Figma 534:32576.
 - **Car:** Dark and Glass are the designed modes. A light car exists in the examples as a starting point only.
+- **App nav bar:** titles are all caps in Bentley Light. The Dashboard has no header, only the status bar. A page with nothing to act on shows its title alone (Notifications has no search or bell). In Glass the header has no fill. The tab bar is frosted (background blur 24) so content blurs as it passes under.
 - **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
 - **Ask Bentley:** the assistant is a glass orb that takes the drive mode's colour (Bentley, Comfort, Sport, Refresh), in four states: Idle, Listening (two rings), Thinking (two arcs, turning), Speaking (the orb 6% larger, three rings). 280 x 280 with the orb at 204. The orb artwork is an AI-generated placeholder; the Brand Book rules out AI-generated imagery, so a rendered orb replaces it before anything ships.
 - **Page indicator:** dashes, not dots. In-car 32 x 4 with an 8 gap, app 16 x 2 with a 4 gap, radius 0. The current page is 100% opacity, the others 30%.
