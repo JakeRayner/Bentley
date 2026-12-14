@@ -31,7 +31,7 @@ const S = n => (sections.find(x => x[0] === n) || [n, [[null, []]]])[1][0][1]
 const EXPERIENCES = [
   sections.find(x => x[0] === 'Components'),
   ['Vehicle Components', [['In-Car', S('In-Car Components'), 'head'], ['App', S('App Components'), 'head']]],
-  ['Brand Components', [['Website and Configurator', S('Web Components'), 'head']]],
+  ['Brand Components', [[null, S('Web Components')]]],
 ]
 const NAV_ALL = [
   ['Foundations', [

@@ -135,7 +135,7 @@ function TelltaleLayout() {
         <span className="kb-lay-gear" style={{ left: K_TEXT.gear[0], top: K_TEXT.gear[1] }}>D</span>
         {TT_SLOTS.map(([n, x, y]) => <span key={n} className="kb-lay-tt" style={{ left: x, top: y }}><Telltale name={n} size={TT_SIZE} k={.34} decorative /></span>)}
         {['car', 'nav', 'play'].map((n, i) => <span key={n} className="kb-lay-short" style={{ left: 908 + 40 * i }}><Icon name={n} size={24} /></span>)}
-        <svg className="kb-lay-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M57.5 .5L562 .5L644 91.5L1 91.5Z" /></svg>
+        <svg className="kb-lay-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M30.78 42.48C47.21 16.06 76.11 0 107.22 0L522.25 0C547.8 0 572.14 10.86 589.21 29.87L645 92L0 92L30.78 42.48Z" /></svg>
       </div>
     </div>
   )

@@ -9,6 +9,6 @@ export const GROUPS = [
   ['menus', 'Menus and Headings', 'Menu rows, the settings rail and rows, headings, the overlay header and the accent divider.', [IC + 'menu-row', IC + 'settings-rail-item', IC + 'settings-row', IC + 'heading', IC + 'overlay-header', IC + 'accent-divider']],
   ['screen', 'Screen Furniture', 'What every head unit screen carries: the status bar, the climate strip, the page indicator, the app dock and the curved zone.', [IC + 'status-bar', IC + 'climate-strip', IC + 'page-dots', IC + 'app-dock', IC + 'curved-zone']],
   ['light', 'Light and Stage', 'The light behind the screens: lit background, Kombi ambient, light stream, the car stage and the Detox wings.', [IC + 'light-background', IC + 'kombi-ambient', IC + 'light-stream', IC + 'stage', IC + 'detox-wings']],
-  ['environment', 'Environment', 'The pieces of the environment screens: dock item, launcher item and hotspot marker.', [IC + 'env-dock-item', IC + 'env-launcher-item', IC + 'env-hotspot-marker']],
+  ['environment', 'Labels', 'The labels on the environment screens: dock item, launcher item and hotspot marker.', [IC + 'env-dock-item', IC + 'env-launcher-item', IC + 'env-hotspot-marker']],
 ]
 export const GROUP_OF = Object.fromEntries(GROUPS.flatMap(([id, , , rs]) => rs.map(r => [r, '/components/collections/' + id])))

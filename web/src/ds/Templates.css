@@ -29,7 +29,8 @@
 .tp-tt{width:28px;height:28px}
 .tp-k-short{top:20px;width:24px;height:24px}
 .tp-notch{left:637.5px;top:414px;display:block}
-.tp-notch path{fill:var(--surface-canvas);stroke:var(--text-primary);stroke-width:1}
+/* the area the driver camera blocks: the shape from the Kombi wireframe (Layout and Frames), in black, no outline */
+.tp-notch path{fill:#000;stroke:none}
 .tp-iod{top:64px;width:400px}
 .tp-k-greet,.tp-k-speed,.tp-k-unit{left:0;width:1920px;margin:0;max-width:none;text-align:center;font-weight:300}
 .tp-k-greet{font-size:44px;line-height:60px}

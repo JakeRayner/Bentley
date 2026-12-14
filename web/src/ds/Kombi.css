@@ -58,7 +58,7 @@
 .kb-lay-tt{width:28px;height:28px}
 .kb-lay-short{top:20px;width:24px;height:24px}
 .kb-lay-notch{left:637.5px;top:414px;display:block}
-.kb-lay-notch path{fill:var(--surface-canvas);stroke:var(--text-primary);stroke-width:1;vector-effect:non-scaling-stroke}
+.kb-lay-notch path{fill:#000;stroke:none}
 
 /* two-dial: centre views and power dials */
 /* the four square views sit two by two, the wide background under them, a variant gap apart */

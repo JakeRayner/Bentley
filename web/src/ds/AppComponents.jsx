@@ -101,11 +101,12 @@ export const NavAction = ({ icon, label, onPress }) => (
 )
 const NAV_ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAction key="b" icon="bell" label="Notifications" />]
 
-export function IosNavBar({ type = 'large', title = 'Settings', onBack, children = NAV_ACTIONS }) {
+// back: false leaves the back button out (a top-level screen). No children: the title alone.
+export function IosNavBar({ type = 'large', title = 'Settings', onBack, back = true, children = NAV_ACTIONS }) {
   return (
     <div className={'app-inav ' + type}>
       <IosStatus />
-      <button type="button" className="app-glass app-gbtn app-inav-back" aria-label="Back" onClick={onBack}><Icon name="back" /></button>
+      {back && <button type="button" className="app-glass app-gbtn app-inav-back" aria-label="Back" onClick={onBack}><Icon name="back" /></button>}
       <span className="app-inav-t">{title}</span>
       <div className="app-inav-acts">{children}</div>
     </div>
@@ -117,7 +118,7 @@ export function IosTabBar({ appearance, selected = 'Home', onSelect }) {
   const [sel, setSel] = useState(selected)
   const pick = n => { setSel(n); if (onSelect) onSelect(n) }
   return (
-    <div className="app-itab" role="group" aria-label={'Tab bar, ' + sel + ' selected'} data-theme={appearance === 'light' ? 'daylight' : appearance === 'dark' ? 'bentley' : undefined}>
+    <div className="app-itab" role="group" aria-label={'Tab bar, ' + sel + ' selected'} data-cap-name={sel + (appearance === 'light' ? ' Light' : appearance === 'dark' ? ' Dark' : '')} data-theme={appearance === 'light' ? 'daylight' : appearance === 'dark' ? 'bentley' : undefined}>
       <div className="app-glass app-itab-pill">
         {TABS.map(([n, ic], i) => (
           <button key={n} type="button" aria-label={n} aria-pressed={sel === n} style={{ left: 4 + 68 * i }} onClick={() => pick(n)}>
@@ -151,7 +152,7 @@ export function AndroidNavigationBar({ selected = 'Home', onSelect }) {
   const [sel, setSel] = useState(selected)
   const pick = n => { setSel(n); if (onSelect) onSelect(n) }
   return (
-    <div className="app-anav" role="group" aria-label={'Navigation bar, ' + sel + ' selected'}>
+    <div className="app-anav" role="group" aria-label={'Navigation bar, ' + sel + ' selected'} data-cap-name={sel}>
       {TABS.map(([n, ic]) => (
         <button key={n} type="button" aria-pressed={sel === n} onClick={() => pick(n)}><TabIcon name={ic} selected={sel === n} /><span>{n}</span></button>
       ))}
@@ -362,7 +363,7 @@ export const PARTS = [
     id: 'nav-bar', title: 'Nav Bar', label: 'Nav Bar', group: 'Navigation',
     Render: () => (
       <Back cls="app-plats">
-        <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}</Plat>
+        <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}<Var name="Top Level"><IosNavBar type="standard" back={false} /></Var><Var name="Title Only"><IosNavBar type="standard" back={false}>{[]}</IosNavBar></Var></Plat>
         <Plat name="Android Top App Bar">{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Plat>
       </Back>
     ),

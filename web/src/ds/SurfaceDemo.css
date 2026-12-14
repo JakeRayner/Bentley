@@ -1,5 +1,5 @@
 /* Surfaces, Examples: a screen of design system components on White, Black and Glass.
-   Laid out at 1832 px wide and drawn smaller to fit the page (SurfaceDemo.jsx). */
+   Laid out at 2264 px wide and drawn smaller to fit the page (SurfaceDemo.jsx). */
 .sfd-fit{position:relative;width:100%;overflow:hidden}
 .sfd-canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 .sfd{position:relative;overflow:hidden;padding:40px;color:var(--text-primary)}
@@ -7,7 +7,7 @@
 .sfd-black{background:#040404}
 .sfd-glass{padding:0;background:#050505}
 .sfd-amb{padding:40px;--cl-base:#050505}
-.sfd-grid{display:grid;grid-template-columns:400px 440px 440px 400px;gap:24px;align-items:start;justify-content:space-between;color:var(--text-primary)}
+.sfd-grid{display:grid;grid-template-columns:repeat(4,528px);gap:24px;align-items:start;justify-content:space-between;color:var(--text-primary)}
 .sfd-col{display:grid;gap:24px;min-width:0;align-content:start}
 .sfd .sfd-col.ctl-stage{background:none!important;padding:0!important;width:auto;box-shadow:none!important;overflow:visible}
 /* widgets: the design system widget, drawn without its specimen stage */

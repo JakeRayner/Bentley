@@ -3,7 +3,7 @@ import { Icon, PlusMinus } from '../icons.jsx'
 import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './WebComponents.css'
-import { ImageStack, ImageMosaic, ImageGrid, FrostedPanel, FeatureStack } from './WebImagery.jsx'
+import { ImageStack, ImageMosaic, FrostedPanel, FeatureStack } from './WebImagery.jsx'
 
 // Web components, built live after the Figma board "10 Web components" (light 118:1615, dark 408:24928).
 // Brand only. Light and dark come from the tokens with the same markup.
@@ -64,10 +64,10 @@ function HeaderPart({ shellLight }) {
 }
 
 // ---- Web / Menu ----
-function Menu() {
+function Menu({ breakpoint = 'mobile' }) {
   return (
-    <nav className="wc-menu" aria-label="Menu">
-      <div className="wc-menu-close"><button type="button" aria-label="Close menu"><Icon name="close" /></button></div>
+    <nav className={'wc-menu ' + breakpoint} aria-label="Menu">
+      <div className="wc-menu-close"><button type="button" aria-label="Close menu"><Icon name="close" size={16} /></button></div>
       <ul>
         {['Culture', 'Collaborations', 'Your Bentley', 'About Bentley'].map(n => <li key={n}><button type="button" className="wc-menu-item">{n}</button></li>)}
       </ul>
@@ -79,7 +79,7 @@ function Menu() {
     </nav>
   )
 }
-const MenuPart = ({ shellLight }) => <Stage shellLight={shellLight}><Menu /></Stage>
+const MenuPart = ({ shellLight }) => <Stage shellLight={shellLight}><Vars><Var name="Desktop"><Menu breakpoint="desktop" /></Var><Var name="Mobile"><Menu breakpoint="mobile" /></Var></Vars></Stage>
 
 // ---- Web / Anchor nav: Desktop, Mobile ----
 export function AnchorNav({ breakpoint = 'desktop', current, onChange }) {
@@ -168,6 +168,7 @@ export function SectionIntro({ breakpoint = 'desktop', eyebrow = 'The Range', ti
   const mobile = breakpoint === 'mobile'
   return (
     <div className={'wc-intro ' + breakpoint}>
+      <span className="wc-intro-img" aria-hidden="true" style={{ backgroundImage: 'url(./ds/web/hero.webp)' }} />
       <span className="wc-eyebrow">{eyebrow}</span>
       <h4 className="wc-h">{title}</h4>
       <p className="wc-body">{body}</p>
@@ -222,18 +223,11 @@ const StackPart = ({ shellLight }) => (
     <Vars>
       <Var name="Back Right"><div style={{ width: 520 }}><ImageStack side="right" /></div></Var>
       <Var name="Back Left"><div style={{ width: 520 }}><ImageStack side="left" back="green" front="silver" /></div></Var>
+      <Var name="Mobile"><div style={{ width: 358 }}><ImageStack side="right" /></div></Var>
     </Vars>
   </Stage>
 )
-const MosaicPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Mosaic"><div style={{ width: '100%', maxWidth: 1100 }}><ImageMosaic /></div></Var></Vars></Stage>
-const GridPart = ({ shellLight }) => (
-  <Stage fill shellLight={shellLight}>
-    <Vars col>
-      <Var name="Feature"><div style={{ width: '100%', maxWidth: 1100 }}><ImageGrid layout="feature" /></div></Var>
-      <Var name="Row"><div style={{ width: '100%', maxWidth: 1100 }}><ImageGrid layout="row" /></div></Var>
-    </Vars>
-  </Stage>
-)
+const MosaicPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Desktop"><div style={{ width: '100%', maxWidth: 1100 }}><ImageMosaic /></div></Var><Var name="Mobile"><div style={{ width: 358 }}><ImageMosaic /></div></Var></Vars></Stage>
 const FeatureStackPart = ({ shellLight }) => (
   <Stage scroll shellLight={shellLight}>
     <Vars col>
@@ -245,9 +239,9 @@ const FeatureStackPart = ({ shellLight }) => (
 )
 
 // ---- Web / Card ----
-export function Card({ img = './ds/web/card-models.webp', alt = 'A Bentayga in violet, parked on the drive of a modern house', title = 'Models', body = 'Explore the Bentley Motors model range.' }) {
+export function Card({ img = './ds/web/card-models.webp', alt = 'A Bentayga in violet, parked on the drive of a modern house', title = 'Models', body = 'Explore the Bentley Motors model range.', breakpoint = 'desktop' }) {
   return (
-    <div className="wc-card">
+    <div className={'wc-card ' + breakpoint}>
       <img src={img} alt={alt} width="432" height="864" loading="lazy" />
       <div className="wc-card-txt">
         <h4 className="wc-card-t">{title}</h4>
@@ -256,11 +250,11 @@ export function Card({ img = './ds/web/card-models.webp', alt = 'A Bentayga in v
     </div>
   )
 }
-const CardPart = ({ shellLight }) => <Stage shellLight={shellLight}><Card /></Stage>
+const CardPart = ({ shellLight }) => <Stage shellLight={shellLight}><Vars><Var name="Desktop"><Card /></Var><Var name="Mobile"><Card breakpoint="mobile" /></Var></Vars></Stage>
 
 // ---- Accordion (Web / Feature list item) ----
-export function Accordion({ title, children }) {
-  const [open, setOpen] = useState(false)
+export function Accordion({ title, children, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen)
   const id = useId()
   return (
     <div className="wc-acc">
@@ -269,7 +263,7 @@ export function Accordion({ title, children }) {
     </div>
   )
 }
-const AccordionPart = ({ shellLight }) => <Stage shellLight={shellLight}><Accordion title="Title"><p>Body text</p></Accordion></Stage>
+const AccordionPart = ({ shellLight }) => <Stage shellLight={shellLight}><Vars col><Var name="Collapsed"><Accordion title="Title"><p>Body text</p></Accordion></Var><Var name="Expanded"><Accordion title="Title" defaultOpen><p>Body text</p></Accordion></Var></Vars></Stage>
 const ACC_EX = [
   ['Connected at all times', 'See where your Torcal is, how much charge it has and whether it is locked, wherever you are.'],
   ['Charging made easy', 'Start, stop and schedule charging from your phone, and set the charge limit you want.'],
@@ -349,11 +343,6 @@ export const PARTS = [
   {
     id: 'image-mosaic', wide: true, title: 'Web / Image Mosaic', label: 'Web / Image mosaic', group: 'Imagery', Render: MosaicPart,
     code: `<ImageMosaic main={hero} detail={headlight} strip={grille} />`,
-  },
-  {
-    id: 'image-grid', wide: true, title: 'Web / Image Grid', label: 'Web / Image grid', group: 'Imagery', Render: GridPart,
-    code: `<ImageGrid layout="feature" images={[hero, detail, interior]} />
-<ImageGrid layout="row" images={[a, b, c]} />`,
   },
   {
     id: 'card', title: 'Web / Card', label: 'Web / Card', group: 'Cards and Lists', Render: CardPart,

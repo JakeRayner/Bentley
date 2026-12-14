@@ -1,29 +1,17 @@
-/* Ask Bentley (Figma 711:1685): 280 x 280, the orb at 204. Circles use the full radius; nothing else is rounded. */
-.ab{position:relative;flex:none;display:grid;place-items:center;--ab-k:1}
+/* Ask Bentley: the crystal orb, 400 x 400 artwork. The black behind the artwork is taken out (its light is its
+   opacity) and the edge is feathered in a circle, so no square shows. Circles use the full radius; nothing else is rounded. */
+.ab{position:relative;flex:none;display:grid;place-items:center}
 .ab>*{position:absolute}
-.ab-orb{width:calc(204px*var(--ab-k));height:calc(204px*var(--ab-k));display:block;transition:transform var(--motion-duration-base,320ms) var(--motion-ease-bentley,ease)}
-.ab-glow{width:calc(248px*var(--ab-k));height:calc(248px*var(--ab-k));border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ab-c) 42%,transparent),color-mix(in srgb,var(--ab-c) 14%,transparent) 62%,transparent);filter:blur(calc(12px*var(--ab-k)))}
-.ab-ring{box-sizing:border-box;border-radius:50%;border:1px solid var(--ab-c)}
-.ab-ring.r1{width:calc(228px*var(--ab-k));height:calc(228px*var(--ab-k));opacity:.5}
-.ab-ring.r2{width:calc(252px*var(--ab-k));height:calc(252px*var(--ab-k));opacity:.22}
-.ab-ring.r3{width:calc(276px*var(--ab-k));height:calc(276px*var(--ab-k));opacity:.12}
-.ab-arcs{inset:0;width:100%;height:100%}
-.ab-arcs path{stroke:var(--ab-c);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-/* Motion. Idle: the glow breathes (ambient). Listening: the rings breathe, the outer one behind the inner.
-   Thinking: the arcs turn. Speaking: the orb sits 6% larger and the rings ripple outward. Reduced motion: still. */
-@keyframes ab-breathe{from{transform:scale(1);opacity:.75}to{transform:scale(1.06);opacity:1}}
-@keyframes ab-listen{from{transform:scale(1)}to{transform:scale(1.035)}}
-@keyframes ab-turn{to{transform:rotate(360deg)}}
-@keyframes ab-ripple{0%{transform:scale(.94);opacity:0}30%{opacity:var(--ab-o,.5)}100%{transform:scale(1.05);opacity:0}}
-.ab-idle .ab-glow{animation:ab-breathe calc(var(--motion-duration-ambient,1200ms)*2) var(--motion-ease-standard,ease) infinite alternate}
-.ab-listening .ab-ring{animation:ab-listen var(--motion-duration-ambient,1200ms) var(--motion-ease-standard,ease) infinite alternate}
-.ab-listening .ab-ring.r2{animation-delay:calc(var(--motion-duration-quick,200ms))}
-.ab-thinking .ab-arcs{animation:ab-turn calc(var(--motion-duration-ambient,1200ms)*2) linear infinite}
-.ab-speaking .ab-orb{transform:scale(1.06)}
-.ab-speaking .ab-ring{animation:ab-ripple calc(var(--motion-duration-ambient,1200ms)*1.5) var(--motion-ease-exit,ease-in) infinite}
-.ab-speaking .ab-ring.r1{--ab-o:.5}
-.ab-speaking .ab-ring.r2{--ab-o:.3;animation-delay:calc(var(--motion-duration-quick,200ms))}
-.ab-speaking .ab-ring.r3{--ab-o:.16;animation-delay:calc(var(--motion-duration-quick,200ms)*2)}
+.ab-orb{inset:0;width:100%;height:100%;display:block}
+.ab-glow{width:74%;height:74%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ab-c) 34%,transparent),color-mix(in srgb,var(--ab-c) 12%,transparent) 62%,transparent);filter:blur(12px)}
+/* Motion. Default: the glow breathes (ambient). Thinking: the orb pulses slowly. Speaking: it swells with the voice.
+   Reduced motion: still. */
+@keyframes ab-breathe{from{transform:scale(1);opacity:.7}to{transform:scale(1.08);opacity:1}}
+@keyframes ab-think{from{transform:scale(1)}to{transform:scale(1.025)}}
+@keyframes ab-speak{0%{transform:scale(1)}40%{transform:scale(1.045)}70%{transform:scale(1.015)}100%{transform:scale(1.05)}}
+.ab-default .ab-glow{animation:ab-breathe calc(var(--motion-duration-ambient,1200ms)*2) var(--motion-ease-standard,ease) infinite alternate}
+.ab-thinking .ab-orb{animation:ab-think var(--motion-duration-ambient,1200ms) var(--motion-ease-standard,ease) infinite alternate}
+.ab-speaking .ab-orb{animation:ab-speak var(--motion-duration-deliberate,800ms) var(--motion-ease-standard,ease) infinite alternate}
 @media (prefers-reduced-motion:reduce){.ab *{animation:none!important;transition:none!important}}
 .ab-ex{display:grid;justify-items:center;gap:24px;padding:24px}
 .ab-ex-t{margin:0;font-size:32px;line-height:44px;font-weight:300;color:var(--text-primary)}

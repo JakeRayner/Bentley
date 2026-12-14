@@ -5,6 +5,8 @@ import '../ds/board.css'
 import '../ds/AppComponents.css'
 import '../ds/Controls.css'
 import { IosNavBar, IosStatus, NavAction, IosTabBar, CarCarousel, Greeting, VehicleNameAndStatus, Range, InfoCell, RemoteCard, AppButton, AppTabs, Banner, NotificationRow, DeviceFrame } from '../ds/AppComponents.jsx'
+import { AskBentley } from '../ds/Assistant.jsx'
+import { Icon } from '../icons.jsx'
 import './appx.css'
 import { Inspector, I } from '../docs/Inspect.jsx'
 
@@ -12,7 +14,7 @@ const ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAction 
 // The nav bar title is all caps. Dashboard has no header, only the status bar. Notifications has its title and no actions.
 const Bar = ({ title, bar }) => bar === 'none'
   ? <div className="ax-nav"><div className="app-inav ax-bare"><IosStatus /></div></div>
-  : <div className="ax-nav"><IosNavBar type="standard" title={title}>{bar === 'title' ? [] : ACTIONS}</IosNavBar></div>
+  : <div className="ax-nav"><IosNavBar type="standard" title={title} back={false}>{bar === 'title' ? [] : ACTIONS}</IosNavBar></div>
 const NOTES = [
   ['Torcal locked', '29 November 2026, 08:46', 'Your Torcal was locked successfully.'],
   ['Charging complete', '28 November 2026, 23:10', 'Your Torcal is charged to 80%.'],
@@ -37,7 +39,7 @@ export default function AppProto() {
   const [alerts, setAlerts] = useState('Actions')
   return (
     <article className="bd pp">
-      <header className="pp-head"><h1>App</h1><p className="pp-desc">Dashboard, Car remote and Notifications, built from the app components only, as the Figma designs.</p></header>
+      <header className="pp-head"><h1>App</h1><p className="pp-desc">Dashboard, Car remote, Notifications and Ask Bentley, built from the design system components only.</p></header>
       <Inspector><div className="ax-row app-x">
         <figure className="ax-fig"><figcaption className="bd-cap">Dashboard</figcaption>
           <Phone title="Dashboard" bar="none" tab={tab} setTab={setTab}>
@@ -60,6 +62,24 @@ export default function AppProto() {
             <I n="Banner" to="/components/app/banner"><Banner /></I>
             {NOTES.map(([t, d, b], i) => <I key={i} n="Notification Row" to="/components/app/notification-row"><NotificationRow title={t} date={d} body={b} /></I>)}
           </Phone>
+        </figure>
+        {/* Talking to Ask Bentley: a dark screen in every mode, because the orb is light on black */}
+        <figure className="ax-fig"><figcaption className="bd-cap">Ask Bentley</figcaption>
+          <DeviceFrame platform="ios">
+            <div className="ax-screen ax-ask" data-theme="bentley">
+              <I n="Nav Bar" to="/components/app/nav-bar"><Bar title="Ask Bentley" bar="title" /></I>
+              <div className="ax-ask-body">
+                <p className="ax-ask-you">Warm the car for seven tomorrow</p>
+                <I n="Ask Bentley" to="/components/assistant/ask-bentley"><AskBentley state="Speaking" size={300} /></I>
+                <p className="ax-ask-say">The cabin will be at 21° by 07:00. Shall I warm the seats as well?</p>
+                <div className="ax-ask-acts ctl-stage ctl-car" data-theme="bentley">
+                  <I n="Buttons" to="/components/controls/button"><button type="button" className="ctl-btn primary lg full"><span>Warm the seats</span></button></I>
+                  <I n="Buttons" to="/components/controls/button"><button type="button" className="ctl-btn secondary lg full"><span>Not now</span></button></I>
+                  <I n="Buttons" to="/components/controls/button"><button type="button" className="ctl-btn tertiary icon" aria-label="Speak"><Icon name="mic" size={24} /></button></I>
+                </div>
+              </div>
+            </div>
+          </DeviceFrame>
         </figure>
       </div></Inspector>
     </article>

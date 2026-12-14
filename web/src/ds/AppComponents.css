@@ -15,7 +15,7 @@
    a part can pin either with its own data-theme. */
 .app-x,.app-x [data-theme=bentley]{
   --app-glass:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 7%,transparent),color-mix(in srgb,var(--c-core-white) 10%,transparent) 42%,color-mix(in srgb,var(--c-core-white) 11%,transparent));
-  --app-glass-edge:inset 0 -1px 0 color-mix(in srgb,var(--c-core-white) 15%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c-core-black) 55%,transparent);
+  --app-glass-edge:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 8%,transparent);
   --app-glass-sel:color-mix(in srgb,var(--c-core-white) 8%,transparent);
   --app-cam-ring:var(--c-core-white);
   --app-car-body:transparent;
@@ -27,8 +27,8 @@
   --app-bezel:var(--c-core-off-black-400);
 }
 [data-theme^=daylight] .app-x,.app-x [data-theme=daylight]{
-  --app-glass:linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7%,var(--c-core-white)) 85%,transparent),color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 3.5%,var(--c-core-white)) 85%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 3%,var(--c-core-white)) 85%,transparent) 86%,var(--c-core-white));
-  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-black) 11%,transparent);
+  --app-glass:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 92%,transparent),color-mix(in srgb,var(--c-core-white) 76%,transparent));
+  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 90%,transparent),0 1px 2px color-mix(in srgb,var(--c-core-black) 6%,transparent),0 8px 20px color-mix(in srgb,var(--c-core-black) 10%,transparent);
   --app-glass-sel:color-mix(in srgb,var(--c-core-black) 7%,transparent);
   --app-cam-ring:transparent;
   --app-line:var(--action-primary);
@@ -42,10 +42,10 @@
 /* On the dark board Figma draws the light tab bar a shade deeper with a white selection. */
 [data-theme=bentley] .app-x [data-theme=daylight]{
   --app-glass:linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 10.5%,var(--c-core-white)) 85%,transparent),color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7.5%,var(--c-core-white)) 85%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7%,var(--c-core-white)) 85%,transparent));
-  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-black) 26%,transparent);
+  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 90%,transparent),0 8px 20px color-mix(in srgb,var(--c-core-black) 30%,transparent);
   --app-glass-sel:var(--c-core-white);
 }
-.app-glass{background:var(--app-glass);box-shadow:var(--app-glass-edge),0 8px 15px color-mix(in srgb,var(--c-core-black) 4%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--text-primary)}
+.app-glass{background:var(--app-glass);box-shadow:var(--app-glass-edge),0 8px 15px color-mix(in srgb,var(--c-core-black) 4%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--text-primary)}
 .app-gbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
 
 /* App / Header 402 x 54 */
@@ -236,14 +236,12 @@ button.app-info:focus-visible{outline-offset:-2px}
    One system (14 Dec): White is the only flat app. Dark follows the in-car look: glass cards with the
    top sheen on a black screen lit by the drive mode. Glass follows the in-car glass direction.
    ===================================================================================================== */
-.app-doors-top{position:absolute;left:168px;top:32px;height:140px;width:auto;display:none}
-[data-theme=bentley] .app-doors-car{display:none}
-[data-theme=bentley] .app-doors-top{display:block}
-[data-theme^=daylight] .app-doors-car{display:block}
-[data-theme^=daylight] .app-doors-top{display:none}
+.app-doors-top{position:absolute;left:168px;top:32px;height:140px;width:auto}
+.app-doors-car{display:none}
+.app-doors-top{display:block}
 /* Dark: in-car glass cards, inset from the edges with a gap between, on the lit black screen */
 [data-theme=bentley] :is(.app-range,.app-info,.app-doors,.app-remote,.app-note){
-  width:auto;margin:0 12px 12px;border-bottom:0;border-radius:var(--car-r,0px);
+  width:378px;margin:0 12px 12px;border-bottom:0;border-radius:var(--car-r,0px);
   background:linear-gradient(180deg,var(--glass-tint-top,rgba(255,255,255,.08)),var(--glass-tint-bottom,rgba(255,255,255,.03)));
   box-shadow:inset 0 1px 0 var(--icc-sheen,rgba(255,255,255,.16)),0 20px 60px -15px var(--glass-shadow,rgba(0,0,0,.7));
   -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
@@ -257,7 +255,9 @@ button.app-info:focus-visible{outline-offset:-2px}
 .sys-glass :is(.app-range,.app-info,.app-doors,.app-remote,.app-note){background:radial-gradient(150% 140% at 6% 112%,var(--g-glow),transparent 70%),linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);border-radius:0;box-shadow:var(--g-drop)}
 .sys-glass .app-dev-screen{background:radial-gradient(60% 40% at 20% 20%,rgb(143 166 208/.28),transparent 70%),radial-gradient(60% 40% at 85% 70%,rgb(230 214 188/.18),transparent 70%),radial-gradient(50% 30% at 40% 100%,rgb(244 246 250/.14),transparent 70%),#050505}
 /* half tiles sit two up, inside the same 12 px margins */
-[data-theme=bentley] .app-info.half{width:calc(50% - 17px);margin:0 0 12px 12px;display:inline-flex;vertical-align:top}
+[data-theme=bentley] .app-info.half{width:183px;margin:0 0 12px 12px;display:inline-flex;vertical-align:top}
+/* the doors card is drawn for 402; on the 378 card everything sits 12 to the left */
+[data-theme=bentley] .app-doors>*{margin-left:-12px}
 [data-theme=bentley] .app-info.half + .app-info.half{margin-left:12px}
 [data-theme^=daylight] .app-info.half{width:201px;margin:0}
 /* buttons: in Dark the in-car tertiary glass button; in Glass the glass recipe */
@@ -275,6 +275,9 @@ button.app-info:focus-visible{outline-offset:-2px}
 /* Nav bar titles are all caps, in Bentley Light (Jake, 14 Dec) */
 .app-inav .app-inav-t{text-transform:uppercase;font-weight:300}
 /* Glass: the header has no fill, the screen's light shows through */
-.sys-glass .app-inav,.sys-glass .app-atop{background:transparent}
+.sys-glass .app-inav,.sys-glass .app-atop,[data-theme=bentley] .app-inav,[data-theme=bentley] .app-atop{background:transparent}
+/* Android: the gesture bar carries the fill of the navigation bar above it */
+.app-dev-screen:has(.app-anav) .app-gesture{background:var(--surface-raised)}
+[data-theme^=daylight] .app-dev-screen:has(.app-anav) .app-gesture{background:var(--c-core-white)}
 /* the tab bar is frosted, as on a device: what scrolls under it blurs */
 .app-itab-pill{-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}

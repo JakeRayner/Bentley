@@ -8,27 +8,10 @@ import './board.css'
 import './Controls.css'
 import { Icon } from '../icons.jsx'
 import { XIcon, Spinner, Stage, Vars, Var, Spec, Groups, Group, TypeGrid, useTabLine, TabLine } from './Controls.kit.jsx'
-import * as App from './AppComponents.jsx'
 
 const isCar = exp => exp === 'car'
 // In-Car is dark only, whatever the light and dark switch says.
 const St = ({ exp, shellLight, ...rest }) => <Stage cls="ctl" exp={exp} shellLight={isCar(exp) ? false : shellLight} {...rest} />
-
-/* Icon buttons: Default, Selected. A group on the Buttons page. */
-function IconButtons({ car }) {
-  const [on, setOn] = useState([false, true])
-  return (
-    <Vars>
-      {on.map((v, i) => (
-        <Var key={i} name={['Default', 'Selected'][i]}>
-          <button type="button" className="ctl-ibtn" aria-label="Up" aria-pressed={v} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))}>
-            <XIcon name="chevronUp" size={24} />
-          </button>
-        </Var>
-      ))}
-    </Vars>
-  )
-}
 
 /* Switches: Off, On */
 function Switches({ exp, shellLight, raw }) {
@@ -205,46 +188,31 @@ function ToggleCards({ exp, shellLight, raw }) {
   )
 }
 
-/* Buttons: one group per hierarchy. States run down the side; sizes (or, for icon only, hierarchies) across the top. */
+/* Buttons: one set. One row per type, one column per state. Every button is 390 wide; the only other size is the
+   square icon button. Icon buttons are the same button with an icon: icon and text, icon alone at 390, icon alone square. */
 const B_STATES = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
 const B_KINDS = [['Primary', 'primary'], ['Secondary', 'secondary'], ['Tertiary', 'tertiary']]
 function Btn({ kind, size, state, car, raw }) {
   const label = raw ? 'Action' : 'Create your own'
-  const cls = `ctl-btn ${kind} ${size}` + (state === 'Pressed' ? ' is-pressed' : '')
-  // icon only: the same button, square, the label kept for screen readers
-  if (size === 'icon') {
-    const is = 24
-    if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner size={22} /></button>
-    return <button type="button" className={cls} aria-label={state === 'Success' ? 'Saved' : label} disabled={state === 'Disabled'}><Icon name={state === 'Success' ? 'check' : 'arrowRight'} size={is} /></button>
-  }
+  const sm = size === 'sm', square = size === 'icon', wide = size === 'wide', withIcon = size === 'it'
+  const cls = `ctl-btn ${kind} ${sm ? 'sm' : square ? 'icon' : 'lg'}` + (state === 'Pressed' ? ' is-pressed' : '')
   if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner size={22} /></button>
+  // icon alone: the same button, the label kept for screen readers
+  if (square || wide) return <button type="button" className={cls} aria-label={state === 'Success' ? 'Saved' : label} disabled={state === 'Disabled'}><Icon name={state === 'Success' ? 'check' : 'arrowRight'} size={24} /></button>
   if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={20} /><span>{raw ? 'Done' : 'Saved'}</span></button>
-  return <button type="button" className={cls} disabled={state === 'Disabled'}><span>{label}</span></button>
+  return <button type="button" className={cls} disabled={state === 'Disabled'}>{withIcon && <Icon name="arrowRight" size={20} />}<span>{label}</span></button>
 }
-// Laid out as the Figma button board (350:27774 dark, 163:11940 light): one row per type and size, one column per state.
-// Brand and In-Car share the grid and the sizes; only the styling changes.
-const B_ROWS = [['primary-lg', 'Primary'], ['primary-sm', 'Primary Small'], ['secondary-lg', 'Secondary'], ['secondary-sm', 'Secondary Small'], ['tertiary-lg', 'Tertiary'], ['tertiary-sm', 'Tertiary Small'], ['text-lg', 'Text']]
-const I_ROWS = B_KINDS.map(([t, k]) => [k + '-icon', t])
+const B_ROWS = [['primary-lg', 'Primary'], ['primary-sm', 'Primary Small'], ['secondary-lg', 'Secondary'], ['secondary-sm', 'Secondary Small'], ['tertiary-lg', 'Tertiary'], ['tertiary-sm', 'Tertiary Small'], ['text-lg', 'Text'],
+  ...B_KINDS.map(([t, k]) => [k + '-it', t + ' Icon and Text']), ...B_KINDS.map(([t, k]) => [k + '-wide', t + ' Icon']), ...B_KINDS.map(([t, k]) => [k + '-icon', t + ' Icon Small'])]
 const B_COLS = B_STATES.map(s => [s, s])
 function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const cell = (rk, st) => { const [kind, size] = rk.split('-'); return <Btn kind={kind} size={size} state={st} car={car} raw={raw} /> }
   // One button set for every mode and every experience: Light is Bentley Green, Dark is solid white, Glass is glass.
-  const rows = B_ROWS, irows = I_ROWS
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={rows} cell={cell} min={164} labelW={132} className="tg-btns" /></Group>
-        <Group title="Icon Only"><TypeGrid label="Icon only buttons, by hierarchy and state" cols={B_COLS} rows={irows} cell={cell} /></Group>
-        <Group title="Icon Button"><IconButtons car={car} /></Group>
-        {/* the app's own action button: Brand only, drawn by the app components */}
-        {App.AppButton && (
-          <Group title="App Button">
-            <Vars className="app-x">
-              {['primary', 'secondary'].map(v => <Var key={v} name={v[0].toUpperCase() + v.slice(1)}><App.AppButton variant={v} /></Var>)}
-            </Vars>
-          </Group>
-        )}
+        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={B_ROWS} cell={cell} min={390} labelW={220} className="tg-btns" /></Group>
       </Groups>
     </St>
   )
@@ -387,17 +355,15 @@ export const PARTS = [
 <Button hierarchy="tertiary" loading>Action</Button>
 <Button hierarchy="text" disabled>Action</Button>
 <Button hierarchy="primary" fullWidth>Action</Button>
+<Button hierarchy="primary" icon="arrow-right">Action</Button>
 <Button hierarchy="primary" icon="arrow-right" label="Action" />
-<IconButton icon="chevron-up" label="Label" />
-<IconButton icon="chevron-up" label="Label" selected />
-<AppButton icon="lock" label="Lock" onPress={lock} />
-<AppButton icon="lock" label="Lock" variant="secondary" onPress={lock} />`,
+<Button hierarchy="primary" icon="arrow-right" label="Action" size="icon" />`,
     exCode: `<Button hierarchy="primary" fullWidth onClick={create}>Create your own</Button>
 <Button hierarchy="secondary" fullWidth onClick={book}>Book a test drive</Button>
 
-<IconButton icon="previous" label="Previous track" onClick={previous} />
-<IconButton icon="play" label="Play" selected={playing} onClick={toggle} />
-<IconButton icon="next" label="Next track" onClick={next} />`,
+<Button hierarchy="secondary" size="icon" icon="previous" label="Previous track" onClick={previous} />
+<Button hierarchy="secondary" size="icon" icon="play" label="Play" onClick={toggle} />
+<Button hierarchy="secondary" size="icon" icon="next" label="Next track" onClick={next} />`,
   },
   {
     id: 'radios', title: 'Radio and Checkbox', sec: 'overview', themes: true, raw: true, Example: perExp(ExRadioCheckbox), Render: perExp(RadioCheckbox),

@@ -1,9 +1,8 @@
-// Ask Bentley: the assistant's presence, as the Figma set "Assistant / Ask Bentley" (711:1685, Design System page,
-// section 754:23190). A glass orb that takes the drive mode's colour, in four states. 280 x 280 with the orb at 204.
-// Idle: the orb and a soft glow. Listening: two thin rings (50% and 22%). Thinking: an arc along the bottom and a
-// short arc at the top, turning. Speaking: the orb 6% larger with three rings.
-// The orb artwork is a placeholder generated with AI (Jake, 14 Dec, "for now"); the Brand Book rules out AI-generated
-// imagery, so a rendered orb replaces it before anything ships.
+// Ask Bentley: the assistant's presence. A crystal orb in three states, from Jake's artwork (Figma, NEW DESIGNS:
+// Default 791:118556, Thinking 791:118555, Speaking 791:118554, each 400 x 400 with the orb centred and the same size).
+// Default: the orb. Thinking: two arcs of light round it. Speaking: rings rippling out.
+// The artwork sat on black; the black is taken out of the files, so the orb is light on whatever is behind it.
+// It belongs on a dark surface (Dark and Glass). The drive mode colours the glow behind it.
 import React, { useState } from 'react'
 import './board.css'
 import './Controls.css'
@@ -11,43 +10,33 @@ import './Assistant.css'
 import { Stage, Vars, Var, Groups, Group } from './Controls.kit.jsx'
 
 export const MODES = [['bentley', 'Bentley', '#E6ECF2'], ['comfort', 'Comfort', '#FFB25A'], ['sport', 'Sport', '#4DA3FF'], ['refresh', 'Refresh', '#6FE08A']]
-export const STATES = ['Idle', 'Listening', 'Thinking', 'Speaking']
+export const STATES = ['Default', 'Thinking', 'Speaking']
+const FILE = { default: 'default', idle: 'default', listening: 'default', thinking: 'thinking', speaking: 'speaking' }
 
-export function AskBentley({ mode = 'bentley', state = 'Idle', size = 280 }) {
+export function AskBentley({ mode = 'bentley', state = 'Default', size = 280 }) {
   const m = MODES.find(x => x[0] === mode) || MODES[0]
-  const s = state.toLowerCase()
+  const s = FILE[state.toLowerCase()] || 'default'
   return (
-    <div className={'ab ab-' + s} style={{ '--ab-c': m[2], width: size, height: size, '--ab-k': size / 280 }} role="img" aria-label={'Ask Bentley, ' + s + ', ' + m[1] + ' mode'}>
+    <div className={'ab ab-' + s} style={{ '--ab-c': m[2], width: size, height: size }} role="img" aria-label={'Ask Bentley, ' + s + ', ' + m[1] + ' mode'}>
       <span className="ab-glow" aria-hidden="true" />
-      {s === 'listening' && <><i className="ab-ring r1" aria-hidden="true" /><i className="ab-ring r2" aria-hidden="true" /></>}
-      {s === 'speaking' && <><i className="ab-ring r1" aria-hidden="true" /><i className="ab-ring r2" aria-hidden="true" /><i className="ab-ring r3" aria-hidden="true" /></>}
-      {s === 'thinking' && (
-        <svg className="ab-arcs" viewBox="0 0 280 280" fill="none" aria-hidden="true">
-          <path d="M46.5 218.4A122 122 0 0 0 233.5 218.4" />
-          <path d="M108.4 22.2A122 122 0 0 1 171.6 22.2" />
-        </svg>
-      )}
-      <img className="ab-orb" src={'./ds/assistant/orb-' + m[0] + '.webp'} alt="" width="204" height="204" />
+      <img className="ab-orb" src={'./ds/assistant/orb-' + s + '.webp'} alt="" width="400" height="400" />
     </div>
   )
 }
 
-function AskBentleyPart({ shellLight }) {
+function AskBentleyPart() {
   return (
     <Stage exp="car" shellLight={false} cls="ctl">
       <Groups>
-        {MODES.map(([id, name]) => (
-          <Group key={id} title={name}>
-            <Vars>{STATES.map(st => <Var key={st} name={st}><AskBentley mode={id} state={st} size={232} /></Var>)}</Vars>
-          </Group>
-        ))}
+        <Group title="States"><Vars>{STATES.map(st => <Var key={st} name={st}><AskBentley state={st} size={280} /></Var>)}</Vars></Group>
+        <Group title="Drive Mode Light"><Vars>{MODES.map(([id, name]) => <Var key={id} name={name}><AskBentley mode={id} size={200} /></Var>)}</Vars></Group>
       </Groups>
     </Stage>
   )
 }
 // Example: in use, with the state and the mode to try
 function AskBentleyExample() {
-  const [mode, setMode] = useState('bentley'), [state, setState] = useState('Listening')
+  const [mode, setMode] = useState('bentley'), [state, setState] = useState('Speaking')
   return (
     <Stage exp="car" shellLight={false} cls="ctl">
       <div className="ab-ex">
@@ -61,9 +50,8 @@ function AskBentleyExample() {
 }
 
 export const PARTS = [
-  { id: 'ask-bentley', title: 'Ask Bentley', Render: AskBentleyPart, Example: AskBentleyExample, code: `<AskBentley mode="bentley" state="Idle" />
-<AskBentley mode="comfort" state="Listening" />
-<AskBentley mode="sport" state="Thinking" />
-<AskBentley mode="refresh" state="Speaking" size={280} />` },
+  { id: 'ask-bentley', title: 'Ask Bentley', Render: AskBentleyPart, Example: AskBentleyExample, code: `<AskBentley state="Default" />
+<AskBentley state="Thinking" />
+<AskBentley state="Speaking" mode="comfort" size={280} />` },
 ]
 export default function Assistant() { return null }

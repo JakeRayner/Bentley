@@ -181,8 +181,8 @@
 .ctl-car .ctl-card:disabled .ctl-sw{opacity:.5}
 
 /* ---------- button ---------- */
-.ctl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:320px;height:56px;font-size:15px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.ctl-btn.sm{width:240px;height:44px;font-size:13px;line-height:18px}
+.ctl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:390px;max-width:100%;height:56px;font-size:15px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ctl-btn.sm{width:390px;height:44px;font-size:13px;line-height:18px}
 .ctl-btn:disabled{cursor:not-allowed}
 .ctl-btn[aria-busy=true]{cursor:progress}
 .ctl-btn.text{width:auto;height:32px}
@@ -230,9 +230,8 @@
 
 /* ---------- buttons in the type grid: large fills its column, small is three quarters of it, centred (as the Figma board) ---------- */
 .ctl-stage .tg-c{justify-items:center}
-.tg .ctl-btn{width:100%}
-.tg .ctl-btn.sm{width:75%}
-.tg .ctl-btn.text,.tg .ctl-btn.icon{width:auto}
+.tg .ctl-btn,.tg .ctl-btn.sm{width:390px}
+.tg .ctl-btn.text{width:auto}
 .tg .ctl-btn.icon{width:56px}
 
 /* ---------- in-car (14 Dec, Jake): two buttons only, Tertiary (glass) and Text. Anything still asking for primary or

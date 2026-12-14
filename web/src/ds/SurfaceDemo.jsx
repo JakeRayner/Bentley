@@ -104,7 +104,7 @@ const C1 = ['widget-media', 'widget-navigation', 'widget-weather', 'widget-assis
 const C2 = ['widget-agenda', 'widget-drive-mode']
 const C3 = ['widget-calls']
 const C4 = ['widget-range', 'widget-climate', 'widget-charging', 'widget-energy', 'widget-seats']
-const CANVAS = 1832 // the examples are laid out at this width, then drawn smaller to fit the page
+const CANVAS = 2264 // the examples are laid out at this width (every widget at its real size), then drawn smaller to fit the page
 
 export default function SurfaceDemo({ surface, mode = 'bentley' }) {
   const glass = surface === 'glass', light = surface === 'white'

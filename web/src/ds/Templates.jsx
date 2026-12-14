@@ -55,7 +55,7 @@ function KombiBase({ gear = 'D', telltales = true }) {
     </>
   )
 }
-const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M57.5 .5L562 .5L644 91.5L1 91.5Z" /></svg>
+const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M30.78 42.48C47.21 16.06 76.11 0 107.22 0L522.25 0C547.8 0 572.14 10.86 589.21 29.87L645 92L0 92L30.78 42.48Z" /></svg>
 // An IOD example in a side slot (Kombi / IOD by position, Left or Right): 400 wide, top at 64.
 const SideIod = ({ x, tone = 'info', title, body, icon }) => <div className="tp-iod" style={{ left: x }}><Iod tone={tone} title={title} body={body} icon={icon} /></div>
 export const Kombi = ({ label, children, gear, telltales, iods = [], back, s }) => (

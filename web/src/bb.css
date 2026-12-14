@@ -108,6 +108,8 @@
 @media (min-width:901px){.bb .pp-codebox .pp-code pre{padding-top:0;padding-right:96px}}
 /* Brand or In-Car: In-Car is dark only. On a light page the part sits on a panel of the in-car black; on a dark page the page is that black already. */
 .bb .pp-ex.pp-car{color:var(--text-primary)}
+/* in-car pages: the parts never sit on the edge of the black */
+.bb[data-theme=bentley] .pp-ex>.col-set{padding:32px}
 .bb[data-theme^=daylight] .pp-ex.pp-car{padding:32px;background:var(--surface-canvas)}
 @media (max-width:900px){.bb[data-theme^=daylight] .pp-ex.pp-car{padding:16px}}
 /* Home: the light and dark switch lines up with the content, 80 in and 40 down (Figma 525:218) */

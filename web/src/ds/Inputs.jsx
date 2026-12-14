@@ -167,7 +167,7 @@ function Kinds({ exp, shellLight, raw }) {
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        <Group title="Inputs"><TypeGrid className="inp-grid" label="Inputs, by type and state" cols={STATES} rows={ROWS.map(r => [r.id, r.title])} cell={cell} min={140} labelW={116} /></Group>
+        <Group title="Inputs"><TypeGrid className="inp-grid" label="Inputs, by type and state" cols={STATES} rows={ROWS.map(r => [r.id, r.title])} cell={cell} min={390} labelW={116} /></Group>
         {car && <Group title="Voice Search"><Voice /></Group>}
       </Groups>
     </St>

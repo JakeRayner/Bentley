@@ -60,7 +60,7 @@ function StepBar({ mobile }) {
     </nav>
   )
 }
-const StepBarPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><StepBar /></Stage>
+const StepBarPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Desktop"><StepBar /></Var><Var name="Mobile"><StepBar mobile /></Var></Vars></Stage>
 const MobileStepsPart = ({ shellLight }) => <Stage shellLight={shellLight}><StepBar mobile /></Stage>
 
 // A pair of the same option, not selected and selected, as on the board. Picking one selects it.
@@ -200,7 +200,10 @@ function CommissionBar({ theme = 'light' }) {
 }
 const CommissionBarPart = ({ shellLight }) => (
   <Stage fill min={1280} shellLight={shellLight}>
-    <CommissionBar theme={shellLight ? 'light' : 'dark'} />
+    <Vars col>
+      <Var name="Desktop"><CommissionBar theme={shellLight ? 'light' : 'dark'} /></Var>
+      <Var name="Mobile"><div className="cfc-mcta"><div className="cfc-mcta-row"><span className="cfc-mcta-t">Torcal First Edition</span><span className="cfc-mcta-code">EXWW8XMW</span></div><WBtn kind="primary" block>Continue</WBtn></div></Var>
+    </Vars>
   </Stage>
 )
 

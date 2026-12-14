@@ -54,6 +54,7 @@
 
 /* ---- Web / Menu ---- */
 .wc-menu{width:390px;padding:24px 16px 48px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-menu.desktop{width:480px;padding:32px 40px 64px}
 .wc-menu-close{display:flex;justify-content:flex-end;padding-bottom:24px}
 .wc-menu-close button{display:block}
 .wc-menu ul{list-style:none;margin:0;padding:0}
@@ -108,6 +109,11 @@
 .wc-intro{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;max-width:1440px;padding:120px 240px;background:var(--surface-canvas);color:var(--text-primary);text-align:center}
 .wc-actions{display:flex;gap:16px}
 .wc-intro.mobile{width:390px;padding:64px 24px}
+/* Glass needs something behind it: the intro sits on a photograph, darkened, so the glass buttons have light to hold */
+.wc-intro{position:relative;isolation:isolate}
+.wc-intro-img{display:none;position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.wc-intro-img::after{content:'';position:absolute;inset:0;background:rgb(0 0 0/.62)}
+.sys-glass .wc-intro-img{display:block}
 .wc-intro.mobile .wc-h{font-size:28px;line-height:38px}
 .wc-intro.mobile .wc-actions{align-self:stretch;flex-direction:column;gap:12px}
 
@@ -133,6 +139,7 @@
 /* ---- Web / Card ---- */
 .wc-card{display:flex;flex-direction:column;gap:16px;width:320px;color:var(--text-primary)}
 .wc-card img{width:320px;height:440px;object-fit:cover}
+.wc-card.mobile,.wc-card.mobile img{width:358px}
 .wc-r .wc-card-t{font-size:24px;line-height:33px}
 .wc-card-txt{display:flex;flex-direction:column;gap:4px}
 .wc-card-b{font-size:16px;font-weight:300;line-height:1.5;color:var(--text-secondary)}
@@ -150,4 +157,7 @@
 /* the design system Button inside web and configurator parts: the wrapper only carries the theme */
 .wc-dsbtn{display:inline-flex;min-width:0;background:none;padding:0;box-shadow:none}
 .wc-dsbtn:has(.full){display:flex;width:100%}
+/* on a web page the button is as wide as the layout asks: 320, or 240 small. The component itself is 390. */
+.wc-dsbtn .ctl-btn:not(.full):not(.text){width:320px}
+.wc-dsbtn .ctl-btn.sm:not(.full):not(.text){width:240px}
 .wc-dsbtn[data-theme=bentley] .ctl-btn.secondary{background:none}
