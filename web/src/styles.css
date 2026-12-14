@@ -289,3 +289,7 @@ th{font-weight:400}
 .dialog.sheet{width:320px}.dialog.sheet .row{display:grid;grid-template-columns:1fr 1fr}
 .navbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:56px;border-bottom:1px solid var(--stroke-hairline);background:var(--surface-canvas)}
 .navbar .t{text-align:center;font-weight:400}.navbar button{width:48px;height:48px;display:grid;place-items:center}
+
+/* Drive modes, 14 Dec (Jake): Dirt & Trail is a warm brown, never pink; Snow & Grass is teal, not white */
+[data-theme=dirt-trail]{--accent:#c9a27a;--accent-strong:#8a5a36;--accent-subtle:#2a1a0e;--accent-deep:#3a2414;--accent-neon-start:#8a5a36;--accent-neon-end:#6b4426;--accent-glow:#b07850}
+[data-theme=snow-grass]{--accent:#9ccbbe;--accent-strong:#5e9486;--accent-subtle:#16292a;--accent-deep:#1e3a34;--accent-neon-start:#5e9486;--accent-neon-end:#3f7366;--accent-glow:#7eb4a5}

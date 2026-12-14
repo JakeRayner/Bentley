@@ -19,9 +19,9 @@ const MODES = [
   { id: 'refresh', theme: 'refresh', name: 'Refresh', title: 'Refresh', icon: 'refresh', desc: 'A natural boost for body and mind',
     grad: ['#2F7420', '#44822C'], on: '#FFFFFF', accent: '#9CC46A', second: '#2D6A22', deep: '#1C3A14', calm: '#4F8A30', off: '#15280F', note: 'Green' },
   { id: 'dirt-trail', theme: 'dirt-trail', name: 'Dirt & Trail', title: 'Dirt & Trail', icon: 'dirt', desc: 'Optimised stability and clearance for rugged terrain',
-    grad: ['#F3E6E0', '#B98674'], on: '#040404', accent: '#F4EBE7', second: '#7A3E14', deep: '#40282E', calm: '#B5806C', off: '#2E1A0A', note: 'Earth, brown orange' },
+    grad: ['#8A5A36', '#6B4426'], on: '#FFFFFF', accent: '#C9A27A', second: '#7A4A26', deep: '#3A2414', calm: '#8A5A36', off: '#2A1A0E', note: 'Earth: warm brown, never pink' },
   { id: 'snow-grass', theme: 'snow-grass', name: 'Snow & Grass', title: 'Snow & Grass', icon: 'snow', desc: 'Enhanced traction and control on slippery surfaces',
-    grad: ['#F4F6F8', '#96A3B0'], on: '#040404', accent: '#EEF1F4', second: '#7FA79B', deep: '#272C33', calm: '#8A96A2', off: '#1E2A26', note: 'Ice grey, grey emerald' },
+    grad: ['#5E9486', '#3F7366'], on: '#FFFFFF', accent: '#9CCBBE', second: '#7FA79B', deep: '#1E3A34', calm: '#5E9486', off: '#16292A', note: 'Teal, as the frost on grass' },
 ]
 const SW = [['accent', 'Accent', 'Icons, needle'], ['second', 'Second', 'Crystal, streaks'], ['deep', 'Background', 'Mode background', true], ['calm', 'Calm selected', 'Quiet selection'], ['off', 'Switch off', 'Off track']]
 
@@ -43,9 +43,9 @@ export function ModeTile({ m }) {
       <h3>{m.name}</h3>
       <p>{m.desc}</p>
       <div className="dm-sw" aria-hidden="true">
-        {[m.accent, m.off, `color-mix(in srgb,${m.accent} 24%,#040404)`, `color-mix(in srgb,${m.accent} 70%,#040404)`].map((c, i) => <i key={i} style={{ background: c }} />)}
+        {[m.accent, m.second, `linear-gradient(135deg,${m.deep},#040404)`, m.calm, m.off].map((c, i) => <i key={i} style={{ background: c }} />)}
       </div>
-      <p className="dm-cap">Accent, subtle, glow 24, glow 70</p>
+      <p className="dm-cap">Accent, second, background, calm selected, switch off</p>
       <p className="dm-note">{m.note}</p>
       <div className="dm-cur"><span>Curated Experience</span><button className="switch" role="switch" aria-checked={on} aria-label={`Curated Experience, ${m.title}`} onClick={() => setOn(!on)} /></div>
     </div>

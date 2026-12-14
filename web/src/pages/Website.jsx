@@ -6,6 +6,7 @@ import '../ds/WebComponents.css'
 import { Header, Hero, SectionIntro, AnchorNav, Footer, Card, Accordion } from '../ds/WebComponents.jsx'
 import { FrostedPanel, FeatureStack } from '../ds/WebImagery.jsx'
 import './website.css'
+import { Inspector, I } from '../docs/Inspect.jsx'
 
 const OWN = [
   ['Connected at all times', 'See where your Torcal is, how much charge it has and whether it is locked, wherever you are.'],
@@ -25,15 +26,15 @@ const CARDS = [
 function Home() {
   return (
     <>
-      <Header theme="light" breakpoint="desktop" />
-      <Hero title="The all-new Torcal" sub="The first all-electric Bentley" />
-      <SectionIntro eyebrow="Since 1919" title="Bentley Motors" body="From W.O. Bentley, who founded Bentley Motors in 1919, to a team of over 4,000 people in Crewe today. In 2020 we launched Beyond100, our plan to lead the way in sustainable automotive craft." />
-      <div className="wx-cards">{CARDS.map(([img, t, b]) => <Card key={t} img={img} alt={t} title={t} body={b} />)}</div>
-      <FrostedPanel align="left" image="webHero" title="Mulliner" body="The bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" />
-      <FrostedPanel align="centre" image="hero" />
-      <FrostedPanel align="right" image="owner" title="Ownership" body="Discover a connected ownership experience, from the app on your phone to the car on your drive." action="Explore" />
-      <FeatureStack image="left" title="About Bentley" body="Bentley is on an extraordinary journey into the future, one in which sustainability will be paramount." />
-      <Footer breakpoint="desktop" />
+      <I n="Header" to="/components/web/header"><Header theme="light" breakpoint="desktop" /></I>
+      <I n="Hero" to="/components/web/hero"><Hero title="The all-new Torcal" sub="The first all-electric Bentley" /></I>
+      <I n="Section Intro" to="/components/web/section-intro"><SectionIntro eyebrow="Since 1919" title="Bentley Motors" body="From W.O. Bentley, who founded Bentley Motors in 1919, to a team of over 4,000 people in Crewe today. In 2020 we launched Beyond100, our plan to lead the way in sustainable automotive craft." /></I>
+      <div className="wx-cards">{CARDS.map(([img, t, b]) => <I key={t} n="Card" to="/components/web/card"><Card img={img} alt={t} title={t} body={b} /></I>)}</div>
+      <I n="Banner" to="/components/web/banner"><FrostedPanel align="left" image="webHero" title="Mulliner" body="The bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></I>
+      <I n="Banner" to="/components/web/banner"><FrostedPanel align="centre" image="hero" /></I>
+      <I n="Banner" to="/components/web/banner"><FrostedPanel align="right" image="owner" title="Ownership" body="Discover a connected ownership experience, from the app on your phone to the car on your drive." action="Explore" /></I>
+      <I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="left" title="About Bentley" body="Bentley is on an extraordinary journey into the future, one in which sustainability will be paramount." /></I>
+      <I n="Footer" to="/components/web/footer"><Footer breakpoint="desktop" /></I>
     </>
   )
 }
@@ -43,18 +44,18 @@ function Range() {
   const go = a => { setCurrent(a); const el = root.current && root.current.querySelector('[data-anchor="' + a + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   return (
     <div ref={root}>
-      <Header theme="light" breakpoint="desktop" />
-      <Hero />
-      <SectionIntro eyebrow="Torcal" title="The first all-new Bentley in a decade" body="The new Torcal brings a groundbreaking vision to the electric age, with a progressive design and a cabin shaped around the people inside it." actions={[]} />
-      <div className="wx-sticky"><AnchorNav breakpoint="desktop" current={current} onChange={go} /></div>
-      <div data-anchor="The Range"><SectionIntro /></div>
-      <div data-anchor="Torcal S"><FeatureStack image="right" title="Torcal S" body="Delivering 876 bhp and 1,350 Nm of torque, the Torcal S is the most powerful production Bentley ever built." /></div>
-      <div data-anchor="Torcal"><FeatureStack image="left" title="Torcal" body="The Torcal offers the perfect balance of exhilarating electric performance and progressive design." /></div>
-      <div data-anchor="Accessories"><FeatureStack image="right" title="Accessories and aftersales service" body="Genuine Bentley accessories to personalise and protect your Torcal, from carbon fibre styling to tailored covers." /></div>
-      <div data-anchor="Ownership"><FeatureStack image="left" title="A digital ownership experience" body="Every Torcal is connected. Charge, park and control your car from your phone." /></div>
-      <div className="wx-own">{OWN.map(([q, a]) => <Accordion key={q} title={q}><p>{a}</p></Accordion>)}</div>
-      <FrostedPanel align="centre" image="hero" eyebrow="Torcal" title="Create your Torcal" body="Choose your paint, wheels and interior, then save your commissioning code." action="Create your own" />
-      <Footer breakpoint="desktop" />
+      <I n="Header" to="/components/web/header"><Header theme="light" breakpoint="desktop" /></I>
+      <I n="Hero" to="/components/web/hero"><Hero /></I>
+      <I n="Section Intro" to="/components/web/section-intro"><SectionIntro eyebrow="Torcal" title="The first all-new Bentley in a decade" body="The new Torcal brings a groundbreaking vision to the electric age, with a progressive design and a cabin shaped around the people inside it." actions={[]} /></I>
+      <div className="wx-sticky"><I n="Anchor Nav" to="/components/web/anchor-nav"><AnchorNav breakpoint="desktop" current={current} onChange={go} /></I></div>
+      <div data-anchor="The Range"><I n="Section Intro" to="/components/web/section-intro"><SectionIntro /></I></div>
+      <div data-anchor="Torcal S"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="right" title="Torcal S" body="Delivering 876 bhp and 1,350 Nm of torque, the Torcal S is the most powerful production Bentley ever built." /></I></div>
+      <div data-anchor="Torcal"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="left" title="Torcal" body="The Torcal offers the perfect balance of exhilarating electric performance and progressive design." /></I></div>
+      <div data-anchor="Accessories"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="right" title="Accessories and aftersales service" body="Genuine Bentley accessories to personalise and protect your Torcal, from carbon fibre styling to tailored covers." /></I></div>
+      <div data-anchor="Ownership"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="left" title="A digital ownership experience" body="Every Torcal is connected. Charge, park and control your car from your phone." /></I></div>
+      <div className="wx-own">{OWN.map(([q, a]) => <I key={q} n="Accordion" to="/components/web/accordion"><Accordion title={q}><p>{a}</p></Accordion></I>)}</div>
+      <I n="Banner" to="/components/web/banner"><FrostedPanel align="centre" image="hero" eyebrow="Torcal" title="Create your Torcal" body="Choose your paint, wheels and interior, then save your commissioning code." action="Create your own" /></I>
+      <I n="Footer" to="/components/web/footer"><Footer breakpoint="desktop" /></I>
     </div>
   )
 }
@@ -64,7 +65,7 @@ export default function Website({ shellLight }) {
     <article className="bd pp wx">
       <header className="pp-head"><h1>Website</h1><p className="pp-desc">The Home and Torcal range pages, built from the web components only, as the Figma designs.</p></header>
       <div className="pp-bar"><div className="pp-seg" role="group" aria-label="Page">{[['home', 'Home'], ['range', 'Torcal Range']].map(([k, l]) => <button key={k} type="button" aria-pressed={page === k} onClick={() => setPage(k)}>{l}</button>)}</div></div>
-      <div className="wx-page wc-r" data-theme="daylight">{page === 'home' ? <Home /> : <Range />}</div>
+      <Inspector><div className="wx-page wc-r" data-theme="daylight">{page === 'home' ? <Home /> : <Range />}</div></Inspector>
     </article>
   )
 }

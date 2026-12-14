@@ -175,17 +175,28 @@ function SheetMotion(p) {
   )
 }
 
-// 10. Drive mode: colour and light cross-fade, nothing moves
-const MODE_C = [['Bentley', '#F2F4F7'], ['Comfort', '#E0541E'], ['Sport', '#5AA5F2'], ['Refresh', '#9CC46A']]
+// 10. Drive mode, as in the car: the mode marks sit on a strip with the chosen one held in the centre ring.
+// Turning the dial slides the strip one mark; the ring, the mark and the light take the new colour together. 560 ms, easing out.
+const MODE_C = [['bentley', 'Bentley', 'b', '#F2F4F7'], ['comfort', 'Comfort', 'comfort', '#E0541E'], ['sport', 'Sport', 'sport', '#5AA5F2'], ['refresh', 'Refresh', 'refresh', '#9CC46A'], ['dirt-trail', 'Dirt & Trail', 'dirt', '#B07850'], ['snow-grass', 'Snow & Grass', 'snow', '#7EB4A5']]
 function ModeMotion(p) {
   const [i, setI] = useState(0)
-  const play = async () => { for (const n of [1, 2, 3, 0]) { setI(n); await wait(1500) } }
+  const n = MODE_C.length
+  const turn = d => setI(x => x + d)
+  const play = async () => { for (let k = 0; k < n; k++) { turn(1); await wait(1100) } }
+  const at = ((i % n) + n) % n, [, name, , col] = MODE_C[at]
+  const strip = [-2, -1, 0, 1, 2].map(o => o)
   return (
-    <Card {...p} title="Drive Mode" onPlay={play} spec={[['Light and colour', 'ambient, bentley, cross-fade'], ['Movement', 'none']]}>
-      <div className="mc-screen mc-mode" style={{ '--mc-c': MODE_C[i][1] }}>
+    <Card {...p} title="Drive Mode" onPlay={play} spec={[['Strip, ring, light', 'together, 560 ms, ease out'], ['Mode name', 'softens in, 560 ms'], ['Dial', 'one detent per mode']]}>
+      <div className="mc-screen mc-dm" style={{ '--mc-c': col }}>
         <span className="mc-mode-l" aria-hidden="true" />
-        <b>{MODE_C[i][0]}</b>
-        <div className="mc-mode-b">{MODE_C.map(([n], k) => <button key={n} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{n}</button>)}</div>
+        <div className="mc-dm-strip" role="radiogroup" aria-label="Drive mode">
+          <div className="mc-dm-track" style={{ transform: `translateX(calc(${-i} * 88px))` }}>
+            {Array.from({ length: n * 7 }, (_, k) => k - n * 3).map(k => { const m = MODE_C[((k % n) + n) % n]; return <button key={k} type="button" role="radio" aria-checked={k === i} aria-label={m[1]} className={'mc-dm-mark' + (k === i ? ' on' : '')} style={{ left: `calc(50% - 44px + ${k} * 88px)` }} onClick={() => setI(k)}><Icon name={m[2]} size={30} /></button> })}
+          </div>
+          <i className="mc-dm-ring" aria-hidden="true" />
+        </div>
+        <b key={at} className="mc-dm-name gl-swap">{name}</b>
+        <button type="button" className="mc-dial" aria-label="Turn the drive mode dial" onClick={() => turn(1)} style={{ '--r': i * 60 + 'deg' }}><i /></button>
       </div>
     </Card>
   )

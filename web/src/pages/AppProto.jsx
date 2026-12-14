@@ -6,6 +6,7 @@ import '../ds/AppComponents.css'
 import '../ds/Controls.css'
 import { IosNavBar, NavAction, IosTabBar, CarCarousel, Greeting, VehicleNameAndStatus, Range, InfoCell, RemoteCard, AppButton, AppTabs, Banner, NotificationRow, DeviceFrame } from '../ds/AppComponents.jsx'
 import './appx.css'
+import { Inspector, I } from '../docs/Inspect.jsx'
 
 const ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAction key="b" icon="bell" label="Notifications" />]
 const Bar = ({ title }) => <div className="ax-nav"><IosNavBar type="standard" title={title}>{ACTIONS}</IosNavBar></div>
@@ -20,9 +21,9 @@ function Phone({ tab, setTab, children, title }) {
   return (
     <DeviceFrame platform="ios">
       <div className="ax-screen">
-        <Bar title={title} />
+        <I n="Nav Bar" to="/components/app/nav-bar"><Bar title={title} /></I>
         <div className="ax-body">{children}</div>
-        <div className="ax-tabs"><IosTabBar selected={tab} onSelect={setTab} /></div>
+        <I n="Tab Bar" to="/components/app/tab-bar"><div className="ax-tabs"><IosTabBar selected={tab} onSelect={setTab} /></div></I>
       </div>
     </DeviceFrame>
   )
@@ -34,30 +35,30 @@ export default function AppProto() {
   return (
     <article className="bd pp">
       <header className="pp-head"><h1>App</h1><p className="pp-desc">Dashboard, Car remote and Notifications, built from the app components only, as the Figma designs.</p></header>
-      <div className="ax-row">
+      <Inspector><div className="ax-row app-x">
         <figure className="ax-fig"><figcaption className="bd-cap">Dashboard</figcaption>
           <Phone title="Dashboard" tab={tab} setTab={setTab}>
-            <CarCarousel index={car} onChange={setCar} />
-            <Greeting />
-            <VehicleNameAndStatus><AppButton icon="lock" label="Lock" /><AppButton icon="unlock" label="Unlock" /></VehicleNameAndStatus>
-            <Range />
-            <div className="ax-cells"><InfoCell icon="gauge" label="Mileage" value="1,919 mi" width="half" /><InfoCell icon="sun" label="Lights" value="Off" width="half" /></div>
+            <I n="Car Carousel" to="/components/app/car-carousel"><CarCarousel index={car} onChange={setCar} /></I>
+            <I n="Greeting" to="/components/app/greeting"><Greeting /></I>
+            <I n="Vehicle Name And Status" to="/components/app/vehicle-name-and-status"><VehicleNameAndStatus><AppButton icon="lock" label="Lock" /><AppButton icon="unlock" label="Unlock" /></VehicleNameAndStatus></I>
+            <I n="Range" to="/components/app/range"><Range /></I>
+            <I n="Info Cell" to="/components/app/info-cell"><div className="ax-cells"><InfoCell icon="gauge" label="Mileage" value="1,919 mi" width="half" /><InfoCell icon="sun" label="Lights" value="Off" width="half" /></div></I>
           </Phone>
         </figure>
         <figure className="ax-fig"><figcaption className="bd-cap">Car Remote</figcaption>
           <Phone title="Car remote" tab="Remote" setTab={setTab}>
-            <RemoteCard title="Activate climate" status="inactive" />
-            <RemoteCard title="Remote parking" status="error" message="Preconditions not met" />
+            <I n="Remote Card" to="/components/app/remote-card"><RemoteCard title="Activate climate" status="inactive" /></I>
+            <I n="Remote Card" to="/components/app/remote-card"><RemoteCard title="Remote parking" status="error" message="Preconditions not met" /></I>
           </Phone>
         </figure>
         <figure className="ax-fig"><figcaption className="bd-cap">Notifications</figcaption>
           <Phone title="Notifications" tab="Alerts" setTab={setTab}>
-            <AppTabs selected={alerts} onChange={setAlerts} />
-            <Banner />
-            {NOTES.map(([t, d, b], i) => <NotificationRow key={i} title={t} date={d} body={b} />)}
+            <I n="Header Tabs" to="/components/app/tabs"><AppTabs selected={alerts} onChange={setAlerts} /></I>
+            <I n="Banner" to="/components/app/banner"><Banner /></I>
+            {NOTES.map(([t, d, b], i) => <I key={i} n="Notification Row" to="/components/app/notification-row"><NotificationRow title={t} date={d} body={b} /></I>)}
           </Phone>
         </figure>
-      </div>
+      </div></Inspector>
     </article>
   )
 }

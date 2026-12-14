@@ -233,7 +233,7 @@ function Buttons({ exp, shellLight, raw }) {
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={rows} cell={cell} /></Group>
+        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={rows} cell={cell} min={190} labelW={140} /></Group>
         <Group title="Icon Only"><TypeGrid label="Icon only buttons, by hierarchy and state" cols={B_COLS} rows={irows} cell={cell} /></Group>
         <Group title="Icon Button"><IconButtons car={car} /></Group>
         {/* the app's own action button: Brand only, drawn by the app components */}

@@ -162,14 +162,15 @@ export function AndroidNavigationBar({ selected = 'Home', onSelect }) {
 /* ---------- Home screen ---------- */
 
 const TORCAL = { name: 'Torcal First Edition', image: CAR }
-const CARS = [TORCAL, TORCAL, TORCAL, TORCAL, TORCAL]
+// the carousel steps through every angle of the car we have, all at 0 saturation
+const CARS = [TORCAL, ...[['front34', 'front three quarter'], ['side-left', 'side'], ['rear34', 'rear three quarter'], ['front', 'front']].map(([f]) => ({ name: 'Torcal First Edition', image: './ds/car/' + f + '.webp' }))]
 
 export function CarCarousel({ cars = CARS, index = 0, onChange, onInfo }) {
   const [i, setI] = useState(index)
   const go = d => { const n = (i + d + cars.length) % cars.length; setI(n); if (onChange) onChange(n) }
   return (
     <div className="app-car" role="group" aria-roledescription="carousel" aria-label="Your cars">
-      <img className="app-car-img" src={cars[i].image} alt={cars[i].name + ', front three quarter view'} width="300" height="142" />
+      <img className="app-car-img" src={cars[i].image} alt={cars[i].name} width="300" height="142" />
       <button type="button" className="app-car-prev" aria-label="Previous car" onClick={() => go(-1)}><Icon name="back" /></button>
       <button type="button" className="app-car-next" aria-label="Next car" onClick={() => go(1)}><Icon name="chevron" /></button>
       <button type="button" className="app-car-info" aria-label="Vehicle information" onClick={onInfo}><Icon name="info" size={22} /></button>

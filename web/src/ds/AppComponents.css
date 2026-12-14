@@ -123,8 +123,9 @@
 .app-car-info{left:366px;top:12px;width:22px;height:22px}
 .app-car button::after{content:'';position:absolute;inset:-10px}
 .app-car-dots{position:absolute;left:164px;top:214px;display:flex;gap:8px}
-.app-car-dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--c-core-black) 21.5%,var(--c-core-white))}
-.app-car-dots i.on{background:var(--text-primary)}
+.app-car-dots i{width:7px;height:7px;border-radius:50%;background:var(--text-primary);opacity:.3;transition:opacity var(--motion-duration-quick,200ms)}
+.app-car-dots i.on{opacity:1}
+.app-car-img{object-fit:contain}
 
 /* Greeting 402 x 71 and Vehicle Name And Status under it. Together they are Figma's 141 px block, the two buttons and the status line. */
 .app-greet{display:grid;gap:4px;width:402px;padding:20px 20px 0;background:var(--surface-canvas);flex:none}

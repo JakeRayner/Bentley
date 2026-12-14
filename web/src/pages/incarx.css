@@ -1,0 +1,23 @@
+/* In-car example: screens in HMI pixels inside the head unit and Kombi templates */
+.cx-bar{flex-wrap:wrap;row-gap:12px}
+.cx-stage{background:#141414;padding:32px}
+.cx-stage .ctl-stage{background:none;padding:0}
+.cx-rail{position:absolute;left:48px;top:150px;width:560px;display:grid;gap:4px}
+.cx-col{position:absolute;left:672px;top:150px;width:948px;display:grid;gap:28px;align-content:start}
+.cx-h{margin:0;font-size:56px;line-height:64px;font-weight:300;color:#fff}
+.cx-rows{display:grid}
+.cx-rows .icc-srow{width:948px}
+.cx-v{font-size:28px;margin-right:12px;color:#fff}
+.cx-seg .al-segs{width:948px}
+.cx-exp{position:absolute;left:0;right:0;top:220px;display:grid;justify-items:center;gap:28px;text-align:center}
+.cx-sel{transform:scale(1.4);margin:40px 0}
+.cx-p{margin:0;font-size:30px;color:#fff;font-weight:300}
+.cx-pill{width:520px}
+.cx-detox{position:absolute;left:80px;right:80px;top:160px;display:flex;gap:80px;align-items:center;justify-content:center}
+.cx-detox-side{display:grid;gap:40px;justify-items:center}
+.cx-doors{display:flex;gap:24px}
+.cx-slider{width:948px}
+.cx-stack{position:relative;display:inline-block}
+.cx-scrim{position:absolute;inset:0;background:rgb(0 0 0/.45)}
+.cx-alert{position:absolute;left:50%;top:22%;transform:translateX(-50%) scale(.62);transform-origin:top center}
+.cx-kc{position:absolute;left:700px;top:40px;width:520px;height:426px;overflow:hidden}

@@ -97,12 +97,12 @@
 
 /* ---------- In use: the real components, animated (Motion.parts.jsx) ---------- */
 .mc-wrap{display:grid;gap:24px;justify-items:start}
-.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:40px 24px;width:100%}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(510px,1fr));gap:40px 24px;width:100%}
 .mc{margin:0;display:grid;gap:12px;align-content:start;min-width:0}
 .mc-h{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mc-h h3{margin:0;font-size:18px;line-height:24px;font-weight:400}
 .mc .bd-stage{width:100%;padding:0;box-shadow:none;background:none}
-.mc-stage{position:relative;display:grid;place-items:center;height:220px;padding:24px;box-sizing:border-box;overflow:hidden;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.mc-stage{position:relative;display:grid;place-items:center;align-content:center;justify-content:center;height:260px;padding:24px;box-sizing:border-box;overflow:hidden;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
 [data-theme=bentley] .mc-stage{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .hmi-stage .mc-stage{background:radial-gradient(70% 80% at 70% -10%,color-mix(in srgb,var(--accent-glow) 30%,transparent),transparent 70%),#040404}
 .mc-spec{margin:0;display:grid;gap:4px}
@@ -175,3 +175,23 @@
 .mc-scroll-in{height:560px;display:grid;align-items:center;padding:0 40px}
 .mc-scroll-stack{width:100%;--d:28px}
 .mc-scroll-stack .wi-stack{--d:22px}
+
+/* drive mode, as in the car */
+@property --mc-c{syntax:'<color>';inherits:true;initial-value:#F2F4F7}
+.mc-dm{display:grid;place-content:center;justify-items:center;gap:14px;background:#040404;color:#fff;transition:--mc-c 560ms cubic-bezier(.2,.8,.2,1)}
+.mc-dm .mc-mode-l{transition:none;opacity:.42}
+.mc-dm-strip{position:relative;width:440px;height:96px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.mc-dm-track{position:absolute;inset:0;transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
+.mc-dm-mark{position:absolute;top:6px;width:88px;height:84px;display:grid;place-items:center;color:#fff;opacity:.55;transition:opacity 560ms cubic-bezier(.2,.8,.2,1),transform 560ms cubic-bezier(.2,.8,.2,1),color 560ms cubic-bezier(.2,.8,.2,1)}
+.mc-dm-mark.on{opacity:1;transform:scale(1.12);color:color-mix(in srgb,var(--mc-c) 45%,#fff)}
+.mc-dm-ring{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 200deg,color-mix(in srgb,var(--mc-c) 30%,#2a2a2a),#fff,color-mix(in srgb,var(--mc-c) 70%,#6e6e6e),#fff,color-mix(in srgb,var(--mc-c) 40%,#3a3a3a),color-mix(in srgb,var(--mc-c) 30%,#2a2a2a));
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));
+  box-shadow:0 0 24px color-mix(in srgb,var(--mc-c) 45%,transparent)}
+.mc-dm-name{position:relative;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.mc-dial{position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a5a5a,#141414 70%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 6px 14px rgb(0 0 0/.6);transform:rotate(var(--r));transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
+.mc-dial i{position:absolute;left:50%;top:6px;width:2px;height:10px;margin-left:-1px;background:color-mix(in srgb,var(--mc-c) 50%,#fff);border-radius:1px}
+@media (prefers-reduced-motion:reduce){.mc-dm-track,.mc-dm-mark,.mc-dial{transition-duration:0s}}
+/* the Heritage box (light) and its dark version, no outline */
+.mc-stage{background:var(--c-core-heritage-50,#FBFAF5);box-shadow:none}
+[data-theme=bentley] .mc-stage{background:#141414;box-shadow:none}

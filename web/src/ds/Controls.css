@@ -51,8 +51,8 @@
 :is(.hmi-stage[data-theme=comfort],.hmi-stage [data-theme=comfort]){--sel-clear:rgb(224 84 30/0);--sel-glow:rgb(224 84 30/.16);--sel-shine:rgb(224 84 30/.55);--sel-edge:rgb(224 84 30/.4);--sel-swon:rgb(224 84 30/.5)}
 :is(.hmi-stage[data-theme=sport],.hmi-stage [data-theme=sport]){--sel-clear:rgb(90 165 242/0);--sel-glow:rgb(90 165 242/.18);--sel-shine:rgb(90 165 242/.65);--sel-edge:rgb(90 165 242/.45);--sel-swon:rgb(90 165 242/.5)}
 :is(.hmi-stage[data-theme=refresh],.hmi-stage [data-theme=refresh]){--sel-clear:rgb(156 196 106/0);--sel-glow:rgb(156 196 106/.14);--sel-shine:rgb(156 196 106/.55);--sel-edge:rgb(156 196 106/.4);--sel-swon:rgb(156 196 106/.5)}
-:is(.hmi-stage[data-theme=dirt-trail],.hmi-stage [data-theme=dirt-trail]){--sel-clear:rgb(212 104 63/0);--sel-glow:rgb(212 104 63/.16);--sel-shine:rgb(212 104 63/.55);--sel-edge:rgb(212 104 63/.4);--sel-swon:rgb(212 104 63/.5)}
-:is(.hmi-stage[data-theme=snow-grass],.hmi-stage [data-theme=snow-grass]){--sel-clear:rgb(180 192 205/0);--sel-glow:rgb(180 192 205/.12);--sel-shine:rgb(180 192 205/.65);--sel-edge:rgb(180 192 205/.4);--sel-swon:rgb(180 192 205/.5)}
+:is(.hmi-stage[data-theme=dirt-trail],.hmi-stage [data-theme=dirt-trail]){--sel-clear:rgb(176 120 80/0);--sel-glow:rgb(176 120 80/.16);--sel-shine:rgb(176 120 80/.55);--sel-edge:rgb(176 120 80/.4);--sel-swon:rgb(176 120 80/.5)}
+:is(.hmi-stage[data-theme=snow-grass],.hmi-stage [data-theme=snow-grass]){--sel-clear:rgb(126 180 165/0);--sel-glow:rgb(126 180 165/.14);--sel-shine:rgb(126 180 165/.6);--sel-edge:rgb(126 180 165/.4);--sel-swon:rgb(126 180 165/.5)}
 :is(.hmi-stage[data-theme^=daylight],.hmi-stage [data-theme^=daylight]){--sel-surface:rgb(4 4 4/.05);--sel-surface-strong:rgb(4 4 4/.08);--sel-text:#040404;--sel-pressed:rgb(4 4 4/.1);
   --sel-clear:rgb(24 51 25/0);--sel-glow:rgb(24 51 25/.1);--sel-shine:rgb(24 51 25/.55);--sel-edge:rgb(24 51 25/.35);--sel-swon:rgb(24 51 25/.75)}
 :is(.hmi-stage[data-theme=daylight-comfort],.hmi-stage [data-theme=daylight-comfort]){--sel-clear:rgb(238 73 3/0);--sel-glow:rgb(238 73 3/.1);--sel-shine:rgb(238 73 3/.55);--sel-edge:rgb(238 73 3/.35);--sel-swon:rgb(238 73 3/.75)}
@@ -258,3 +258,9 @@
 /* in-car tertiary: grey glass with a lit top edge, as the Detox button on the Torcal screen */
 .ctl-car .ctl-btn.tertiary,.ctl-car .ctl-btn.primary,.ctl-car .ctl-btn.secondary{background:linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06));box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 12px 32px -12px rgb(0 0 0/.6)}
 .ctl-car .ctl-btn:not(.text).is-pressed,.ctl-car .ctl-btn:not(.text):active:not(:disabled){background-image:linear-gradient(rgb(0 0 0/.35),rgb(0 0 0/.35)),linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06))}
+
+/* in-car text a step above Brand (Jake, 14 Dec) */
+.ctl-car .ctl-btn{font-size:18px;line-height:24px}
+.ctl-car .ctl-btn.sm{font-size:16px;line-height:22px}
+/* in-car switch: off as before; on is a solid lighter fill with the white knob, as on the Torcal Curated Experience switch */
+.ctl-car .ctl-sw[data-on=true]{background:linear-gradient(180deg,#a9aeb3,#8d9297);box-shadow:inset 0 1px 0 rgb(255 255 255/.25)}

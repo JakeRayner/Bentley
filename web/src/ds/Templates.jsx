@@ -57,8 +57,8 @@ function KombiBase({ gear = 'D', telltales = true }) {
 const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M57.5 .5L562 .5L644 91.5L1 91.5Z" /></svg>
 // An IOD example in a side slot (Kombi / IOD by position, Left or Right): 400 wide, top at 64.
 const SideIod = ({ x, tone = 'info', title, body, icon }) => <div className="tp-iod" style={{ left: x }}><Iod tone={tone} title={title} body={body} icon={icon} /></div>
-const Kombi = ({ label, children, gear, telltales, iods = [], back }) => (
-  <Screen w={1920} h={506} label={label} className="tp-kombi">
+export const Kombi = ({ label, children, gear, telltales, iods = [], back, s }) => (
+  <Screen w={1920} h={506} label={label} className="tp-kombi" s={s}>
     <div className="tp-k-amb" />
     {back}
     <KombiBase gear={gear} telltales={telltales} />
@@ -144,7 +144,7 @@ const SPARKLE = (() => {
   }
   return d
 })()
-function Wing({ right }) {
+export function Wing({ right }) {
   return (
     <svg className={'tp-wing' + (right ? ' tp-wing-r' : '')} width="768" height="190" viewBox="0 0 768 190" aria-hidden="true">
       <path d="M746 88C582 66 386 30 28 30L20 160.1C230 140 588.7 148.1 748 160.1Z" className="tp-w-haze" />
@@ -154,7 +154,7 @@ function Wing({ right }) {
     </svg>
   )
 }
-const WingDefs = () => (
+export const WingDefs = () => (
   <svg width="0" height="0" aria-hidden="true" className="kb-defs">
     <defs>
       <linearGradient id="tp-wing-u" gradientUnits="userSpaceOnUse" x1="746" y1="0" x2="28" y2="0"><stop offset="0" className="tp-wu0" stopOpacity="0" /><stop offset=".06" className="tp-wu0" stopOpacity=".55" /><stop offset=".3" className="tp-wu1" /><stop offset=".85" className="tp-wu0" stopOpacity=".8" /><stop offset="1" className="tp-wu0" stopOpacity="0" /></linearGradient>
@@ -163,15 +163,15 @@ const WingDefs = () => (
   </svg>
 )
 // IOD examples in the side slots, never an empty slot
-const RESTING = [
+export const RESTING = [
   { x: 420, title: '176 mi range', body: '74% charge. Averaging 3.1 mi/kWh.', icon: ['ic', 'Battery'] },
   { x: 1100, title: 'Home', body: 'Call in progress, 02:14', icon: ['ic', 'Phone'] },
 ]
-const OPERATIONAL = [
+export const OPERATIONAL = [
   { x: 180, title: 'In 200 yd, turn left', body: 'Onto Pyms Lane, Crewe.', icon: ['ic', 'Navigate'] },
   { x: 1340, title: 'Clair de Lune', body: 'Debussy', icon: ['ic', 'Music'] },
 ]
-const Dial = ({ x, value, unit, frac }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={frac} size={500} /></div>
+export const Dial = ({ x, value, unit, frac }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={frac} size={500} /></div>
 
 // Every stage is the in-car canvas, with the marker and artwork colours of this board.
 const St = ({ shellLight, children }) => <div className="bd-stage hmi-stage kb-stage tp-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>

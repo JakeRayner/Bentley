@@ -250,3 +250,36 @@
   --cl-deboss:inset 6px 6px 14px color-mix(in srgb,var(--kn) 18%,rgba(0,0,0,.13)),inset -6px -6px 12px #ffffff,inset 0 0 20px color-mix(in srgb,var(--kn) 10%,transparent);
 }
 .cl-emboss{transition:box-shadow 560ms cubic-bezier(.2,.8,.2,1),background-color 560ms cubic-bezier(.2,.8,.2,1)}
+
+/* =====================================================================================================
+   Bentley Knurled, second pass (Jake, 14 Dec): knurled metal, like the dials and watches on the mood board.
+   The field is a fine knurl, very low contrast, with one soft shine of light across it. The mode is a very
+   faint distant light and a tint in the shadows; the progress bar and the like carry the mode colour.
+   ===================================================================================================== */
+.cl-facet-field{--cl-facet:14px}
+.cl-facet-field.is-app{--cl-facet:10px}
+.cl-dark{
+  --cl-field:#0b0b0c;--cl-card:#111112;--cl-well:#080809;--cl-raised:#141415;
+  --cl-f-tl:rgba(255,255,255,.055);--cl-f-tr:rgba(255,255,255,.03);--cl-f-bl:rgba(255,255,255,.04);--cl-f-br:rgba(255,255,255,.018);
+  --cl-emboss:8px 8px 22px rgba(0,0,0,.75),-3px -3px 12px color-mix(in srgb,var(--kn) 6%,rgba(255,255,255,.03)),inset 1px 1px 0 color-mix(in srgb,var(--kn) 10%,rgba(255,255,255,.08)),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-5px -5px 18px color-mix(in srgb,var(--kn) 7%,rgba(255,255,255,.04)),inset 1px 1px 0 color-mix(in srgb,var(--kn) 12%,rgba(255,255,255,.1)),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-deboss:inset 5px 5px 12px rgba(0,0,0,.9),inset -2px -2px 8px rgba(255,255,255,.04),inset 0 0 18px color-mix(in srgb,var(--kn) 7%,transparent);
+  --kn-shine:rgba(255,255,255,.06);--kn-far:7%;
+}
+.cl-light{
+  --cl-field:#e7e7e5;--cl-card:#efefed;--cl-well:#e2e2df;--cl-raised:#f3f3f1;
+  --cl-f-tl:rgba(255,255,255,.55);--cl-f-tr:rgba(0,0,0,.025);--cl-f-bl:rgba(255,255,255,.3);--cl-f-br:rgba(0,0,0,.045);
+  --cl-emboss:8px 8px 22px color-mix(in srgb,var(--kn) 10%,rgba(0,0,0,.14)),-6px -6px 18px rgba(255,255,255,.9),inset 1px 1px 0 #ffffff;
+  --cl-emboss-raised:16px 16px 40px color-mix(in srgb,var(--kn) 12%,rgba(0,0,0,.18)),-10px -10px 28px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-deboss:inset 5px 5px 12px color-mix(in srgb,var(--kn) 12%,rgba(0,0,0,.14)),inset -5px -5px 10px #ffffff,inset 0 0 16px color-mix(in srgb,var(--kn) 6%,transparent);
+  --kn-shine:rgba(255,255,255,.55);--kn-far:6%;
+}
+/* the metal: the knurl (::before, ::after), one soft diagonal shine, and the far light in the mode colour */
+.cl-facet-field{background:
+  radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--kn) var(--kn-far),transparent),transparent 70%),
+  linear-gradient(118deg,transparent 28%,var(--kn-shine) 46%,transparent 62%),
+  linear-gradient(180deg,color-mix(in srgb,#fff 2%,var(--cl-field)),var(--cl-field) 60%,color-mix(in srgb,#000 8%,var(--cl-field)))}
+/* cards: brushed metal, a faint highlight from the top left */
+.cl-emboss{background:linear-gradient(155deg,color-mix(in srgb,#fff 5%,var(--cl-card)),var(--cl-card) 45%,color-mix(in srgb,#000 6%,var(--cl-card)))}
+.cl-emboss.is-raised{background:linear-gradient(155deg,color-mix(in srgb,#fff 6%,var(--cl-raised)),var(--cl-raised) 45%,color-mix(in srgb,#000 6%,var(--cl-raised)))}
+.cl-emboss.is-pressed{background:var(--cl-well)}

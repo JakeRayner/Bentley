@@ -106,7 +106,8 @@
 
 /* ---------- Controls ---------- */
 .icc-dots{display:flex;align-items:center;gap:20px;height:10px}
-.icc-dots button{position:relative;width:10px;height:10px;border-radius:50%;background:var(--text-primary)}
+.icc-dots button{position:relative;width:10px;height:10px;border-radius:50%;background:var(--text-primary);opacity:.3;transition:opacity var(--motion-duration-quick,200ms)}
+.icc-dots button[aria-current=true]{opacity:1}
 .icc-dots button::before{content:'';position:absolute;inset:-14px -10px}
 
 /* ---------- Structure and messages ---------- */

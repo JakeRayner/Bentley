@@ -121,3 +121,8 @@
 /* fluid web parts keep their full width: the Heritage box shows above and below them, not at the sides */
 .bb[data-theme^=daylight] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll),.bb[data-theme^=daylight] .pp-ex .bd-stage.wc-r:has(.wc-hdr,.wc-foot){padding:24px 0}
 .bb .bb-glass{display:flex;justify-content:space-between;align-items:center;margin:24px 28px 0;padding:14px 0;border-top:1px solid var(--stroke-hairline);color:var(--text-primary);text-decoration:none;font-size:14px}
+
+/* Dark pages: the same box, a slightly lighter black, so a component is never black on black (Jake, 14 Dec) */
+.bb[data-theme=bentley] .pp-ex>.bd-stage,.bb[data-theme=bentley] .pp-ex>.bd>.bd-stage,.bb[data-theme=bentley] .pp-ex.pp-car>.bd-stage{background:#141414;padding:32px}
+.bb[data-theme=bentley] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll){padding:24px 0}
+.bb[data-theme=bentley] .ax-row{background:#141414;padding:32px}
