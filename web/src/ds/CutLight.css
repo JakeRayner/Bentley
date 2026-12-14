@@ -154,7 +154,7 @@
 [data-cl-mode=comfort]{--gw1:#e0541e;--gw2:#ff9a3d;--gw3:#a8200a}
 [data-cl-mode=sport]{--gw1:#3d6bff;--gw2:#5aa5f2;--gw3:#6a3dff}
 [data-cl-mode=refresh]{--gw1:#6fbf3a;--gw2:#c4e06a;--gw3:#1f9e7a}
-.cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--gw1:#6f9a70;--gw2:#c2beaa;--gw3:#a8c0d8}
+.cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--gw1:#183319;--gw2:#254325;--gw3:#466f47}
 .cl-dark{--gw-a:.55;--gw-streak:.28;--gl-hi:rgba(255,255,255,.13);--gl-lo:rgba(255,255,255,.035);--gl-spec:rgba(255,255,255,.42);--gl-rim:rgba(255,255,255,.10);--gl-drop:0 16px 48px rgba(0,0,0,.45);--gl-lens:rgba(255,255,255,.20);--gl-lens-ink:#ffffff}
 .cl-light{--gw-a:.38;--gw-streak:.18;--gl-hi:rgba(255,255,255,.78);--gl-lo:rgba(255,255,255,.42);--gl-spec:rgba(255,255,255,1);--gl-rim:rgba(255,255,255,.65);--gl-drop:0 16px 48px rgba(4,4,4,.10);--gl-lens:rgba(255,255,255,.95);--gl-lens-ink:#040404}
 /* one change, one timing: the light, the lens and the values all move together, 560 ms, easing out.

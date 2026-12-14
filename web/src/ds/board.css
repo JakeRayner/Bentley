@@ -65,3 +65,4 @@
 /* collections (Dials, Widgets): each piece under a small heading, as many to a row as fit */
 .col-set{display:flex;flex-wrap:wrap;gap:48px 32px;align-items:flex-start}
 .col-set-i{display:grid;gap:12px;min-width:0;max-width:100%}
+.tg-btns .tg{column-gap:16px}

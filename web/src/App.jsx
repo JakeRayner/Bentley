@@ -28,7 +28,10 @@ Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage k
 const FULL = p => p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-export default function App() {
+// system: 'brand' (index.html) or 'glass' (solid.html, the Bentley Glass Design System): the same pages,
+// components and examples; glass only changes the theme (glass-system.css)
+export default function App({ system = 'brand' }) {
+  const glass = system === 'glass'
   const [path, setPath] = useState(read())
   const [light, setLight] = useState(true)
   const [exp, setExpRaw] = useState('brand')
@@ -47,7 +50,7 @@ export default function App() {
   const known = /^\/deck\/\d+$/.test(path) ? '/deck' : PAGES[path] ? path : '/'
   const Page = PAGES[known]
   const meta = FLAT.find(f => f.p === known)
-  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Design System' }, [known])
+  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + (glass ? 'Bentley Glass Design System' : 'Bentley Design System') }, [known])
   // pages that exist in one theme only open in that theme
   useEffect(() => {
     if (/^\/(components\/(in-car|kombi|alerts|detox|collections)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
@@ -80,11 +83,12 @@ export default function App() {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">
           <a className="bb-logo" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
+          {glass && <p className="bb-sys">Bentley Glass</p>}
           <div className="bb-search">
             <label><Icon name="search" size={16} /><input id="navsearch" type="search" placeholder="Search" aria-label="Search the design system" value={q} onChange={e => setQ(e.target.value)} /></label>
             <a className="bb-book" href="https://brand.bentley.co.uk/hub/516" target="_blank" rel="noopener noreferrer">Brand Book<Icon name="arrowRight" size={14} /></a>
@@ -105,7 +109,8 @@ export default function App() {
               </ul>
             )}
           </nav>
-          <a className="bb-book bb-glass" href="./solid.html#/">Bentley Glass Design System<Icon name="arrowRight" size={14} /></a>
+          {glass ? <a className="bb-book bb-glass" href={'./index.html' + window.location.hash}>Bentley Design System<Icon name="arrowRight" size={14} /></a>
+            : <a className="bb-book bb-glass" href={'./solid.html' + window.location.hash}>Bentley Glass Design System<Icon name="arrowRight" size={14} /></a>}
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">

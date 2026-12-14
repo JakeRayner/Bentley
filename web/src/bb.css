@@ -126,3 +126,4 @@
 .bb[data-theme=bentley] .pp-ex>.bd-stage,.bb[data-theme=bentley] .pp-ex>.bd>.bd-stage,.bb[data-theme=bentley] .pp-ex.pp-car>.bd-stage{background:#141414;padding:32px}
 .bb[data-theme=bentley] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll){padding:24px 0}
 .bb[data-theme=bentley] .ax-row{background:#141414;padding:32px}
+.bb .bb-sys{margin:4px 0 0 32px}
