@@ -1,6 +1,7 @@
 // In-Car Components: the Figma board "12 In-car components" (42:2) built as live parts.
 // PARTS holds one entry per component on the board, in board order. The page below is only the
 // title plus every part as a specimen under its group title, so the board page and the parts cannot drift apart.
+import ClimateBar from './ClimateBar.jsx'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import './board.css'
 import './InCarComponents.css'
@@ -275,11 +276,7 @@ function ClimateStrip({ shellLight }) {
   return (
     <Stage light={shellLight}>
       <Fit w={1668} h={140} min={0.5}>
-        <div className="icc-climate" role="group" aria-label="Climate">
-          <span className="icc-u icc-dim">MAX</span><span className="icc-t">22.5</span><span className="icc-u">AUTO</span><Ic name="seatHeat" size={48} />
-          <span className="icc-u">SMART</span><span className="icc-fanc"><Ic name="fan" size={48} /></span><span className="icc-u">SMART</span>
-          <Ic name="seatHeat" size={48} /><span className="icc-u">AUTO</span><span className="icc-t">22.5</span><span className="icc-u">SYNC</span>
-        </div>
+        <ClimateBar />
       </Fit>
     </Stage>
   )

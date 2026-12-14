@@ -3,16 +3,18 @@
 import React, { useRef, useState } from 'react'
 import './board.css'
 import './Motion.css'
-import { ComponentsInMotion } from './Motion.parts.jsx'
+import './Controls.css'
+import { Icon } from '../icons.jsx'
+import { ComponentsInMotion, usedBy } from './Motion.parts.jsx'
 
 // [name, ms, use]
 export const DURATIONS = [
   ['instant', 100, 'Press and focus feedback'],
   ['quick', 200, 'Switch, selection, hover, exits'],
   ['base', 320, 'Toast, alert, sheet and page enter'],
-  ['slow', 480, 'Mode selector, large panels'],
+  ['slow', 560, 'Drive mode, mode selector, large panels'],
   ['deliberate', 800, 'Kombi start-up steps, hero reveal'],
-  ['ambient', 1200, 'Drive mode, colour and light cross-fade'],
+  ['ambient', 1200, 'Ambient light and start-up light'],
 ]
 // [name, cubic-bezier points or null for linear, use]
 export const EASINGS = [
@@ -34,6 +36,7 @@ function Track({ dur = 'slow', ease = 'standard', label }) {
   const play = () => {
     const el = sq.current
     if (!el) return
+    if (state === 'running' && anim.current) { anim.current.cancel(); setState('idle'); return }
     if (anim.current) anim.current.cancel()
     const raw = cssVar(el, '--motion-duration-' + dur)
     const ms = parseFloat(raw) * (/\d\s*s$/.test(raw) && !/ms$/.test(raw) ? 1000 : 1)
@@ -48,7 +51,7 @@ function Track({ dur = 'slow', ease = 'standard', label }) {
   }
   return (
     <div className="mo-run">
-      <button type="button" className="mo-play" onClick={play} aria-label={'Play ' + label}>Play</button>
+      <button type="button" className="ctl-btn tertiary sm mc-play" onClick={play} aria-label={(state === 'running' ? 'Stop ' : 'Play ') + label}><Icon name={state === 'running' ? 'stop' : 'play'} size={16} /><span>{state === 'running' ? 'Stop' : 'Play'}</span></button>
       <div className="mo-track" data-state={state}><span ref={sq} className="mo-sq" aria-hidden="true" /></div>
     </div>
   )
@@ -189,6 +192,7 @@ export default function Motion({ shellLight }) {
               <div className="mo-name"><h3>{n[0].toUpperCase() + n.slice(1)}</h3><p>{use}</p></div>
               <div className="mo-val"><code>--motion-duration-{n}</code><span>{ms} ms</span></div>
               <Track dur={n} ease="standard" label={n + ' duration'} />
+              <p className="mo-used"><b>Used in</b>{usedBy(n).join(', ') || { deliberate: 'Kombi start-up, hero reveal', ambient: 'Ambient light, start-up light' }[n]}</p>
             </div>
           ))}
         </div>
@@ -203,6 +207,7 @@ export default function Motion({ shellLight }) {
               <div className="mo-name"><h3>{n[0].toUpperCase() + n.slice(1)}</h3><p>{use}</p></div>
               <div className="mo-val"><code>--motion-ease-{n}</code><span>{bez(p)}</span></div>
               <Track dur="slow" ease={n} label={n + ' easing'} />
+              <p className="mo-used"><b>Used in</b>{usedBy(n).join(', ') || 'Gauges, progress'}</p>
             </div>
           ))}
         </div>

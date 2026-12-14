@@ -92,3 +92,9 @@
 .kb-door{position:absolute;left:40px;top:25px;width:320px;height:350px;border-radius:4px;background:var(--surface-raised);box-shadow:inset 0 0 0 2px var(--status-error)}
 .kb-door p{position:absolute;left:0;top:22px;width:100%;max-width:none;margin:0;text-align:center;font-size:18px;line-height:25px;font-weight:400}
 .kb-door-open{position:absolute;left:102.8px;top:214.63px;width:4px;height:58px;border-radius:2px;background:var(--status-error);box-shadow:0 0 10px var(--status-error);transform:rotate(32deg);transform-origin:0 0}
+/* IOD (14 Dec): an in-car glass card, like every other element on the surface, with its shine,
+   and a coloured edge 1 pt thinner (0.5 px) tinting the top light */
+.kb-iod{border:0;border-radius:var(--car-r,6px);
+  background:radial-gradient(120% 90% at 50% -20%,color-mix(in srgb,var(--kb-tone) 16%,transparent),transparent 60%),linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));
+  box-shadow:inset 0 0 0 .5px var(--kb-tone),inset 0 1px 0 color-mix(in srgb,var(--kb-tone) 55%,var(--icc-sheen,rgba(255,255,255,.3))),0 20px 60px -15px var(--glass-shadow,rgba(0,0,0,.6))}
+.kb-door{background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));border-radius:var(--car-r,6px);box-shadow:inset 0 0 0 .5px var(--status-error),inset 0 1px 0 color-mix(in srgb,var(--status-error) 55%,rgba(255,255,255,.3)),0 20px 60px -15px var(--glass-shadow,rgba(0,0,0,.6));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}

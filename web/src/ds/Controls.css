@@ -158,7 +158,7 @@
 .ctl-seg[aria-pressed=true]{z-index:1;background:var(--action-primary);color:var(--text-on-action);box-shadow:inset 0 0 0 1px var(--action-primary)}
 .ctl-segs{display:flex;flex:none}
 .ctl-segs .ctl-seg+.ctl-seg{margin-left:-1px}
-.ctl-car .ctl-seg{font-weight:300;letter-spacing:0;text-transform:none;background:none;box-shadow:none}
+.ctl-car .ctl-seg{font-weight:300;background:none;box-shadow:none}
 .ctl-car .ctl-seg[aria-pressed=true]{background:var(--sel-fill);color:var(--sel-text);box-shadow:var(--sel-top)}
 .ctl-car .ctl-segs{background:var(--ctl-glass);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ctl-car .ctl-segs .ctl-seg+.ctl-seg{margin-left:0}
@@ -187,7 +187,6 @@
 .ctl-btn.sm{width:240px;height:44px;font-size:13px;line-height:18px}
 .ctl-btn:disabled{cursor:not-allowed}
 .ctl-btn[aria-busy=true]{cursor:progress}
-.ctl-btn.tertiary,.ctl-btn.text{letter-spacing:0;text-transform:none}
 .ctl-btn.text{width:auto;height:32px}
 .ctl-btn.text>span{text-decoration:underline}
 /* Brand */
@@ -205,7 +204,7 @@
 .ctl-brand .ctl-btn.text:disabled{color:var(--text-tertiary)}
 /* In-car: no light slabs. Primary is the strongest layered surface (lift, rising light, a line of light on the lower edge,
    a lit hairline); secondary is the selected surface; tertiary is glass. Text is always white (black only in daylight). */
-.ctl-car .ctl-btn{font-weight:300;letter-spacing:0;text-transform:none}
+.ctl-car .ctl-btn{font-weight:300}
 .ctl-car .ctl-btn.primary{background:var(--sel-primary);color:var(--sel-text);box-shadow:inset 0 0 0 1px var(--sel-edge),var(--sel-top)}
 .ctl-car .ctl-btn.secondary{background:var(--sel-fill);color:var(--sel-text);box-shadow:var(--sel-top)}
 .ctl-car .ctl-btn.tertiary{background:var(--ctl-glass);color:var(--text-primary);box-shadow:var(--ctl-glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}

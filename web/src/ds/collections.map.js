@@ -1,0 +1,14 @@
+// In-car parts grouped onto one page each (14 Dec, Jake: condense the in-car components).
+// [collection id, menu name, line under the title, [part routes]]. The old single-part routes redirect here.
+const IC = '/components/in-car/', KB = '/components/kombi/', AL = '/components/alerts/'
+export const GROUPS = [
+  ['iod', 'IOD', 'Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge.', [KB + 'iod-red', KB + 'iod-amber', KB + 'iod-info', KB + 'iod-confirm', KB + 'iod-mode', KB + 'iod-slot']],
+  ['alerts', 'Alerts and Messages', 'Everything that tells the driver something: toast, alert, notification card and the Kombi message.', [AL + 'toast', AL + 'alert', AL + 'notification-card', IC + 'kombi-message']],
+  ['vehicle-controls', 'Vehicle Controls', 'The controls that set the car: quick setting tiles, slider, segmented buttons, pill toggle, doors and roof.', [AL + 'quick-setting-tile', AL + 'slider', AL + 'segmented-buttons', IC + 'pill-toggle', AL + 'door-control-tile', AL + 'roof-shade-option', AL + 'roof-visual']],
+  ['drive-mode', 'Drive Mode', 'One drive mode, off or on, and the selector that picks it.', [IC + 'mode', IC + 'mode-selector']],
+  ['menus', 'Menus and Headings', 'Menu rows, the settings rail and rows, headings, the overlay header and the accent divider.', [IC + 'menu-row', IC + 'settings-rail-item', IC + 'settings-row', IC + 'heading', IC + 'overlay-header', IC + 'accent-divider']],
+  ['screen', 'Screen Furniture', 'What every head unit screen carries: the status bar, the climate strip, page dots, the app dock and the curved zone.', [IC + 'status-bar', IC + 'climate-strip', IC + 'page-dots', IC + 'app-dock', IC + 'curved-zone']],
+  ['light', 'Light and Stage', 'The light behind the screens: lit background, Kombi ambient, light stream, the car stage and the Detox wings.', [IC + 'light-background', IC + 'kombi-ambient', IC + 'light-stream', IC + 'stage', IC + 'detox-wings']],
+  ['environment', 'Environment', 'The pieces of the environment screens: dock item, launcher item and hotspot marker.', [IC + 'env-dock-item', IC + 'env-launcher-item', IC + 'env-hotspot-marker']],
+]
+export const GROUP_OF = Object.fromEntries(GROUPS.flatMap(([id, , , rs]) => rs.map(r => [r, '/components/collections/' + id])))

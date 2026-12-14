@@ -12,7 +12,7 @@
 .sys-glass[data-theme=bentley]{
   --g-hi:rgba(255,255,255,.13);--g-lo:rgba(255,255,255,.035);--g-glow:rgb(255 255 255/.16);--g-sel:rgb(255 255 255/.9);--g-line:#ffffff;
   --g-drop:0 14px 40px rgba(0,0,0,.45);
-  --g-stage:radial-gradient(55% 60% at 18% 80%,rgb(160 175 200/.16),transparent 70%),radial-gradient(50% 55% at 82% 18%,rgb(230 214 188/.10),transparent 70%),#060606;
+  --g-stage:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
 }
 .sys-glass .bb-sys{margin:4px 0 0 32px;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-primary)}
 
@@ -51,3 +51,15 @@
 .sys-glass :is(.wc-intro,.wi-fstack,.wc-anchor,.wc-foot,.wc-hdr.light){background:transparent!important}
 /* native iOS: leave the nav bar and tab bar as Apple draws them */
 .sys-glass :is(.app-inav,.app-itab,.app-atop,.app-anav) *{backdrop-filter:revert}
+
+/* the haze: the glass example's lit background behind the whole design system */
+.shell.ds.bb.sys-glass{background:#050505}
+.bb-haze{position:fixed!important;inset:0;z-index:0;pointer-events:none;--cl-base:#050505}
+.sys-glass>.bb-side,.sys-glass>main{z-index:1}
+.sys-glass>.bb-switch,.sys-glass>.bb-menu{z-index:6}
+.sys-glass>main{position:relative}
+.sys-glass .bb-side{background:transparent!important}
+.sys-glass .pp-code,.sys-glass .pp-code pre{background:rgba(255,255,255,.04)!important}
+.sys-glass>main,.sys-glass>main>*{background:transparent!important}
+.bb-haze{--gw-a:.32;--gw-streak:.18}
+.sys-glass :is(.bd-box,.mo-row,.mo-box,.logo-rules,.col-panel-light){background:linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:var(--g-drop)!important;border-radius:2px}

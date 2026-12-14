@@ -5,6 +5,8 @@ import './board.css'
 import { PARTS as ICC } from './InCarComponents.jsx'
 import { PARTS as KB } from './Kombi.jsx'
 import { PARTS as DX } from './Detox.jsx'
+import { PARTS as AL } from './Alerts.jsx'
+import { GROUPS } from './collections.map.js'
 
 const pick = (list, ids) => ids.map(id => list.find(p => p.id === id)).filter(Boolean)
 const Collection = ({ items, shellLight, exp }) => (
@@ -24,7 +26,11 @@ const DIALS = () => [
 const WIDGET_IDS = ['widget-media', 'widget-navigation', 'widget-range', 'widget-car', 'widget-climate', 'widget-agenda', 'widget-weather', 'widget-calls', 'widget-charging', 'widget-drive-mode', 'widget-energy', 'widget-assistant', 'widget-driver-assistance', 'widget-seats']
 const WIDGETS = () => [...pick(ICC, WIDGET_IDS).map(p => [p.title, p]), ...pick(DX, ['widget']).map(p => ['Detox', p])]
 
+const BY = { 'in-car': ICC, kombi: KB, alerts: AL }
+const byRoute = r => { const [, mod, id] = r.split('/').filter(Boolean); return (BY[mod] || []).find(p => p && p.id === id) }
+const GROUP_PARTS = GROUPS.map(([id, title, , routes]) => ({ id, title, Render: props => <Collection items={routes.map(r => byRoute(r)).filter(Boolean).map(p => [p.title, p])} {...props} />, code: routes.map(r => '<' + r.split('/').pop().replace(/(^|-)([a-z])/g, (m, a, b) => b.toUpperCase()) + ' />').join('\n') }))
 export const PARTS = [
+  ...GROUP_PARTS,
   { id: 'dials', title: 'Dials', Render: props => <Collection items={DIALS()} {...props} />, code: `<SpeedDial value={65} />
 <PowerDial value={42} power={42} />
 <CentreView view="map" />

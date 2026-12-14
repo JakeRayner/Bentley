@@ -1,0 +1,48 @@
+/* Surfaces, In Use: a screen of design system components on White, Black and Glass */
+.sfd{position:relative;overflow:hidden;padding:40px;color:var(--text-primary)}
+.sfd-white{background:#ffffff}
+.sfd-black{background:#040404}
+.sfd-glass{padding:0;background:#050505}
+.sfd-amb{padding:40px;--cl-base:#050505}
+.sfd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;background:none!important;padding:0!important;color:var(--text-primary)}
+.sfd-col{display:grid;gap:24px;min-width:0}
+/* widgets: the design system widget, drawn without its specimen stage */
+.sfd-w .bd-stage{background:none!important;padding:0!important;min-height:0!important}
+/* cards: the surface card, raised card on top of it */
+.sfd-card{display:grid;gap:18px;padding:28px;min-width:0;border-radius:2px}
+.sfd-white .sfd-card{background:var(--surface-canvas);box-shadow:0 1px 2px rgb(4 4 4/.03),0 8px 24px rgb(4 4 4/.05)}
+.sfd-white .sfd-card.is-raised{box-shadow:0 2px 4px rgb(4 4 4/.03),0 16px 48px rgb(4 4 4/.07)}
+.sfd-black .sfd-card{background:#181714}
+.sfd-black .sfd-card.is-raised{background:#21201D}
+.sfd-white{box-shadow:inset 0 0 0 1px rgb(4 4 4/.06)}
+.sfd-h{margin:0;font-size:28px;line-height:34px;font-weight:300;color:var(--text-primary)}
+.sfd-p{margin:0;font-size:16px;line-height:1.6;color:var(--text-primary)}
+.sfd-k{margin:0;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.sfd-btns{display:grid;gap:12px}
+.sfd-btns .ctl-btn{width:100%}
+.sfd-list{display:grid;gap:10px;min-width:0}
+.sfd-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sfd-list .ctl-cell{width:100%}
+.sfd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sfd-cards .ctl-card{width:auto;min-width:0}
+.sfd-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sfd-inputs{display:grid;gap:16px}
+.sfd-inputs .inp-wrap{width:100%;max-width:none}
+.sfd-glass .sfd-card{position:relative}
+.sf-h3{margin:56px 0 20px;font-size:24px;font-weight:300}
+.sf-bar{margin-bottom:20px}
+@media (max-width:1100px){.sfd-grid{grid-template-columns:1fr 1fr}.sfd-mid{grid-column:1 / -1;order:-1}}
+@media (max-width:700px){.sfd-grid{grid-template-columns:1fr}.sfd{padding:16px}}
+.sfd .pp-ex.sfd-w{background:none!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
+.sfd .ctl-segs{display:flex;width:100%}
+.sfd .ctl-segs .ctl-seg{flex:1;min-width:0}
+.sfd .ctl-tabs{width:100%}
+.sfd-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)}
+.sfd .ctl-seg{min-width:0!important;padding-left:8px!important;padding-right:8px!important}
+.sfd .ctl-ex-row,.sfd .ctl-cell{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
+.sfd-card>*{min-width:0;max-width:100%}
+/* glass widgets: frosted, no outline */
+.sfd-glass .icc-w{background:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%)!important;backdrop-filter:blur(28px) saturate(160%)!important;box-shadow:0 14px 40px rgba(0,0,0,.45)!important;border:0!important;border-radius:2px!important;outline:0!important}
+.sfd-glass .icc-w::before,.sfd-glass .icc-w::after{display:none!important}
+.sfd-glass .sfd-card:not(.is-raised)::after{display:none}
+.sfd .sfd-w.pp-ex>.bd-stage{background:none!important;padding:0!important;box-shadow:none!important}

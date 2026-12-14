@@ -19,7 +19,7 @@ const LIMIT = 400
 const OPTIONS = ['Option', 'Option 2', 'Option 3']
 
 // Copy exactly as written on the boards. short: the label once the field holds a value, where it differs.
-const ROWS = [
+export const ROWS = [
   {
     id: 'standard', title: 'Text', kind: 'text',
     brand: { label: 'Label', value: 'Text', error: 'This field is required' },
@@ -96,7 +96,7 @@ const EX = {
 // The helper reads "400 characters left" in every state, as on the board, and counts for real once the field is edited.
 // One field in one state. Default, Filled and Inactive are the control at rest; Active is the focused look,
 // held still; Error shows its message. Every one is a real control: type in it, focus it, tab through it.
-function Field({ row, state, car, data }) {
+export function Field({ row, state, car, data }) {
   const id = useId()
   const d = data || row[car ? 'car' : 'brand']
   const holds = state === 'active' || state === 'filled' || state === 'error-filled' || state === 'inactive'

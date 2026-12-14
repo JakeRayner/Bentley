@@ -43,7 +43,7 @@ function Code({ code }) {
 }
 
 const VIEWS = ['Component', 'Example']
-const EXPS = [['brand', 'Brand'], ['car', 'In-Car']]
+const EXPS = [['brand', 'Brand'], ['car', 'Vehicle']]
 const CAR_ONLY = /^\/components\/(in-car|kombi|alerts|detox|collections)/
 export default function PartPage({ part, entry = {}, shellLight, setLight, glass, setGlass, partExp, setPartExp }) {
   const title = entry.t || part.title
@@ -75,7 +75,7 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
           {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Glass" title="Glass (G)" onClick={setGlass}><Icon name="crystal" size={18} /></button>}
         </div>
         {themed && (
-          <div className="pp-seg" role="group" aria-label="Brand or In-Car">
+          <div className="pp-seg" role="group" aria-label="Brand or Vehicle">
             {EXPS.map(([id, l]) => <button key={id} type="button" aria-pressed={exp === id} onClick={() => { setPick(id); if (setLight) setLight(id !== 'car') }}>{l}</button>)}
           </div>
         )}

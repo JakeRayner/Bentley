@@ -38,7 +38,7 @@ export default function App({ system = 'brand' }) {
   const setGlass = () => { setLightRaw(false); setGlassOn(true) }
   const glass = glassOn && !light
   const [exp, setExpRaw] = useState('brand')
-  // Brand or In-Car on component pages that have both: the choice holds from one component to the next
+  // Brand or Vehicle on component pages that have both: the choice holds from one component to the next
   const [partExp, setPartExp] = useState('brand')
   const [reduce, setReduce] = useState(false)
   const [open, setOpen] = useState(false)
@@ -89,6 +89,7 @@ export default function App({ system = 'brand' }) {
     <GlassProvider reduceTransparency={reduce}>
       <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
+        {glass && <div className="cl-dark cl-ambient bb-haze" data-cl-mode="bentley" aria-hidden="true" />}
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">
           <a className="bb-logo" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
@@ -105,7 +106,9 @@ export default function App({ system = 'brand' }) {
                 {NAV.map(([sec, gs]) => { const o = isOpen(sec); return (
                   <li key={sec} className="line">
                     <button className="bb-top" aria-expanded={!!o} onClick={() => setGroups(s => ({ ...s, [sec]: !o }))}><span>{sec}</span><Icon name="chevron" size={12} /></button>
-                    {o && <ul className="bb-l2">{gs.flatMap(([g, items], k) => (!g
+                    {o && <ul className="bb-l2">{gs.flatMap(([g, items, head], k) => head
+                      ? [<li key={'h' + k} className="bb-grp">{g}</li>, ...items.map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)]
+                      : (!g
                       ? items.map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)
                       : [<li key={'g' + k}><A p={items[0][0]} l={g} />{items.some(x => x[0] === known) && <ul className="bb-l3">{items.slice(1).map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)}</ul>}</li>]))}</ul>}
                   </li>) })}

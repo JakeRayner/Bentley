@@ -61,3 +61,5 @@
 .al-pane{position:absolute;left:65px;width:142px;height:61px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--c-core-white) 7%,transparent);color:color-mix(in srgb,var(--c-core-white) 90%,transparent)}
 .al-pane.al-frost{background:color-mix(in srgb,var(--c-core-white) 38%,transparent)}
 .al-pane svg{display:block}
+/* casing matches the brand buttons everywhere (14 Dec): uppercase, .12em */
+.al-btn,.al-seg{text-transform:uppercase;letter-spacing:.12em}

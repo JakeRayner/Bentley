@@ -6,6 +6,7 @@ import './InCarComponents.css'
 import './Controls.css'
 import './Inputs.css'
 import { Icon } from '../icons.jsx'
+import ClimateBar from './ClimateBar.jsx'
 import { CrystalDial, DialDefs, Telltale } from './Kombi.dial.jsx'
 import { MapBackground } from './Kombi.views.jsx'
 import { Iod } from './Kombi.jsx'
@@ -91,16 +92,7 @@ function StatusBar() {
     </div>
   )
 }
-function ClimateStrip() {
-  return (
-    <div className="tp-climate">
-      <span className="tp-cl-u tp-cl-dim">Max</span><span className="tp-cl-t">22.5</span><span className="tp-cl-u">Auto</span><span className="tp-cl-dim"><Icon name="seatHeat" size={48} /></span>
-      <span className="tp-cl-u">Smart</span><span className="tp-cl-u">Smart</span>
-      <span className="tp-cl-dim"><Icon name="seatHeat" size={48} /></span><span className="tp-cl-u">Auto</span><span className="tp-cl-t">22.5</span><span className="tp-cl-u">Sync</span>
-      <span className="tp-cl-fan tp-cl-dim"><Icon name="fan" size={48} /></span>
-    </div>
-  )
-}
+const ClimateStrip = () => <div className="tp-climate"><ClimateBar /></div>
 const Guide = ({ x, w, label, y = 124, h = 1296 }) => <div className="tp-guide" style={{ left: x, top: y, width: w, height: h }}><span>{label}</span></div>
 export function HeadUnit({ label, children, header, divider, s }) {
   return (

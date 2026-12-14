@@ -71,8 +71,8 @@
 .tp-overlay{left:0;top:0;width:1668px;height:120px}
 .tp-overlay span{position:absolute;left:384px;top:44px;width:900px;text-align:center;font-size:28px;line-height:38px;font-weight:300}
 .tp-overlay i{position:absolute;left:1572px;top:40px}
-.tp-climate{box-sizing:border-box;left:0;top:1452px;width:1668px;height:140px;padding:0 56px;display:flex;align-items:center;justify-content:space-between}
-.tp-climate::before{content:'';position:absolute;left:56px;top:0;width:1556px;height:1px;background:var(--stroke-hairline)}
+.tp-climate{box-sizing:border-box;left:0;top:1452px;width:1668px;height:140px}
+
 .tp-cl-u{font-size:28px;line-height:38px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
 .tp-cl-u.tp-cl-dim{font-size:26px;line-height:35px}
 .tp-cl-dim{color:var(--text-secondary)}

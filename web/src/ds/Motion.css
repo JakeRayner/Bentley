@@ -195,3 +195,11 @@
 /* the Heritage box (light) and its dark version, no outline */
 .mc-stage{background:var(--c-core-heritage-50,#FBFAF5);box-shadow:none}
 [data-theme=bentley] .mc-stage{background:#141414;box-shadow:none}
+/* Play and Stop: the design system tertiary button, small, with its icon */
+.mo .mc-play{width:auto;min-width:112px;padding:0 16px;gap:8px;flex:none}
+.mo-row{grid-template-columns:220px 220px minmax(280px,1fr) 240px}
+.mo-used{margin:0;font-size:14px;line-height:20px;color:var(--text-primary)}
+.mo-used b{display:block;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.mc-uses{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding:0 0 12px;border-bottom:1px solid var(--stroke-hairline)}
+.mc-uses dt{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.mc-uses dd{margin:4px 0 0;font-size:18px;line-height:24px;font-weight:300;color:var(--text-primary)}

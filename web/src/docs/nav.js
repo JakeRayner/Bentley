@@ -2,6 +2,7 @@
 // Every component has its own page (PartPage). The old whole-board pages redirect to their first component.
 import { MODS } from '../ds/index.js'
 import { CATALOGUE } from './catalogue.js'
+import { GROUP_OF } from '../ds/collections.map.js'
 
 const T = {
   '/foundations/colour': 'Colour', '/foundations/surfaces': 'Surfaces', '/foundations/typography': 'Typography', '/foundations/layout': 'Layout and Frames', '/foundations/motion': 'Motion', '/foundations/icons': 'Icon Library', '/foundations/logos': 'Logos', '/foundations/imagery': 'Imagery',
@@ -24,11 +25,19 @@ const sections = CATALOGUE.map(([sec, entries]) => {
   // A to Z, unless the entries carry o: their place in the menu
   return [sec, [[null, items.slice().sort(([, a], [, b]) => (a.o || 99) - (b.o || 99) || a.t.localeCompare(b.t, 'en-GB')).map(([p, e]) => [p, e.t])]]]
 })
+// Two experiences, not touch points (14 Dec): Brand is the brochure, the website and the configurator;
+// Vehicle is owning the car: the HMI and Kombi, the connected car app, the watch and the widgets.
+const S = n => (sections.find(x => x[0] === n) || [n, [[null, []]]])[1][0][1]
+const EXPERIENCES = [
+  sections.find(x => x[0] === 'Components'),
+  ['Vehicle Components', [['In-Car', S('In-Car Components'), 'head'], ['App', S('App Components'), 'head']]],
+  ['Brand Components', [['Website and Configurator', S('Web Components'), 'head']]],
+]
 const NAV_ALL = [
   ['Foundations', [
     [null, [...['/foundations/colour', '/foundations/surfaces', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes']]],
   ]],
-  ...sections,
+  ...EXPERIENCES,
   ['Examples', [
     [null, [...['/examples/templates'].filter(has).map(f), ['/prototype/in-car', 'In-Car Home'], ['/prototype/app', 'App'], ['/prototype/web', 'Website']]],
   ]],
@@ -38,6 +47,7 @@ const firstOf = sec => { const s = NAV.find(n => n[0] === sec); return s ? s[1][
 const SH = firstOf('Components')
 const route = (sec, t) => { const s = NAV.find(n => n[0] === sec); const hit = s && s[1][0][1].find(x => x[1] === t); return hit ? hit[0] : firstOf(sec) }
 const RAW = {
+  ...GROUP_OF,
   '/brand': '/foundations/colour', '/brand/colour': '/foundations/colour', '/brand/typography': '/foundations/typography', '/brand/logo': '/foundations/logos', '/brand/icons': '/foundations/icons', '/brand/imagery': '/foundations/imagery', '/brand/tone': '/foundations/typography',
   '/tokens': '/foundations/tokens', '/accessibility': '/foundations/accessibility', '/icons': '/foundations/icons', '/logos': '/foundations/logos',
   '/hmi': '/foundations/drive-modes', '/hmi/drive-modes': '/foundations/drive-modes', '/hmi/materials': '/foundations/surfaces', '/foundations/materials': '/foundations/surfaces', '/foundations/cut-light': '/foundations/surfaces', '/hmi/layout': '/foundations/layout', '/foundations/device-frames': '/foundations/layout', '/hmi/telltales': '/foundations/icons',

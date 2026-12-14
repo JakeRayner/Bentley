@@ -127,3 +127,9 @@
 .bb[data-theme=bentley] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll){padding:24px 0}
 .bb[data-theme=bentley] .ax-row{background:#141414;padding:32px}
 .bb .bb-sys{margin:4px 0 0 32px}
+.bb-l2 .bb-grp{margin:14px 0 4px;padding:0 12px;font-family:"Bentley Expanded",Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+/* The design system follows itself (14 Dec): cards on every page are the Surfaces cards of the mode.
+   White: white card with its shadow. Black: the black card #181714. Glass: glass-system.css. */
+.bb[data-theme=bentley] :is(.bd-box,.mo-row,.mo-box,.logo-rules,.col-panel-light){background:var(--surface-raised,#181714)!important;box-shadow:none!important}
+/* every specimen stage has its box in light too, in-car ones included: Heritage 50 */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage.hmi-stage,.bb[data-theme^=daylight] .pp-ex>.bd>.bd-stage.hmi-stage{background:var(--c-core-heritage-50,#FBFAF5);padding:32px}
