@@ -16,7 +16,7 @@ const Spinner = ({ size = 20 }) => {
 const STATES = ['Default', 'Pressed', 'Disabled', 'Loading', 'Success']
 const ROWS = [['primary', '', 'Primary'], ['primary', 'sm', 'Primary Small'], ['secondary', '', 'Secondary'], ['secondary', 'sm', 'Secondary Small'], ['tertiary', '', 'Tertiary'], ['tertiary', 'sm', 'Tertiary Small'], ['text', '', 'Text']]
 export function Button({ kind = 'primary', size, state = 'Default', label = 'Action', icon, onClick, full }) {
-  const cls = ['sl-btn', kind, size, full && 'full', state === 'Pressed' && 'is-pressed', icon && 'icon', kind !== 'text' && kind !== 'tertiary' && 'sl-b'].filter(Boolean).join(' ')
+  const cls = ['sl-btn', kind, size, full && 'full', state === 'Pressed' && 'is-pressed', icon && 'icon', kind !== 'text' && 'sl-b'].filter(Boolean).join(' ')
   if (state === 'Loading') return <button type="button" className={cls} aria-busy="true" aria-label={label + ', loading'}><Spinner /></button>
   if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={18} />{!icon && <span>Done</span>}</button>
   return <button type="button" className={cls} disabled={state === 'Disabled'} aria-label={icon ? label : undefined} onClick={onClick}>{icon ? <Icon name={icon} size={22} /> : <span>{label}</span>}</button>
@@ -157,10 +157,10 @@ function ToggleCards() {
     </V>
   ))
 }
-function Cards() {
+function Cards({ mode }) {
   return (
     <>
-      <V name="Focal"><B level="focal" raised className="sl-card"><span className="sl-k">Charging</span><span><span className="sl-big">82%</span><span className="sl-s">Ready by 07:30</span></span></B></V>
+      <V name="Focal"><B level="focal" raised className="sl-card"><span className="sl-k">Charging</span><span key={mode} className="sl-swap"><span className="sl-big">82%</span><span className="sl-s">Ready by 07:30</span></span></B></V>
       <V name="Quiet"><B className="sl-card quiet"><span className="sl-k">Range</span><span className="sl-val">412 mi</span></B></V>
     </>
   )

@@ -25,7 +25,7 @@ function ModeSeg({ mode, setMode }) {
 function Pair({ children, stack, center = true, mode }) {
   return (
     <div className={'sl-pair' + (stack ? ' stack' : '')}>
-      {[['light', 'Light'], ['dark', 'Dark']].map(([t, l]) => (
+      {[['dark', 'Dark'], ['light', 'Light']].map(([t, l]) => (
         <div key={t} className="sl-tone">
           <h3 className="sl-tone-h">{l}</h3>
           <Tone dark={t === 'dark'} mode={mode} className={'cl-ambient sl-stage' + (center && !stack ? ' center' : '')}>{children(t === 'dark')}</Tone>
@@ -81,7 +81,7 @@ function Surfaces({ mode, setMode }) {
     <article className="bd pp">
       <header className="pp-head"><h1>Surfaces</h1><p className="pp-desc">Three surfaces, in light and dark. Everything else is built from them.</p></header>
       <div className="pp-bar"><ModeSeg mode={mode} setMode={setMode} /></div>
-      {['light', 'dark'].map(t => (
+      {['dark', 'light'].map(t => (
         <section key={t} className="bd-sec"><h2 className="bd-h">{t === 'light' ? 'Light' : 'Dark'}</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
             {S.map(([n, u, lvl], i) => (
@@ -125,8 +125,8 @@ const read = () => (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/
 
 export default function App() {
   const [path, setPath] = useState(read())
-  const [light, setLight] = useState(true)
-  const [mode, setMode] = useState('sport')
+  const [light, setLight] = useState(false)
+  const [mode, setMode] = useState('bentley')
   const [open, setOpen] = useState(false)
   useEffect(() => { const on = () => { setPath(read()); setOpen(false); window.scrollTo(0, 0) }; window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   const Page = PAGES[path] || Home

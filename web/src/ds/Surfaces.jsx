@@ -115,7 +115,7 @@ function Direction({ kind, sets, mode }) {
 
 const MODES = [['bentley', 'Bentley'], ['comfort', 'Comfort'], ['sport', 'Sport'], ['refresh', 'Refresh']]
 export default function Surfaces({ shellLight }) {
-  const [mode, setMode] = useState('sport')
+  const [mode, setMode] = useState('bentley')
   const knurled = TOGETHER.find(t => t.id === 'emboss'), glass = TOGETHER.find(t => t.id === 'lightrim')
   return (
     <article className="bd sf" data-cl-mode={mode}>
@@ -144,7 +144,7 @@ export default function Surfaces({ shellLight }) {
       <section className="bd-sec sf-new">
         <h2>Bentley Glass</h2>
         <p className="sf-lead">New direction for the car and app screens. Solid blocks of frosted glass, lit from within by the drive mode. One focal block, the rest quieter.</p>
-        <Together t={{ ...glass, name: 'In Use' }} shellLight={shellLight} mode={mode} setMode={setMode} />
+        <Together t={{ ...glass, name: 'In Use' }} shellLight={false} mode={mode} setMode={setMode} />
         <Direction kind="glass" sets={GLASS} mode={mode} />
       </section>
     </article>

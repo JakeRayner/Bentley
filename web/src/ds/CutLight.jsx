@@ -29,11 +29,14 @@ function TextureLabel({ role }) {
 }
 
 // The drive mode selector, in each material
+// Bentley Glass: the drive mode selector is a glass track with a glass lens that glides to the choice. No rim.
 function RimSelector({ mode, setMode }) {
+  const i = Math.max(0, MODES.findIndex(m => m[0] === mode))
   return (
-    <ChromeRim glass className="clp-sel" role="group" aria-label="Drive mode">
-      {MODES.map(([id, l]) => <button key={id} type="button" className="clp-sel-b" aria-pressed={id === mode} onClick={() => setMode(id)}><span {...(id === mode ? {} : { 'data-cl-text': true })}>{l}</span></button>)}
-    </ChromeRim>
+    <div className="gl-seg clp-sel" role="group" aria-label="Drive mode" style={{ '--i': i, '--n': MODES.length }}>
+      <i className="gl-lens" aria-hidden="true" />
+      {MODES.map(([id, l]) => <button key={id} type="button" className="clp-sel-b gl-seg-b" aria-pressed={id === mode} onClick={() => setMode(id)}><span data-cl-text>{l}</span></button>)}
+    </div>
   )
 }
 function EmbossSelector({ mode, setMode }) {
@@ -43,12 +46,13 @@ function EmbossSelector({ mode, setMode }) {
     </div>
   )
 }
+// the charge dial: a round glass panel, the arc in the mode light. No rim.
 const Dial = ({ small }) => (
-  <ChromeRim glass className={'clp-dial' + (small ? ' clp-dial-sm' : '')} role="img" aria-label="Charge 86%">
+  <SolidLight className={'clp-dial gl-dial' + (small ? ' clp-dial-sm' : '')} role="img" aria-label="Charge 86%">
     <i className="clp-arc" aria-hidden="true" />
     {!small && <K>Charge</K>}
     <span className={small ? 'clp-v' : 'clp-vl'} data-cl-text>86%</span>
-  </ChromeRim>
+  </SolidLight>
 )
 
 const SECTIONS = [
@@ -163,7 +167,7 @@ export const TOGETHER = [
     Stage: ({ mode, setMode }) => (
       <Ambient className="clp-stage">
         <SolidLight className="clp-t clp-t-main">
-          <span className="clp-t-top"><K>Drive Mode</K><span className="clp-vxl" data-cl-text>{modeName(mode)}</span><S>Torcal, locked</S></span>
+          <span className="clp-t-top"><K>Drive Mode</K><span key={mode} className="clp-vxl gl-swap" data-cl-text>{modeName(mode)}</span><S>Torcal, locked</S></span>
           <RimSelector mode={mode} setMode={setMode} />
         </SolidLight>
         <SolidLight quiet className="clp-t"><K>Range</K><V big>412 mi</V></SolidLight>
@@ -172,32 +176,32 @@ export const TOGETHER = [
         <div className="clp-t-dial"><Dial /></div>
       </Ambient>
     ),
-    react: `import { Tone, Ambient, SolidLight, ChromeRim } from './ds/CutLight.kit.jsx'
+    react: `import { Tone, Ambient, SolidLight, GlassSelect } from './ds/CutLight.kit.jsx'
 
-<Tone mode="sport">
+<Tone dark mode="sport">
   <Ambient>
     <SolidLight>                                   {/* focal */}
       <span>Drive Mode</span>
       <span>Sport</span>
-      <ChromeRim glass role="group" aria-label="Drive mode">…</ChromeRim>
+      <GlassSelect label="Drive mode" value={mode} onChange={setMode} />
     </SolidLight>
     <SolidLight quiet>Range 412 mi</SolidLight>
     <SolidLight quiet>Cabin 21.5°</SolidLight>
     <SolidLight quiet>Next Destination Crewe</SolidLight>
-    <ChromeRim glass className="dial">86%</ChromeRim>
+    <SolidLight round className="dial">86%</SolidLight>
   </Ambient>
 </Tone>`,
-    html: `<div class="cl-light" data-cl-mode="sport">
+    html: `<div class="cl-dark" data-cl-mode="sport">
   <div class="cl-ambient">
     <div class="cl-solid-light">
       <span>Drive Mode</span>
       <span>Sport</span>
-      <div class="cl-chrome-rim is-glass" role="group" aria-label="Drive mode">…</div>
+      <div class="gl-seg" role="group" aria-label="Drive mode">…</div>
     </div>
     <div class="cl-solid-light is-quiet">Range 412 mi</div>
     <div class="cl-solid-light is-quiet">Cabin 21.5°</div>
     <div class="cl-solid-light is-quiet">Next Destination Crewe</div>
-    <div class="cl-chrome-rim is-glass dial">86%</div>
+    <div class="cl-solid-light gl-dial">86%</div>
   </div>
 </div>`,
   },
