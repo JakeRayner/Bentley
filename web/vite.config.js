@@ -20,4 +20,6 @@ const glassManifest = () => ({
   buildStart() { writeGlassManifest() },
   configureServer(server) { writeGlassManifest(); server.watcher.add(dir); server.watcher.on('add', writeGlassManifest); server.watcher.on('unlink', writeGlassManifest) },
 })
-export default defineConfig({ base: './', plugins: [react(), glassManifest()], server: { fs: { allow: ['..'] } } })
+export default defineConfig({ base: './', plugins: [react(), glassManifest()], server: { fs: { allow: ['..'] } },
+  // two design systems: the main one (index.html) and Solid Light (solid.html)
+  build: { rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), solid: fileURLToPath(new URL('./solid.html', import.meta.url)) } } } })

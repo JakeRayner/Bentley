@@ -25,3 +25,4 @@
 .dm-hex{font-size:13px;line-height:18px;font-weight:300}
 .dm-use{font-size:11px;line-height:16px;font-weight:300}
 @media (max-width:1100px){.dm-row{grid-template-columns:minmax(0,1fr)}.dm-p{grid-template-columns:repeat(3,minmax(0,1fr))}.dm-grad{grid-column:1/-1}}
+.dm-note{margin:-6px 0 4px;font-size:13px;line-height:18px;font-weight:300}

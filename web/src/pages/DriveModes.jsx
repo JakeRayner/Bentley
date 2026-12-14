@@ -46,6 +46,7 @@ export function ModeTile({ m }) {
         {[m.accent, m.off, `color-mix(in srgb,${m.accent} 24%,#040404)`, `color-mix(in srgb,${m.accent} 70%,#040404)`].map((c, i) => <i key={i} style={{ background: c }} />)}
       </div>
       <p className="dm-cap">Accent, subtle, glow 24, glow 70</p>
+      <p className="dm-note">{m.note}</p>
       <div className="dm-cur"><span>Curated Experience</span><button className="switch" role="switch" aria-checked={on} aria-label={`Curated Experience, ${m.title}`} onClick={() => setOn(!on)} /></div>
     </div>
   )
@@ -56,12 +57,12 @@ function Palette({ m }) {
     <div className={'dm-p' + (m.light ? ' is-light' : '')}>
       <div className="dm-grad" style={{ background: `linear-gradient(180deg,${m.grad[0]},${m.grad[1]})`, color: m.on }}>
         <h3>{m.title}</h3>
-        <p><span>Gradient</span><b>{m.grad[0]} to {m.grad[1]}</b></p>
+        <p><span>Gradient</span><b>{m.grad[0]} → {m.grad[1]}</b></p>
       </div>
       {SW.map(([k, n, use, toBlack]) => (
         <figure key={k} className="dm-s">
           <i style={{ background: toBlack ? `linear-gradient(135deg,${m[k]},#040404)` : m[k] }} className={m[k] === '#FFFFFF' || m[k] === '#EFF8EF' ? 'edge' : ''} />
-          <figcaption><b>{n}</b><span className="dm-hex">{toBlack ? m[k] + ' to black' : m[k]}</span><span className="dm-use">{use}</span></figcaption>
+          <figcaption><b>{n}</b><span className="dm-hex">{toBlack ? m[k] + ' → black' : m[k]}</span><span className="dm-use">{use}</span></figcaption>
         </figure>
       ))}
     </div>

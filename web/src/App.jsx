@@ -101,6 +101,7 @@ export default function App() {
                       ? items.map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)
                       : [<li key={'g' + k}><A p={items[0][0]} l={g} />{items.some(x => x[0] === known) && <ul className="bb-l3">{items.slice(1).map(([p, l]) => <li key={p}><A p={p} l={l} /></li>)}</ul>}</li>]))}</ul>}
                   </li>) })}
+                <li className="line"><a className="bb-top" href="./solid.html#/"><span>Solid Light System</span><Icon name="arrowRight" size={12} /></a></li>
               </ul>
             )}
           </nav>
