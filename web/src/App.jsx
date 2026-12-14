@@ -28,12 +28,15 @@ Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage k
 const FULL = p => p === '/deck'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-// system: 'brand' (index.html) or 'glass' (solid.html, the Bentley Glass Design System): the same pages,
-// components and examples; glass only changes the theme (glass-system.css)
+// One design system, three modes: Light, Dark and Glass. Glass is the dark theme with frosted glass
+// surfaces and blurred light behind the controls (solid/glass-system.css). solid.html opens in Glass.
 export default function App({ system = 'brand' }) {
-  const glass = system === 'glass'
   const [path, setPath] = useState(read())
-  const [light, setLight] = useState(true)
+  const [light, setLightRaw] = useState(system !== 'glass')
+  const [glassOn, setGlassOn] = useState(system === 'glass')
+  const setLight = v => { setGlassOn(false); setLightRaw(v) }
+  const setGlass = () => { setLightRaw(false); setGlassOn(true) }
+  const glass = glassOn && !light
   const [exp, setExpRaw] = useState('brand')
   // Brand or In-Car on component pages that have both: the choice holds from one component to the next
   const [partExp, setPartExp] = useState('brand')
@@ -50,24 +53,25 @@ export default function App({ system = 'brand' }) {
   const known = /^\/deck\/\d+$/.test(path) ? '/deck' : PAGES[path] ? path : '/'
   const Page = PAGES[known]
   const meta = FLAT.find(f => f.p === known)
-  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + (glass ? 'Bentley Glass Design System' : 'Bentley Design System') }, [known])
+  useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Design System' }, [known])
   // pages that exist in one theme only open in that theme
   useEffect(() => {
-    if (/^\/(components\/(in-car|kombi|alerts|detox|collections)|examples\/templates)/.test(known)) { setExpRaw('car'); setLight(false) }
-    else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLight(true); return 'brand' })
+    if (/^\/(components\/(in-car|kombi|alerts|detox|collections)|examples\/templates)/.test(known)) { setExpRaw('car'); setLightRaw(false) }
+    else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLightRaw(true); return 'brand' })
   }, [known])
   // L switches light and dark on every documentation page
   useEffect(() => {
     if (FULL(known)) return
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
-      if (e.key === 'l' || e.key === 'L') setLight(v => !v)
+      if (e.key === 'l' || e.key === 'L') { setGlassOn(false); setLightRaw(v => !v) }
+      else if (e.key === 'g' || e.key === 'G') { setLightRaw(false); setGlassOn(true) }
       else if (e.key === '/') { const el = document.getElementById('navsearch'); if (el) { e.preventDefault(); el.focus() } }
     }
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
   }, [known])
   const theme = light ? 'daylight' : 'bentley'
-  const props = { shellLight: light, setLight, reduce, setReduce, exp, setExp, partExp, setPartExp }
+  const props = { shellLight: light, setLight, glass, setGlass, reduce, setReduce, exp, setExp, partExp, setPartExp }
   const idx = FLAT.findIndex(f => f.p === known), prev = FLAT[idx - 1], next = FLAT[idx + 1]
   const loading = <div className="loading" role="status">Loading</div>
   if (FULL(known)) return (
@@ -88,7 +92,6 @@ export default function App({ system = 'brand' }) {
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">
           <a className="bb-logo" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>
-          {glass && <p className="bb-sys">Bentley Glass</p>}
           <div className="bb-search">
             <label><Icon name="search" size={16} /><input id="navsearch" type="search" placeholder="Search" aria-label="Search the design system" value={q} onChange={e => setQ(e.target.value)} /></label>
             <a className="bb-book" href="https://brand.bentley.co.uk/hub/516" target="_blank" rel="noopener noreferrer">Brand Book<Icon name="arrowRight" size={14} /></a>
@@ -109,13 +112,12 @@ export default function App({ system = 'brand' }) {
               </ul>
             )}
           </nav>
-          {glass ? <a className="bb-book bb-glass" href={'./index.html' + window.location.hash}>Bentley Design System<Icon name="arrowRight" size={14} /></a>
-            : <a className="bb-book bb-glass" href={'./solid.html' + window.location.hash}>Bentley Glass Design System<Icon name="arrowRight" size={14} /></a>}
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">
           <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
-          <button className="bb-ic" aria-pressed={!light} aria-label="Dark" title="Dark (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>
+          <button className="bb-ic" aria-pressed={!light && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>
+          <button className="bb-ic bb-ic-txt" aria-pressed={glass} title="Glass (G)" onClick={setGlass}>Glass</button>
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>

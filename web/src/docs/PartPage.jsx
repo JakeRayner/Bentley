@@ -45,7 +45,7 @@ function Code({ code }) {
 const VIEWS = ['Component', 'Example']
 const EXPS = [['brand', 'Brand'], ['car', 'In-Car']]
 const CAR_ONLY = /^\/components\/(in-car|kombi|alerts|detox|collections)/
-export default function PartPage({ part, entry = {}, shellLight, setLight, partExp, setPartExp }) {
+export default function PartPage({ part, entry = {}, shellLight, setLight, glass, setGlass, partExp, setPartExp }) {
   const title = entry.t || part.title
   const tabs = [part.code ? 'React' : null, 'HTML'].filter(Boolean)
   const [tab, setTab] = useState(tabs[0])
@@ -64,14 +64,15 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, partE
   const R = view === 'Example' && part.Example ? part.Example : part.Render
   const raw = part.raw && view === 'Component' ? true : undefined
   // the HTML tab shows what is on the page now, so it follows the view and the themes
-  useEffect(() => { if (tab !== 'HTML') return undefined; const id = setTimeout(() => setHtml(markup(ex.current)), 120); return () => clearTimeout(id) }, [tab, view, shellLight, exp])
+  useEffect(() => { if (tab !== 'HTML') return undefined; const id = setTimeout(() => setHtml(markup(ex.current)), 120); return () => clearTimeout(id) }, [tab, view, shellLight, glass, exp])
   return (
     <article className="bd pp">
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
       <div className="pp-bar">
-        <div className="pp-seg" role="group" aria-label="Light or dark">
+        <div className="pp-seg" role="group" aria-label="Light, dark or glass">
           <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => { if (setLight) setLight(true); if (themed && exp === 'car') setPick('brand') }}><Icon name="sun" size={18} /></button>
-          <button type="button" aria-pressed={!shellLight} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
+          <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
+          {setGlass && <button type="button" className="pp-txt" aria-pressed={!!glass} title="Glass (G)" onClick={setGlass}>Glass</button>}
         </div>
         {themed && (
           <div className="pp-seg" role="group" aria-label="Brand or In-Car">

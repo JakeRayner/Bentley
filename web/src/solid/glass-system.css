@@ -1,8 +1,7 @@
 /* =====================================================================================================
-   Bentley Glass Design System: the brand design system's components, in glass.
-   Every component sits on a stage lit by blurred light: dark Bentley Green on white (never the bright
-   Refresh green), silver on black. Surfaces are frosted glass, 2 px corners, no outlines. Only raised
-   pieces carry an edge. Native iOS parts (nav bar, tab bar) keep their own native glass.
+   Glass mode, the third mode of the Bentley Design System beside Light and Dark (App.jsx adds .sys-glass
+   with the dark theme). Black, lit by blurred silver light; surfaces are frosted glass, 2 px corners,
+   no outlines; only raised pieces carry an edge. Native iOS parts (nav bar, tab bar) stay as Apple draws them.
    ===================================================================================================== */
 .sys-glass{
   --g-ink:var(--text-primary);
