@@ -69,13 +69,16 @@ const AndroidStatus = () => (
 
 /* ---------- Navigation, iOS ---------- */
 
+// The iOS glass material, as Apple draws it: a layer of its own behind a bar button or the tab bar.
+export const Glass = () => <i className="app-glass app-gbg" aria-hidden="true" />
+
 export function AppHeader({ title = 'Title', action, onAction }) {
   return (
     <div className="app-header">
       <span className="app-header-t">{title}</span>
       {action === 'close'
-        ? <button type="button" className="app-glass app-gbtn" aria-label="Close" onClick={onAction}><Icon name="close" /></button>
-        : action ? <button type="button" className="app-glass app-header-txt" onClick={onAction}>{action}</button> : null}
+        ? <button type="button" className="app-gbtn" aria-label="Close" onClick={onAction}><Glass /><Icon name="close" size={16} /></button>
+        : action ? <button type="button" className="app-header-txt" onClick={onAction}><Glass /><span>{action}</span></button> : null}
     </div>
   )
 }
@@ -97,7 +100,7 @@ export function AppTabs({ tabs = ['Actions', 'Alerts'], selected, onChange }) {
 }
 
 export const NavAction = ({ icon, label, onPress }) => (
-  <button type="button" className="app-glass app-gbtn" aria-label={label} onClick={onPress}><Icon name={icon} /></button>
+  <button type="button" className="app-gbtn" aria-label={label} onClick={onPress}><Glass /><Icon name={icon} /></button>
 )
 const NAV_ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAction key="b" icon="bell" label="Notifications" />]
 
@@ -106,7 +109,7 @@ export function IosNavBar({ type = 'large', title = 'Settings', onBack, back = t
   return (
     <div className={'app-inav ' + type}>
       <IosStatus />
-      {back && <button type="button" className="app-glass app-gbtn app-inav-back" aria-label="Back" onClick={onBack}><Icon name="back" /></button>}
+      {back && <button type="button" className="app-gbtn app-inav-back" aria-label="Back" onClick={onBack}><Glass /><Icon name="back" /></button>}
       <span className="app-inav-t">{title}</span>
       <div className="app-inav-acts">{children}</div>
     </div>
@@ -119,7 +122,8 @@ export function IosTabBar({ appearance, selected = 'Home', onSelect }) {
   const pick = n => { setSel(n); if (onSelect) onSelect(n) }
   return (
     <div className="app-itab" role="group" aria-label={'Tab bar, ' + sel + ' selected'} data-cap-name={sel + (appearance === 'light' ? ' Light' : appearance === 'dark' ? ' Dark' : '')} data-theme={appearance === 'light' ? 'daylight' : appearance === 'dark' ? 'bentley' : undefined}>
-      <div className="app-glass app-itab-pill">
+      <div className="app-itab-pill">
+        <Glass />
         {TABS.map(([n, ic], i) => (
           <button key={n} type="button" aria-label={n} aria-pressed={sel === n} style={{ left: 4 + 68 * i }} onClick={() => pick(n)}>
             <TabIcon name={ic} selected={sel === n} size={28} />
@@ -482,6 +486,11 @@ export const PARTS = [
   image="./ds/app/interior.webp"
   status="active"
 />`,
+  },
+  {
+    id: 'ios-glass', title: 'iOS Glass', label: 'iOS Glass', group: 'Bars',
+    Render: () => <Back><Var name="Button"><i className="app-glass app-gbg app-gspec" style={{ width: 44, height: 44, borderRadius: 22 }} /></Var><Var name="Bar"><i className="app-glass app-gbg app-gspec" style={{ width: 360, height: 62, borderRadius: 31 }} /></Var></Back>,
+    code: `<Glass />   // the layer behind a bar button (44 round) or the tab bar (360 x 62)`,
   },
   {
     id: 'button', title: 'App Button', label: 'App Button', group: 'Actions and Messages',

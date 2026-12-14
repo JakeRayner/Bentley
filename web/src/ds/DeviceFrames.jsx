@@ -192,8 +192,8 @@ function Kombi({ name, zones }) {
     <Scaled w={1920} h={506} scale={CAR_SCALE} label={`${name} cluster wireframe, 1920 by 506 pixels: ${zones.map(z => z[0].replace('\n', ' ').toLowerCase()).join(', ')}, blocked by driver camera`}>
       <div className="df-wire">
         {zones.map((z, i) => <Zone key={i} zone={z} />)}
-        <svg className="df-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true" focusable="false">
-          <path d="M30.78 42.48C47.21 16.06 76.11 0 107.22 0L522.25 0C547.8 0 572.14 10.86 589.21 29.87L645 92L0 92L30.78 42.48Z" />
+        <svg className="df-notch" width="645" height="92" viewBox="0 0 374 53" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M15.6396 25.3701C24.5141 9.69181 41.1367 0 59.1524 0H314.848C332.863 0 349.486 9.69183 358.36 25.3701L374 53H0L15.6396 25.3701Z" />
         </svg>
         <span className="df-notch-lab">Blocked by driver camera</span>
       </div>

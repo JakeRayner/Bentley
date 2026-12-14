@@ -62,22 +62,22 @@ function AlertScreen({ s }) {
   )
 }
 function KombiPark({ s }) { return <I n="Kombi, Resting" to={C + 'collections/dials'}><div><WingDefs /><Kombi s={s} label="Kombi, park" gear="P" telltales={false} iods={RESTING}><Wing /><Wing right /></Kombi></div></I> }
-function KombiDrive({ s }) { return <I n="Speed Dial" to={C + 'collections/dials'}><div><Kombi s={s} label="Kombi, drive" gear="D" iods={OPERATIONAL}><Dial x={710} value={65} unit="mph" frac={.36} /></Kombi></div></I> }
+function KombiDrive({ s }) { return <I n="Speed Dial" to={C + 'collections/dials'}><div><Kombi s={s} label="Kombi, drive" gear="D" iods={OPERATIONAL}><Dial x={710} value={65} unit="mph" frac={65 / 180} /></Kombi></div></I> }
 function KombiMap({ s }) {
   return (
     <Kombi s={s} label="Kombi, two dials, map" gear="D">
-      <Dial x={110} value={65} unit="mph" frac={.36} />
+      <Dial x={110} value={65} unit="mph" frac={65 / 180} />
       <I n="Centre View" to={C + 'kombi/centre-view'}><div className="cx-kc"><MapView route /></div></I>
-      <Dial x={1310} value={42} unit="kW" frac={.3} />
+      <Dial x={1310} value={42} unit="kW" power={42} />
     </Kombi>
   )
 }
 function KombiAdas({ s }) {
   return (
     <Kombi s={s} label="Kombi, two dials, assisted driving" gear="D">
-      <Dial x={110} value={65} unit="mph" frac={.36} />
+      <Dial x={110} value={65} unit="mph" frac={65 / 180} />
       <I n="Centre View, ADAS" to={C + 'kombi/centre-view'}><div className="cx-kc"><AdasView /></div></I>
-      <Dial x={1310} value={30} unit="kW" frac={.2} />
+      <Dial x={1310} value={42} unit="kW" power={42} />
     </Kombi>
   )
 }

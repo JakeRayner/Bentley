@@ -110,6 +110,16 @@
 .wc-actions{display:flex;gap:16px}
 .wc-intro.mobile{width:390px;padding:64px 24px}
 /* Glass needs something behind it: the intro sits on a photograph, darkened, so the glass buttons have light to hold */
+/* slices: one full-width band of a page */
+.wx-slice{position:relative;isolation:isolate;width:100%;max-width:1440px}
+.wx-slice-space{height:320px}
+.wx-slice.wx-light{background:#fff;box-shadow:inset 0 0 0 1px rgb(4 4 4/.06)}
+.wx-slice.wx-dark{background:#040404}
+.wx-slice.wx-glass{background:#050505}
+.wx-slice-img{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.wx-slice-img::after{content:'';position:absolute;inset:0;background:rgb(0 0 0/.6)}
+.wx-slice :is(.wc-intro,.wi-fstack,.wc-foot,.wc-hdr.light,.wx-cards,.wx-own,.wc-anchor,.wc-split){background:transparent!important}
+.wx-slice .wc-intro-img,.wx-slice .wc-split-bg{display:none!important}
 .wc-intro{position:relative;isolation:isolate}
 .wc-intro-img{display:none;position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
 .wc-intro-img::after{content:'';position:absolute;inset:0;background:rgb(0 0 0/.62)}
@@ -118,7 +128,11 @@
 .wc-intro.mobile .wc-actions{align-self:stretch;flex-direction:column;gap:12px}
 
 /* ---- Web / Feature split ---- */
-.wc-split{display:flex;align-items:center;width:1440px;height:700px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-split{position:relative;isolation:isolate;display:flex;align-items:center;width:1440px;height:700px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-split-bg{display:none;position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.wc-split-bg::after{content:'';position:absolute;inset:0;background:rgb(0 0 0/.55)}
+.sys-glass .wc-split-bg{display:block}
+.sys-glass .wc-split{background:none}
 .wc-split img{flex:none;width:840px;height:700px;object-fit:cover}
 .wc-split-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px;width:440px;margin:0 80px}
 .wc-split.right{flex-direction:row-reverse}
@@ -138,6 +152,8 @@
 
 /* ---- Web / Card ---- */
 .wc-card{display:flex;flex-direction:column;gap:16px;width:320px;color:var(--text-primary)}
+/* Glass: the same card as on black, sitting on one glass card */
+.sys-glass .wc-card{box-sizing:content-box;padding:16px}
 .wc-card img{width:320px;height:440px;object-fit:cover}
 .wc-card.mobile,.wc-card.mobile img{width:358px}
 .wc-r .wc-card-t{font-size:24px;line-height:33px}

@@ -3,11 +3,11 @@
 const FINAL='735:112575'; const fin=await figma.getNodeByIdAsync(FINAL); await figma.setCurrentPageAsync(fin);
 await figma.loadFontAsync({family:'Bentley',style:'Light'}); await figma.loadFontAsync({family:'Bentley',style:'Regular'});
 const KEEP={'37:2':'Icon Library','237:72363':'Logos'}; const out={removedBoards:0,removedTexts:0,placed:0,unplaced:[]};
-for(const c of [...fin.children]){ if(c.type==='TEXT'&&/^(Title|Label)/.test(c.name)){ c.remove(); out.removedTexts++ } else if(c.type==='FRAME'&&!KEEP[c.id]&&!/ NEW$/.test(c.name)&&c.name!=='zz scripts'){ c.remove(); out.removedBoards++ } }
+for(const c of [...fin.children]){ if(c.type==='TEXT'&&/^(Title|Label)/.test(c.name)){ c.remove(); out.removedTexts++ } else if(REPLACE&&c.type==='FRAME'&&!KEEP[c.id]&&!/ NEW$/.test(c.name)&&c.name!=='zz scripts'){ c.remove(); out.removedBoards++ } }
 const ink={type:'SOLID',color:{r:4/255,g:4/255,b:4/255}};
 const mk=(txt,size,style,x,y,name,upper)=>{ const t=figma.createText(); t.fontName={family:'Bentley',style}; t.fontSize=size; t.characters=txt; t.fills=[ink]; if(upper){ t.textCase='UPPER'; t.letterSpacing={unit:'PERCENT',value:12} } t.name=name; fin.appendChild(t); t.x=x; t.y=y; return t };
 const boards={}; const ex=[];
-for(const c of fin.children){ if(c.type!=='FRAME'||!/ NEW$/.test(c.name)) continue; c.name=c.name.replace(/ NEW$/,''); const p=c.name.split(' / ');
+for(const c of fin.children){ if(c.type!=='FRAME'||KEEP[c.id]||c.name==='zz scripts') continue; c.name=c.name.replace(/ NEW$/,''); const p=c.name.split(' / ');
   if(p[0]==='Examples'){ ex.push(c); continue }
   const mode=p.pop(); const sec=p.shift(); const grp=sec==='Vehicle Components'?p.shift():''; const key=sec+'|'+grp+'|'+p.join(' / '); (boards[key]=boards[key]||{})[mode]=c }
 const SECS=[['Foundations','','Foundations'],['Components','','Components'],['Vehicle Components','In-Car','Vehicle Components, In-Car'],['Vehicle Components','App','Vehicle Components, App'],['Brand Components','','Brand Components']];

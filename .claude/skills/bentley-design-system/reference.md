@@ -49,21 +49,29 @@ Glass rules: light bleeds through every block, so there is always some transpare
   - Every button has a pressed (touchdown) state that looks different from default, in every mode.
 - **Controls in Dark and Glass are the vehicle's:** segmented control, tabs, cells, toggle cards, switches, inputs. The flat outlined dark segmented control and tabs are retired.
 - **Inputs** are 390 wide, the same as the buttons.
+- **Radio and checkbox:** a 1 px outline, 24 px. Radio: a ring, and a 12 px dot when selected. Checkbox: a square, filled with the library tick when selected. The same drawing in every mode; only the colour changes (green in Light, white in Dark and Glass).
+- **Segmented control in Dark and Glass:** a glass block; the selected segment has no fill, only the white line and its glow along the foot.
 - **One switch.** Green when on in Light, the lighter fill in Dark, white in Glass. Widgets use the same one.
 - **Maps** are the Kombi street map (`StreetMap`), in the Centre View, the Navigation widget and the Map component.
 - **IODs** are dark tiles with a 0.5 px coloured edge and shine.
-- **Kombi camera area:** the shape from the Kombi wireframe (Layout and Frames), filled black, no outline, wherever the Kombi is drawn.
+- **Kombi camera area:** Jake's shape (Figma 839:188858), grey at 20%, no outline, wherever the Kombi is drawn. The Kombi's range, time, mode and gear are components too (Screen Furniture).
+- **Drive mode rings** are the glass ring: a 2.5 px stroke of white light that brightens and fades round the circle, never a flat outline.
+- **Widgets hug:** 520 wide, as tall as what is in them.
+- **In the car a part is the system part at 1.5:** scale it, so the text scales with it. Never stretch it.
 - **Labels** (was Environment): dock item, launcher item, hotspot marker.
-- **Segmented control in Glass:** a glass block; the selected segment has no fill, only the white line and its glow along the foot.
 - **Doors diagram** uses the top-down render of the car in every mode.
 - **Climate strip** follows Figma 534:32576.
-- **Car:** Dark and Glass are the designed modes. A light car exists in the examples as a starting point only.
-- **App nav bar:** four variants: Large, Standard, Top Level (no back button) and Title Only. The buttons are iOS glass: a bright rim and a soft shadow, never a dark outline. In Dark the header has no fill. On Android the gesture bar carries the fill of the navigation bar above it. Titles are all caps in Bentley Light. The Dashboard has no header, only the status bar. A page with nothing to act on shows its title alone (Notifications has no search or bell). In Glass the header has no fill. The tab bar is frosted (background blur 24) so content blurs as it passes under.
+- **Car:** Dark and Glass are the designed modes. The in-car components also exist in Light (the daylight theme), so the light car in the examples is built from components too.
+- **App nav bar:** four variants: Large, Standard, Top Level (no back button) and Title Only. The buttons and the tab bar sit on Apple's glass exactly as the iOS kit draws it (two layers, Fill + Shadow and Glass Effect; no stroke), in Light, Dark and Glass. It is its own component, iOS Glass. In Dark the header has no fill. On Android the gesture bar carries the fill of the navigation bar above it. Titles are all caps in Bentley Light. The Dashboard has no header, only the status bar. A page with nothing to act on shows its title alone (Notifications has no search or bell). In Glass the header has no fill. The tab bar is frosted (background blur 24) so content blurs as it passes under.
 - **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
 - **Ask Bentley:** the assistant is a crystal orb in three states: Default, Thinking (two arcs of light), Speaking (rings rippling out). Jake's artwork, 400 x 400 with the orb centred; the black behind it is taken out of the files and the edge feathered in a circle. It sits on a dark surface, in every mode, and the drive mode colours the glow behind it. In the app, talking to it is a dark screen: what you said, the orb, what it says, then the replies as buttons.
 - **Page indicator:** dashes, not dots. In-car 32 x 4 with an 8 gap, app 16 x 2 with a 4 gap, radius 0. The current page is 100% opacity, the others 30%.
 - **Glass never sits on glass.** A button on a glass card, an alert or a frosted panel over an image is the solid white primary (then a white outline, then a flat tint), never a glass button.
-- **Every web slice has a Desktop and a Mobile version**, on the site and in Figma. A full-width image slice is the Image Mosaic (the Image Grid is retired). In Glass, a text slice sits on a photograph, so the glass has light to hold.
+- **Every web slice has a Desktop and a Mobile version**, on the site and in Figma. A full-width image slice is the Image Mosaic (the Image Grid is retired).
+- **Slice:** a page is a stack of full-width slices: White, Black, or a full-bleed photograph for Glass. A component takes its look from its slice. Never recolour a component in an instance: pick the Light, Dark or Glass component that matches the slice.
+- **Web imagery** is high resolution (1,920 px and up) and every slice of a page uses a different photograph. The originals are in `web/public/ds/web/hi`.
+- **Banner:** the lighter pane behind the frosted panel is a square, cut out where the panel covers it, so only its top and side show.
+- **Card in Glass:** the same card as on black, sitting on one glass card. No glass fill on its text.
 - **The website does not switch mode.** Each slice of a page picks one of the three themes, Light, Dark or Glass, so one page can carry all three. A slice with a glass card over an image takes the solid button.
 - **Everything used in a screen lives in the system.** No private one-off components. If a part is missing, add it to the system first (Figma master and a page on the site), then use it.
 
@@ -85,10 +93,11 @@ One page, "FINAL Design System" (735:112575). It matches the site one to one: sa
 - **Icons and logos:** the Icon Library and Logos boards on the same page. Every icon in a component is an instance of a library icon.
 - **Examples** are built from component instances. A part stays plain layers only where the screen draws it differently from its component; that is a finding to fix on the site, not to hide.
 - **Layout:** auto layout, horizontal or vertical, with parts grouped and spaced. No grid layouts. Clipping is off, except where it crops a picture, rounds a device screen or holds a light effect inside its stage.
+- **Hug:** every frame hugs what is in it, width and height. The only fixed sizes are a component's own designed size (a 390 button, an input, a device screen), table cells (so columns line up) and picture crops.
 - **Nesting:** a part used inside another part is an instance of the real component (a switch in a row goes back to the Switch).
 - **Text in components** is auto width when it is one line, so changing the words never wraps at the old width.
 - Collections named "zz Old, ..." are the previous variables. They are hidden from the pickers and stay only because the NEW DESIGNS screens are still bound to them. Do not use them. The page "Old masters, still used by NEW DESIGNS" (806:25657) holds 21 previous masters for the same reason.
-- To refresh Figma from the site: `scripts/figma-capture/` (v3: `freeze3.mjs` freezes the built site, `process3.js` builds the boards and component sets, `link3.js` places nested instances, `layout3.js` lays the page out).
+- To refresh Figma from the site: `scripts/figma-capture/` (v4: `freeze3.mjs` freezes the built site, `process4.js` builds the boards and component sets, `link4.js` places nested instances and scales them, `hug4.js` makes every frame hug, `glass4.js` draws the iOS glass, `layout4.js` lays the page out).
 
 ## 7. Writing
 

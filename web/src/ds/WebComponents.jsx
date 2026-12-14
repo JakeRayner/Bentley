@@ -3,7 +3,7 @@ import { Icon, PlusMinus } from '../icons.jsx'
 import { Board, Stage, Vars, Var, WBtn, Wings } from './WebComponents.kit.jsx'
 import './board.css'
 import './WebComponents.css'
-import { ImageStack, ImageMosaic, FrostedPanel, FeatureStack } from './WebImagery.jsx'
+import { ImageStack, ImageMosaic, FrostedPanel, FeatureStack, IMG } from './WebImagery.jsx'
 
 // Web components, built live after the Figma board "10 Web components" (light 118:1615, dark 408:24928).
 // Brand only. Light and dark come from the tokens with the same markup.
@@ -139,10 +139,10 @@ function FooterPart({ shellLight }) {
 }
 
 // ---- Web / Hero: Desktop, Mobile ----
-export function Hero({ breakpoint = 'desktop', title = 'The Torcal Range', sub = 'A new world of automotive craft', action = 'Discover' }) {
+export function Hero({ breakpoint = 'desktop', image = 'hero', title = 'The Torcal Range', sub = 'A new world of automotive craft', action = 'Discover' }) {
   return (
     <div className={'wc-hero ' + breakpoint}>
-      <img src="./ds/web/hero.webp" alt="The Torcal in green, driving along a hillside road" width="1696" height="727" />
+      <img src={IMG[image][0]} alt={IMG[image][1]} width="1920" height="823" />
       <div className="wc-hero-txt">
         <h4 className="wc-hero-t">{title}</h4>
         <p className="wc-hero-s">{sub}</p>
@@ -179,12 +179,12 @@ export function SectionIntro({ breakpoint = 'desktop', eyebrow = 'The Range', ti
 const SectionIntroPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={SectionIntro} />
 
 // ---- Web / Feature split: Image (Left, Right) by Breakpoint (Desktop, Mobile) ----
-function FeatureSplit({ image = 'left', breakpoint = 'desktop' }) {
-  const [src, alt] = image === 'left'
-    ? ['./ds/web/split-green.webp', 'Torcal S in green, front three-quarter view']
-    : ['./ds/web/split-silver.webp', 'Torcal S in silver, front three-quarter view']
+function FeatureSplit({ image = 'left', breakpoint = 'desktop', photo, bg = 'quilt' }) {
+  const [src, alt] = IMG[photo || (image === 'left' ? 'front' : 'silver')]
   return (
     <div className={'wc-split ' + image + ' ' + breakpoint}>
+      {/* Glass only: a photograph fills the slice behind, and the words sit on a glass card */}
+      <span className="wc-split-bg" aria-hidden="true" style={{ backgroundImage: `url(${IMG[bg][0]})` }} />
       <img src={src} alt={alt} width="987" height="823" loading="lazy" />
       <div className="wc-split-txt">
         <span className="wc-eyebrow">Power and attitude in equal measure</span>
@@ -211,10 +211,10 @@ const FeatureSplitPart = ({ shellLight }) => {
 const BannerPart = ({ shellLight }) => (
   <Stage fill shellLight={shellLight}>
     <Vars col>
-      <Var name="Centre, Desktop"><FrostedPanel align="centre" image="hero" /></Var>
-      <Var name="Left, Desktop"><FrostedPanel align="left" image="webHero" eyebrow="Explore" title="Mulliner" body="This is the bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></Var>
-      <Var name="Right, Desktop"><FrostedPanel align="right" image="owner" eyebrow="Explore" title="Ownership" body="Discover a connected and extraordinary ownership experience." action="Explore" /></Var>
-      <Var name="Mobile"><FrostedPanel align="centre" image="hero" breakpoint="mobile" /></Var>
+      <Var name="Centre, Desktop"><FrostedPanel align="centre" image="green" /></Var>
+      <Var name="Left, Desktop"><FrostedPanel align="left" image="grille" eyebrow="Explore" title="Mulliner" body="This is the bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></Var>
+      <Var name="Right, Desktop"><FrostedPanel align="right" image="app" eyebrow="Explore" title="Ownership" body="Discover a connected and extraordinary ownership experience." action="Explore" /></Var>
+      <Var name="Mobile"><FrostedPanel align="centre" image="door" breakpoint="mobile" /></Var>
     </Vars>
   </Stage>
 )
@@ -222,8 +222,8 @@ const StackPart = ({ shellLight }) => (
   <Stage fill shellLight={shellLight}>
     <Vars>
       <Var name="Back Right"><div style={{ width: 520 }}><ImageStack side="right" /></div></Var>
-      <Var name="Back Left"><div style={{ width: 520 }}><ImageStack side="left" back="green" front="silver" /></div></Var>
-      <Var name="Mobile"><div style={{ width: 358 }}><ImageStack side="right" /></div></Var>
+      <Var name="Back Left"><div style={{ width: 520 }}><ImageStack side="left" back="seats" front="green" /></div></Var>
+      <Var name="Mobile"><div style={{ width: 358 }}><ImageStack side="right" back="dash" front="rear" /></div></Var>
     </Vars>
   </Stage>
 )
@@ -238,8 +238,29 @@ const FeatureStackPart = ({ shellLight }) => (
   </Stage>
 )
 
+// ---- Web / Slice: one full-width band of a page. White, black, or a full-bleed photograph for glass. ----
+// Every component sits in a slice, and takes its look from it: the white slice for Light, the black for Dark, the image for Glass.
+export function Slice({ t = 'light', image = 'quilt', children }) {
+  return (
+    <div className={'wx-slice wx-' + t + (t === 'glass' ? ' sys-glass' : '')} data-slice={t} data-theme={t === 'light' ? 'daylight' : 'bentley'}>
+      {t === 'glass' && <span className="wx-slice-img" aria-hidden="true" style={{ backgroundImage: `url(${IMG[image][0]})` }} />}
+      {children}
+    </div>
+  )
+}
+const SlicePart = () => (
+  <Stage fill shellLight>
+    <Vars col>
+      {/* the band alone: what goes in it is its own component, laid over it */}
+      <Var name="White"><Slice t="light"><div className="wx-slice-space" /></Slice></Var>
+      <Var name="Black"><Slice t="dark"><div className="wx-slice-space" /></Slice></Var>
+      <Var name="Image"><Slice t="glass" image="cabin"><div className="wx-slice-space" /></Slice></Var>
+    </Vars>
+  </Stage>
+)
+
 // ---- Web / Card ----
-export function Card({ img = './ds/web/card-models.webp', alt = 'A Bentayga in violet, parked on the drive of a modern house', title = 'Models', body = 'Explore the Bentley Motors model range.', breakpoint = 'desktop' }) {
+export function Card({ img = IMG.front[0], alt = IMG.front[1], title = 'Models', body = 'Explore the Bentley Motors model range.', breakpoint = 'desktop' }) {
   return (
     <div className={'wc-card ' + breakpoint}>
       <img src={img} alt={alt} width="432" height="864" loading="lazy" />
@@ -339,6 +360,10 @@ export const PARTS = [
   {
     id: 'image-stack', wide: true, title: 'Web / Image Stack', label: 'Web / Image stack', group: 'Imagery', Render: StackPart,
     code: `<ImageStack back={detail} front={hero} side="right" />   {/* drifts apart on scroll, a few pixels */}`,
+  },
+  {
+    id: 'slice', wide: true, title: 'Web / Slice', label: 'Web / Slice', group: 'Page', Render: SlicePart,
+    code: `<Slice t="light">…</Slice>\n<Slice t="dark">…</Slice>\n<Slice t="glass" image={cabin}>…</Slice>`,
   },
   {
     id: 'image-mosaic', wide: true, title: 'Web / Image Mosaic', label: 'Web / Image mosaic', group: 'Imagery', Render: MosaicPart,

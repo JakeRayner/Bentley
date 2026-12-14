@@ -1,7 +1,7 @@
 // Freeze the design system pages of the built site into self-contained HTML for html_to_figma, in batches.
 // Every specimen carries a tiny marker text ("§c|Set name|Variant|w|h") as its first child and every library icon
 // is preceded by one ("§i|Icon name|w|h"), so the Figma side can turn them into components and library instances.
-// usage: node freeze3.mjs outDir [section filter regex]   (v3: grids said as flex, rings as borders, nested parts named, wide in-car pages)
+// usage: node freeze3.mjs outDir [section filter regex]   (v4: svg specimens, per-stage specimens, glass rings, moves as positions, Light in-car; v3: grids said as flex, rings as borders, nested parts named, wide in-car pages)
 import { chromium } from 'playwright-core'
 import fs from 'fs'
 const [,, outDir, only] = process.argv
@@ -15,7 +15,7 @@ for (const t of await p.locator('.bb-l1 > li.line > button.bb-top').all()) { if 
 const nav = await p.evaluate(() => [...document.querySelectorAll('.bb-l1 > li.line')].flatMap(li => { const sec = li.querySelector('button.bb-top span').textContent.trim(); let grp = ''; return [...li.querySelectorAll('.bb-l2 > li')].map(x => { if (x.classList.contains('bb-grp')) { grp = x.textContent.trim(); return null } const a = x.querySelector('a'); return a ? { sec, grp, href: a.getAttribute('href').slice(1), label: a.textContent.trim() } : null }).filter(Boolean) }))
 const WIDTH = j => /In-Car/.test(j.grp || '') && j.sec === 'Vehicle Components' ? 2600 : j.sec === 'Brand Components' ? 1900 : /controls\/button|inputs\/input|foundations\/(layout|surfaces)/.test(j.href) ? 2700 : +(process.env.W || 1512)
 const RASTER = '.dm-x, .icc-cx, .icc-gauge, .icc-detox, .icc-stream'
-const MODES = { Foundations: ['L'], Components: ['L', 'D', 'G'], 'Vehicle Components|In-Car': ['D', 'G'], 'Vehicle Components|App': ['L', 'D', 'G'], 'Brand Components': ['L', 'D', 'G'] }
+const MODES = { Foundations: ['L'], Components: ['L', 'D', 'G'], 'Vehicle Components|In-Car': ['L', 'D', 'G'], 'Vehicle Components|App': ['L', 'D', 'G'], 'Brand Components': ['L', 'D', 'G'] }
 const SKIP = /foundations\/(icons|logos)$/
 const jobs = process.env.JOBS ? JSON.parse(fs.readFileSync(process.env.JOBS, 'utf8')) : []
 if (!process.env.JOBS) for (const n of nav) { if (n.sec === 'Examples' || SKIP.test(n.href)) continue; const key = Object.keys(MODES).find(k => k === n.sec || k === n.sec + '|' + n.grp); if (!key) continue; if (only && !new RegExp(only).test(n.sec + '|' + n.grp + '|' + n.href)) continue; for (const m of MODES[key]) jobs.push({ ...n, mode: m }) }
@@ -58,14 +58,16 @@ for (const j of jobs) {
         return (cache[key] = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .86))
       } catch (e) { return null }
     }
-    const style = (cs, props, extra = '') => rgba(props.map(k => { const v = cs.getPropertyValue(k); return v && v !== 'normal' || k === 'line-height' ? `${k}:${v}` : '' }).filter(Boolean).join(';')) + (cs.visibility === 'hidden' ? ';opacity:0' : '') + extra
+    const moved = cs => { const m = (cs.transform || '').match(/^matrix\(1, 0, 0, 1, (-?[\d.e-]+), (-?[\d.e-]+)\)$/); if (!m || (!+m[1] && !+m[2])) return ''; const tx = +m[1], ty = +m[2]; if (cs.position === 'absolute' || cs.position === 'fixed') { const l = parseFloat(cs.left), t = parseFloat(cs.top); if (isNaN(l) || isNaN(t)) return ''; return `;left:${l + tx}px;top:${t + ty}px;right:auto;bottom:auto;transform:none` } return `;position:relative;left:${(parseFloat(cs.left) || 0) + tx}px;top:${(parseFloat(cs.top) || 0) + ty}px;transform:none` }
+    const style = (cs, props, extra = '') => rgba(props.map(k => { const v = cs.getPropertyValue(k); return v && v !== 'normal' || k === 'line-height' ? `${k}:${v}` : '' }).filter(Boolean).join(';')) + (cs.visibility === 'hidden' ? ';opacity:0' : '') + (props === PROPS ? moved(cs) : '') + extra
     // a ring drawn with the mask trick (a padded gradient with its middle masked out) becomes a plain border
     const ringOf = cs => { const mc = (cs.webkitMaskComposite || '') + ' ' + (cs.maskComposite || ''); const mi = cs.webkitMaskImage || cs.maskImage || 'none'; if (!/xor|exclude|source-out/.test(mc) || mi === 'none') return ''; const pd = parseFloat(cs.paddingTop) || 0; if (pd <= 0 || pd > 12) return ''; const cols = [...rgba(cs.backgroundImage + ' ' + cs.backgroundColor).matchAll(/rgba?\([^)]+\)/g)].map(m => m[0]); const al = c => { const a = c.match(/rgba\(.*,\s*([\d.]+)\)/); return a ? +a[1] : 1 }; const col = cols.sort((a, b) => al(b) - al(a))[0] || 'rgba(255, 255, 255, 0.6)'; return `;background-image:none;background-color:transparent;padding:0;border:${Math.max(1, Math.floor(pd))}px solid ${col}` }
     const bgData = async v => { const urls = [...v.matchAll(/url\("([^"]+)"\)/g)].map(m => m[1]); for (const u of urls) { if (u.startsWith('data:')) continue; const d = await toData(u); if (d) v = v.replace(u, d) } return v }
     const pseudo = async (el, pe) => {
       const cs = getComputedStyle(el, pe); const ct = cs.content
       if (!ct || ct === 'none' || ct === 'normal' || cs.display === 'none') return null
-      const s = document.createElement('span'); let st = style(cs, PROPS) + ringOf(cs)
+      const s = document.createElement('span'); const rg = ringOf(cs); let st = style(cs, PROPS) + rg
+      if (rg && /conic-gradient/.test(cs.backgroundImage)) s.setAttribute('aria-label', '§ring')
       if (/url\(/.test(cs.backgroundImage)) st = st.replace(cs.backgroundImage, await bgData(cs.backgroundImage))
       s.setAttribute('style', st); const txt = ct.replace(/^"|"$/g, ''); if (txt && !/^(counter|attr|url)/.test(ct)) s.textContent = txt
       return s
@@ -131,7 +133,8 @@ for (const j of jobs) {
       const c = svg ? document.createElementNS('http://www.w3.org/2000/svg', el.tagName) : document.createElement(el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'FIGURE' || el.tagName === 'FIGCAPTION' ? 'div' : el.tagName)
       if (svg) {
         for (const a of el.attributes) if (a.name !== 'class' && a.name !== 'style' && !a.name.startsWith('aria-') && a.name !== 'role' && !a.name.startsWith('data-')) c.setAttribute(a.name, a.value)
-        if (el.tagName.toLowerCase() === 'svg' && el.dataset && el.dataset.icon) c.setAttribute('aria-label', '§i|' + el.dataset.icon + (/rgba\(\d+, \d+, \d+, 0\)/.test(rgba(cs.color)) || cs.opacity === '0' || cs.visibility === 'hidden' ? '|hidden' : ''))
+        if (el.tagName.toLowerCase() === 'svg' && el.dataset && (el.dataset.capC || el.dataset.capN || el.dataset.capE)) c.setAttribute('aria-label', el.dataset.capC ? '§c|' + el.dataset.capC : el.dataset.capN ? '§n|' + el.dataset.capN : '§e|' + el.dataset.capE)
+        else if (el.tagName.toLowerCase() === 'svg' && el.dataset && el.dataset.icon) c.setAttribute('aria-label', '§i|' + el.dataset.icon + (/rgba\(\d+, \d+, \d+, 0\)/.test(rgba(cs.color)) || cs.opacity === '0' || cs.visibility === 'hidden' ? '|hidden' : ''))
         if (el.tagName.toLowerCase() === 'svg') c.setAttribute('style', style(cs, ['display','position','top','right','bottom','left','width','height','margin-top','margin-right','margin-bottom','margin-left','opacity','transform','transform-origin','overflow-x','overflow-y','color','flex-shrink','filter']) + more)
         else {
           c.setAttribute('style', style(cs, SVGP))
@@ -202,8 +205,10 @@ for (const j of jobs) {
       if (!svg) { const af = await pseudo(el, '::after'); if (af) c.appendChild(af) }
       return c
     }
+    const clsOf0 = 0
     const outs = []
-    const keyOf = el0 => { let el = el0; for (let i = 0; i < 4; i++) { const cn = (typeof el.className === 'string' ? el.className : '').trim(); if ((!cn || /^(icc-fit|tp-fit|bd-fit)\b/.test(cn)) && el.children.length === 1) el = el.children[0]; else break } const c = (typeof el.className === 'string' ? el.className : '').trim().replace(/\s+/g, ' '); return c ? c + '|' + (el.getAttribute('aria-label') || '') : '' }
+    const clsOf = el => (el.getAttribute && el.getAttribute('class') || '').trim().replace(/\s+/g, ' ')
+    const keyOf = el0 => { let el = el0; for (let i = 0; i < 4; i++) { const cn = clsOf(el); if ((!cn || /(^|-)fit\b/.test(cn)) && el.children.length === 1) el = el.children[0]; else break } const c = clsOf(el); return c ? c + '|' + (el.getAttribute('aria-label') || '') : '' }
     let texts = []
     // label every specimen with its component and variant name
     const clean = s => (s || '').replace(/[,=|§]/g, ' ').replace(/\s+/g, ' ').trim()
@@ -225,6 +230,7 @@ for (const j of jobs) {
         ['.app-atop', el => 'Nav Bar / Android Top App Bar|Variant=' + (el.classList.contains('large') ? 'Large' : 'Small')],
         ['.app-itab', el => 'Tab Bar / iOS Tab Bar|Variant=' + clean(el.dataset.capName || 'Home')],
         ['.app-anav', el => 'Tab Bar / Android Navigation Bar|Variant=' + clean(el.dataset.capName || 'Home')],
+        ['.app-gbg', el => { if (el.classList.contains('app-gspec')) return null; const th = el.closest('[data-theme]'); const light = th && /^daylight/.test(th.dataset.theme || ''); return 'iOS Glass|Variant=' + (el.parentElement.classList.contains('app-itab-pill') ? 'Bar' : 'Button') + '|' + (light ? 'Light' : el.closest('.sys-glass') ? 'Glass' : 'Dark') }],
       ]
     const NESTX = NEST
     for (const root of (location.hash.includes('/prototype/') ? [] : document.querySelectorAll(sel))) {
@@ -232,26 +238,29 @@ for (const j of jobs) {
       root.querySelectorAll('.bd-mx').forEach(mx => { const rowsEl = [...mx.querySelectorAll(':scope > .bd-mx-r')]; const heads = [...(rowsEl[0] ? rowsEl[0].querySelectorAll('.bd-cap') : [])].map(h => clean(h.textContent)); rowsEl.slice(1).forEach(r => { const row = clean((r.querySelector('.bd-mx-l') || {}).textContent); r.querySelectorAll('.bd-mx-c').forEach((cellEl, j) => { const sp = cellEl.firstElementChild; if (sp && !(sp instanceof SVGElement) && !sp.dataset.capC) { sp.dataset.capC = setName(mx) + '|' + (row ? 'State=' + row + ', ' : '') + 'Type=' + (heads[j] || j + 1); marked++ } }) }) })
       root.querySelectorAll('.bd-var').forEach(v => { if (v.closest('.tg') || v.closest('.bd-mx') || v.querySelector('.bd-var')) return; const cap = v.querySelector(':scope > .bd-cap'); const sp = [...v.children].find(k => k !== cap && !(k instanceof SVGElement) && k.tagName !== 'IMG'); if (!sp || sp.dataset.capC) return; const n = cap ? clean(cap.textContent) : ''; sp.dataset.capC = setName(v) + '|' + (n ? 'Variant=' + n : ''); marked++ })
       // any group left without a named specimen: what sits in its stage is the component (or its variants)
-      const solid = k => !(k instanceof SVGElement) && !/^(H[1-6]|P|STYLE)$/.test(k.tagName) && !k.classList.contains('ctl-gh') && !k.classList.contains('bd-cap') && !k.classList.contains('app-plat-h') && getComputedStyle(k).display !== 'none' && k.offsetWidth > 0
+      const solid = k => !(k instanceof SVGElement && (k.tagName.toLowerCase() !== 'svg' || k.getAttribute('aria-hidden') === 'true' && !/notch|dial/.test(clsOf(k)) || /defs/i.test(clsOf(k)) || !k.getBoundingClientRect().width)) && !/^(H[1-6]|P|STYLE)$/.test(k.tagName) && !k.classList.contains('ctl-gh') && !k.classList.contains('bd-cap') && !k.classList.contains('app-plat-h') && getComputedStyle(k).display !== 'none' && k.getBoundingClientRect().width > 0
       const groups = [...root.querySelectorAll('.col-set-i, .ctl-group, .app-plat')]; if (!groups.length) groups.push(root)
+      const wrapper = k => { const cn = clsOf(k); return !cn || /bd-vars|bd-stage|(^|-)fit\b|bd-mxs|app-itab-set|bd-specs|ctl-groups|tp-bit|icc-wbox/.test(cn) }
       for (const g of groups) {
-        if (g.querySelector('[data-cap-c]')) continue
-        let host = g.querySelector('.bd-stage') || g
-        // step down through single wrappers (fit boxes, lists) to the specimen itself
-        let kids = [...host.children].filter(solid)
-        for (let i = 0; i < 4 && kids.length === 1 && /bd-vars|bd-stage|icc-fit|bd-mxs|app-itab-set|bd-specs|ctl-groups/.test(kids[0].className || ''); i++) { host = kids[0]; kids = [...host.children].filter(solid) }
-        const name = g === root ? pageTitle : setName(host)
-        if (kids.length === 1) { if (kids[0].tagName !== 'IMG') { kids[0].dataset.capC = name + '|'; marked++ } }
-        else { const labs = kids.map(kd => clean(kd.dataset.capName || kd.getAttribute('aria-label') || '')); const uniq = new Set(labs).size === labs.length && labs.every(Boolean); kids.forEach((kd, i) => { if (kd.tagName === 'IMG' || kd.querySelector('[data-cap-c]')) return; kd.dataset.capC = name + '|Variant=' + (uniq ? labs[i] : String(i + 1)); marked++ }) }
+        const stages = [...g.querySelectorAll('.bd-stage')].filter(st => !st.querySelector('.bd-stage')); if (!stages.length) stages.push(g)
+        for (const st of stages) {
+          if (st.querySelector('[data-cap-c]') || st.closest('[data-cap-c]')) continue
+          let host = st, kids = [...host.children].filter(solid)
+          for (let i = 0; i < 5 && kids.length === 1 && wrapper(kids[0]) && kids[0].children.length; i++) { host = kids[0]; kids = [...host.children].filter(solid) }
+          const name = g === root ? pageTitle : setName(st)
+          if (kids.length === 1) { if (kids[0].tagName !== 'IMG') { kids[0].dataset.capC = name + '|'; marked++ } }
+          else { const labs = kids.map(kd => clean(kd.dataset.capName || kd.getAttribute('aria-label') || '')); const uniq = new Set(labs).size === labs.length && labs.every(Boolean); kids.forEach((kd, i) => { if (kd.tagName === 'IMG' || kd.querySelector('[data-cap-c]')) return; kd.dataset.capC = name + '|Variant=' + (uniq ? labs[i] : String(i + 1)); marked++ }) }
+        }
       }
       // parts used inside other parts: named so Figma can place an instance of the real component
-      for (const [q, fn] of NEST) root.querySelectorAll(q).forEach(el => { if (el.dataset.capC || el.dataset.capN || el.closest('[data-cap-n]') || scaled(el) || getComputedStyle(el).display === 'none') return; const v = fn(el); if (v) el.dataset.capN = v + '|' + modeOf(el) })
+      for (const [q, fn] of NEST) root.querySelectorAll(q).forEach(el => { if (el.dataset.capC || el.dataset.capN || el.closest('[data-cap-n]') || scaled(el) || getComputedStyle(el).display === 'none') return; const v = fn(el); if (v) el.dataset.capN = v.split('|').length > 2 ? v : v + '|' + modeOf(el) })
     }
     for (const root of document.querySelectorAll(sel)) {
       if (location.hash.includes('/prototype/')) {
-        for (const [q, fn] of NESTX) root.querySelectorAll(q).forEach(el => { if (el.dataset.capN || el.closest('[data-cap-n]') || scaled(el) || getComputedStyle(el).display === 'none') return; const v = fn(el); if (v) el.dataset.capN = v + '|' + modeOf(el) })
+        for (const [q, fn] of NESTX) root.querySelectorAll(q).forEach(el => { if (el.dataset.capN || el.closest('[data-cap-n]') || scaled(el) || getComputedStyle(el).display === 'none') return; const v = fn(el); if (v) el.dataset.capN = v.split('|').length > 2 ? v : v + '|' + modeOf(el) })
         root.querySelectorAll('[data-ds]').forEach(w => { const t = getComputedStyle(w).display === 'contents' || w.children.length === 1 && w.offsetWidth === w.children[0].offsetWidth ? w.children[0] : w; if (!t || w.children.length !== 1 && t !== w || scaled(t) && false) return; if (!t.dataset.capC && !t.dataset.capN) t.dataset.capE = clean(w.dataset.ds) + '|' + modeOf(t) })
       }
+      if (location.hash.includes('/prototype/')) for (const [q, set] of [['.tp-status', 'Screen Furniture / Status Bar'], ['.tp-home-dots', 'Screen Furniture / Page Dots']]) root.querySelectorAll(q).forEach(el => { if (!el.dataset.capE && !el.dataset.capN && !scaled(el)) el.dataset.capE = set + '|' + modeOf(el) })
       if (location.hash.includes('/prototype/')) root.querySelectorAll('[class]').forEach(el => { if (el.dataset.capE || el.dataset.capN || el.dataset.capC || scaled(el) || el.closest('[data-cap-n]')) return; const k = keyOf(el); const set = k && SPECKEYS[k]; if (set && getComputedStyle(el).display !== 'none') el.dataset.capE = set + '|' + modeOf(el) })
       texts = []; const f = await freeze(root); if (!f) continue
       // the page behind: take the nearest solid background up the tree, so a frame is never see-through

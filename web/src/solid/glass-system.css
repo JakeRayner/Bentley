@@ -21,7 +21,7 @@
 .sys-glass .pp-ex.pp-car>.bd-stage{background:radial-gradient(55% 60% at 18% 80%,color-mix(in srgb,var(--accent-glow,#fff) 18%,transparent),transparent 70%),#060606!important}
 
 /* the glass recipe */
-.sys-glass :is(.ctl-btn.primary,.ctl-btn.secondary,.ctl-btn.tertiary,.ctl-segs,.ctl-cell,.ctl-card,.inp-field,.ctl-ibtn,.ctl-abtn,.wc-card-txt,.wc-menu,.al-glass,.icc-glass,.mc-toast,.mc-alert,.mc-sheet){
+.sys-glass :is(.ctl-btn.primary,.ctl-btn.secondary,.ctl-btn.tertiary,.ctl-segs,.ctl-cell,.ctl-card,.inp-field,.ctl-ibtn,.ctl-abtn,.wc-card,.wc-menu,.al-glass,.icc-glass,.mc-toast,.mc-alert,.mc-sheet){
   background:radial-gradient(150% 140% at 6% 112%,var(--g-glow),transparent 70%),linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;
   -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
   box-shadow:var(--g-drop)!important;border-radius:0 !important;border:0!important;color:var(--g-ink)!important}
@@ -51,7 +51,7 @@
 .sys-glass .ctl-sw[data-on=true]{background:var(--g-sel)!important;box-shadow:0 0 16px color-mix(in srgb,var(--g-line) 35%,transparent)}
 .sys-glass .ctl-sw[data-on=true]::after{background:#fff!important}
 .sys-glass[data-theme=bentley] .ctl-sw[data-on=true]::after{background:#060606!important}
-.sys-glass .ctl-radio input:checked+i,.sys-glass .ctl-check input:checked+i{box-shadow:inset 0 0 0 2px var(--g-line)!important}
+.sys-glass .ctl-radio input:checked+i{box-shadow:inset 0 0 0 1px #fff!important}
 .sys-glass .ctl-card[aria-checked=true]{--g-glow:color-mix(in srgb,var(--g-line) 35%,transparent)}
 /* inputs: frosted, no box; focus draws the line in Bentley Green */
 .sys-glass .inp-field.is-active,.sys-glass .inp-field:has(.inp-ctl:focus){box-shadow:var(--g-drop),inset 0 -2px 0 var(--g-line)!important}

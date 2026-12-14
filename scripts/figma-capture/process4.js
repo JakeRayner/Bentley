@@ -1,4 +1,4 @@
-// v3. Process frames imported from the site into the FINAL Design System page.
+// v4. Process frames imported from the site into the FINAL Design System page.
 // IDS = [[id, section, group, label, mode], ...]  ROW_Y = y of this batch's parking row.  EX = true for example screens.
 const FINAL='735:112575';
 const first=await figma.getNodeByIdAsync(IDS[0][0]); let src=first; while(src.type!=='PAGE') src=src.parent; await figma.setCurrentPageAsync(src);
@@ -50,8 +50,9 @@ for(const [id,sec,grp,label,mode] of IDS){
       inst.resize(Math.max(1,ic.width),Math.max(1,ic.height)); inst.opacity=ic.opacity; inst.rotation=ic.rotation||0;
       if(col){ for(const q of inst.findAll(k=>'strokes' in k&&k.type!=='INSTANCE'&&k.type!=='FRAME')){ if(q.strokes&&q.strokes.length) q.strokes=[{type:'SOLID',color:col,opacity:op}]; if(q.fills&&q.fills!==figma.mixed&&q.fills.length) q.fills=[{type:'SOLID',color:col,opacity:op}] } }
       inst.name='Icon / '+comp.name.replace('Icon / ',''); if(hide||op===0){ inst.visible=false; stat.hidden++ } ic.remove(); stat.icons++ }catch(e){ stat.errors.push('icon '+nm+': '+e.message) } }
+  for(const r of n.findAll(q=>/§ring$/.test(q.name)&&'strokes' in q)){ try{ const w=typeof r.strokeWeight==='number'&&r.strokeWeight>0?r.strokeWeight:1; r.strokes=[{type:'GRADIENT_ANGULAR',gradientTransform:[[0.7,0.7,-0.2],[-0.7,0.7,0.5]],gradientStops:[[0,.25],[.14,1],[.3,.35],[.5,.15],[.64,1],[.82,.3],[1,.25]].map(([p,a])=>({position:p,color:{r:1,g:1,b:1,a}}))}]; r.strokeWeight=Math.max(w,r.width>=80?2.5:1.5); r.strokeAlign='INSIDE'; r.name='Ring'; stat.rings=(stat.rings||0)+1 }catch(e){ r.name='Ring' } }
   // 4. containers inside containers: a bare wrapper round one child of the same size goes
-  const frames=n.findAll(q=>q.type==='FRAME'); for(let i=frames.length-1;i>=0;i--){ const F=frames[i]; if(F.removed||F.name.startsWith('§')||F.children.length!==1||!bare(F)) continue; const C=F.children[0];
+  const frames=n.findAll(q=>q.type==='FRAME'); for(let i=frames.length-1;i>=0;i--){ const F=frames[i]; if(F.removed||/§/.test(F.name)||F.children.length!==1||!bare(F)) continue; const C=F.children[0];
     if(C.type==='TEXT'||C.layoutPositioning==='ABSOLUTE'||Math.abs(F.width-C.width)>6||Math.abs(F.height-C.height)>6) continue;
     if(auto(F)){ if(F.paddingLeft+F.paddingRight>6||F.paddingTop+F.paddingBottom>6) continue } else if(Math.abs(C.x)>6||Math.abs(C.y)>6) continue;
     try{ const P=F.parent, idx=P.children.indexOf(F), abs=F.layoutPositioning==='ABSOLUTE', fx=F.x+(auto(F)?F.paddingLeft:C.x), fy=F.y+(auto(F)?F.paddingTop:C.y), grow=F.layoutGrow, al=F.layoutAlign, nm=F.name;
@@ -81,22 +82,25 @@ for(const [id,sec,grp,label,mode] of IDS){
     try{ if(F.layoutSizingVertical==='FIXED'&&!fillH&&!wrapOn&&!(!H&&spread)&&(Math.abs(needH-F.height)<=1||(!EX&&needH>F.height+1&&!F.clipsContent))){ F.layoutSizingVertical='HUG'; stat.hug++ } }catch(e){} }
   // 9. components: every named specimen becomes a component; the variants of one component become a set
   if(!EX){
-  const specs=n.findAll(q=>q.name.startsWith('§c|')).filter(q=>{ for(let p=q.parent;p&&p!==n;p=p.parent){ if(p.name.startsWith('§c|')) return false } return true });
-  const groups={}; for(const s of specs){ const [,set,variant]=s.name.split('|'); (groups[set]=groups[set]||[]).push([s,(variant||'').trim()]) }
+  // a layer name may carry a role first ("Navigation - §c|..."); a ":margin" wrapper is not the specimen, the layer inside it is
+  const RXC=/^(?:[^§]{0,40} - )?§c\|/; const isS=q=>RXC.test(q.name)&&!/:margin$/.test(q.name);
+  const specs=n.findAll(isS).filter(q=>{ for(let p=q.parent;p&&p!==n;p=p.parent){ if(isS(p)) return false } return true });
+  for(const q of n.findAll(k=>/:margin$/.test(k.name)&&RXC.test(k.name))) q.name='Margin';
+  const groups={}; for(const s of specs){ const [,set,variant]=s.name.replace(/^[^§]*/,'').split('|'); (groups[set]=groups[set]||[]).push([s,(variant||'').trim()]) }
   const pos=q=>({x:q.absoluteTransform[0][2],y:q.absoluteTransform[1][2]}); const pre=PREFIX(sec,grp);
   for(const [set,list] of Object.entries(groups)){
     const comps=[]; const used={};
     for(const [node,variant] of list){ try{
         const p=node.parent, idx=p.children.indexOf(node), a=pos(node), w=node.width, h=node.height, abs=node.layoutPositioning==='ABSOLUTE', lx=node.x, ly=node.y, grow=node.layoutGrow, al=node.layoutAlign;
         let vn=variant||''; if(list.length>1){ if(!vn) vn='Variant='+(comps.length+1); if(used[vn]){ used[vn]++; vn=vn+' '+used[vn] } else used[vn]=1 }
-        if(node.type!=='FRAME'&&node.type!=='GROUP'&&node.type!=='RECTANGLE'&&node.type!=='VECTOR'&&node.type!=='TEXT'){ continue }
+        if(!['FRAME','GROUP','RECTANGLE','VECTOR','TEXT','ELLIPSE','BOOLEAN_OPERATION'].includes(node.type)){ continue }
         const comp=figma.createComponentFromNode(node); comp.name=list.length>1?vn:(pre+set+' / '+mode); stat.comps++;
         // one-line text that fits its words exactly goes auto width, so new words never wrap at the old width
         for(const t of comp.findAllWithCriteria({types:['TEXT']})){ if(t.textAutoResize!=='HEIGHT') continue; const par=t.parent; if(!auto(par)) continue; if(t.height>lineH(t)*1.5||t.characters.includes('\n')||!t.characters.trim()) continue;
           const w0=t.width,h0=t.height,sh=t.layoutSizingHorizontal; t.textAutoResize='WIDTH_AND_HEIGHT'; if(Math.abs(t.width-w0)>2){ t.textAutoResize='HEIGHT'; t.resize(w0,h0); try{t.layoutSizingHorizontal=sh}catch(e){} continue } stat.autoText++; }
         comps.push({comp,a,w,h,p,idx,abs,lx,ly,grow,al}) }catch(e){ stat.errors.push('comp '+set+': '+e.message) } }
     if(comps.length>1){ try{
-        for(const c of comps){ const ph=figma.createFrame(); ph.name='Slot'; ph.fills=[]; ph.clipsContent=false; ph.resize(Math.max(1,c.w),Math.max(1,c.h)); c.p.insertChild(c.idx,ph); if(!auto(c.p)||c.abs){ if(auto(c.p)) ph.layoutPositioning='ABSOLUTE'; ph.x=c.lx; ph.y=c.ly } else { try{ ph.layoutGrow=c.grow; ph.layoutAlign=c.al }catch(e){} } }
+        for(const c of comps){ const ph=figma.createFrame(); ph.name='Slot|'+pre+set+' / '+mode+'|'+c.comp.name; ph.fills=[]; ph.clipsContent=false; ph.resize(Math.max(1,c.w),Math.max(1,c.h)); c.p.insertChild(c.idx,ph); if(!auto(c.p)||c.abs){ if(auto(c.p)) ph.layoutPositioning='ABSOLUTE'; ph.x=c.lx; ph.y=c.ly } else { try{ ph.layoutGrow=c.grow; ph.layoutAlign=c.al }catch(e){} } }
         const cs=figma.combineAsVariants(comps.map(c=>c.comp),n); cs.name=pre+set+' / '+mode; if(auto(n)) cs.layoutPositioning='ABSOLUTE'; cs.layoutMode='NONE'; cs.clipsContent=false; cs.fills=[]; cs.strokes=[{type:'SOLID',color:{r:.592,g:.278,b:1}}]; cs.strokeWeight=1; cs.dashPattern=[4,4]; cs.cornerRadius=0;
         const na=pos(n); const minX=Math.min(...comps.map(c=>c.a.x)), minY=Math.min(...comps.map(c=>c.a.y)), maxX=Math.max(...comps.map(c=>c.a.x+c.w)), maxY=Math.max(...comps.map(c=>c.a.y+c.h)); const pad=8;
         cs.x=minX-na.x-pad; cs.y=minY-na.y-pad; cs.resizeWithoutConstraints(maxX-minX+pad*2,maxY-minY+pad*2);

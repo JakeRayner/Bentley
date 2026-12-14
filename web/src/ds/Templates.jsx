@@ -43,19 +43,24 @@ function HeadUnitZones() {
 // Telltale lines are set for the scaled screen, so they stay in proportion to the 28 px symbol.
 const Tt = ({ name, x, y }) => <span className="tp-tt" style={{ left: x, top: y }}><Telltale name={name} size={TT_SIZE} k={.22} decorative /></span>
 const at = ([x, y]) => ({ left: x, top: y })
+// The Kombi's own furniture: each piece is a component, so a Kombi screen is built from them.
+export const KRange = ({ style }) => <div className="tp-k-range" style={style}><Icon name="battery" size={24} /><span>176 mi</span></div>
+export const KTime = ({ style }) => <span className="tp-k-time" style={style}>19:19</span>
+export const KMode = ({ style }) => <span className="tp-k-mode" style={style}>Bentley</span>
+export const KGear = ({ style, gear = 'D' }) => <span className="tp-k-gear" style={style}>{gear}</span>
 function KombiBase({ gear = 'D', telltales = true }) {
   return (
     <>
-      <div className="tp-k-range" style={at(K_TEXT.range)}><Icon name="battery" size={24} /><span>176 mi</span></div>
-      <span className="tp-k-time" style={at(K_TEXT.time)}>19:19</span>
-      <span className="tp-k-mode" style={at(K_TEXT.mode)}>Bentley</span>
-      <span className="tp-k-gear" style={at(K_TEXT.gear)}>{gear}</span>
+      <KRange style={at(K_TEXT.range)} />
+      <KTime style={at(K_TEXT.time)} />
+      <KMode style={at(K_TEXT.mode)} />
+      <KGear style={at(K_TEXT.gear)} gear={gear} />
       {telltales && TT_SLOTS.map(([n, x, y]) => <Tt key={n} name={n} x={x} y={y} />)}
       {['car', 'nav', 'play'].map((n, i) => <span key={n} className="tp-k-short" style={{ left: 908 + 40 * i }}><Icon name={n} size={24} /></span>)}
     </>
   )
 }
-const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 645 92" aria-hidden="true"><path d="M30.78 42.48C47.21 16.06 76.11 0 107.22 0L522.25 0C547.8 0 572.14 10.86 589.21 29.87L645 92L0 92L30.78 42.48Z" /></svg>
+const Notch = () => <svg className="tp-notch" width="645" height="92" viewBox="0 0 374 53" preserveAspectRatio="none" aria-hidden="true"><path d="M15.6396 25.3701C24.5141 9.69181 41.1367 0 59.1524 0H314.848C332.863 0 349.486 9.69183 358.36 25.3701L374 53H0L15.6396 25.3701Z" /></svg>
 // An IOD example in a side slot (Kombi / IOD by position, Left or Right): 400 wide, top at 64.
 const SideIod = ({ x, tone = 'info', title, body, icon }) => <div className="tp-iod" style={{ left: x }}><Iod tone={tone} title={title} body={body} icon={icon} /></div>
 export const Kombi = ({ label, children, gear, telltales, iods = [], back, s }) => (
@@ -163,10 +168,21 @@ export const OPERATIONAL = [
   { x: 180, title: 'In 200 yd, turn left', body: 'Onto Pyms Lane, Crewe.', icon: ['ic', 'Navigate'] },
   { x: 1340, title: 'Clair de Lune', body: 'Debussy', icon: ['ic', 'Music'] },
 ]
-export const Dial = ({ x, value, unit, frac }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={frac} size={500} /></div>
+// The Kombi dials are the design system dials (Dials: Speed Dial, Power Dial), drawn at 500. power: the share of full power, which makes it the Power Dial.
+export const Dial = ({ x, value, unit, frac, power }) => <div className="tp-dial" style={{ left: x }}><CrystalDial value={value} unit={unit} frac={power !== undefined ? power / 100 : frac} size={500} label={power !== undefined ? `${value} kilowatts, ${power} per cent of full power` : undefined} /></div>
 
 // Every stage is the in-car canvas, with the marker and artwork colours of this board.
 const St = ({ shellLight, children }) => <div className="bd-stage hmi-stage kb-stage tp-stage" data-theme={shellLight ? 'daylight' : 'bentley'}>{children}</div>
+
+// Kombi furniture as parts of the design system (In-Car, Screen Furniture)
+const Bit = ({ shellLight, children }) => <St shellLight={shellLight}><div className="tp-bit">{children}</div></St>
+export const PARTS = [
+  { id: 'kombi-range', title: 'Kombi Range', Render: p => <Bit {...p}><KRange /></Bit>, code: `<KombiRange miles={176} />` },
+  { id: 'kombi-time', title: 'Kombi Time', Render: p => <Bit {...p}><KTime /></Bit>, code: `<KombiTime />` },
+  { id: 'kombi-mode', title: 'Kombi Mode', Render: p => <Bit {...p}><KMode /></Bit>, code: `<KombiMode mode="Bentley" />` },
+  { id: 'kombi-gear', title: 'Kombi Gear', Render: p => <Bit {...p}><KGear /></Bit>, code: `<KombiGear gear="D" />` },
+  { id: 'kombi-camera', title: 'Kombi Camera Area', Render: p => <Bit {...p}><Notch /></Bit>, code: `<KombiCameraArea />` },
+]
 
 export default function Templates({ shellLight }) {
   return (
@@ -212,11 +228,11 @@ export default function Templates({ shellLight }) {
                   </Kombi>
                 </Var>
                 <Var name="Operational">
-                  <Kombi label="Kombi template, operational. Speed dial in the centre, the next turn left and now playing right" iods={OPERATIONAL}><Dial x={710} value={0} unit="mph" frac={0} /></Kombi>
+                  <Kombi label="Kombi template, operational. Speed dial in the centre, the next turn left and now playing right" iods={OPERATIONAL}><Dial x={710} value={65} unit="mph" frac={65 / 180} /></Kombi>
                 </Var>
                 <Var name="Two-Dial">
                   <Kombi label="Kombi template, two-dial. Speed dial left, power dial right, map between" back={<div className="tp-map"><MapBackground /></div>}>
-                    <Dial x={268} value={0} unit="mph" frac={0} /><Dial x={1171} value={42} unit="kW" frac={.42} />
+                    <Dial x={268} value={65} unit="mph" frac={65 / 180} /><Dial x={1171} value={42} unit="kW" power={42} />
                   </Kombi>
                 </Var>
               </Vars>

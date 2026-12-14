@@ -14,8 +14,8 @@
 /* Glass: the iOS material behind bar buttons and the tab bar. Dark by default, light under daylight;
    a part can pin either with its own data-theme. */
 .app-x,.app-x [data-theme=bentley]{
-  --app-glass:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 7%,transparent),color-mix(in srgb,var(--c-core-white) 10%,transparent) 42%,color-mix(in srgb,var(--c-core-white) 11%,transparent));
-  --app-glass-edge:inset 0 1px 0 color-mix(in srgb,var(--c-core-white) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 8%,transparent);
+  --app-glass:color-mix(in srgb,var(--c-core-white) 10%,transparent);
+  --app-glass-edge:0 8px 15px color-mix(in srgb,var(--c-core-black) 8%,transparent),0 0 1px color-mix(in srgb,var(--c-core-white) 28%,transparent);
   --app-glass-sel:color-mix(in srgb,var(--c-core-white) 8%,transparent);
   --app-cam-ring:var(--c-core-white);
   --app-car-body:transparent;
@@ -27,8 +27,8 @@
   --app-bezel:var(--c-core-off-black-400);
 }
 [data-theme^=daylight] .app-x,.app-x [data-theme=daylight]{
-  --app-glass:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 92%,transparent),color-mix(in srgb,var(--c-core-white) 76%,transparent));
-  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 90%,transparent),0 1px 2px color-mix(in srgb,var(--c-core-black) 6%,transparent),0 8px 20px color-mix(in srgb,var(--c-core-black) 10%,transparent);
+  --app-glass:color-mix(in srgb,#f8f8f8 72%,transparent);
+  --app-glass-edge:0 8px 15px color-mix(in srgb,var(--c-core-black) 4%,transparent),0 0 1px color-mix(in srgb,var(--c-core-black) 22%,transparent);
   --app-glass-sel:color-mix(in srgb,var(--c-core-black) 7%,transparent);
   --app-cam-ring:transparent;
   --app-line:var(--action-primary);
@@ -41,17 +41,21 @@
 }
 /* On the dark board Figma draws the light tab bar a shade deeper with a white selection. */
 [data-theme=bentley] .app-x [data-theme=daylight]{
-  --app-glass:linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 10.5%,var(--c-core-white)) 85%,transparent),color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7.5%,var(--c-core-white)) 85%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--c-core-black) 7%,var(--c-core-white)) 85%,transparent));
-  --app-glass-edge:inset 0 0 0 1px color-mix(in srgb,var(--c-core-white) 90%,transparent),0 8px 20px color-mix(in srgb,var(--c-core-black) 30%,transparent);
+  --app-glass:color-mix(in srgb,#f8f8f8 72%,transparent);
+  --app-glass-edge:0 8px 15px color-mix(in srgb,var(--c-core-black) 4%,transparent),0 0 1px color-mix(in srgb,var(--c-core-black) 22%,transparent);
   --app-glass-sel:var(--c-core-white);
 }
-.app-glass{background:var(--app-glass);box-shadow:var(--app-glass-edge),0 8px 15px color-mix(in srgb,var(--c-core-black) 4%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--text-primary)}
-.app-gbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+/* iOS glass (Apple's Liquid Glass): a translucent fill and a soft shadow, never a stroke. Drawn as its own layer (.app-gbg). */
+.app-glass{background:var(--app-glass);box-shadow:var(--app-glass-edge);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.app-gbg{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.app-gbg.app-gspec{position:relative;display:block;inset:auto}
+.app-gbtn>svg,.app-header-txt>span,.app-itab-pill>button{position:relative}
+.app-gbtn{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:var(--text-primary)}
 
 /* App / Header 402 x 54 */
 .app-header{position:relative;width:402px;height:54px;background:var(--surface-canvas);flex:none}
 .app-header-t{position:absolute;left:71px;top:13px;width:260px;font-size:17px;line-height:22px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;text-align:center}
-.app-header-txt{position:absolute;right:16px;top:0;height:44px;padding:0 16px;border-radius:22px;font-size:17px;line-height:22px;font-weight:300}
+.app-header-txt{position:absolute;right:16px;top:0;height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;color:var(--text-primary);font-size:17px;line-height:22px;font-weight:300}
 .app-header .app-gbtn{position:absolute;right:16px;top:0}
 
 /* App / Tabs 402 x 48 */
@@ -280,4 +284,3 @@ button.app-info:focus-visible{outline-offset:-2px}
 .app-dev-screen:has(.app-anav) .app-gesture{background:var(--surface-raised)}
 [data-theme^=daylight] .app-dev-screen:has(.app-anav) .app-gesture{background:var(--c-core-white)}
 /* the tab bar is frosted, as on a device: what scrolls under it blurs */
-.app-itab-pill{-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}

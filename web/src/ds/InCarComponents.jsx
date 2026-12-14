@@ -422,12 +422,13 @@ function Widget({ light, label, icon, head, h, clip, run = 0, children }) {
   return (
     <Stage light={light} className={tight ? 'icc-tight' : ''}>
       <span ref={ref} hidden />
-      <Fit w={520 + run} h={h}>
-        <div className={'icc-w icc-glass' + (clip ? ' icc-clipw' : '')} style={{ height: h }} role="group" aria-label={label}>
+      {/* a widget hugs what is in it: 520 wide, as tall as its content (Jake, 15 Dec) */}
+      <div className="icc-wbox" style={run ? { paddingRight: run } : undefined}>
+        <div className={'icc-w icc-glass' + (clip ? ' icc-clipw' : '')} role="group" aria-label={label}>
           <div className="icc-wh"><Ic name={icon} size={36} /><span>{head}</span></div>
           {children}
         </div>
-      </Fit>
+      </div>
     </Stage>
   )
 }

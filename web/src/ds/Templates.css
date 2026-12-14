@@ -22,6 +22,9 @@
 .tp-hu-amb::after{background:radial-gradient(closest-side,transparent 70%,var(--light-vignette))}
 
 /* Kombi */
+/* a furniture piece on its own, as a specimen: in the flow, not placed on the Kombi */
+.tp-bit{position:relative;display:flex;color:var(--text-primary)}
+.tp-bit>*{position:relative!important;left:auto!important;top:auto!important}
 .tp-k-range{display:flex;align-items:center;gap:12px;font-size:22px;line-height:30px;font-weight:300}
 .tp-k-time{font-size:22px;line-height:30px;font-weight:300}
 .tp-k-mode{font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
@@ -30,7 +33,7 @@
 .tp-k-short{top:20px;width:24px;height:24px}
 .tp-notch{left:637.5px;top:414px;display:block}
 /* the area the driver camera blocks: the shape from the Kombi wireframe (Layout and Frames), in black, no outline */
-.tp-notch path{fill:#000;stroke:none}
+.tp-notch path{fill:#d9d9d9;fill-opacity:.2;stroke:none}
 .tp-iod{top:64px;width:400px}
 .tp-k-greet,.tp-k-speed,.tp-k-unit{left:0;width:1920px;margin:0;max-width:none;text-align:center;font-weight:300}
 .tp-k-greet{font-size:44px;line-height:60px}
@@ -96,5 +99,6 @@
 .tp-home-dots{position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;gap:8px}
 .tp-home-dots i{width:32px;height:4px;border-radius:0;background:var(--text-primary,#fff);opacity:.3}
 .tp-home-dots i.on{opacity:1}
-.tp-home-detox{position:absolute;left:574px;top:1112px;padding:0;background:none}
-.tp-home-detox .ctl-btn{width:520px;height:84px;font-size:30px}
+.tp-home-detox{position:absolute;left:542px;top:1112px;padding:0;background:none}
+/* in the car the button is the system button at 1.5: 585 x 84, the label scaled with it */
+.tp-home-detox .ctl-btn{width:585px;height:84px;font-size:22.5px;line-height:30px}

@@ -36,6 +36,7 @@ export const CATALOGUE = [
     '/components/kombi/centre-view': { t: 'Centre View', d: 'The centre of the two-dial cluster.' },
   }],
   ['App Components', {
+    '/components/app/ios-glass': { t: 'iOS Glass', o: 3, d: 'The iOS glass material behind bar buttons and the tab bar, as Apple draws it: a translucent fill and a soft shadow, no stroke.' },
     '/components/app/nav-bar': { t: 'Nav Bar', o: 1, d: 'The bar at the top of a screen, with the title, back and actions: the iOS nav bar and the Android top app bar, each large and small.' },
     '/components/app/tabs': { t: 'Header Tabs', d: 'Tabs under the app header.' },
     '/components/app/tab-bar': { t: 'Tab Bar', o: 2, d: 'The five tabs at the foot of the screen: the glass tab bar on iOS, the navigation bar on Android. The selected tab is filled.' },
@@ -61,6 +62,7 @@ export const CATALOGUE = [
     '/components/web/banner': { t: 'Banner', d: 'A frosted glass panel over an image: the photograph bleeds through, a lighter pane sits behind it. Left, centre or right.' },
     '/components/web/feature-stack': { t: 'Feature Stack', d: 'Text beside an image stack, the image on either side.' },
     '/components/web/image-stack': { t: 'Image Stack', d: 'Two images stacked: one offset behind, one in front. They drift apart a few pixels as the page scrolls.' },
+    '/components/web/slice': { t: 'Slice', d: 'One full-width band of a page: white, black, or a full-bleed photograph for glass. Every component sits in a slice and takes its look from it.' },
     '/components/web/image-mosaic': { t: 'Image Mosaic', d: 'A large image with a tall detail beside it and a strip tucked underneath, overlapping.' },
     '/components/web/card': { t: 'Card', d: 'An image and a title that link to more.' },
     '/components/configurator/step-bar': { t: 'Step Bar', d: 'The steps of a journey in order, such as building a car.' },

@@ -191,7 +191,8 @@
 .icc-map .icc-dot{fill:var(--accent)}
 .icc-map .icc-dot-in{fill:var(--text-primary)}
 
-.icc-w{display:flex;flex-direction:column;gap:20px;width:520px;padding:32px 36px}
+.icc-w{display:flex;flex-direction:column;gap:20px;width:520px;max-width:100%;padding:32px 36px}
+.icc-wbox{display:flex;max-width:100%}
 .icc-w.icc-clipw{overflow:hidden}
 .icc-wh{display:flex;align-items:center;gap:16px;height:36px;font-size:24px;line-height:32px;font-weight:400;color:var(--text-secondary);white-space:nowrap}
 .icc-xl{font-size:112px;line-height:120px;font-weight:300;letter-spacing:-.015em;white-space:nowrap}

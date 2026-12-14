@@ -1,15 +1,11 @@
 /* Website example: the web components stacked as a page, 1440 wide at most, scrolling sideways below 1024 */
 .wx-page{width:100%;max-width:1440px;overflow-x:auto;background:var(--surface-canvas);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
 .wx-page :is(.wc-hdr,.wc-hero,.wc-intro,.wi-frost,.wi-fstack,.wc-foot,.wc-anchor,.wx-cards,.wx-own){min-width:1024px}
-.wx-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:0 80px 80px;background:var(--surface-canvas)}
-.wx-cards .wc-card{width:100%}
-.wx-cards .wc-card img{width:100%;height:380px;object-fit:cover}
+/* four cards, each the Card component at its own size (320), 24 apart */
+.wx-cards{display:flex;gap:24px;justify-content:center;padding:0 0 80px;background:var(--surface-canvas)}
 .wx-own{display:grid;padding:40px 80px 80px;max-width:720px;margin-left:auto;background:var(--surface-canvas)}
 .wx-sticky{position:sticky;top:0;z-index:5}
 .wx .wi-fstack{width:100%}
 
-/* Slices: each part of a page picks its theme. Light is white, Dark is the car's black, Glass is black with the haze. */
-.wx-slice{position:relative;background:var(--surface-canvas);color:var(--text-primary)}
-.wx-slice.wx-dark{background:#040404}
-.wx-slice.wx-glass{background:radial-gradient(60% 80% at 15% 20%,rgb(143 166 208/.30),transparent 70%),radial-gradient(55% 70% at 88% 75%,rgb(230 214 188/.20),transparent 70%),radial-gradient(45% 50% at 45% 105%,rgb(244 246 250/.16),transparent 70%),#050505}
-.wx-slice :is(.wc-intro,.wi-fstack,.wc-foot,.wc-hdr.light,.wx-cards,.wx-own,.wc-anchor){background:transparent!important}
+/* Slices are a design system component (WebComponents: Slice). The page gives them their colour of text only. */
+.wx-slice{color:var(--text-primary)}

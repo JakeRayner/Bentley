@@ -4,18 +4,27 @@ import React, { useEffect, useRef } from 'react'
 import { WBtn } from './WebComponents.kit.jsx'
 import './WebImagery.css'
 
-const IMG = {
-  hero: ['./ds/web/hero.webp', 'Torcal in green on a mountain road'],
-  green: ['./ds/web/split-green.webp', 'Torcal S in green, front three-quarter view'],
-  silver: ['./ds/web/split-silver.webp', 'Torcal S in silver, front three-quarter view'],
-  models: ['./ds/web/card-models.webp', 'A Bentayga parked on the drive of a modern house'],
-  torcal: ['./img/web-torcal.jpg', 'Torcal on the road'],
-  torcalS: ['./img/web-torcal-s.jpg', 'Torcal S, detail'],
-  owner: ['./img/web-ownership.jpg', 'The Bentley app on a phone, on quilted leather'],
-  access: ['./img/web-accessories.jpg', 'Bentley accessories'],
-  home: ['./img/home-car.jpg', 'Torcal at home'],
-  webHero: ['./img/web-hero.jpg', 'Bentley on location'],
+// High resolution photographs (the originals held in the Figma file, 1,920 to 2,400 px wide). One name each;
+// every slice of a page takes a different one.
+const H = './ds/web/hi/'
+export const IMG = {
+  hero: [H + 'sunset.webp', 'Torcal at sunset, from the rear'],
+  road: [H + 'road.webp', 'Torcal in green on a mountain road'],
+  green: [H + 'studio-green.webp', 'Torcal in green, in the studio'],
+  silver: [H + 'studio-silver.webp', 'Torcal in silver, in the studio'],
+  front: [H + 'front-studio.webp', 'Torcal in green, from the front'],
+  rear: [H + 'rear-top.webp', 'Torcal in green, from above and behind'],
+  side: [H + 'side-studio.webp', 'Torcal in green, in profile'],
+  seats: [H + 'interior-seats.webp', 'The cabin, front seats in pale leather'],
+  dash: [H + 'interior-dash.webp', 'The dashboard, pale leather and walnut'],
+  door: [H + 'door-detail.webp', 'Door detail: walnut, a bullseye vent and stitched leather'],
+  quilt: [H + 'quilt.webp', 'Quilted leather, close up'],
+  cabin: [H + 'cabin-cutaway.webp', 'The cabin seen from the side, dark leather'],
+  grille: [H + 'grille-gold.webp', 'The matrix grille and headlights'],
+  app: [H + 'app.webp', 'The Bentley app on a phone, on quilted leather'],
 }
+// earlier names, kept so nothing breaks
+Object.assign(IMG, { models: IMG.front, torcal: IMG.green, torcalS: IMG.silver, owner: IMG.app, access: IMG.quilt, home: IMG.rear, webHero: IMG.grille })
 const Img = ({ k, className }) => <img className={className} src={IMG[k][0]} alt={IMG[k][1]} loading="lazy" decoding="async" />
 
 // Parallax: --p runs from -1 (below the fold) to 1 (leaving the top) as the element crosses the window or its scroller.
@@ -45,7 +54,7 @@ export function useParallax() {
 }
 
 // ---- Image Stack: a back image offset up and away, the front image over it. side: which way the back image sits.
-export function ImageStack({ back = 'torcalS', front = 'torcal', side = 'right', className = '' }) {
+export function ImageStack({ back = 'door', front = 'silver', side = 'right', className = '' }) {
   const ref = useParallax()
   return (
     <div ref={ref} className={'wi-stack ' + side + ' ' + className}>
@@ -60,9 +69,9 @@ export function ImageMosaic() {
   const ref = useParallax()
   return (
     <div ref={ref} className="wi-mosaic">
-      <Img k="hero" className="wi-m-main" />
-      <Img k="silver" className="wi-m-strip" />
-      <Img k="green" className="wi-m-tall" />
+      <Img k="side" className="wi-m-main" />
+      <Img k="quilt" className="wi-m-strip" />
+      <Img k="door" className="wi-m-tall" />
     </div>
   )
 }
@@ -75,12 +84,13 @@ export function ImageGrid({ layout = 'feature' }) {
 
 // ---- Frosted Panel: frosted glass over the image, the photograph bleeding through; a second, lighter pane offset behind it.
 // align: left, centre or right. Text is white, the action the DS primary button.
-export function FrostedPanel({ align = 'centre', image = 'hero', eyebrow = 'Explore', title = 'Configure your perfect car', body = 'Limited only by your imagination, configure your perfect Bentley with the official Bentley configurator.', action = 'Create your own', breakpoint = 'desktop' }) {
+export function FrostedPanel({ align = 'centre', image = 'green', eyebrow = 'Explore', title = 'Configure your perfect car', body = 'Limited only by your imagination, configure your perfect Bentley with the official Bentley configurator.', action = 'Create your own', breakpoint = 'desktop' }) {
   return (
     <section className={'wi-frost ' + align + ' ' + breakpoint}>
       <Img k={image} className="wi-frost-img" />
       <div className="wi-frost-panel">
-        <i className="wi-frost-tab" aria-hidden="true" />
+        {/* the lighter square behind the panel: only its top and side show, so it is drawn as those two strips */}
+        <i className="wi-frost-tab a" aria-hidden="true" /><i className="wi-frost-tab b" aria-hidden="true" />
         <span className="wi-frost-k">{eyebrow}</span>
         <h4 className="wi-frost-h">{title}</h4>
         <p className="wi-frost-b">{body}</p>
@@ -91,11 +101,11 @@ export function FrostedPanel({ align = 'centre', image = 'hero', eyebrow = 'Expl
 }
 
 // ---- Feature Stack: text beside an image stack (the Feature Split with stacked imagery)
-export function FeatureStack({ image = 'right', breakpoint = 'desktop', title = 'The all new Torcal', body = 'With a progressive new look inspired by Bentley’s historic design DNA, it combines lifestyle-enhancing connectivity with intelligent passenger wellbeing and truly magnificent craftsmanship.' }) {
+export function FeatureStack({ image = 'right', breakpoint = 'desktop', back, front, title = 'The all new Torcal', body = 'With a progressive new look inspired by Bentley’s historic design DNA, it combines lifestyle-enhancing connectivity with intelligent passenger wellbeing and truly magnificent craftsmanship.' }) {
   return (
     <div className={'wi-fstack ' + image + ' ' + breakpoint}>
       <div className="wi-fstack-txt"><h4 className="wi-fstack-h">{title}</h4><p className="wi-fstack-b">{body}</p><WBtn kind="primary">Explore</WBtn></div>
-      <ImageStack side={image === 'right' ? 'right' : 'left'} back={image === 'right' ? 'access' : 'torcalS'} front={image === 'right' ? 'torcal' : 'silver'} />
+      <ImageStack side={image === 'right' ? 'right' : 'left'} back={back || (image === 'right' ? 'dash' : 'quilt')} front={front || (image === 'right' ? 'rear' : 'side')} />
     </div>
   )
 }
