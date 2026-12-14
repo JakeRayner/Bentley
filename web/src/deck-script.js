@@ -56,7 +56,7 @@ export const SCRIPT = [
     title: 'Task one: the screens', time: '2:00',
     say: [
       'Here are the three screens from that system.',
-      'The in-car home puts the car at the centre, with only what matters around it: navigation, range, what’s playing and Ask Bentley. Climate sits along the bottom, and nothing straddles the crease of the screen.',
+      'The in-car home puts the car at the centre, with only what matters around it: navigation, range, what’s playing and Ask Bentley. Climate is shown as status, because the controls are physical. Nothing straddles the crease of the screen.',
       'I was deliberate about how much goes on it. A lot of the market fills the home screen with data: tyre temperatures, steering angles, trip stats twice over. Technology has to add value, so I’ve kept it calm.',
       'The app landing page and the web page come from exactly the same components.',
     ],
