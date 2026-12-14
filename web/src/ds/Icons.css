@@ -43,14 +43,14 @@
 .ico-group{gap:8px}
 .ico-group>h3,.ico-place>h3{font-size:16px;font-weight:400}
 .ico-grid{gap:0}
-.ico-cell{width:104px;height:76px;gap:10px;font-size:12px;line-height:16px}
+.ico-cell{width:104px;height:76px;gap:12px;font-size:12px;line-height:16px}
 .ico-tt{gap:28px;margin-top:16px}
 .ico-tt-head{gap:8px}
 .ico-tt-head h2{font-size:30px;letter-spacing:-.01em}
 .bd-sec.ico-rules-sec{gap:16px}
 .ico-rules-sec>h3{font-size:16px;font-weight:400;letter-spacing:0}
 .ico-rules{gap:12px;flex-wrap:wrap;width:auto}
-.ico-rule{width:232px;height:auto;padding:20px;gap:6px}
+.ico-rule{width:232px;height:auto;padding:20px;gap:8px}
 .ico-rule-sw{width:36px;height:36px}
 .ico-rule-name{font-size:18px;line-height:26px}
 .ico-rule-text{font-size:13px;line-height:18px}

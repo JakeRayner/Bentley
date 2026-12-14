@@ -39,7 +39,7 @@ function Track({ dur = 'slow', ease = 'standard', label }) {
     if (state === 'running' && anim.current) { anim.current.cancel(); setState('idle'); return }
     if (anim.current) anim.current.cancel()
     const raw = cssVar(el, '--motion-duration-' + dur)
-    const ms = parseFloat(raw) * (/\d\s*s$/.test(raw) && !/ms$/.test(raw) ? 1000 : 1)
+    const ms = parseFloat(raw) * (/ms\s*$/.test(raw) ? 1 : 1000)
     const easing = cssVar(el, '--motion-ease-' + ease) || 'linear'
     const dist = el.parentNode.clientWidth - el.offsetWidth
     const frames = reduced()

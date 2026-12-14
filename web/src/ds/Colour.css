@@ -18,7 +18,7 @@
 .col-primary{gap:24px}
 .col-primary .col-item{width:320px;max-width:100%}
 .col-primary .col-sw{width:100%;aspect-ratio:1}
-.col-primary .col-cap{padding:14px 0 6px}
+.col-primary .col-cap{padding:16px 0 8px}
 .col-primary .col-name{font-size:16px;line-height:22px}
 .col-primary .col-hex{font-size:15px;line-height:20px}
 
@@ -52,7 +52,7 @@
 /* Laptop pass (10 Dec): sized for a 1512 wide screen with the 280 menu. These override the board sizes above. */
 .col-primary{flex-wrap:nowrap;gap:16px}
 .col-primary .col-item{flex:1 1 0;width:auto;max-width:220px}
-.col-primary .col-cap{padding:10px 0 0}
+.col-primary .col-cap{padding:12px 0 0}
 .col-primary .col-name{font-size:15px;line-height:20px}
 .col-primary .col-hex{font-size:13px;line-height:18px}
 .col-group{gap:8px;padding:12px 0}
@@ -111,7 +111,7 @@
 .col-sf-highlight .col-sf-card::after{left:0;right:0;background:linear-gradient(90deg,transparent,var(--accent-glow) 12%,var(--accent-glow) 62%,transparent)}
 /* under each specimen: its name, where it is used (as on the board), then the page and the card with token and value */
 .col-sf-name{margin:16px 0 0;font-size:18px;line-height:24px;font-weight:400;letter-spacing:0}
-.col-sf-use{margin:2px 0 0;max-width:none;font-size:13px;line-height:18px;font-weight:300}
+.col-sf-use{margin:4px 0 0;max-width:none;font-size:13px;line-height:18px;font-weight:300}
 .col-sf-tok{margin:12px 0 0;display:grid;gap:8px}
 .col-sf-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:baseline}
 .col-sf-row dt{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:10px;line-height:18px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}

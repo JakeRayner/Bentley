@@ -1,6 +1,6 @@
 /* =====================================================================================================
    Glass mode, the third mode of the Bentley Design System beside Light and Dark (App.jsx adds .sys-glass
-   with the dark theme). Black, lit by blurred silver light; surfaces are frosted glass, 2 px corners,
+   with the dark theme). Black, lit by blurred silver light; surfaces are frosted glass, sharp corners (radius 0),
    no outlines; only raised pieces carry an edge. Native iOS parts (nav bar, tab bar) stay as Apple draws them.
    ===================================================================================================== */
 .sys-glass{
@@ -24,13 +24,23 @@
 .sys-glass :is(.ctl-btn.primary,.ctl-btn.secondary,.ctl-btn.tertiary,.ctl-segs,.ctl-cell,.ctl-card,.inp-field,.ctl-ibtn,.ctl-abtn,.wc-card-txt,.al-glass,.icc-glass,.mc-toast,.mc-alert,.mc-sheet){
   background:radial-gradient(150% 140% at 6% 112%,var(--g-glow),transparent 70%),linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;
   -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
-  box-shadow:var(--g-drop)!important;border-radius:2px!important;border:0!important;color:var(--g-ink)!important}
-/* buttons: primary holds the most light, secondary less, tertiary is clear glass */
-.sys-glass .ctl-btn.primary{background:radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--g-line) 45%,transparent),transparent 72%),linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important}
-.sys-glass .ctl-btn.secondary{--g-glow:color-mix(in srgb,var(--g-line) 14%,transparent)}
-.sys-glass .ctl-btn.tertiary{--g-glow:transparent}
-.sys-glass .ctl-btn:disabled{opacity:.4}
+  box-shadow:var(--g-drop)!important;border-radius:0 !important;border:0!important;color:var(--g-ink)!important}
+/* Glass buttons. Primary: the glass block, holding the most light. Secondary: the quieter grey glass, as the car
+   HMI uses today. Tertiary: clear glass. Text: a label. Every one has a touchdown state (.is-pressed and :active):
+   the light goes out of the block and it sits into the surface, so a press always shows. */
+.sys-glass .ctl-btn{transition:background-color var(--motion-duration-instant,100ms),box-shadow var(--motion-duration-instant,100ms),transform var(--motion-duration-instant,100ms)}
+.sys-glass .ctl-btn.primary{background:radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--g-line) 45%,transparent),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 62%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 24px 40px -24px rgba(0,0,0,.5)!important}
+.sys-glass .ctl-btn.secondary{background:linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 12px 32px -12px rgb(0 0 0/.6)!important}
+.sys-glass .ctl-btn.tertiary{background:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.02))!important;box-shadow:none!important}
 .sys-glass .ctl-btn.text{color:var(--g-ink)}
+/* touchdown */
+.sys-glass .ctl-btn.primary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.42)),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 62%)!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.985)}
+.sys-glass .ctl-btn.secondary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(rgb(0 0 0/.4),rgb(0 0 0/.4)),linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06))!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.985)}
+.sys-glass .ctl-btn.tertiary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(180deg,rgb(255 255 255/.14),rgb(255 255 255/.08))!important;transform:scale(.985)}
+.sys-glass .ctl-btn.text:is(.is-pressed,:active:not(:disabled)){opacity:.55}
+.sys-glass .ctl-btn:disabled{opacity:.4}
+.sys-glass .ctl-ibtn:is(:active,.is-pressed){box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sys-glass .ctl-btn,.sys-glass .ctl-ibtn{transition:none;transform:none!important}}
 /* selection: the light deepens; the line is Bentley Green (light) or white (dark) */
 .sys-glass .ctl-seg{background:none!important;box-shadow:none!important;color:var(--g-ink)!important}
 .sys-glass .ctl-seg[aria-pressed=true]{background:linear-gradient(160deg,color-mix(in srgb,var(--g-line) 18%,var(--g-hi)),var(--g-lo))!important;box-shadow:inset 0 -2px 0 var(--g-line)!important}
@@ -62,4 +72,3 @@
 .sys-glass .pp-code,.sys-glass .pp-code pre{background:rgba(255,255,255,.04)!important}
 .sys-glass>main,.sys-glass>main>*{background:transparent!important}
 .bb-haze{--gw-a:.32;--gw-streak:.18}
-.sys-glass :is(.bd-box,.mo-row,.mo-box,.logo-rules,.col-panel-light){background:linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:var(--g-drop)!important;border-radius:2px}

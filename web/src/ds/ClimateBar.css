@@ -17,6 +17,6 @@
 .cb-glow{background:var(--cb-c)}
 .cb-ic{position:relative;display:block;width:48px;height:48px}
 .cb-ic.flip{transform:scaleX(-1)}
-.cb-lv{position:absolute;left:1px;top:60px;display:flex;gap:5px}
+.cb-lv{position:absolute;left:1px;top:60px;display:flex;gap:4px}
 .cb-lv i{width:12px;height:3px;background:var(--cb-c)}
 .cb-fan{top:46px;width:48px;height:48px;color:var(--cb-dim)}

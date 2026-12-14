@@ -108,7 +108,7 @@
   background:conic-gradient(from 90deg,color-mix(in srgb,var(--c-core-white) 10%,transparent),color-mix(in srgb,var(--c-core-white) 55%,transparent) 12%,color-mix(in srgb,var(--c-core-white) 6%,transparent) 30%,color-mix(in srgb,var(--c-core-white) 8%,transparent) 55%,color-mix(in srgb,var(--c-core-white) 38%,transparent) 66%,color-mix(in srgb,var(--c-core-white) 5%,transparent) 85%,color-mix(in srgb,var(--c-core-white) 10%,transparent));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ctl-car .ctl-radio input:checked+i{background:none;box-shadow:inset 0 1px 0 var(--ctl-w32),0 0 18px var(--ctl-glow40)}
-.ctl-car .ctl-radio input:checked+i::before{padding:2px;background:conic-gradient(from 90deg,var(--ctl-glow40),color-mix(in srgb,var(--c-core-white) 95%,transparent) 12%,var(--accent) 30%,var(--ctl-glow24) 55%,color-mix(in srgb,var(--c-core-white) 70%,transparent) 66%,var(--ctl-glow70) 85%,var(--ctl-glow40))}
+.ctl-car .ctl-radio input:checked+i::before{padding:4px;background:conic-gradient(from 90deg,var(--ctl-glow40),color-mix(in srgb,var(--c-core-white) 95%,transparent) 12%,var(--accent) 30%,var(--ctl-glow24) 55%,color-mix(in srgb,var(--c-core-white) 70%,transparent) 66%,var(--ctl-glow70) 85%,var(--ctl-glow40))}
 .ctl-car .ctl-radio input:checked+i::after{background:var(--sel-text)}
 
 /* ---------- checkbox: the radio, squared. Selected is filled, with the library tick ---------- */
@@ -237,7 +237,7 @@
 
 /* ---------- in-car (14 Dec, Jake): two buttons only, Tertiary (glass) and Text. Anything still asking for primary or
    secondary in the car draws as Tertiary. In-car pieces carry an ever so slight radius, as on the Torcal screens. ---------- */
-.hmi-stage{--car-r:2px}
+.hmi-stage{--car-r:0px}
 .ctl-car .ctl-btn:not(.text),.ctl-car .ctl-ibtn,.ctl-car .ctl-card,.ctl-car .ctl-segs,.ctl-car .ctl-seg,.ctl-car .ctl-cell,.ctl-car .ctl-check i{border-radius:var(--car-r)}
 /* in-car tertiary: grey glass with a lit top edge, as the Detox button on the Torcal screen */
 
@@ -245,11 +245,21 @@
 /* in-car switch: off as before; on is a solid lighter fill with the white knob, as on the Torcal Curated Experience switch */
 .ctl-car .ctl-sw[data-on=true]{background:linear-gradient(180deg,#a9aeb3,#8d9297);box-shadow:inset 0 1px 0 rgb(255 255 255/.25)}
 
-/* ---------- One system (14 Dec, late, Jake): one button set for Light, Dark and Glass, brand and vehicle alike.
+/* ---------- One system: one button set for Light, Dark and Glass, brand and vehicle alike.
    Light: Bentley Green. Dark: solid white. Glass: glass (solid/glass-system.css). Same sizes and type everywhere.
-   Every component carries the same 2 px corner. ---------- */
-:root{--car-r:2px;--r-ctl:2px}
-.ctl-btn:not(.text),.ctl-ibtn,.ctl-card,.ctl-segs,.ctl-cell,.ctl-check i,.inp-field,.app-btn{border-radius:var(--r-ctl,2px)}
-.ctl-segs .ctl-seg:first-child{border-radius:2px 0 0 2px}.ctl-segs .ctl-seg:last-child{border-radius:0 2px 2px 0}
-.ctl-car .ctl-segs .ctl-seg,.ctl-seg:only-child{border-radius:2px}
+   Radius is the system primitive: 0 on every surface and control (Foundations, Layout and Frames).
+   The only other radius is full: circles, switches, radios. ---------- */
+:root{--car-r:0px;--r-ctl:0px}
+.ctl-btn:not(.text),.ctl-ibtn,.ctl-card,.ctl-segs,.ctl-cell,.ctl-check i,.inp-field,.app-btn{border-radius:var(--r-ctl,0px)}
+.ctl-segs .ctl-seg:first-child{border-radius:0}.ctl-segs .ctl-seg:last-child{border-radius:0}
+.ctl-car .ctl-segs .ctl-seg,.ctl-seg:only-child{border-radius:0}
 .ctl-car .ctl-btn.text{color:var(--text-primary)}
+/* Tabs: one line that slides to the selected tab. Quick, standard. The tabs carry no line of their own. */
+.ctl-tabs.has-line{position:relative}
+.ctl-tabs.has-line .ctl-tab.ctl-tab{border-bottom-color:transparent!important;transition:color var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease)}
+.ctl-tabs.has-line .ctl-tab.ctl-tab::before,.ctl-tabs.has-line .ctl-tab.ctl-tab::after{display:none!important}
+.ctl-tabline{position:absolute;left:0;bottom:0;height:2px;width:var(--tl-w,0);transform:translateX(var(--tl-x,0));background:var(--ctl-line);pointer-events:none;
+  transition:transform var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease),width var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease)}
+.ctl-car .ctl-tabline{background:linear-gradient(90deg,var(--sel-clear,transparent),var(--sel-shine,#fff) 20%,var(--sel-shine,#fff) 80%,var(--sel-clear,transparent))}
+.sys-glass .ctl-tabline{background:var(--g-line,#fff)}
+@media (prefers-reduced-motion:reduce){.ctl-tabline{transition:none}}

@@ -10,6 +10,7 @@ import './SurfaceDemo.css'
 import { Icon } from '../icons.jsx'
 import { PARTS as ICC } from './InCarComponents.jsx'
 import { Field, ROWS } from './Inputs.jsx'
+import { useTabLine, TabLine } from './Controls.kit.jsx'
 import { Tone, Ambient } from './CutLight.kit.jsx'
 
 const W = id => ICC.find(p => p.id === id)
@@ -24,6 +25,7 @@ function Card({ raised, title, children }) {
 function Controls({ part, car }) {
   const name = useId()
   const [tab, setTab] = useState(0)
+  const line = useTabLine(tab)
   const [seg, setSeg] = useState(2)
   const [sw, setSw] = useState([true, false, true])
   const [cell, setCell] = useState(0)
@@ -65,8 +67,9 @@ function Controls({ part, car }) {
   return (
     <>
       <Card title="Settings">
-        <div className="ctl-tabs" role="tablist" aria-label="Settings">
+        <div ref={line} className="ctl-tabs has-line" role="tablist" aria-label="Settings">
           {['Driving', 'Comfort', 'Lighting'].map((t, i) => <button key={t} type="button" role="tab" className="ctl-tab" aria-selected={tab === i} onClick={() => setTab(i)}><span>{t}</span></button>)}
+          <TabLine />
         </div>
         <p className="sfd-k">Headlights</p>
         <div className="ctl-segs" role="group" aria-label="Headlights">

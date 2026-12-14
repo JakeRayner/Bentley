@@ -1,7 +1,7 @@
 /* Motion page. Every timing here reads the motion tokens in materials.css. */
 .mo h3{margin:0;font-size:16px;line-height:24px;font-weight:400}
 .mo-name p,.mo-tok{margin:0;font-size:14px;line-height:20px;font-weight:300}
-.mo-val{display:grid;gap:2px;font-size:14px;line-height:20px}
+.mo-val{display:grid;gap:4px;font-size:14px;line-height:20px}
 .mo-val code{font-family:Bentley,sans-serif;font-size:14px;font-weight:400}
 .mo-val span{font-weight:300}
 
@@ -55,7 +55,7 @@
 .mo-frame.open .mo-sheet{transform:none;transition:transform var(--motion-duration-base) var(--motion-ease-enter)}
 
 /* Toast */
-.mo-toast{position:absolute;left:12px;right:12px;top:12px;padding:10px 14px;font-size:14px;line-height:20px;min-height:40px;box-sizing:border-box;background:var(--text-primary);color:var(--surface-canvas);opacity:0;transform:translateY(-12px);transition:opacity var(--motion-duration-quick) var(--motion-ease-exit),transform var(--motion-duration-quick) var(--motion-ease-exit)}
+.mo-toast{position:absolute;left:12px;right:12px;top:12px;padding:12px 16px;font-size:14px;line-height:20px;min-height:40px;box-sizing:border-box;background:var(--text-primary);color:var(--surface-canvas);opacity:0;transform:translateY(-12px);transition:opacity var(--motion-duration-quick) var(--motion-ease-exit),transform var(--motion-duration-quick) var(--motion-ease-exit)}
 .mo-frame.toast .mo-toast{opacity:1;transform:none;transition:opacity var(--motion-duration-base) var(--motion-ease-enter),transform var(--motion-duration-base) var(--motion-ease-enter)}
 
 /* Navigation */
@@ -145,21 +145,21 @@
 .ctl-car .mc-acc{box-shadow:inset 0 -1px 0 rgba(255,255,255,.3)}
 /* screens for toast, alert, sheet, drive mode */
 .mc-screen{position:absolute;inset:0;overflow:hidden}
-.mc-toast{position:absolute;left:24px;right:24px;bottom:20px;display:flex;align-items:center;gap:12px;padding:14px 18px;font-size:16px;line-height:22px;font-weight:300;background:var(--surface-overlay);color:var(--text-primary);box-shadow:0 2px 4px rgba(4,4,4,.03),0 16px 48px rgba(4,4,4,.12)}
+.mc-toast{position:absolute;left:24px;right:24px;bottom:20px;display:flex;align-items:center;gap:12px;padding:16px 20px;font-size:16px;line-height:22px;font-weight:300;background:var(--surface-overlay);color:var(--text-primary);box-shadow:0 2px 4px rgba(4,4,4,.03),0 16px 48px rgba(4,4,4,.12)}
 .ctl-car .mc-toast,.ctl-car .mc-alert,.ctl-car .mc-sheet{background:linear-gradient(180deg,rgba(4,4,4,.62),rgba(4,4,4,.48)),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff}
 .mc-scrim{position:absolute;inset:0;background:rgba(4,4,4,.4)}
-.mc-alert{position:absolute;left:50%;top:50%;width:240px;margin:-70px 0 0 -120px;display:grid;gap:6px;justify-items:start;padding:18px;background:var(--surface-overlay);color:var(--text-primary);box-shadow:0 16px 48px rgba(4,4,4,.16)}
+.mc-alert{position:absolute;left:50%;top:50%;width:240px;margin:-70px 0 0 -120px;display:grid;gap:8px;justify-items:start;padding:20px;background:var(--surface-overlay);color:var(--text-primary);box-shadow:0 16px 48px rgba(4,4,4,.16)}
 .mc-alert b{font-size:18px;line-height:24px;font-weight:400}
 .mc-alert span{font-size:14px;line-height:20px;font-weight:300;margin-bottom:8px}
 .mc-alert .ctl-btn.sm{width:100px}
 .mc-sheet{position:absolute;left:0;right:0;bottom:0;height:120px;display:grid;align-content:start;gap:4px;padding:12px 24px;background:var(--surface-overlay);color:var(--text-primary);box-shadow:0 -8px 30px rgba(4,4,4,.12)}
-.mc-sheet i{justify-self:center;width:36px;height:4px;border-radius:2px;background:var(--stroke-strong);margin-bottom:8px}
+.mc-sheet i{justify-self:center;width:36px;height:4px;border-radius:0;background:var(--stroke-strong);margin-bottom:8px}
 .mc-sheet b{font-size:18px;font-weight:400}.mc-sheet span{font-size:14px;font-weight:300}
 .mc-mode{display:grid;place-content:center;justify-items:center;gap:16px;background:#040404;color:#fff}
 .mc-mode-l{position:absolute;inset:-20%;background:radial-gradient(50% 50% at 70% 10%,var(--mc-c),transparent 70%);opacity:.55;transition:background var(--motion-duration-ambient) var(--motion-ease-bentley)}
 .mc-mode b{position:relative;font-size:28px;font-weight:300}
 .mc-mode-b{position:relative;display:flex;gap:4px}
-.mc-mode-b button{padding:6px 10px;font-size:12px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background var(--motion-duration-quick) var(--motion-ease-standard)}
+.mc-mode-b button{padding:8px 12px;font-size:12px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background var(--motion-duration-quick) var(--motion-ease-standard)}
 .mc-mode-b button[aria-pressed=true]{background:#fff;color:#040404}
 @property --mc-c{syntax:'<color>';inherits:true;initial-value:#F2F4F7}
 .mc-mode{transition:--mc-c var(--motion-duration-ambient) var(--motion-ease-bentley)}
@@ -178,7 +178,7 @@
 
 /* drive mode, as in the car */
 @property --mc-c{syntax:'<color>';inherits:true;initial-value:#F2F4F7}
-.mc-dm{display:grid;place-content:center;justify-items:center;gap:14px;background:#040404;color:#fff;transition:--mc-c 560ms cubic-bezier(.2,.8,.2,1)}
+.mc-dm{display:grid;place-content:center;justify-items:center;gap:16px;background:#040404;color:#fff;transition:--mc-c 560ms cubic-bezier(.2,.8,.2,1)}
 .mc-dm .mc-mode-l{transition:none;opacity:.42}
 .mc-dm-strip{position:relative;width:440px;height:96px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .mc-dm-track{position:absolute;inset:0;transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
@@ -190,7 +190,7 @@
   box-shadow:0 0 24px color-mix(in srgb,var(--mc-c) 45%,transparent)}
 .mc-dm-name{position:relative;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
 .mc-dial{position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a5a5a,#141414 70%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),0 6px 14px rgb(0 0 0/.6);transform:rotate(var(--r));transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
-.mc-dial i{position:absolute;left:50%;top:6px;width:2px;height:10px;margin-left:-1px;background:color-mix(in srgb,var(--mc-c) 50%,#fff);border-radius:1px}
+.mc-dial i{position:absolute;left:50%;top:6px;width:2px;height:10px;margin-left:-1px;background:color-mix(in srgb,var(--mc-c) 50%,#fff);border-radius:0}
 @media (prefers-reduced-motion:reduce){.mc-dm-track,.mc-dm-mark,.mc-dial{transition-duration:0s}}
 /* the Heritage box (light) and its dark version, no outline */
 .mc-stage{background:var(--c-core-heritage-50,#FBFAF5);box-shadow:none}
@@ -203,3 +203,7 @@
 .mc-uses{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding:0 0 12px;border-bottom:1px solid var(--stroke-hairline)}
 .mc-uses dt{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
 .mc-uses dd{margin:4px 0 0;font-size:18px;line-height:24px;font-weight:300;color:var(--text-primary)}
+/* the demo tabs carry no line of their own in any mode: only the sliding line shows */
+.mc .mc-tabs .ctl-tab.ctl-tab{border-bottom-color:transparent!important}
+.mc .mc-tabs .ctl-tab.ctl-tab::before,.mc .mc-tabs .ctl-tab.ctl-tab::after{display:none!important}
+.sys-glass .mc-line{background:var(--g-line,#fff)}

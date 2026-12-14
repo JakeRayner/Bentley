@@ -7,7 +7,7 @@ import React, { useId, useRef, useState } from 'react'
 import './board.css'
 import './Controls.css'
 import { Icon } from '../icons.jsx'
-import { XIcon, Spinner, Stage, Vars, Var, Spec, Groups, Group, TypeGrid } from './Controls.kit.jsx'
+import { XIcon, Spinner, Stage, Vars, Var, Spec, Groups, Group, TypeGrid, useTabLine, TabLine } from './Controls.kit.jsx'
 import * as App from './AppComponents.jsx'
 
 const isCar = exp => exp === 'car'
@@ -108,6 +108,7 @@ function TabBar({ start, raw, onSel }) {
   const [sel, setSelRaw] = useState(start)
   const setSel = n => { setSelRaw(n); if (onSel) onSel(n) }
   const refs = useRef([])
+  const line = useTabLine(sel)
   const key = e => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (!d) return
@@ -117,12 +118,13 @@ function TabBar({ start, raw, onSel }) {
     if (refs.current[n]) refs.current[n].focus()
   }
   return (
-    <div className="ctl-tabs" role="tablist" aria-label="Settings" onKeyDown={key}>
+    <div ref={line} className="ctl-tabs has-line" role="tablist" aria-label="Settings" onKeyDown={key}>
       {TABS.map((t, i) => (
         <button key={t} ref={el => { refs.current[i] = el }} type="button" role="tab" className="ctl-tab" aria-selected={sel === i} tabIndex={sel === i ? 0 : -1} onClick={() => setSel(i)}>
           <span>{t}</span>
         </button>
       ))}
+      <TabLine />
     </div>
   )
 }

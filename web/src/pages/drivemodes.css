@@ -12,15 +12,15 @@
 .dm-p{display:grid;grid-template-columns:minmax(220px,1.9fr) repeat(5,minmax(0,1fr));gap:16px;padding:16px;background:#040404;color:#ffffff}
 .dm-p.is-light{background:#ffffff;color:#040404;box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
 [data-theme=bentley] .dm-p:not(.is-light),[data-theme=bentley] .dmp .dm-t:not([data-theme=daylight]){box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.dm-grad{display:grid;align-content:space-between;min-height:164px;padding:16px 18px}
+.dm-grad{display:grid;align-content:space-between;min-height:164px;padding:16px 20px}
 .dm-grad h3{margin:0;font-size:22px;line-height:30px;font-weight:300}
-.dm-grad p{margin:0;display:grid;gap:2px}
+.dm-grad p{margin:0;display:grid;gap:4px}
 .dm-grad span,.dm-s b{font-family:'Bentley Expanded',Bentley,sans-serif;font-size:10px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
 .dm-grad b{font-size:14px;line-height:20px;font-weight:300}
-.dm-s{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.dm-s{margin:0;display:grid;gap:12px;align-content:start;min-width:0}
 .dm-s i{display:block;aspect-ratio:1}
 .dm-s i.edge{box-shadow:inset 0 0 0 1px rgba(4,4,4,.12)}
-.dm-s figcaption{display:grid;gap:2px;min-width:0}
+.dm-s figcaption{display:grid;gap:4px;min-width:0}
 .dm-s b{font-size:10px}
 .dm-hex{font-size:13px;line-height:18px;font-weight:300}
 .dm-use{font-size:11px;line-height:16px;font-weight:300}

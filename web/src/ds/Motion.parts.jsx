@@ -12,7 +12,9 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia && wind
 const tok = (el, kind, n) => {
   const v = getComputedStyle(el).getPropertyValue(`--motion-${kind}-${n}`).trim()
   if (kind === 'ease') return v || 'linear'
-  return reduced() ? Math.min(parseFloat(v) || 200, 200) : (parseFloat(v) || 200)
+  // the token may read as 320ms or, once the build has shortened it, .32s: both are 320 ms
+  const num = parseFloat(v), ms = isNaN(num) ? 200 : /ms\s*$/.test(v) ? num : num * 1000
+  return reduced() ? Math.min(ms, 200) : ms
 }
 const wait = ms => new Promise(r => setTimeout(r, ms))
 // run keyframes on el with a duration and easing token
@@ -24,12 +26,12 @@ export const SPECS = {
   'Button': [['Press', 'instant, standard, scale to 97%'], ['Label to spinner', 'quick, enter'], ['Spinner to tick', 'quick, enter'], ['Back to rest', 'after 1.6 s, quick']],
   'Switch': [['Knob', 'quick, standard, 20 px'], ['Track colour', 'quick, standard'], ['Press', 'instant']],
   'Segmented Control': [['Selection', 'quick, standard, slides'], ['Label colour', 'quick, standard']],
-  'Tabs': [['Line', 'quick, standard, slides'], ['Panel', 'quick, fade']],
+  'Tabs': [['Line', 'quick, standard, slides to the new tab'], ['Label', 'quick, standard']],
   'Input': [['Label', 'quick, standard, rises and shrinks'], ['Line or outline', 'quick, standard'], ['Error message', 'quick, enter, fades in']],
   'Accordion': [['Open', 'base, enter, height and fade'], ['Close', 'quick, exit'], ['Plus to minus', 'quick, standard']],
-  'Toast': [['Enter', 'base, enter, 16 px up and fade'], ['Hold', '4 s (2 s here)'], ['Exit', 'quick, exit']],
-  'Alert': [['Scrim', 'quick, standard'], ['Enter', 'base, enter, from 96%'], ['Exit', 'quick, exit'], ['In-car', 'fully on screen within 320 ms']],
-  'Sheet': [['Enter', 'base, enter, from the foot'], ['Exit', 'quick, exit'], ['Large panels', 'slow, enter']],
+  'Toast': [['Enter', 'base, enter, pops up from the foot of the screen'], ['Hold', '4 s (2 s here)'], ['Exit', 'quick, exit, drops back down']],
+  'Alert': [['Scrim', 'quick, standard, fades in'], ['Enter', 'base, enter, fades in from 96%'], ['Exit', 'quick, exit'], ['In-car', 'fully on screen within 320 ms']],
+  'Sheet': [['Enter', 'base, enter, slides up from the foot'], ['Exit', 'quick, exit, slides back down'], ['Large panels', 'slow, enter']],
   'Drive Mode': [['Strip, ring, light', 'slow, bentley, all together'], ['Mode name', 'slow, bentley, softens in'], ['Dial', 'slow, one detent per mode']],
   'Parallax': [['Back image', 'linear, tied to scroll, up 14 px'], ['Front image', 'linear, tied to scroll, down 8 px'], ['Rule', 'a few pixels only; none with reduced motion']],
 }
@@ -166,9 +168,10 @@ function ToastMotion(p) {
   const play = async () => {
     if (busy.current) return; busy.current = true
     const el = t.current; el.hidden = false
-    await anim(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 'base', 'enter')
+    // pops up from below the foot of the screen, like toast: rises past its place by a few pixels, then settles
+    await anim(el, [{ opacity: 0, transform: 'translateY(calc(100% + 24px))' }, { opacity: 1, transform: 'translateY(-6px)', offset: .72 }, { opacity: 1, transform: 'none' }], 'base', 'enter')
     await wait(2000)
-    await anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], 'quick', 'exit')
+    await anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(calc(100% + 24px))' }], 'quick', 'exit')
     el.hidden = true; busy.current = false
   }
   return (

@@ -22,7 +22,7 @@
 .tp-hu-amb::after{background:radial-gradient(closest-side,transparent 70%,var(--light-vignette))}
 
 /* Kombi */
-.tp-k-range{display:flex;align-items:center;gap:10px;font-size:22px;line-height:30px;font-weight:300}
+.tp-k-range{display:flex;align-items:center;gap:12px;font-size:22px;line-height:30px;font-weight:300}
 .tp-k-time{font-size:22px;line-height:30px;font-weight:300}
 .tp-k-mode{font-size:14px;line-height:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
 .tp-k-gear{font-size:34px;line-height:46px;font-weight:400}
@@ -36,7 +36,7 @@
 .tp-k-speed{top:150px;font-size:120px;line-height:164px}
 .tp-k-unit{top:308px;font-size:20px;line-height:27px}
 .tp-k-trip{left:744.5px;top:240px;margin:0;display:flex;gap:72px}
-.tp-k-trip div{display:grid;gap:6px;justify-items:center}
+.tp-k-trip div{display:grid;gap:8px;justify-items:center}
 .tp-k-trip dt{font-size:18px;line-height:25px;font-weight:300}
 .tp-k-trip dd{margin:0;font-size:28px;line-height:38px;font-weight:300}
 .tp-dial{top:3px;width:500px;height:500px}
@@ -84,13 +84,13 @@
 .tp-divider::before,.tp-divider::after{content:'';position:absolute;top:0;bottom:0}
 .tp-divider::before{left:0;right:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 40%,transparent) 6%,color-mix(in srgb,var(--accent) 24%,transparent) 50%,transparent);filter:blur(4px)}
 .tp-divider::after{left:5px;width:2px;background:linear-gradient(180deg,transparent,var(--accent) 5%,color-mix(in srgb,var(--accent) 70%,transparent) 45%,transparent)}
-.tp-guide{box-sizing:border-box;border:1px dashed var(--accent);border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,transparent);overflow:hidden}
+.tp-guide{box-sizing:border-box;border:1px dashed var(--accent);border-radius:0;background:color-mix(in srgb,var(--accent) 12%,transparent);overflow:hidden}
 .tp-guide span{position:absolute;left:20px;top:16px;white-space:pre;font-size:24px;line-height:33px;font-weight:400;color:var(--text-primary)}
 
 /* in-car Home (InCarHome) */
-.tp-home-search{position:absolute;left:285px;top:150px;width:1100px;height:88px;display:flex;align-items:center;gap:24px;padding:0 24px;box-sizing:border-box;font-size:30px;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.05));border-radius:var(--car-r,2px)}
+.tp-home-search{position:absolute;left:285px;top:150px;width:1100px;height:88px;display:flex;align-items:center;gap:24px;padding:0 24px;box-sizing:border-box;font-size:30px;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.05));border-radius:var(--car-r,0px)}
 .tp-home-search span{flex:1}
-.tp-home-grid{position:absolute;left:64px;top:290px;display:grid;grid-template-columns:repeat(5,300px);grid-auto-rows:295px;gap:10px}
+.tp-home-grid{position:absolute;left:64px;top:290px;display:grid;grid-template-columns:repeat(5,300px);grid-auto-rows:295px;gap:12px}
 .tp-home-grid .icc-tile{width:300px;height:295px}
 .tp-home-dots{position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;gap:20px}
 .tp-home-dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.3}

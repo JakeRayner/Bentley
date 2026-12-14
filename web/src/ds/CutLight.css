@@ -68,7 +68,7 @@
 
 /* the flat card: the same tone as the field, no texture, raised by a light edge top left and a shadow bottom right.
    .is-pressed sinks it into the field instead: the selected state. */
-.cl-emboss{position:relative;border-radius:var(--cl-r,4px);background:var(--cl-card,#0a0a0a);color:var(--cl-ink,#fff);box-shadow:var(--cl-emboss);transition:box-shadow .25s cubic-bezier(.6,0,.1,1),background-color .25s cubic-bezier(.6,0,.1,1)}
+.cl-emboss{position:relative;border-radius:0;background:var(--cl-card,#0a0a0a);color:var(--cl-ink,#fff);box-shadow:var(--cl-emboss);transition:box-shadow .25s cubic-bezier(.6,0,.1,1),background-color .25s cubic-bezier(.6,0,.1,1)}
 .cl-emboss.is-pressed{background:var(--cl-well,#030303);box-shadow:var(--cl-deboss)}
 
 /* ---------- 2. Solid Light: a frosted block lit from within by the drive mode ----------
@@ -77,7 +77,7 @@
    .cl-ambient is the same light on the surface behind: a very wide, soft wash that reaches every corner. */
 .cl-solid-light{
   --cl-g:var(--cl-sl-glow,52%);
-  position:relative;isolation:isolate;overflow:hidden;border-radius:var(--cl-r,4px);color:var(--cl-ink,#040404);
+  position:relative;isolation:isolate;overflow:hidden;border-radius:0;color:var(--cl-ink,#040404);
   background:var(--cl-sl-fill,rgba(255,255,255,.62));
   -webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px);
   box-shadow:var(--cl-sl-drop,0 24px 60px rgba(4,4,4,.1));
@@ -105,9 +105,9 @@
 /* ---------- 3. Chrome Rim: a 2 px metallic ring with a red and blue split ----------
    Round and pill controls only: selectors, dials, icon buttons, the primary action.
    .is-glass fills the inside with blurred glass, for a control that sits on the ambient light or a Solid Light block. */
-.cl-chrome-rim{position:relative;isolation:isolate;border-radius:var(--cl-r,999px)}
+.cl-chrome-rim{position:relative;isolation:isolate;border-radius:0}
 .cl-chrome-rim::before,.cl-chrome-rim::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.cl-chrome-rim::before{z-index:1;padding:2px;
+.cl-chrome-rim::before{z-index:1;padding:4px;
   background:conic-gradient(from 200deg,#2a2a2a,#f2f2f2,#6e6e6e,#ffffff,#3a3a3a,#d8d8d8,#2a2a2a);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -188,10 +188,10 @@
 .sl-b.raised{box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 0 0 1px var(--gl-rim),inset 0 0 24px color-mix(in srgb,var(--gl-spec) 8%,transparent),0 28px 70px rgba(0,0,0,.35)}
 
 /* the selector: a glass track, a glass lens that glides */
-.gl-seg{position:relative;display:flex;padding:5px;border-radius:999px;
+.gl-seg{position:relative;display:flex;padding:4px;border-radius:0;
   background:linear-gradient(160deg,var(--gl-hi),var(--gl-lo));-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
   box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 0 0 1px var(--gl-rim)}
-.gl-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / var(--n));border-radius:999px;transform:translateX(calc(var(--i) * 100%));
+.gl-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / var(--n));border-radius:0;transform:translateX(calc(var(--i) * 100%));
   background:linear-gradient(180deg,var(--gl-lens),color-mix(in srgb,var(--gl-lens) 70%,transparent));
   box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 -1px 2px color-mix(in srgb,var(--gw1) 40%,transparent),0 4px 14px rgba(0,0,0,.25),0 0 22px color-mix(in srgb,var(--gw1) 35%,transparent);
   transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
@@ -215,10 +215,10 @@
 
 /* Bentley Glass, 14 Dec (Jake): solid glass, like the web Frosted Panel. 2 px corners.
    No outline on cards, buttons or controls: just the frosted fill and the light inside. Only a raised card carries an edge. */
-.cl-solid-light,.sl-b{border-radius:2px;box-shadow:var(--gl-drop)}
+.cl-solid-light,.sl-b{border-radius:0;box-shadow:var(--gl-drop)}
 .cl-solid-light::after{display:none}
 .cl-solid-light.is-raised,.sl-b.raised{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gl-spec) 55%,transparent),inset 0 0 0 1px var(--gl-rim),0 28px 70px rgba(0,0,0,.35)}
-.gl-seg,.gl-lens{border-radius:2px;box-shadow:none}
+.gl-seg,.gl-lens{border-radius:0;box-shadow:none}
 .gl-lens{box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .gl-dial{border-radius:50%}
 

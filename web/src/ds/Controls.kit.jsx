@@ -157,3 +157,16 @@ export function TypeGrid({ label, cols, rows, cell, min = 160, labelW = 150, cla
     </div>
   )
 }
+
+// Tabs: one line under the row that slides to the selected tab (quick, standard). The tabs themselves carry no line,
+// so nothing switches on in place while the line is still travelling.
+export function useTabLine(sel) {
+  const ref = React.useRef(null)
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el) return undefined
+    const place = () => { const t = el.querySelectorAll('[role=tab]')[sel]; if (t) { el.style.setProperty('--tl-x', t.offsetLeft + 'px'); el.style.setProperty('--tl-w', t.offsetWidth + 'px') } }
+    place(); const ro = new ResizeObserver(place); ro.observe(el); return () => ro.disconnect()
+  }, [sel])
+  return ref
+}
+export const TabLine = () => <i className="ctl-tabline" aria-hidden="true" />

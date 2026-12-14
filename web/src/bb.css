@@ -3,30 +3,30 @@
 .shell.ds.bb{--shell-bg:#f7f6f1;--pill:rgba(4,4,4,.06);--pill-h:rgba(4,4,4,.12);--stroke-hairline:#dcd8c0;display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;background:var(--surface-canvas)}
 .shell.ds.bb[data-theme=bentley]{--shell-bg:#141414;--pill:rgba(255,255,255,.09);--pill-h:rgba(255,255,255,.18);--stroke-hairline:#3a392f}
 .bb-side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface-canvas);display:flex;flex-direction:column}
-.bb-logo{display:block;margin:48px 0 0 57px;width:150px;height:84px;flex:none}
+.bb-logo{display:block;margin:48px 0 0 56px;width:150px;height:84px;flex:none}
 .bb-logo img{display:block;width:150px;height:84px}
-.bb-search{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;margin:35px 28px 0 32px;flex:none;font-size:14px;color:#767676}
-.bb-search label{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.bb-search{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;margin:36px 28px 0 32px;flex:none;font-size:14px;color:#767676}
+.bb-search label{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .bb-search input{flex:1;min-width:0;font:inherit;font-weight:300;color:var(--text-primary);background:none;border:0;outline:0;padding:0;-webkit-appearance:none;appearance:none}
 .bb-search input::placeholder{color:#767676}
 .bb-search input::-webkit-search-cancel-button{display:none}
 .bb-book{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text-primary);font-weight:300;white-space:nowrap;flex:none}
 .bb-book:hover{text-decoration:underline}
 .bb-book svg{transform:rotate(-45deg)}
-.bb-nav{margin:21px 28px 0;flex:none}
+.bb-nav{margin:20px 28px 0;flex:none}
 .bb-nav ul{list-style:none;margin:0;padding:0}
-.bb-top{display:flex;align-items:center;justify-content:space-between;width:100%;height:37px;padding:0 9px 0 4px;font-size:16px;font-weight:300;line-height:24px;text-decoration:none;text-align:left;color:var(--text-primary)}
+.bb-top{display:flex;align-items:center;justify-content:space-between;width:100%;height:37px;padding:0 8px 0 4px;font-size:16px;font-weight:300;line-height:24px;text-decoration:none;text-align:left;color:var(--text-primary)}
 .bb-l1>li.line{border-top:1px solid var(--stroke-hairline)}
 .bb-top.cur,.bb-top[aria-expanded=true] span{font-weight:600}
 .bb-top svg{transition:transform .2s}
 .bb-top[aria-expanded=true] svg{transform:rotate(90deg)}
 .bb-top:hover span,.bb-l2 a:hover{text-decoration:underline}
-.bb-l2{padding:0 0 9px}
-.bb-l2 a{display:block;padding:9px 0 9px 12px;font-size:14px;font-weight:300;line-height:16px;text-decoration:none;color:var(--text-primary)}
+.bb-l2{padding:0 0 8px}
+.bb-l2 a{display:block;padding:8px 0 8px 12px;font-size:14px;font-weight:300;line-height:16px;text-decoration:none;color:var(--text-primary)}
 .bb-l2 a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}
 .bb-l3 a{padding-left:28px}
-.bb-l2.hits{border-top:1px solid var(--stroke-hairline);padding-top:9px}
-.bb-l2 .none{padding:9px 12px;font-size:14px}
+.bb-l2.hits{border-top:1px solid var(--stroke-hairline);padding-top:8px}
+.bb-l2 .none{padding:8px 12px;font-size:14px}
 .bb-note{margin:auto 28px 24px 32px;padding-top:32px;font-size:12px;line-height:1.5;color:#767676;max-width:none}
 .bb-switch{position:fixed;top:24px;left:336px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
 .bb-switch>div{display:flex}
@@ -56,7 +56,7 @@
   .bb .bd,.bb .doc,.bb .fig{padding:88px 16px 56px}
   .bb .bd>header,.bb .doc-head,.bb .pp-tabs{padding-right:0;margin-right:0}
   .bb-switch{top:16px;left:64px}
-  .bb-switch button{padding:0 10px}
+  .bb-switch button{padding:0 12px}
   .bb .pager{padding:24px 16px 48px}
 }
 /* Materials page: cut crystal is parked for now */
@@ -87,7 +87,7 @@
 /* Components sit on the page itself: no shadow box behind them (Jake, 10 Dec) */
 .bb .bd-stage,.bb [data-theme] .bd-stage,.bb .bd-stage[data-theme]{padding:0;background:transparent;box-shadow:none}
 .bb .bd-stage.hmi-stage{background:transparent}
-.bb .bd-stage>*{margin:2px}
+.bb .bd-stage>*{margin:4px}
 /* the switches under the description: light or dark (sun, moon), then Component or Example. The selected one is filled. */
 .bb .pp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:-8px}
 .bb .pp-seg{display:inline-flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
@@ -120,16 +120,22 @@
 @media (max-width:900px){.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage){padding:16px}}
 /* fluid web parts keep their full width: the Heritage box shows above and below them, not at the sides */
 .bb[data-theme^=daylight] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll),.bb[data-theme^=daylight] .pp-ex .bd-stage.wc-r:has(.wc-hdr,.wc-foot){padding:24px 0}
-.bb .bb-glass{display:flex;justify-content:space-between;align-items:center;margin:24px 28px 0;padding:14px 0;border-top:1px solid var(--stroke-hairline);color:var(--text-primary);text-decoration:none;font-size:14px}
+.bb .bb-glass{display:flex;justify-content:space-between;align-items:center;margin:24px 28px 0;padding:16px 0;border-top:1px solid var(--stroke-hairline);color:var(--text-primary);text-decoration:none;font-size:14px}
 
 /* Dark pages: the same box, a slightly lighter black, so a component is never black on black (Jake, 14 Dec) */
 .bb[data-theme=bentley] .pp-ex>.bd-stage,.bb[data-theme=bentley] .pp-ex>.bd>.bd-stage,.bb[data-theme=bentley] .pp-ex.pp-car>.bd-stage{background:#141414;padding:32px}
 .bb[data-theme=bentley] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll){padding:24px 0}
 .bb[data-theme=bentley] .ax-row{background:#141414;padding:32px}
 .bb .bb-sys{margin:4px 0 0 32px}
-.bb-l2 .bb-grp{margin:14px 0 4px;padding:0 12px;font-family:"Bentley Expanded",Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.bb-l2 .bb-grp{margin:16px 0 4px;padding:0 12px;font-family:"Bentley Expanded",Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
 /* The design system follows itself (14 Dec): cards on every page are the Surfaces cards of the mode.
    White: white card with its shadow. Black: the black card #181714. Glass: glass-system.css. */
-.bb[data-theme=bentley] :is(.bd-box,.mo-row,.mo-box,.logo-rules,.col-panel-light){background:linear-gradient(180deg,var(--glass-tint-top,#ffffff13),var(--glass-tint-bottom,#ffffff08))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 20px 60px -15px var(--glass-shadow,#00000073)!important;border-radius:2px;color:var(--text-primary)}
+/* The three cards, one per mode. Every card in the system draws from these.
+   White: white on white, with a shadow. Black: the dark tile, the car's card. Glass: frosted, lit from behind. Radius 0. */
+[data-theme^=daylight]{--card-bg:#ffffff;--card-shadow:0 1px 2px rgb(4 4 4/.03),0 8px 24px rgb(4 4 4/.05);--card-raised-shadow:0 2px 4px rgb(4 4 4/.03),0 16px 48px rgb(4 4 4/.07);--card-blur:none}
+[data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-tint-top,#ffffff13),var(--glass-tint-bottom,#ffffff08));--card-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 20px 60px -15px var(--glass-shadow,#00000073);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 20px 60px -15px var(--glass-shadow,#00000073);--card-blur:blur(24px)}
+.sys-glass.sys-glass{--card-bg:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%);--card-shadow:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgb(0 0 0/.5);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 24px 40px -24px rgb(0 0 0/.5);--card-blur:blur(28px) saturate(160%)}
+.bb :is(.bd-box,.mo-row,.mo-box,.logo-rules){background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);border-radius:0;color:var(--text-primary)}
+.bb[data-theme=bentley] .col-panel-light{background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;color:var(--text-primary)}
 /* every specimen stage has its box in light too, in-car ones included: Heritage 50 */
 .bb[data-theme^=daylight] .pp-ex>.bd-stage.hmi-stage,.bb[data-theme^=daylight] .pp-ex>.bd>.bd-stage.hmi-stage{background:var(--c-core-heritage-50,#FBFAF5);padding:32px}
