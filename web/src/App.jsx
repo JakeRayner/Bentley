@@ -57,7 +57,7 @@ export default function App({ system = 'brand' }) {
   useEffect(() => { document.title = (meta ? meta.l + ', ' : '') + 'Bentley Design System' }, [known])
   // pages that exist in one theme only open in that theme
   useEffect(() => {
-    if (/^\/(components\/(in-car|kombi|alerts|detox|collections)|examples\/templates)/.test(known)) { setExpRaw('car'); setLightRaw(false) }
+    if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car'); setLightRaw(false) }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLightRaw(true); return 'brand' })
   }, [known])
   // L switches light and dark on every documentation page

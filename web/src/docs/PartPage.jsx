@@ -44,7 +44,7 @@ function Code({ code }) {
 
 const VIEWS = ['Component', 'Example']
 const EXPS = [['brand', 'Brand'], ['car', 'Vehicle']]
-const CAR_ONLY = /^\/components\/(in-car|kombi|alerts|detox|collections)/
+const CAR_ONLY = /^\/components\/(in-car|kombi|alerts|detox|collections|assistant)/
 export default function PartPage({ part, entry = {}, shellLight, setLight, glass, setGlass, partExp, setPartExp }) {
   const title = entry.t || part.title
   const tabs = [part.code ? 'React' : null, 'HTML'].filter(Boolean)

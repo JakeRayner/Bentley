@@ -18,6 +18,7 @@ export const CATALOGUE = [
     '/components/web/accordion': { t: 'Accordion', o: 9, d: 'Keeps detail under a heading until it is needed.' },
   }],
   ['In-Car Components', {
+    '/components/assistant/ask-bentley': { t: 'Ask Bentley', d: 'The assistant: a glass orb that takes the colour of the drive mode. Idle, Listening, Thinking and Speaking. The orb artwork is a placeholder generated with AI. The Brand Book rules out AI-generated imagery, so a rendered orb replaces it before anything ships.' },
     '/components/collections/dials': { t: 'Dials', d: 'Every dial: speed and power in the cluster, the cluster centre view, and the Detox clocks and watches.' },
     '/components/collections/widgets': { t: 'Widgets', d: 'Every home screen widget: a glass tile the same width, as tall as its content needs.' },
     '/components/collections/iod': { t: "IOD", d: "Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge." },

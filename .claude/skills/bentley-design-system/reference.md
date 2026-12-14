@@ -52,6 +52,7 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **Climate strip** follows Figma 534:32576.
 - **Car:** Dark and Glass are the designed modes. A light car exists in the examples as a starting point only.
 - **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
+- **Ask Bentley:** the assistant is a glass orb that takes the drive mode's colour (Bentley, Comfort, Sport, Refresh), in four states: Idle, Listening (two rings), Thinking (two arcs, turning), Speaking (the orb 6% larger, three rings). 280 x 280 with the orb at 204. The orb artwork is an AI-generated placeholder; the Brand Book rules out AI-generated imagery, so a rendered orb replaces it before anything ships.
 - **Page indicator:** dashes, not dots. In-car 32 x 4 with an 8 gap, app 16 x 2 with a 4 gap, radius 0. The current page is 100% opacity, the others 30%.
 - **Glass never sits on glass.** A button on a glass card, an alert or a frosted panel over an image is the solid white primary (then a white outline, then a flat tint), never a glass button.
 - **The website does not switch mode.** Each slice of a page picks one of the three themes, Light, Dark or Glass, so one page can carry all three. A slice with a glass card over an image takes the solid button.
