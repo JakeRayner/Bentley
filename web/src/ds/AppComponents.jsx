@@ -163,7 +163,7 @@ export function AndroidNavigationBar({ selected = 'Home', onSelect }) {
 
 const TORCAL = { name: 'Torcal First Edition', image: CAR }
 // the carousel steps through every angle of the car we have, all at 0 saturation
-const CARS = [TORCAL, ...[['front34', 'front three quarter'], ['side-left', 'side'], ['rear34', 'rear three quarter'], ['front', 'front']].map(([f]) => ({ name: 'Torcal First Edition', image: './ds/car/' + f + '.webp' }))]
+const CARS = [TORCAL, ...[['side-left', 'side'], ['rear34', 'rear three quarter'], ['front', 'front']].map(([f]) => ({ name: 'Torcal First Edition', image: './ds/car/' + f + '.webp' }))]
 
 export function CarCarousel({ cars = CARS, index = 0, onChange, onInfo }) {
   const [i, setI] = useState(index)
@@ -238,6 +238,7 @@ export function DoorsDiagram({ title = 'Doors', front = ['Closed', 'Closed'], re
         <path className="body" d="M5 12C5 4 12 0 24 0s19 4 19 12v84c0 8-7 12-19 12S5 104 5 96V12Z" />
         <path fill="none" d="M10 32c7-5 21-5 28 0l-2 14c-7-2-17-2-24 0l-2-14ZM12 80c7 2 17 2 24 0l2 10c-7 4-21 4-28 0l2-10ZM43 36l5 3M5 36l-5 3" />
       </svg>
+      <img className="app-doors-top" src="./ds/kombi/car-top.webp" alt="" width="66" height="140" />
       {doors.map(([k, name, state]) => <span key={k} className={'app-doors-l ' + k}><span className="app-vh">{name}: </span>{state}</span>)}
     </div>
   )
