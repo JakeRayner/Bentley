@@ -2,168 +2,352 @@
 
 Written to be spoken. About 15 minutes with the demos inside the time. The same words are the speaker notes in the deck (press N). Source: `web/src/deck-script.js`.
 
-## Slide 1: Opening
+## Slide 1: Title
 
-Starts at 0:00, runs 0:45.
+Starts at 0:00, runs 0:05.
 
-Thanks for having me back. Before I start, a bit of context.
+Thanks for having me back. There's a lot to get through, so I'll get going.
 
-When I was at Bentley, from 2018 to 2021, I created the first UX Playbook. Back then design systems weren’t really a thing. You had UI kits within teams, but no central documentation and no single source of truth.
+## Slide 2: The Bentley app and the Continental GT infotainment
 
-There was always a tussle between the brand guidelines and the in-car UI. They were pulling in different directions. My work on the app highlighted that, because it straddled the two worlds.
+Starts at 0:05, runs 0:40.
 
-This task gave me the chance to work out how I’d close that gap. It’s in two parts: first the design system and the screens that come from it, then a future design direction.
+When I was at Bentley, from 2018 to 2021, I created the first UX Playbook. Back then design systems weren't really a thing. You had UI kits within teams, but no central documentation and no single source of truth.
 
-**Check before you say it:** Only show the old My Bentley app and HMI if those images were publicly released. If in doubt, say it and show nothing.
+There was always a tussle between the brand guidelines and the in-car UI. They were pulling in different directions.
 
-## Slide 2: The ask, and how I approached it
+My work on the app highlighted that, because it straddled the two worlds. This task gave me the chance to show how I'd close that gap.
 
-Starts at 0:45, runs 1:00.
+## Slide 3: The brief
 
-The ask was a single design system for the car, the web and mobile, aligned to the Brand Book. From it, an in-car home screen, an app landing page and a web page. The second part was a concept from scratch, which I’ll come back to.
+Starts at 0:45, runs 0:25.
 
-I didn’t start in Figma. I started with discovery: the Brand Book, to understand the fundamentals, then an audit of the Bentley estate, the website, the app and the Torcal infotainment. Then benchmarking.
+The ask was a single design system for the car, the web and mobile, aligned to the Brand Book.
 
-In reality I’d explore several directions with the team and put them in front of users. You have to fall off the edges to find out where the edges are. I’ve compressed that here, but you’ll see the same shape later.
+Then from it, an in-car home screen, an app landing page and a web page. The second part was a new concept from scratch.
 
-## Slide 3: The gap today
+## Slide 4: Process
 
-Starts at 1:45, runs 1:00.
+Starts at 1:10, runs 0:40.
 
-The issue, and I think you know it already. The Brand Book is built around light, and the website follows it. It’s predominantly white.
+I didn't start in Figma. I started with discovery: the Brand Book, to understand the fundamentals, then an audit of the Bentley estate, the website, the app and the Torcal infotainment. Then benchmarking.
 
-The HMI is black, as it should be. The car has to deal with glare, contrast and glanceability, and dark supports all of that. It’s also a much more intimate experience, and it lets the Curation Engine come through.
+*Cut if over time:* In reality I'd explore several directions with the team and put them in front of users. You have to fall off the edges to find out where the edges are. I've compressed that here, but you'll see the same shape later.
 
-Then the app sits in the middle, with no dark mode, misaligned with the car it’s a companion to.
+## Slide 5: Brand and website, light
 
-So you’ve got three touchpoints that don’t feel like the same Bentley. The biggest challenge was where to draw the alignment, while still letting each platform be styled for its job.
+Starts at 1:50, runs 0:15.
 
-## Slide 4: One system, three themes
+The biggest challenge, and I think you're aware of it: the Brand Book is built around light, and the website follows it. It's predominantly white.
 
-Starts at 2:45, runs 1:15.
+## Slide 6: The HMI, dark
 
-Building the white version from the Brand Book is the easy part. The dark version is the hard part. Invert it and you get something flat that feels like a website.
+Starts at 2:05, runs 0:20.
 
-So I built one design system with three themes: light, dark and glass. Underneath, it’s one shared system: the variables, the type, the colour roles, the icons, the grid and how components behave.
+The HMI is black, as it should be. The car has to deal with glare, contrast and glanceability, and dark supports all of that. It's also a much more intimate experience, and it lets the Curation Engine come through.
 
-Glass leads. The car uses glass. The app uses glass, or light where it needs to. The web is built from slices, and each slice can be light, dark or glass, side by side. That fixes something I don’t like on the live site today: it goes from nice textured glass into flat dark green slices that feel like a PowerPoint slide.
+## Slide 7: Website, app and HMI together
 
-And the Curation Engine works on top of every theme. The mood changes the light and the accent, never the legibility.
+Starts at 2:25, runs 0:40.
 
-## Slide 5: The design system, live
+Then the app sits in the middle, with no dark mode, misaligned with the car it's a companion to.
 
-Starts at 4:00, runs 1:45.
+So you've got three touchpoints that don't feel like the same Bentley. The challenge was where to draw the alignment, while still letting each platform be styled for its job.
 
-This is the design system, and it’s all in one place: foundations, components, motion, photography and layout. There’s a matching Figma file, so it’s a working file plus the documentation, and you can copy the code straight out. It becomes the Bible.
+Building the white version from the Brand Book is the easy part. The dark version is the hard part. Invert it and you get something flat that feels like a website, and nothing like the car.
 
-It’s built fundamentals first: variables into controls, controls into components, components into screens. A big box of Lego bricks. And it’s a two-way street: the people who use it also maintain it.
+## Slide 8: Design system, three themes
 
-It’s built to be used. Designers pull components in from the Figma assets panel, and because the components exist in code, agents can build prototypes from the real thing. That’s how the prototypes you’ll see were made.
+Starts at 3:05, runs 0:25.
 
-Motion has one set of timings across car, app and web. The app follows native iOS and Android patterns. And it’s versioned: the car stays on a version for years while the app and web move faster, and over-the-air updates let the car keep improving.
+So I built one design system with three themes: light, dark and glass. Underneath, it's one shared system: the variables, the type, the colour roles, the icons, the grid and how components behave.
 
-I also audited my own first pass against the Brand Book and fixed where I’d broken it.
+Each theme has a job. Light is the Brand Book: Bentley Green and Heritage White on white. Glass is how the car looks today, so it leads. Dark is the flat, accessible version: the dark slices on the web, and the fallback when someone turns off transparency on their phone.
 
-**Demo:** The site: switch light, dark and glass on one component, copy the code, then Figma: drag a component in from the assets panel.
+## Slide 9: Car screen
 
-**Check before you say it:** Name the real fix: the wings and wordmark used together as one logo, pure black swapped for #040404, or icons made one colour to match their labels. Pick the true one.
+Starts at 3:30, runs 0:05.
 
-## Slide 6: Task one: the screens
+Glass leads. The car uses glass.
 
-Starts at 5:45, runs 1:45.
+## Slide 10: App screen
 
-Here are the screens from that system. The wireframe first, then the design.
+Starts at 3:35, runs 0:15.
 
-The home screen is two zones. Above the crease is the hero, and the owner chooses it: the 3D car, dials and watch faces, a detox zone, or their own photo. Below it is a widget zone, customisable from a library. Climate is status only, because the controls are physical, and nothing straddles the crease.
+The app uses glass by default to align to the car, and it follows the phone: phone in dark mode, you get glass; phone in light mode, you get light. The owner can override it. And if they turn on Reduce Transparency, it falls back to flat dark, so it's always readable.
 
-A lot of the market fills the home screen with data. Technology has to add value, so I’ve kept it calm.
+## Slide 11: Website and configurator
+
+Starts at 3:50, runs 0:20.
+
+The web is built from slices, and each slice can be light, dark or glass. I've designed the existing web slices and some new ones in these styles, for desktop and mobile.
+
+I've also changed something I don't like on the live site today, the dark mode: it goes from nice textured glass into flat dark green slices that feel out of character next to the glass.
+
+## Slide 12: Curation Engine across car, app and web
+
+Starts at 4:10, runs 0:10.
+
+The Curation Engine works on top of every theme, in the way that suits each touchpoint. The mood changes the light and the accent, never the legibility.
+
+## Slide 13: Design system
+
+Starts at 4:20, runs 1:35.
+
+This is the design system I've built. It exists as a website, and in Figma for designers. Foundations, components, motion, photography, layout. The Figma file is the working file, the site is the documentation, and you can copy the code straight out. It becomes the Bible.
+
+It's built fundamentals first: variables into controls, controls into components, components into screens. A big box of Lego bricks. And it's a two-way street: the people who use it also maintain it.
+
+Designers pull components in from the Figma assets panel to design features, and add to the system when they develop something new. Figma MCP connections and agents help with this, and build the components in code on the design system site. Because the components exist in code, developers and agents can build prototypes from the real thing.
+
+That's how the prototypes you'll see shortly were made.
+
+Motion has one set of timings across car, app and web. The app follows native iOS and Android patterns. Widgets are universal: they work across app and car where it makes sense. And everything in the system has been audited against the Brand Book.
+
+**Demo:** Switch to the live demo: the site, then Figma. 90 seconds max. Then back to the deck.
+
+## Slide 14: Home screen template
+
+Starts at 5:55, runs 0:20.
+
+Here are the screens from that system. The home screen is two zones. Above the crease is the hero, and the owner chooses what goes there: the 3D car, dials and watch faces, a detox zone, a photo gallery. Below it is a widget zone, customisable from a library of widgets aligned to the app.
+
+**Click:** Click once: the wireframe gives way to the design.
+
+## Slide 15: Home screen and Kombi, in the car
+
+Starts at 6:15, runs 0:10.
+
+The driver display, the Kombi, uses the same system: the same dials, telltales and mode light, kept simple because it's read at a glance.
+
+## Slide 16: Climate, car and app
+
+Starts at 6:25, runs 0:10.
+
+Climate is status only in the car, because the controls are physical. But I've shown a view that expands it, to line up with the app's climate and curation controls, and nothing straddles the crease.
+
+## Slide 17: Car render home and charging
+
+Starts at 6:35, runs 0:10.
+
+Around the car render sit the controls that act on it: doors, frunk, boot, lowering for loading, the sunroof, and the charge port, which takes you straight into the charging screen.
+
+## Slide 18: Customising the controls
+
+Starts at 6:45, runs 0:05.
+
+These can be customised to the owner's needs.
+
+## Slide 19: Rest states
+
+Starts at 6:50, runs 0:10.
+
+After 30 seconds they step back to a rest view of the owner's choice: the car render in the mode's light, a clock and a photo, or just the time.
+
+## Slide 20: Media, CarPlay and nav
+
+Starts at 7:00, runs 0:25.
+
+*Cut if over time:* The tabs for nav, media and CarPlay sit along the top edge for a reason: there's something to rest your fingers on, so your arm isn't floating while you tap. I believe that's why you put them there.
+
+A lot of the market fills the home screen with data. One of Bentley's principles is that technology has to add value, which is why there's no passenger display. I've tried to stick to that here too.
+
+## Slide 21: App and web
+
+Starts at 7:25, runs 0:15.
 
 The app works the same way, with the same widgets. And when I say web, I mean the website and the configurator. The web components are built for heavy photography, and for technical detail alongside the story.
 
-**Demo:** The car prototype: change the drive mode and the light follows. Then the app and the web page.
+## Slide 22: Demo or animation, app and car side by side
 
-## Slide 7: Same feature, car and app
+Starts at 7:40, runs 0:10.
 
-Starts at 7:30, runs 0:45.
+Change the drive mode and the light follows. Send a destination or a song from the app, and it lands in the car.
 
 The same features run through both, so they feel like one product.
 
-Climate: expand the climate bar in the car to reveal the full climate screen, and the app has the same controls. Doors and sunroof: the same screen on the same 3D car, in both.
+**Demo:** App and car side by side: change the drive mode in the in-car prototype, then send a destination or a song from the app. If the demo is not to hand, the slide plays the animation.
 
-And the Bentley B on the app’s splash screen is the same B on the car’s detox screen. Small, but that’s what makes it feel like one Bentley.
+## Slide 23: Climate
 
-## Slide 8: Widgets, the group, and renders
+Starts at 7:50, runs 0:05.
 
-Starts at 8:15, runs 1:00.
+Expand the climate bar in the car to reveal the full climate screen, and the app has the same controls.
 
-Owners can add, remove and reorder widgets across the car and the app. Colour, type and material stay fixed, apart from the drive modes, where the light follows the mode. Customise the content, not the brand.
+## Slide 24: Doors and sunroof
 
-Shared VW Group apps sit inside our containers and use our variables. We’re a partner on the shared platform, not a reskin at the end. [CUT IF OVER] The widgets and 3D car approach matches the Cayenne platform we share, and leaders like Li Auto, so it’s group-aligned and industry-proven.
+Starts at 7:55, runs 0:05.
 
-And it’s render driven: open a door, aim the air, check a tyre, all on the car itself. Here the renders are stand-ins. In reality we’d take the CAD from the design team.
+Doors and sunroof: the same screen on the same 3D car, in both.
 
-## Slide 9: A new standard
+## Slide 25: Detox and splash
 
-Starts at 9:15, runs 0:45.
+Starts at 8:00, runs 0:05.
 
-That’s part one: what you asked for, built on the estate as it is today.
+The Bentley B on the app's splash screen is the same B on the car's detox screen. Small, but that's what makes it feel like one Bentley.
 
-The brief gave two routes: align with the current direction, or set a new one. Part two sets a new one: a calm UI built on authentic surfaces, captured from real materials. Two themes. Light is the brand, Bentley Green on white with Heritage White. Glass is our dark, derived from crystal.
+## Slide 26: Set the car up from the app
 
-This is where product shapes the brand as much as the brand shapes the product. I’d do this with the brand team, not around them.
+Starts at 8:05, runs 0:15.
 
-## Slide 10: Exploring
+And you set the car up from the app: arrange the car's home screen on your phone at home, not in the driver's seat.
 
-Starts at 10:00, runs 1:15.
+Owners can add, remove and reorder widgets across the car and the app. Colour, type and material stay fixed, apart from the drive modes, where the light follows the mode.
 
-Same process. I made my own mood boards from my research into Bentley and explored: frosted glass, chrome, prism light, cut crystal, the knurled effect, and flat.
+## Slide 27: Calendar to car
 
-Honestly, some of the glass was too much: too busy on a screen. Flat is calmer, but the new tech brands from China and America already go flat, so flat alone doesn’t make Bentley different. What Bentley has that they don’t is material.
+Starts at 8:20, runs 0:05.
 
-For the app, three options. Platform glass: generic, and iOS only, so Android owners get a different Bentley. The car’s glass copied across: muddy on a phone in daylight. Or a material Bentley owns, tuned for each screen. That’s my pick. A material Bentley owns works the same on iOS and Android. Platform glass doesn’t.
+The app links to your calendar, so when you get in, the next destination is already at the front of the home screen.
 
-## Slide 11: Authentic surfaces
+## Slide 28: Ask Bentley and preconditioning
 
-Starts at 11:15, runs 1:15.
+Starts at 8:25, runs 0:25.
 
-Bentley has already proved this. For the Torcal’s display graphics, the team worked with Cumbria Crystal on hand-cut crystal and filmed light through it. Real footage, not animation.
+Ask Bentley, the AI assistant, does real work. Tell it you need to be somewhere by ten, and it sorts the route and the charging. Over time it learns how you use the car, which mood you pick and when, and starts to do it for you.
 
-I’d make that a process. Develop the physical surfaces with the people who make the cabin materials. Capture them: light them, photograph them, film them. Turn them into digital materials in the design system. Then build the UI on top, in the car and the app.
+Preconditioning becomes preconditioning the Curation Engine: the right temperature, light and music waiting when you get in, set from the app.
 
-And authentic doesn’t have to mean busy. It can be as simple as photographing wool, leather or wood, and abstracting it into a surface quiet enough to sit behind the UI, but real.
+*Cut if over time:* And as a proposal, the car becomes a wearable you don't have to wear, with your wellbeing data feeding into your health app.
 
-**Check before you say it:** Say “I did a small version myself, these are my photos” only if true.
+## Slide 29: Apps, car and app
 
-**Check before you say it:** Capture room: only say Bentley has one “at the factory” if you are sure it exists and it is public. Otherwise “a capture room”.
+Starts at 8:50, runs 0:15.
 
-## Slide 12: The new direction, live
+Like the Porsche App Centre on the same platform, owners add group apps by category: music, video, gaming, smart home. The range varies by market, especially in China. Those apps sit inside our containers and use our variables. We're a partner on the shared platform, not a reskin at the end.
 
-Starts at 12:30, runs 1:15.
+## Slide 30: Synergies
 
-Here’s what that looks like: the car home and the app home, the same widgets and the same car, on captured surfaces, in light and glass. The motion is the same on both, and text passes accessibility contrast, including the app in daylight.
+Starts at 9:05, runs 0:10.
 
-Ask Bentley, the AI assistant, comes out of the same material: an orb of glass and light when you speak.
+The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric. It also follows industry leaders like Li Auto, so it's group-aligned and industry-proven.
 
-**Demo:** Car home, change mode. App on iOS and Android side by side.
+## Slide 31: Renders
 
-## Slide 13: Making it real
+Starts at 9:15, runs 0:20.
 
-Starts at 13:45, runs 1:00.
+It's render driven: open a door, aim the air, check tyre pressure, charge status, all shown on the car itself. I've simulated that with stand-in renders.
 
-Sign-off: a change starts as a proposal in the system. Brand checks it against the Brand Book, HMI and engineering check it’s achievable, then the VW Group platform team. Once it’s signed off, every platform gets it. All the way through I’d push the art of the possible, and bring senior leadership along early for buy-in, not just approval.
+In reality it relies on a render pipeline that's true to the customer's spec, or at least generic renders we can rotate and place cameras around, to animate every screen across the car, app and website. We'd take the CAD from the design team.
 
-Customisation brings real risks: more to test, distraction, support, brand drift. That’s why it’s content, not brand.
+## Slide 32: Everything together
 
-On AI: I used it for assets, batch work and pace, not for ideas. The renders and the Ask Bentley orb are AI-generated stand-ins, because the Brand Book doesn’t allow AI imagery in the real thing. With more time I’d test with owners, capture real surfaces properly and refine the motion.
+Starts at 9:35, runs 0:05.
 
-## Slide 14: Close
+It all feels like one experience, built on the principles in the design system. That's part one.
+
+## Slide 33: Part 2
+
+Starts at 9:40, runs 0:20.
+
+The second part of the brief asked for a new direction. I've approached it as a development of what I've just shown, not a tangent.
+
+I explored four UI themes built on authentic surfaces, captured from the real materials in Bentley's cabins.
+
+## Slide 34: Glass
+
+Starts at 10:00, runs 0:10.
+
+Bentley Glass. Ask Bentley comes out of the same material: an orb of glass and light when you speak.
+
+## Slide 35: Metal and Stone
+
+Starts at 10:10, runs 0:05.
+
+Metal and Stone.
+
+## Slide 36: Wood and Copper
+
+Starts at 10:15, runs 0:05.
+
+Wood and Copper.
+
+## Slide 37: Flat
+
+Starts at 10:20, runs 0:15.
+
+And Flat. At this level, product, UI, design system and brand stop pulling apart and work as one Bentley. Light and glass are the two themes, and text passes accessibility contrast in both.
+
+## Slide 38: Mood boards
+
+Starts at 10:35, runs 0:15.
+
+I made my own mood boards from my research into Bentley: frosted glass, chrome, prism light, cut crystal and the knurled effect; brushed metal and stone; wood veneer with copper; and flat, as the control.
+
+**Click:** Click through the four boards: Glass, Metal and Stone, Wood and Copper, Flat.
+
+## Slide 39: All directions together
+
+Starts at 10:50, runs 0:10.
+
+Many of my iterations were too much. There's a subtlety that makes or breaks it: too heavy is busy on a screen, which isn't good for driving and doesn't feel Bentley.
+
+## Slide 40: Surface options in situ
+
+Starts at 11:00, runs 0:15.
+
+For each direction I tried different card surfaces: clear, frosted, tinted, with and without a fine edge, and put them on real screens before choosing. The difference between right and wrong is a few percent of opacity.
+
+## Slide 41: Flat
+
+Starts at 11:15, runs 0:20.
+
+Flat is calmer, but the new tech brands from China and America already use flat a lot, and it's associated with mass market EVs. Flat alone doesn't make Bentley different.
+
+What Bentley has that they don't is its material and heritage. That's where the future direction should focus.
+
+## Slide 42: More glass
+
+Starts at 11:35, runs 0:15.
+
+If I had to choose one, I'd go with glass. But the exploration and review should be much more detailed than I've had time for this week, so I don't want to rule the others out.
+
+## Slide 43: Bentley glass and iOS glass
+
+Starts at 11:50, runs 0:10.
+
+On the app there's a consideration around native glass: it's iOS only. We can harmonise Bentley glass with iOS glass, or customise it to align to ours.
+
+## Slide 44: Capture process
+
+Starts at 12:00, runs 1:20.
+
+Bentley has already proved this. For the Torcal's display graphics, the team worked with Cumbria Crystal on hand-cut crystal and filmed light through it. Real footage, not animation.
+
+I'd make that a process. Develop the physical surfaces with the people who make the cabin materials. Capture them: light them, photograph them, film them. Turn them into digital materials in the design system. Then build the UI on top, in the car and the app.
+
+## Slide 45: Making it real
+
+Starts at 13:20, runs 0:45.
+
+In reality, this runs through forums, not inboxes. A regular design forum where brand, HMI, engineering, digital and retail review the work together, so stakeholders align early and senior leadership is brought along for buy-in, not just sign-off.
+
+Inside the team, design reviews and critique before anything goes out. Engineering confirms the technology can support it, while design keeps pushing the art of the possible.
+
+It has to work at every touchpoint, including the dealership, where the configurator and showroom screens carry the same system. And the material experts are part of it, so the captured surfaces match the real cabin.
+
+Delivery is aligned too. Features are validated before vehicle launches and marketing activations, and over-the-air updates land at the same time as the matching app release, so the car and the app never disagree. The car stays on a version for a model cycle, while the app and web move faster.
+
+Customisation brings real risks: more to test, distraction, support, brand drift. That's why it's content, not brand.
+
+## Slide 46: Critical analysis and AI
+
+Starts at 14:05, runs 0:40.
+
+Critical analysis: I've been ambitious, and a week isn't enough to do this properly. Glass is harder to build and test than flat, and the render pipeline is a dependency the design team doesn't control.
+
+What's missing is the process around it: deeper benchmarking, living with the cars, more prototyping, testing with owners, reviewing feasibility and constraints with technical stakeholders, and aligning with the teams who own the rest of the Bentley identity.
+
+On AI: I used it to move faster, for assets, batch work and building the prototypes, not for the ideas. The car renders, the Ask Bentley orb and the material backgrounds are AI-generated stand-ins, because I don't have the CAD or a capture room at home.
+
+In real life they'd be the 3D model and real captured surfaces. With more time, I'd test with owners, check glanceability in a real car, and capture real surfaces properly.
+
+## Slide 47: Thank you
 
 Starts at 14:45, runs 0:15.
 
 To close where I started: the playbook and the car have always pulled apart.
 
-My answer is one system where product and brand shape each other.
-
-Thank you.
+My answer is one system where product and brand shape each other, and a capture process that keeps bringing Bentley's real materials onto the screen. Thank you.
 
 Total: 15:00

@@ -10,7 +10,8 @@ SCRIPT.forEach((s, i) => {
   const at = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
   t += m * 60 + sec
   out.push(`## Slide ${i + 1}: ${s.title}`, '', `Starts at ${at}, runs ${s.time}.`, '')
-  s.say.forEach(p => out.push(p, ''))
+  s.say.forEach((p, k) => out.push((k === s.cut ? '*Cut if over time:* ' : '') + p, ''))
+  if (s.cue) out.push(`**Click:** ${s.cue}`, '')
   if (s.demo) out.push(`**Demo:** ${s.demo}`, '')
   ;(s.check || []).forEach(c => out.push(`**Check before you say it:** ${c}`, ''))
 })

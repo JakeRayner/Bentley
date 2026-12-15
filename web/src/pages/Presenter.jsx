@@ -1,42 +1,31 @@
 import React from 'react'
 import { Doc, Sec } from '../docs/DocKit.jsx'
 import { Icon } from '../icons.jsx'
+import { SCRIPT, SECTIONS } from '../deck-script.js'
 
-// Hidden route (#/presenter): every screen of the talk, in order. Not in the navigation.
-const RUN = [
-  ['0:00', 'Slides 1 to 3. Opening', './?slide=1#/deck'],
-  ['0:45', 'Slides 4 and 5. The ask, and how I approached it', './?slide=4#/deck'],
-  ['1:45', 'Slide 6. The gap today', './?slide=6#/deck'],
-  ['2:45', 'Slides 7 to 10. One system, three themes', './?slide=7#/deck'],
-  ['4:00', 'Slides 11 to 13. The design system, live', './?slide=11#/deck'],
-  ['4:45', 'Live: the design system (three themes, one component, copy the code, Figma assets panel)', '#/'],
-  ['5:45', 'Slides 14 to 16. Task one: the screens', './?slide=14#/deck'],
-  ['6:30', 'Live: the in-car prototype, drive modes, then the app and the web', './?demo=1#/prototype/in-car'],
-  ['7:30', 'Slide 17. Same feature, car and app', './?slide=17#/deck'],
-  ['8:15', 'Slides 18 to 20. Widgets, the group, and renders', './?slide=18#/deck'],
-  ['9:15', 'Slides 21 and 22. A new standard', './?slide=21#/deck'],
-  ['10:00', 'Slides 23 and 24. Exploring', './?slide=23#/deck'],
-  ['11:15', 'Slide 25. Authentic surfaces', './?slide=25#/deck'],
-  ['12:30', 'Slides 26 and 27. The new direction, live', './?slide=26#/deck'],
-  ['13:00', 'Live: car home, change mode, then the app on iOS and Android', '#/prototype/app'],
-  ['13:45', 'Slides 28 and 29. Making it real', './?slide=28#/deck'],
-  ['14:45', 'Slide 30. Close', './?slide=30#/deck'],
-  ['Q&A', 'Appendix A1. The light follows the drive mode', './?slide=31#/deck'],
-  ['Q&A', 'Appendix A2. Both styles on the app', './?slide=32#/deck'],
-  ['Q&A', 'Appendix A3. Ten themes and six patterns, to reach three', './?slide=33#/deck'],
-  ['Q&A', 'Appendix A4. Why not platform glass', './?slide=34#/deck'],
-  ['Q&A', 'Appendix A5. System one: parked, driving and edit', './?slide=35#/deck'],
-  ['Q&A', 'Appendix A6. The widget library', './?slide=36#/deck'],
-  ['Q&A', 'Backup: in-car demo (S, then M, then L)', './?demo=1#/prototype/in-car'],
-  ['Q&A', 'Backup: app demo (1, 2, 3, then L)', './?opt=3#/prototype/app'],
-  ['Q&A', 'Backup: today, side by side', '#/today'],
-  ['Q&A', 'Backup: glass capture', '#/glass/capture'],
-  ['Q&A', 'Backup: website prototype', '#/prototype/web'],
-]
-const KEYS = [['Deck', [['→ or Space', 'Next slide'], ['←', 'Previous slide'], ['N', 'Speaker notes']]], ['In-car', [['M', 'Next drive mode'], ['S', 'Mode switch screen'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off'], ['P', 'Presenter view']]], ['App', [['1 2 3', 'Compare the three options'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off']]], ['Design system', [['G', 'Brand or In-Car'], ['L', 'Light or dark'], ['/', 'Search']]]]
+// Hidden route (#/presenter): every slide of the talk, in order, with its start time, and the three demos. Not in the navigation.
+// Built from ../deck-script.js, so it always matches the deck (47 slides, 15:00).
+const secs = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s }
+const mmss = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
+const DEMOS = {
+  13: [['Demo 1. The design system site: foundations, one component in light, dark and glass, copy the code', '#/'], ['Demo 2. Figma: the design system page, drag a component in from the assets panel. 90 seconds max for both, then back to the deck', 'https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=735-112575']],
+  22: [['Demo 3. The car and app prototypes side by side: change the drive mode (M), send a destination or a song. If not to hand, the slide plays the animation', './?demo=1#/prototype/in-car']],
+}
+const RUN = []
+let at = 0
+SCRIPT.forEach((s, k) => {
+  const n = k + 1
+  RUN.push([mmss(at), `Slide ${n}. ${s.title} (${s.time})${k === 0 || SCRIPT[k - 1].section !== s.section ? ', ' + SECTIONS[s.section] : ''}`, `./?slide=${n}#/deck`])
+  ;(DEMOS[n] || []).forEach(([l, h]) => RUN.push([mmss(at), l, h]))
+  at += secs(s.time)
+})
+RUN.push([mmss(at), 'End of the talk', './?slide=47#/deck'])
+;['The light follows the drive mode', 'Both styles, light and dark, on the app', 'Ten themes and six patterns, to reach three', 'Why not platform glass', 'System one: parked, driving and edit', 'The widget library'].forEach((t, k) => RUN.push(['Q&A', `Appendix A${k + 1}. ${t}`, `./?slide=${48 + k}#/deck`]))
+RUN.push(['Q&A', 'Backup: in-car demo (S, then M, then L)', './?demo=1#/prototype/in-car'], ['Q&A', 'Backup: app demo (1, 2, 3, then L)', './?opt=3#/prototype/app'], ['Q&A', 'Backup: today, side by side', '#/today'], ['Q&A', 'Backup: glass capture', '#/glass/capture'], ['Q&A', 'Backup: website prototype', '#/prototype/web'])
+const KEYS = [['Deck', [['→ or Space', 'Next slide, or play the slide’s animation first'], ['←', 'Previous slide'], ['N', 'Speaker notes']]], ['In-car', [['M', 'Next drive mode'], ['S', 'Mode switch screen'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off'], ['P', 'Presenter view']]], ['App', [['1 2 3', 'Compare the three options'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off']]], ['Design system', [['G', 'Brand or In-Car'], ['L', 'Light or dark'], ['/', 'Search']]]]
 export default function Presenter() {
   return (
-    <Doc group="Presenter" title="Run of show" lead="Every screen of the talk, in order. Open this before the call and work down the list.">
+    <Doc group="Presenter" title="Run of show" lead="Every slide of the talk, in order, with its start time and the three demos. Open this before the call and work down the list.">
       <Sec>
         <ol className="runlist">{RUN.map(([t, l, h]) => <li key={l}><span className="t">{t}</span><span>{l}</span><a className="ds-tb" href={h}>Open<Icon name="arrowRight" size={16} /></a></li>)}</ol>
       </Sec>

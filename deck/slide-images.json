@@ -1,0 +1,544 @@
+[
+  {
+    "slide": 1,
+    "title": "Title",
+    "export": "s01.jpg",
+    "using": [
+      "bm-torcal-interior.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 2,
+    "title": "The Bentley app and the Continental GT infotainment",
+    "export": "s02.jpg",
+    "using": [
+      "bm-gt-interior.jpg"
+    ],
+    "waitingFor": [
+      "The Bentley app, 2018 to 2021"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 3,
+    "title": "The brief",
+    "export": "s03.jpg",
+    "using": [],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 4,
+    "title": "Process",
+    "export": "s04.jpg",
+    "using": [],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 5,
+    "title": "Brand and website, light",
+    "export": "s05.jpg",
+    "using": [
+      "web-today.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 6,
+    "title": "The HMI, dark",
+    "export": "s06.jpg",
+    "using": [
+      "car-today.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 7,
+    "title": "Website, app and HMI together",
+    "export": "s07.jpg",
+    "using": [
+      "web-today.jpg",
+      "app-today.jpg",
+      "car-today.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 8,
+    "title": "Design system, three themes",
+    "export": "s08.jpg",
+    "using": [],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 9,
+    "title": "Car screen",
+    "export": "s09.jpg",
+    "using": [
+      "f-dash.jpg",
+      "f-car-glass.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 10,
+    "title": "App screen",
+    "export": "s10.jpg",
+    "using": [
+      "f-app-glass.jpg",
+      "f-app-light.jpg",
+      "f-app-dark.jpg"
+    ],
+    "waitingFor": [
+      "Flat dark app home (Reduce Transparency), rebuilt"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 11,
+    "title": "Website and configurator",
+    "export": "s11.jpg",
+    "using": [
+      "f-web-torcal.jpg",
+      "ff-web-dark.jpg"
+    ],
+    "waitingFor": [
+      "Mobile 390 web slices"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 12,
+    "title": "Curation Engine across car, app and web",
+    "export": "s12.jpg",
+    "using": [
+      "sl-car-bentley.jpg",
+      "sl-car-day.jpg",
+      "sl-car-sport.jpg"
+    ],
+    "waitingFor": [
+      "App Refresh with preconditioning",
+      "Web Curation slice"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 13,
+    "title": "Design system",
+    "export": "s13.jpg",
+    "using": [
+      "s-home-glass.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 14,
+    "title": "Home screen template",
+    "export": "s14.jpg",
+    "using": [
+      "f-car-glass.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 15,
+    "title": "Home screen and Kombi, in the car",
+    "export": "s15.jpg",
+    "using": [
+      "f-dash.jpg",
+      "f-car-glass.jpg"
+    ],
+    "waitingFor": [
+      "Kombi in the glass system"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 16,
+    "title": "Climate, car and app",
+    "export": "s16.jpg",
+    "using": [
+      "f-car-climate.jpg"
+    ],
+    "waitingFor": [
+      "App climate"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 17,
+    "title": "Car render home and charging",
+    "export": "s17.jpg",
+    "using": [
+      "f-car-glass.jpg",
+      "f-charge.jpg",
+      "f-app-charge.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 18,
+    "title": "Customising the controls",
+    "export": "s18.jpg",
+    "using": [
+      "f-dash.jpg",
+      "f-car-edit.jpg"
+    ],
+    "waitingFor": [
+      "Controls customisation (choose the rings)"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 19,
+    "title": "Rest states",
+    "export": "s19.jpg",
+    "using": [
+      "f-comfort.jpg",
+      "f-idea-paper.jpg",
+      "f-idea-detox2.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 20,
+    "title": "Media, CarPlay and nav",
+    "export": "s20.jpg",
+    "using": [
+      "f-car-dark.jpg"
+    ],
+    "waitingFor": [
+      "Media, CarPlay and nav full views, CarPlay in the tabs"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 21,
+    "title": "App and web",
+    "export": "s21.jpg",
+    "using": [
+      "f-app-glass.jpg",
+      "f-web-torcal.jpg",
+      "f-web-home.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 22,
+    "title": "Demo or animation, app and car side by side",
+    "export": "s22.jpg",
+    "using": [
+      "f-car-glass.jpg",
+      "f-car-sport.jpg",
+      "sl-app-dark.jpg",
+      "sl-app-sport.jpg"
+    ],
+    "waitingFor": [
+      "Send to car: destination and song, start and end frames"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 23,
+    "title": "Climate",
+    "export": "s23.jpg",
+    "using": [
+      "f-car-glass.jpg",
+      "f-car-climate.jpg"
+    ],
+    "waitingFor": [
+      "App climate, closed and open"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 24,
+    "title": "Doors and sunroof",
+    "export": "s24.jpg",
+    "using": [
+      "f-app-glass.jpg",
+      "f-app-doors.jpg"
+    ],
+    "waitingFor": [
+      "Car doors and sunroof screen",
+      "App sunroof"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 25,
+    "title": "Detox and splash",
+    "export": "s25.jpg",
+    "using": [
+      "f-comfort.jpg",
+      "f-idea-detox2.jpg"
+    ],
+    "waitingFor": [
+      "App splash with the Bentley B"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 26,
+    "title": "Set the car up from the app",
+    "export": "s26.jpg",
+    "using": [
+      "f-car-edit.jpg",
+      "f-car-glass.jpg"
+    ],
+    "waitingFor": [
+      "App: edit the car home"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 27,
+    "title": "Calendar to car",
+    "export": "s27.jpg",
+    "using": [],
+    "waitingFor": [
+      "App calendar appointment",
+      "Car home, next appointment first"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 28,
+    "title": "Ask Bentley and preconditioning",
+    "export": "s28.jpg",
+    "using": [
+      "f-car-ask.jpg",
+      "f-app-askdef.jpg",
+      "w-prepare.jpg"
+    ],
+    "waitingFor": [
+      "App preconditioning, Refresh mode"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 29,
+    "title": "Apps, car and app",
+    "export": "s29.jpg",
+    "using": [
+      "f-car-dark.jpg"
+    ],
+    "waitingFor": [
+      "Apps by category, car and app"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 30,
+    "title": "Synergies",
+    "export": "s30.jpg",
+    "using": [],
+    "waitingFor": [
+      "Cayenne Electric and Li Auto reference frames"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 31,
+    "title": "Renders",
+    "export": "s31.jpg",
+    "using": [
+      "f-car-climate2.jpg",
+      "f-charge.jpg",
+      "f-app-doors.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 32,
+    "title": "Everything together",
+    "export": "s32.jpg",
+    "using": [
+      "f-car-glass.jpg",
+      "f-comfort.jpg",
+      "f-car-sport.jpg",
+      "f-charge.jpg",
+      "f-app-glass.jpg",
+      "f-app-light.jpg",
+      "f-app-dark.jpg",
+      "f-app-doors.jpg",
+      "f-app-charge.jpg",
+      "f-app-askdef.jpg",
+      "f-web-torcal.jpg",
+      "f-idea-paper.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 33,
+    "title": "Part 2",
+    "export": "s33.jpg",
+    "using": [
+      "bm-crystal-light.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 34,
+    "title": "Glass",
+    "export": "s34.jpg",
+    "using": [
+      "f-ask-default.jpg",
+      "f-app-askdef.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 35,
+    "title": "Metal and Stone",
+    "export": "s35.jpg",
+    "using": [],
+    "waitingFor": [
+      "Metal and Stone car home",
+      "Metal and Stone app home"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 36,
+    "title": "Wood and Copper",
+    "export": "s36.jpg",
+    "using": [],
+    "waitingFor": [
+      "Wood and Copper car home",
+      "Wood and Copper app home"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 37,
+    "title": "Flat",
+    "export": "s37.jpg",
+    "using": [],
+    "waitingFor": [
+      "Flat car home",
+      "Flat app home"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 38,
+    "title": "Mood boards",
+    "export": "s38.jpg",
+    "using": [],
+    "waitingFor": [
+      "Mood boards: Glass, Metal and Stone, Wood and Copper, Flat (s38a to s38d)"
+    ],
+    "aiCaption": false
+  },
+  {
+    "slide": 39,
+    "title": "All directions together",
+    "export": "s39.jpg",
+    "using": [
+      "x-concepts.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 40,
+    "title": "Surface options in situ",
+    "export": "s40.jpg",
+    "using": [
+      "x-patterns.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 41,
+    "title": "Flat",
+    "export": "s41.jpg",
+    "using": [],
+    "waitingFor": [
+      "Flat (Solid) designs, car and app"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 42,
+    "title": "More glass",
+    "export": "s42.jpg",
+    "using": [
+      "f-idea-dials.jpg",
+      "f-idea-wall.jpg",
+      "f-idea-detox.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 43,
+    "title": "Bentley glass and iOS glass",
+    "export": "s43.jpg",
+    "using": [
+      "f-app-glass.jpg"
+    ],
+    "waitingFor": [
+      "iOS glass version of the same app home"
+    ],
+    "aiCaption": true
+  },
+  {
+    "slide": 44,
+    "title": "Capture process",
+    "export": "s44.jpg",
+    "using": [
+      "bm-crystal-cut.jpg",
+      "bm-crystal-hand.jpg",
+      "bg-inlay.jpg",
+      "f-car-glass.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": true
+  },
+  {
+    "slide": 45,
+    "title": "Making it real",
+    "export": "s45.jpg",
+    "using": [],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 46,
+    "title": "Critical analysis and AI",
+    "export": "s46.jpg",
+    "using": [],
+    "waitingFor": [],
+    "aiCaption": false
+  },
+  {
+    "slide": 47,
+    "title": "Thank you",
+    "export": "s47.jpg",
+    "using": [
+      "bm-torcal-dusk.jpg"
+    ],
+    "waitingFor": [],
+    "aiCaption": false
+  }
+]
