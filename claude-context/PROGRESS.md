@@ -28,6 +28,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
 
 - Jake (late): the deck stays pure HTML; no whole-slide exports from DECK SCREENS (stopped, nothing pushed). Deck now gets individual 3x screen exports composed in HTML, with Jake's in-car mockup 995:72077 (cabin photo 995:72078, head unit box 832, 336, 332 x 317): in situ first, then the screen large. In progress (deck agent).
 
+- Deck live with real screens (main-DWmDskgR.js): per-screen 3x exports in web/public/deck/screens/, Jake's cabin mockup on car slides (in situ, then large), all 47 slides render (local check, no errors). Still without a screen: 2 (old app), 30 (benchmark picks), 44 (capture photos).
+- FABLE-TASKS-FINAL.md written (polish only, Part 2 and NEW SCREENS pages).
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
