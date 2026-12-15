@@ -21,6 +21,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
 
 - Web follow-ups (commit 44992df): six Bentley Media images (largest public size, 1562 to 3000 px; originals need a press login) set on the web component image layers; every web slice is full width with content in a padded "Container" (desktop 120 / 96, mobile 24 / 64); WEB SCREENS templates now 0-gap; new Web / Page template Desktop 1003:32805 and Mobile 1003:33101 on the Design System page. Reviewed: good.
 
+- A and B (Figma audit and consolidation), commit 569e6df: FIGMA-AUDIT.md frame-level (129 rows). ALL DESIGNS: 47 slide sections (HAVE 36, MISSING 2: slides 2 and 44, DECK ONLY 8). DECK SCREENS: 47 "Deck NN" sections in mockups; mockup component "Deck / Car interior mockup" 999:16841. Page tidy done ("ARCHIVED, Car and app screens"). Components now 2,389 / 303 sets (was 2,247 / 289): +110 / +14 web sets, +19 new widgets, +1 mockup, +12 accidental copies of section 810:6078's local components (inside 998:59159 and hidden 1003:45333; unused, safe to delete).
+- Fixes after review: quick control master labels to sentence case; stray Kombi inset hidden on Deck 15.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
