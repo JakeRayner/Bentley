@@ -16,6 +16,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
 
 - C (Figma web), commit c320b61: 14 web component sets on the Design System page (Hero, Section Intro, Today flat green, Feature Split, Banner, Model, Technical Detail, Curation Engine with Mode, Header, Footer, configurator Step Bar, Option Tiles, Summary Panel, Car View), Theme x Breakpoint, bound to Mode variables. Design System page components 1,645 to 1,755, sets 225 to 239. WEB SCREENS (16 Dec) 1000:11724: Torcal page Desktop 1000:11725 and Mobile 1000:12239, today with flat green 1000:12523, Curation four modes (Glass and Light), configurator paint step Light and Glass, Desktop and Mobile. Reviewed: good.
 
+- D (new screens), commit 8ab4acd: NEW SCREENS (16 Dec) 993:17401, slides 10, 17 to 20, 22, 24 to 29, 31 (see PROGRESS-SCREENS.md). New widgets section 996:16138 (Charging, Charging stop, Ask Bentley, Wellbeing detail, Sunroof, Doors in Glass and Solid, plus car S/M versions). Reviewed 996:99059 and 996:99257: good.
+- Sentence case on the widget library masters: 11 car widget titles and the hotspot master label switched from uppercase to sentence case (buttons keep capitals, as the Brand Book allows). Every instance updates.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
