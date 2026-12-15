@@ -302,3 +302,21 @@ Then reply to Jake with a short summary:
 - anything you couldn't do, and why
 
 **Do not start Fable.** Jake reviews first.
+
+---
+
+## 11. Addendum (15 Dec, 18:05): surface shortlist, do this before Phase B
+
+Jake has narrowed the Part 2 card surfaces to the ones he likes on board **979-15956** (NEW DESIGNS). He also added one more glass option, which shows the direction glass should lean.
+
+- **Ignore the labels under the options.** Jake has tweaked them since. Describe each one from its actual properties (fill, blur, stroke, tint), and relabel it as "Glass A, B, C", "Wood A…" and so on.
+- **B0, surface options in situ (do it first).** For each direction, place every shortlisted surface on the **same two screens**: a duplicate of Jake's glass car home (1668 × 1592) and the app home (402 wide). Use only the matching `*_BACKGROUND_*` plate for each direction.
+  - Lay them out side by side, one row per direction, on ALL DESIGNS (Part 2 rows).
+  - Change only the card surface. Keep the layout, widgets and content identical, so the comparison is fair.
+  - Check AA on each one.
+  - Then **stop and ask Jake to pick one per direction.**
+  - Don't apply a final style before he picks.
+- **After he picks:** apply the chosen surface to that direction's car and app screens (slides 34 to 37), and add it to the design system as a PROPOSAL material.
+- **The exploration is a deck slide:** "Surface options in situ" sits after "All directions together" in the script. Keep the B0 rows tidy enough to export at 3x.
+- **Metal vs Metal & Stone:** the surfaces are metal only, and there's no stone yet. Flag it in the report. Jake will decide whether to add a stone option or rename the direction to "Metal" in the script and the deck.
+- **The 16 first-pass frames** from "Car and app screens" (Groups 1 to 3) were lost in a failed move. They're recoverable from Figma version history. Don't try to rebuild them. Jake will restore them himself if he wants them.
