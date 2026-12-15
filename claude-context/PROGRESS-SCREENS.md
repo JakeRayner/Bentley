@@ -66,3 +66,19 @@ Cloned from existing library widgets, same structure.
 ## Slide 28: curation and wellbeing, section 999:29179 (PROPOSAL)
 - App, prepare my Torcal, Refresh 999:29180 (Prepare my Torcal L with Curation Refresh, Climate M, Fragrance S, Crystal light S); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-29180
 - App, wellbeing 999:29340 (Wellbeing detail M new, Wellbeing S, Massage S, Curation mood M); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-29340
+
+## Slide 29: apps by category, section 1000:11329 (PROPOSAL)
+- Car, apps by category 1000:11330 (Music, Video, Gaming, Smart home in Bentley glass containers; market note, Get more apps); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-11330
+- App, apps in your Torcal 1000:11581; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-11581
+
+## Slide 10: flat accessible dark, section 1001:21845
+- App home, glass (reference) 1001:21846 (dup of 717:3120); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-21846
+- App home, flat dark (Reduce Transparency) 1001:21868: widget surfaces, tab bar and chips flat #121212, no blur; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-21868
+
+## Slide 31: tyre pressure, section 1001:25896
+- Tyre pressure, car 1001:25897 (top-down render, four readouts, status card, Tyres S); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-25897
+
+## Not done / notes
+- Hotspot ring labels and some library widget headers are upper case inside Jake's components; on my new rings the labels are overridden to sentence case, Jake's existing widgets are left as they are.
+- Car charging widgets Charge limit and Scheduled charging needed car sizes, so car versions were made (S).
+- Doors car original 733:4983 has the render straddling the crease; the sunroof and tyre duplicates move it above.
