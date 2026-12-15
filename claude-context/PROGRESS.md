@@ -33,6 +33,10 @@ Never move frames between pages. Clone to the target, verify, leave the original
 
 - Live design system updated (main-DGiMEliI.js, commit 0ad6688): theme roles on the live site (in-car Light and Glass only, Dark = flat solid tile), widget library rebuilt from Figma (30 widgets, S/M/L, app and car sizes, three themes), glass tokens matched, Themes / Bentley glass and iOS glass / Brand Book audit pages, web slices Model / Technical detail / Curation + Page template, Part 2 removed from the design system. ds-audit 0, check.py pass. Deck intact after the republish (checked slide 17 live).
 
+- Two modes (Jake, late): Light and Dark (= the glass), with Reduce transparency as an accessibility switch inside Dark. Deck Part 1 shows two modes (slide 8 "One system, two modes", slide 10 steps), live main-8ejee_wn.js.
+- Figma design system (commit be42a7b): Mode collection Light / Dark (glass) / "Dark, reduce transparency" (fallback); Motion collection 1011:24208; Modes board 1013:33095; Widget library board 1014:33150 (128 instances); Screen parts board 1017:35366 (+9 components); descriptions on 391 DS components and 79 widget masters; EXAMPLES rebuilt from instances, section 1021:24664 (old ones kept in 1021:24663). Components on the DS page 1,755 to 1,764. Reviewed: good.
+  Open: components still named "/ Glass" for Dark (rename is Jake's call); no Light car widgets; hotspot ring has no Light version.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
