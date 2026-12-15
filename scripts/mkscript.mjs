@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 const root = process.argv[2]
 const { SCRIPT } = await import(pathToFileURL(root + '/web/src/deck-script.js').href)
 let t = 0
-const out = ['# The script: draft 5, 15 Dec', '', 'Written to be spoken. About 15 minutes with the demos inside the time. The same words are the speaker notes in the deck (press N). Source: `web/src/deck-script.js`.', '']
+const out = ['# The script: final, 16 Dec', '', 'Written to be spoken. About 15 minutes with the demos inside the time. The same words are the speaker notes in the deck (press N). Source: `web/src/deck-script.js`.', '']
 SCRIPT.forEach((s, i) => {
   const [m, sec] = s.time.split(':').map(Number)
   const at = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`

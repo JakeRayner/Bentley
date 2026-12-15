@@ -1,3 +1,38 @@
+# Update, 16 December, early hours: final script in, deck on the 14 beats, Figma outline of every deck screen
+
+## Deck
+- `web/src/deck-script.js` is the final script from `claude-context/FINAL-PACK-16-DEC.md`: 14 beats, 15:00, 1,531 spoken words. Each beat's words are the speaker notes (N), split across its slides. `deck/script.md` regenerated.
+- 30 slides in beat order, then appendix A1 to A6 (slides 31 to 36). Dropped "Dark leads, on every platform" (no longer in the script). Added slide 25 "Physical to digital" (stand-in pictures until the material shots exist).
+- Presenter run sheet (`#/presenter`) follows the new times, with three demos at 4:45, 6:30 and 13:00.
+- No new AI imagery added.
+
+## Figma: page "DECK 16 Dec: screens by beat" https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-9293
+One section per beat, one 1920 x 1080 frame per slide. Existing screens are copies of the real frames (originals untouched). Dashed boxes: red TO DESIGN, orange JAKE, blue DECK (built in code), green EXISTS, grey NICE.
+
+## Design list (pack section 3): done and missing
+| Item | State | Where |
+|---|---|---|
+| MUST 1 Opening, old work | Title done. Old app and HMI: Jake, only if public | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-9481 |
+| MUST 2 Process strip, exploration board | Board exists (6 concepts). Strip = deck diagram | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-9495 |
+| MUST 3 Today's estate | Exists. Gap notes in the deck | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-9861 |
+| MUST 4 Three themes, web slices | Exists. Missing: screenshot of the live flat green slice (Jake) | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-11805 |
+| MUST 5 Design system | Exists, demo | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=955-12670 |
+| MUST 6 Car wireframe, final, hero variants | Final and 4 variants exist. **Wireframe: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-14498 |
+| MUST 7 App iOS and Android, web, configurator | iOS, web, configurator exist. **Android app home: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-15492 |
+| MUST 8 Same-feature pairs | Climate and doors exist. **Sunroof car and app, app splash: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-16864, https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-16870 |
+| MUST 9 Widgets, VW Group container | Exists (container is older style, check) | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-17000, https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-18057 |
+| MUST 11 Divider | Deck slide 21 | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-18674 |
+| MUST 12 Mood boards, exploration incl. flat | Boards exist. **Flat car and app home: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-13450 |
+| MUST 13 Three app options | In code (app prototype ?opt=1 to 3), not in Figma | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-13456 |
+| MUST 14 Physical to digital | **Jake's photos, then abstracted surfaces and the UI on them: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-13520 |
+| MUST 15 New direction screens | Base screens and Ask Bentley exist. **On captured surfaces, Android, contrast notes: to design** | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-13530, https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-14029 |
+| MUST 16 Sign-off flow | Deck diagram (slide 28); wording to update to proposal, brand, HMI and engineering, VW Group | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-14631 |
+| NICE 10, 17 | Not started | https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=956-18668, https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=957-13460 |
+
+## Still open
+- The three CHECKs (audit fix, capture room, old work), in the notes as CHECK lines.
+- Deck slides for the TO DESIGN items swap in once the screens exist.
+
 # Update, 11 December, afternoon: three patterns kept, new car, app and web designs, deck rebuilt again
 
 The owner's decision: keep only Facet Field (with flat embossed cards), Solid Light and Chrome Rim. Solid Light's light is diffused across the whole background. New designs for car, app and web in both styles, and a better deck on the three-act story.

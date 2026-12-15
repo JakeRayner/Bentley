@@ -59,7 +59,7 @@ const Chain = ({ items, top = 330, h = 330 }) => (
 )
 
 const SLIDES = [
-  // 1. Bentley Design System
+  // 1. Opening
   P(0, 0, 1, {
     tone: 'dark', kind: 'cover', section: 'Introduction',
     render: () => (<>
@@ -70,7 +70,7 @@ const SLIDES = [
       <div className="meta"><span>Jake Rayner</span><span>16 December 2026</span></div>
     </>),
   }),
-  P(0, 1, 2, {
+  P(0, 1, 3, {
     tone: 'dark', section: 'Introduction',
     render: () => (<>
       <K>2018 to 2021, the first UX Playbook</K>
@@ -82,7 +82,7 @@ const SLIDES = [
       <p className="foot-line" style={{ top: 760 }}>Always pulling in different directions.</p>
     </>),
   }),
-  P(0, 2, null, {
+  P(0, 3, null, {
     tone: 'dark', section: 'Introduction',
     render: () => (<>
       <K>Two parts</K>
@@ -94,7 +94,7 @@ const SLIDES = [
     </>),
   }),
 
-  // 2. The ask
+  // 2. The ask, and how I approached it
   P(1, 0, 1, {
     tone: 'light', section: 'The ask',
     render: () => (<>
@@ -117,7 +117,7 @@ const SLIDES = [
   }),
 
   // 3. The gap today
-  P(2, 0, 3, {
+  P(2, 0, null, {
     tone: 'light', kind: 's3', section: 'The gap',
     render: () => (<>
       <div className="s3-dark" aria-hidden="true" />
@@ -131,7 +131,9 @@ const SLIDES = [
       <div className="cap on-dark" style={{ left: 1104, top: 896 }}><b>The car</b></div>
     </>),
   }),
-  P(2, 3, null, {
+
+  // 4. One system, three themes
+  P(3, 0, 1, {
     tone: 'dark', section: 'The gap',
     render: () => (<>
       <K>Where to draw the alignment</K>
@@ -140,9 +142,7 @@ const SLIDES = [
       <Shot n="f-car-glass" l={980} t={320} w={820} h={620} cls="ol" pos="center" alt="Dark, designed rather than inverted" tag="Dark, designed, not inverted" tagInv />
     </>),
   }),
-
-  // 4. One design system, three themes
-  P(3, 0, 2, {
+  P(3, 1, 2, {
     tone: 'dark', section: 'The answer',
     render: () => (<>
       <K>The answer</K>
@@ -155,7 +155,7 @@ const SLIDES = [
       </div>
     </>),
   }),
-  P(3, 2, 4, {
+  P(3, 2, 3, {
     tone: 'dark', section: 'The answer',
     render: () => (<>
       <K>Optimised per platform</K>
@@ -163,7 +163,7 @@ const SLIDES = [
       <Trio items={[['f-car-light', 'Light'], ['f-car-dark', 'Dark'], ['f-car-glass', 'Glass']]} />
     </>),
   }),
-  P(3, 4, null, {
+  P(3, 3, null, {
     tone: 'dark', section: 'The answer',
     render: () => (<>
       <K>The brand carries through</K>
@@ -174,8 +174,8 @@ const SLIDES = [
     </>),
   }),
 
-  // 5. The design system
-  P(4, 0, 2, {
+  // 5. The design system, live
+  P(4, 0, 1, {
     tone: 'dark', section: 'The design system',
     render: () => (<>
       <K>The design system</K>
@@ -184,7 +184,7 @@ const SLIDES = [
       <p className="foot-line">Code and Figma, side by side.</p>
     </>),
   }),
-  P(4, 2, 3, {
+  P(4, 1, 2, {
     tone: 'dark', section: 'The design system',
     render: () => (<>
       <K>Fundamentals first</K>
@@ -192,7 +192,7 @@ const SLIDES = [
       <Chain top={320} h={300} items={[['s-colour-light', 'Variables'], ['f-btn-glass', 'Controls'], ['s-widgets-glass', 'Components'], ['f-car-glass', 'Screens']]} />
     </>),
   }),
-  P(4, 3, null, {
+  P(4, 2, null, {
     tone: 'dark', section: 'The design system',
     render: () => (<>
       <K>A two-way street</K>
@@ -240,8 +240,19 @@ const SLIDES = [
     </>),
   }),
 
-  // 7. Customise the content, not the brand
-  P(6, 0, 3, {
+  // 7. Same feature, car and app
+  P(6, 0, null, {
+    tone: 'dark', section: 'Task one',
+    render: () => (<>
+      <K>Same feature, car and app</K>
+      <h1>One product, car and app</h1>
+      <Shot n="f-car-climate2" l={120} t={300} w={1040} h={640} cls="ol" pos="center" alt="Aim the air" tag="Aim the air" tagInv />
+      <Phone n="f-app-doors" l={1220} t={300} h={640} alt="Open a door" tag="Open a door" tagInv />
+    </>),
+  }),
+
+  // 8. Widgets, the group, and renders
+  P(7, 0, 1, {
     tone: 'dark', section: 'Task one',
     render: () => (<>
       <K>Customisation</K>
@@ -250,7 +261,7 @@ const SLIDES = [
       <Shot n="f-car-sport" l={980} t={320} w={820} h={620} cls="ol" pos="center" alt="Sport drive mode" tag="The light follows the drive mode" tagInv />
     </>),
   }),
-  P(6, 3, null, {
+  P(7, 1, 2, {
     tone: 'dark', section: 'Task one',
     render: () => (<>
       <K>The shared platform</K>
@@ -262,32 +273,28 @@ const SLIDES = [
       <Shot n="s-widgets-glass" l={1080} t={320} w={720} h={560} cls="ol" pos="left top" alt="Widgets in the Bentley container" />
     </>),
   }),
+  P(7, 2, null, {
+    tone: 'dark', section: 'Task one',
+    render: () => (<>
+      <K>From CAD to the screen</K>
+      <h1>As detailed as the hardware can hold</h1>
+      <Shot n="f-charge" l={120} t={300} w={1040} h={640} cls="ol" pos="center" alt="Charging, in the car" />
+      <Phone n="f-app-charge" l={1220} t={300} h={640} alt="Charging, in the app" />
+      <p className="cap sm" style={{ left: 1560, top: 300, width: 240 }}>Stand-in renders here. The real 3D car in real life.</p>
+    </>),
+  }),
 
-  // 8. Future design direction
-  P(7, 0, 1, {
+  // 9. A new standard
+  P(8, 0, 1, {
     tone: 'dark', kind: 'say', section: 'Part two',
     render: () => (<>
       <div className="bgi"><img src={g('bg-inlay')} alt="" /></div>
       <K>Part two</K>
-      <h1>Future design direction</h1>
-      <p className="lede">My honest view</p>
+      <h1>A new standard</h1>
+      <p className="lede">Light and glass, on authentic surfaces</p>
     </>),
   }),
-  P(7, 1, 2, {
-    tone: 'dark', section: 'Part two',
-    render: () => (<>
-      <K>One step further</K>
-      <h1>Dark leads, on every platform</h1>
-      <div className="rows" style={{ top: 300 }}>
-        <span className="ey">Today</span>
-        <Shot n="ff-web-light" w={560} h={290} alt="Web, light" /><Phone n="ff-app-light" h={290} alt="App, light" /><Shot n="f-car-glass" w={304} h={290} cls="ol" pos="center" alt="Car, glass" />
-        <span className="ey">Next</span>
-        <Shot n="ff-web-dark" w={560} h={290} cls="ol" alt="Web, dark" /><Phone n="ff-app-dark" h={290} alt="App, dark" /><Shot n="f-car-glass" w={304} h={290} cls="ol" pos="center" alt="Car, glass" />
-      </div>
-      <p className="foot-line" style={{ left: 1400, top: 330, width: 400, whiteSpace: 'normal' }}>With a light equivalent for the app and the web, where it’s needed.</p>
-    </>),
-  }),
-  P(7, 2, null, {
+  P(8, 1, null, {
     tone: 'dark', section: 'Part two',
     render: () => (<>
       <K>Both ways</K>
@@ -300,16 +307,8 @@ const SLIDES = [
     </>),
   }),
 
-  // 9. Glass, and the knurled effect
-  P(8, 0, 2, {
-    tone: 'dark', section: 'Part two',
-    render: () => (<>
-      <K>The material</K>
-      <h1>Cut, not frosted</h1>
-      <Trio items={[['f-ask-default', 'Ask Bentley'], ['f-ask-listen', 'Listening'], ['f-ask-reply', 'Answering']]} />
-    </>),
-  }),
-  P(8, 2, null, {
+  // 10. Exploring
+  P(9, 0, 2, {
     tone: 'dark', section: 'Part two',
     render: () => (<>
       <K>The knurled effect, from the cabin</K>
@@ -317,31 +316,8 @@ const SLIDES = [
       <Trio tall items={[['f-idea-dials', 'Dials'], ['f-idea-wall', 'Light'], ['f-idea-detox2', 'Fewer, finer things']]} />
     </>),
   }),
-
-  // 10. Renders
-  P(9, 0, 1, {
+  P(9, 2, null, {
     tone: 'dark', section: 'Part two',
-    render: () => (<>
-      <K>Renders</K>
-      <h1>The interaction is the car</h1>
-      <Shot n="f-car-climate2" l={120} t={300} w={1040} h={640} cls="ol" pos="center" alt="Aim the air" tag="Aim the air" tagInv />
-      <Phone n="f-app-doors" l={1220} t={300} h={640} alt="Open a door" tag="Open a door" tagInv />
-    </>),
-  }),
-  P(9, 1, null, {
-    tone: 'dark', section: 'Part two',
-    render: () => (<>
-      <K>From CAD to the screen</K>
-      <h1>As detailed as the hardware can hold</h1>
-      <Shot n="f-charge" l={120} t={300} w={1040} h={640} cls="ol" pos="center" alt="Charging, in the car" />
-      <Phone n="f-app-charge" l={1220} t={300} h={640} alt="Charging, in the app" />
-      <p className="cap sm" style={{ left: 1560, top: 300, width: 240 }}>Stand-in renders here. The real 3D car in real life.</p>
-    </>),
-  }),
-
-  // 11. Task two: three options, one pick
-  P(10, 0, 4, {
-    tone: 'dark', section: 'Task two',
     render: () => (<>
       <K>Task two, the app</K>
       <h1>Three options, one pick</h1>
@@ -353,8 +329,20 @@ const SLIDES = [
       <Phone n="f-app-glass" l={1360} t={200} h={740} alt="App home, glass" />
     </>),
   }),
-  P(10, 4, null, {
-    tone: 'dark', section: 'Task two',
+
+  // 11. Authentic surfaces
+  P(10, 0, null, {
+    tone: 'dark', section: 'Part two',
+    render: () => (<>
+      <K>Authentic surfaces</K>
+      <h1>Physical to digital</h1>
+      <Chain items={[['inlay-photo', 'Develop', 'With the people who make the cabin'], ['p-material', 'Capture', 'Light, photograph, film'], ['bg-inlay', 'Digital material', 'In the design system'], ['f-car-glass', 'The UI on top', 'Car and app']]} />
+    </>),
+  }),
+
+  // 12. The new direction, live
+  P(11, 0, 1, {
+    tone: 'dark', section: 'Part two',
     render: () => (<>
       <K>Option three</K>
       <h1>A material Bentley owns</h1>
@@ -365,9 +353,17 @@ const SLIDES = [
       <Go href="#/prototype/app" style={{ left: 120, top: 912 }}>Open the app</Go>
     </>),
   }),
+  P(11, 1, null, {
+    tone: 'dark', section: 'Part two',
+    render: () => (<>
+      <K>The material</K>
+      <h1>Cut, not frosted</h1>
+      <Trio items={[['f-ask-default', 'Ask Bentley'], ['f-ask-listen', 'Listening'], ['f-ask-reply', 'Answering']]} />
+    </>),
+  }),
 
-  // 12. Making it real
-  P(11, 0, 1, {
+  // 13. Making it real
+  P(12, 0, 1, {
     tone: 'light', section: 'Making it real',
     render: () => (<>
       <K>Making it real</K>
@@ -378,7 +374,7 @@ const SLIDES = [
       </div>
     </>),
   }),
-  P(11, 1, null, {
+  P(12, 1, null, {
     tone: 'light', section: 'Making it real',
     render: () => (<>
       <K>Making it real</K>
@@ -391,8 +387,8 @@ const SLIDES = [
     </>),
   }),
 
-  // 13. Close
-  P(12, 0, null, {
+  // 14. Close
+  P(13, 0, null, {
     tone: 'dark', kind: 'close', section: 'Close',
     render: () => (<>
       <div className="bgi dim"><img src={g('bg-inlay')} alt="" /></div>
@@ -400,6 +396,7 @@ const SLIDES = [
       <p className="lede">Thank you</p>
     </>),
   }),
+
   // Appendix, for questions
   {
     tone: 'dark', kind: 'apx', appendix: 'A1', section: 'Appendix', title: 'The light follows the drive mode', time: 'Q&A',
