@@ -65,3 +65,36 @@ d) Configurator, paint step (step bar, car view, paint option tiles, summary pan
 
 - Paint names on the option tiles (Electrum, Moonbeam, Beluga, Glacier White, Verdant, Orange Flame) are Bentley paint names; only Electrum is confirmed from the file for Torcal.
 - "Standard wheel" tile is a crop of the official studio side render; label is generic.
+
+## Follow-up 1: Bentley Media imagery (done)
+
+Source: https://www.bentleymedia.com/en/models/torcal (images are served at https://www.bentleymedia.com/image/{id}). The largest public size is the plain URL with no parameters; width and height parameters do not go above it. Original high-resolution downloads sit behind the "My Collection" download, which needs a login, so these are the largest public sizes. Files are in the session scratchpad folder bentleymedia/.
+
+| File | Source URL | Pixels | Used on |
+|---|---|---|---|
+| BM-hero-torcal-driving-ad7d0fb3.jpg | https://www.bentleymedia.com/image/ad7d0fb3-9f6e-4468-a2b8-07efe19ea5a0 | 2500 x 1406 | Hero (all themes, both breakpoints) |
+| BM-feature-crystal-grille-f1edc40e.jpg | https://www.bentleymedia.com/image/f1edc40e-21bf-4941-96c8-02d1e1c464b0 | 2133 x 1254 | Feature split, "A floating diamond grille" |
+| BM-tech-torcal-driving-88ad10a7.jpg | https://www.bentleymedia.com/image/88ad10a7-4df5-4dd1-a8d7-841d5d774352 | 2500 x 1406 | Technical detail photo |
+| BM-cabin-door-light-46a4d22f.jpg | https://www.bentleymedia.com/image/46a4d22f-e06e-4153-83a0-98ff643d17c1 | 1562 x 1080 | Curation Engine stage (cabin ambient light) |
+| BM-model-torcal-black-studio-98c426be.jpg | https://www.bentleymedia.com/image/98c426be-1334-4f06-bed4-944e316f13c6 | 2500 x 1406 | Model slice |
+| BM-banner-torcal-black-studio-2b9afc85.jpg | https://www.bentleymedia.com/image/2b9afc85-ad68-41b2-98da-28bba58a4cff | 3000 x 1728 | Banner |
+
+All are FILL; the frame ratios keep each whole car in frame. They were set on the component image layers, so the WEB SCREENS pages and the page templates pick them up through their instances.
+Kept from the file: configurator car view (R6 configurator renders, since Bentley Media has no side-profile studio render) and the 22-inch wheel tile.
+Uploaded but not used: the door sill detail 3ec12bfa (2500 x 1562).
+Only 20 Torcal images on Bentley Media are public. None of them is a lime-green studio shot or a wide cabin interior.
+
+## Follow-up 2: full-width slices and page templates (done)
+
+- Every web slice root is full width (1440 / 390, Theme background or full-bleed photo) and holds its content in a child frame named "Container":
+  - Desktop padding is 96 top and bottom, 120 at the sides; mobile is 64 top and bottom, 24 at the sides.
+  - Hero and Banner keep the photo full bleed, with the panel in the Container (banner desktop 0/120/96/120, mobile 24/24/64/24; hero mobile 0/24/64/24).
+  - Step bar padding is 120 at the sides.
+  - Sets changed: Hero, Section Intro, Today Flat Green, Feature Split, Banner, Model, Technical Detail, Curation Engine, Step Bar.
+- Hero desktop: the panel is now a 480 px left column, so it never covers the car.
+- WEB SCREENS templates 1000:11725, 1000:12239 and 1000:12523 are slices edge to edge with 0 gap and 0 padding (lower rows moved down to suit).
+- New on the Design System page, under the Web boards (y 49800), with title 1003:32804:
+  - Web / Page template / Desktop: [1003:32805](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-32805)
+  - Web / Page template / Mobile: [1003:33101](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-33101)
+  - Both are the slices stacked full width at 0 gap: Glass header, Glass hero, Light intro, Light feature split, Dark technical detail, Glass Curation, Light model, Dark banner, Dark footer.
+- The component counts are unchanged by the follow-ups: the page templates are frames of instances, not components.
