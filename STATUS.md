@@ -1,3 +1,16 @@
+# Update, 16 December, later: plates in, P2 / Stage, glass styled
+
+- **Plates** (Background files only; no Stage files, no Flat files): Glass VAR01, Metal VAR01, Wood VAR03, picked as the calmest and darkest of each set. CAR_BACKGROUND in every car Plate layer, APP_BACKGROUND (3x) in every app Plate layer, image fill set to fill (crop), never stretched. Sources kept in the Components section https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12837. Every plated frame keeps "AI-generated stand-in for a captured surface".
+- **Scrims** (a "Scrim" layer over the plate, the image is untouched): Glass car 10%, Glass app 30% (the facets sit behind the header), Metal 15%, Wood none.
+- **P2 / Stage** https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=975-13391 (Size Car, App): soft seat, light pool, feathered contact shadow. No horizon line, ridge, glow ring or reflection. Under the car render in every glass, metal and wood frame with a car.
+- **Glass**: the Glass variants of P2 / Card, P2 / Ring Control and P2 / Climate Bar use Figma's native Glass effect (refraction 0, dispersion 0, frost 24), a dark tint, a 1 px light edge, a fine inner bevel line and four corner facets. Square edges. All 18 glass frames update through the instances.
+- **Contrast, measured from the rendered frames** (white text, worst background in each region): Glass car 18.2:1 plate, 18.4:1 cards, 18.6:1 climate bar; Glass app 15.5:1 plate, 17.7:1 cards. Metal car 16.9:1 plate, 9.7:1 cards; Metal app 14.2:1 plate, 7.1:1 cards. Wood car 18.9:1 plate, 9.6:1 cards; Wood app 16.9:1 plate, 12.4:1 cards. All pass AA. The captions under the frames carry these numbers.
+
+## Open
+- The car renders have a baked dark background (blend mode Lighten), so the contact shadow only shows below the render's edge. A cut-out render would let it sit fully under the tyres.
+- Flat frames have no stage (Flat has no plate or material).
+- Flat light app: status bar text still white (SF Pro licence).
+
 # Update, 16 December, morning: Part 2 material directions and the car and app screens
 
 ## Figma (BY-26)
