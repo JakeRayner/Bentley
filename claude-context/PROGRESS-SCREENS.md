@@ -53,3 +53,16 @@ Cloned from existing library widgets, same structure.
 ## Slide 25: app splash, section 998:66926
 - App splash, iPhone 998:66927; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-66927
 - App splash, Android 998:66933; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-66933
+
+## Slide 26: app edit car home, section 999:11329
+- App, edit car home, reorder 999:11541 (preview of the car home, rows with drag handles, Now playing being dragged, Add widgets, Done); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-11541
+- App, edit car home, widget library 999:11846 (Glass S and M widgets with add); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-11846
+- Car home, new order 999:11330 (Now playing M, Navigation M, Range S); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-11330
+
+## Slide 27: calendar appointment, section 999:28788 (PROPOSAL)
+- App, calendar appointment 999:28789 (Next appointment "12:30, Lunch, The Pig" first); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-28789
+- Car home, next appointment first 999:28911 (Next appointment M, then Navigation M to The Pig, Range S); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-28911
+
+## Slide 28: curation and wellbeing, section 999:29179 (PROPOSAL)
+- App, prepare my Torcal, Refresh 999:29180 (Prepare my Torcal L with Curation Refresh, Climate M, Fragrance S, Crystal light S); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-29180
+- App, wellbeing 999:29340 (Wellbeing detail M new, Wellbeing S, Massage S, Curation mood M); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-29340
