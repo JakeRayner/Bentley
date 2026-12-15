@@ -1,5 +1,5 @@
-// Surfaces: what everything sits on. One surface per theme (16 Dec): Light (paper, the Brand Book), Glass (leads:
-// the car and the app default) and Dark (flat and accessible: web dark slices, the Reduce Transparency fallback).
+// Surfaces: what everything sits on. Two modes (16 Dec, late): Light (paper, the brand) and Dark (glass on black).
+// Reduce transparency is a switch inside Dark: the same components, flat (#040404 canvas, #121212 surfaces, no blur).
 // Each has its background, card and raised card, then Examples: the same screen of design system components on it.
 // Each surface is a small page with the card that sits on it, drawn from the tokens, with its token and value underneath.
 import React, { useState } from 'react'
@@ -17,14 +17,14 @@ const BRAND_WHITE = [
   ['card', 'Card', 'Cards and tiles', [['Fill', '--surface-canvas', '#FFFFFF'], ['Shadow', '--elevation-1', '0 1 2 #040404 3%, 0 8 24 #040404 5%']]],
   ['raised', 'Card Raised', 'Sheets, menus, toasts', [['Fill', '--surface-overlay', '#FFFFFF'], ['Shadow', '--elevation-2', '0 2 4 #040404 3%, 0 16 48 #040404 7%']]],
 ]
-// Dark: flat and accessible. The web's dark slices and the app fallback when Reduce Transparency is on.
-// No blur, no transparency. It is no longer the car's style: the car is Glass.
+// Reduce transparency: Dark, flattened. Not a theme: a switch inside Dark (iOS Reduce Transparency, the Android
+// equivalent, or the HMI setting for people who prefer it). No blur, no transparency.
 const BRAND_BLACK = [
-  ['background', 'Background', 'Web dark slices, the app with Reduce Transparency on', [['Fill', '--surface-canvas', '#040404']]],
-  ['card', 'Card', 'Tiles, widgets, cards', [['Fill', '--surface-raised', '#181714'], ['Edge', '--stroke-hairline', '#FFFFFF 10%, 1 px']]],
-  ['raised', 'Card Raised', 'Sheets, menus, toasts', [['Fill', '--surface-overlay', '#21201D'], ['Shadow', '--elevation-2', '0 16 48 #040404 60%']]],
+  ['background', 'Background', 'Plain black, no light streaks', [['Fill', '--rt-canvas', '#040404']]],
+  ['card', 'Card', 'Tiles, widgets, cards: solid', [['Fill', '--rt-surface', '#121212'], ['Edge', '--rt-edge', '#FFFFFF 10%, 1 px']]],
+  ['raised', 'Card Raised', 'Sheets, menus, toasts: solid', [['Fill', '--rt-surface-raised', '#1C1C1C'], ['Blur', 'none', 'no blur, no transparency']]],
 ]
-// Glass leads: the car today and the app default. Aligned to the widget library (Figma 712:1524).
+// Dark: the glass, the car today and the app in dark mode. Aligned to the widget library (Figma 712:1524).
 const GLASS = [
   ['Background', 'Black, lit by light streaks in the mood colour', [['Fill', '--surface-canvas', '#040404'], ['Light', '--accent-glow', 'mode colour, blurred streaks']]],
   ['Card', 'Tiles, widgets, cards, bars', [['Fill', '--glass-fill', '#040404 22%'], ['Sheen', '--glass-sheen-top', '#FFFFFF 7.5% to 2%'], ['Blur', 'backdrop-filter', '24, saturate 140%'], ['Top edge', '--glass-specular', '#FFFFFF 14%, 1 px'], ['Outline', '--glass-outline', 'none, 10% at most']]],
@@ -89,25 +89,25 @@ export default function Surfaces() {
       <header><h1>Surfaces</h1></header>
       <section className="bd-sec">
         <h2>Light</h2>
-        <p className="sf-lead">The Brand Book: Bentley Green and Heritage White on white. Paper with a soft shadow. The web's light slices, and the app when the phone is in light mode.</p>
+        <p className="sf-lead">Bentley Green and Heritage White on white. Paper with a soft shadow. You get this when the phone is in light mode.</p>
         <Brand list={BRAND_WHITE} theme="daylight" />
         <h4 className="sf-name sf-ex">Examples</h4>
         <SurfaceDemo surface="white" />
       </section>
       <section className="bd-sec">
         <h2>Dark</h2>
-        <p className="sf-lead">Flat and accessible: solid tiles, no blur, no transparency. The web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent) is on.</p>
-        <Brand list={BRAND_BLACK} theme="bentley" />
-        <h4 className="sf-name sf-ex">Examples</h4>
-        <SurfaceDemo surface="black" />
-      </section>
-      <section className="bd-sec">
-        <h2>Glass</h2>
-        <p className="sf-lead">Glass leads: how the car looks today, and the app default (the app follows the phone: dark gives Glass, light gives Light, the owner can override). Glass on black with light streaks: a subtle black fill, background blur, a soft sheen and a bright top edge. The Curation mood lights the streaks; it never changes legibility.</p>
+        <p className="sf-lead">The shiny dark glass on black: how the car looks today, and the app when the phone is in dark mode. A subtle black fill, background blur, a soft sheen and a bright top edge, over light streaks. The Curation mood lights the streaks; it never changes legibility.</p>
         <GlassSet mode={mode} />
         <h4 className="sf-name sf-ex">Examples</h4>
         <div className="pp-bar sf-bar"><div className="pp-seg" role="group" aria-label="Drive mode">{MODES.map(([id, l]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{l}</button>)}</div></div>
         <SurfaceDemo surface="glass" mode={mode} />
+      </section>
+      <section className="bd-sec">
+        <h2>Dark, reduce transparency</h2>
+        <p className="sf-lead">Not a theme: a switch inside Dark. The same components, flat: a plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency. It appears when someone turns on Reduce Transparency (iOS Accessibility, Display and Text Size; Android has a similar option), and the HMI offers it as a setting for people who prefer it.</p>
+        <Brand list={BRAND_BLACK} theme="bentley" />
+        <h4 className="sf-name sf-ex">Examples</h4>
+        <SurfaceDemo surface="black" />
       </section>
     </article>
   )

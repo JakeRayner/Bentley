@@ -78,11 +78,10 @@ add("signal-yellow-dark","#946300","Yellow on light surfaces: telltale yellow hu
 add("signal-red-dark","#d32021","Red on light surfaces: telltale red hue darkened to 5.3:1 on white.")
 add("signal-blue-dark","#2563e3","Blue on light surfaces: telltale blue hue darkened to 5.3:1 on white.")
 
-# Colour themes = surface family x Curation mood (16 Dec). The surface family is the theme role:
-#   Light = the Brand Book (paper). Glass and Dark share the dark colour tokens; they differ in surface
-#   treatment only (see "surface" below), so every dark mood serves both. Curation sits on every theme:
-#   in Light the mood moves the accent family only; action-primary stays Bentley Green.
-themes=[{"id":"bentley","name":"Bentley mood on Glass and Dark (default)"},{"id":"comfort","name":"Comfort on Glass and Dark"},{"id":"sport","name":"Sport on Glass and Dark"},{"id":"refresh","name":"Refresh on Glass and Dark"},{"id":"dirt-trail","name":"Dirt and Trail on Glass and Dark (car only)"},{"id":"snow-grass","name":"Snow and Grass on Glass and Dark (car only)"},{"id":"daylight","name":"Light (Brand Book), Bentley mood"},{"id":"daylight-comfort","name":"Light, Comfort mood"},{"id":"daylight-sport","name":"Light, Sport mood"},{"id":"daylight-refresh","name":"Light, Refresh mood"}]
+# Colour themes = mode x Curation mood (16 Dec, late). Two modes: Light (paper) and Dark (the glass).
+#   Reduce transparency flattens Dark through the rt-* surface tokens; it adds no colour theme.
+#   In Light the mood moves the accent family only; action-primary stays Bentley Green.
+themes=[{"id":"bentley","name":"Dark (the glass), Bentley mood (default)"},{"id":"comfort","name":"Dark, Comfort mood"},{"id":"sport","name":"Dark, Sport mood"},{"id":"refresh","name":"Dark, Refresh mood"},{"id":"dirt-trail","name":"Dark, Dirt and Trail mood (car only)"},{"id":"snow-grass","name":"Dark, Snow and Grass mood (car only)"},{"id":"daylight","name":"Light, Bentley mood"},{"id":"daylight-comfort","name":"Light, Comfort mood"},{"id":"daylight-sport","name":"Light, Sport mood"},{"id":"daylight-refresh","name":"Light, Refresh mood"}]
 LMOODS=["comfort","sport","refresh"]
 # Light-theme accent family per mood: the Figma Theme collection values (tokens/build_tokens.py), darkened for AA on white.
 LM={"accent":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"},
@@ -228,23 +227,25 @@ for sh in tok["shadow"]["tokens"]:
     if isinstance(sh["value"],dict):
         for m in LMOODS: sh["value"].setdefault("daylight-"+m, sh["value"]["daylight"])
 
-# ---- Theme roles (Jake, 16 Dec). Supersedes "Glass is dark only" and "Dark = the car's black style".
-tok["themeRoles"]={"note":"One design system, three themes. Underneath they share the variables, type, colour roles, icons, grid and component behaviour. Each theme has a job. The Curation Engine sits on top of every theme: the mood changes the light and the accent, never the legibility.",
+# ---- Modes (Jake, 16 Dec, late; supersedes the three theme roles of earlier that day).
+# Two modes: Light and Dark. Dark IS the glass. Reduce transparency is a switch inside Dark, not a theme.
+tok["modes"]={"note":"One design system, two modes. Light: Bentley Green and Heritage White on white, when the phone is in light mode. Dark: the shiny dark glass on black, when the phone is in dark mode. Reduce transparency is a switch inside Dark that turns the components flat. The Curation Engine sits on both modes: the mood changes the light and the accent, never the legibility.",
  "tokens":[
   {"name":"light","label":"Light","colourThemes":["daylight","daylight-comfort","daylight-sport","daylight-refresh"],"surface":"paper",
-   "usage":"[Brand book] The Brand Book: Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. Used by the web's light slices and by the app when the phone is in light mode."},
-  {"name":"glass","label":"Glass","colourThemes":["bentley","comfort","sport","refresh","dirt-trail","snow-grass"],"surface":"glass",
-   "usage":"[Proposal] Leads. How the car looks today, and the app default. Glass on black with light streaks. Used by the car, the app when the phone is in dark mode, and the web's glass slices."},
-  {"name":"dark","label":"Dark","colourThemes":["bentley","comfort","sport","refresh"],"surface":"solid",
-   "usage":"[Proposal] Flat and accessible: no blur, no transparency. The web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent: remove animations, or high-contrast text) is on. No longer the black car style; the car is glass."}],
+   "usage":"[Brand book] Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. Phone in light mode; the car's daylight theme; web light slices."},
+  {"name":"dark","label":"Dark","colourThemes":["bentley","comfort","sport","refresh","dirt-trail","snow-grass"],"surface":"glass",
+   "usage":"[Proposal] The shiny dark glass on black, as the car looks today. Phone in dark mode; the car; web dark slices."}],
+ "reduceTransparency":{"label":"Reduce transparency","appliesTo":"dark",
+   "usage":"[Proposal] Not a theme: a switch inside Dark that flattens every component. A plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency, no light streaks. On when iOS Reduce Transparency (Accessibility, Display and Text Size) or the Android equivalent is on; the HMI offers it as a setting for people who prefer the car without glass."},
  "rules":[
-  "Car: Glass. Light exists for daylight use; Dark is not a car theme.",
-  "App: follows the phone. Phone in dark mode gives Glass, phone in light mode gives Light. The owner can override it in Settings. Reduce Transparency (iOS) or the Android equivalent swaps Glass for Dark.",
-  "Web: built from slices. Each slice is Light, Dark or Glass, on desktop and mobile. A page can carry all three; the site does not switch mode.",
-  "Curation Engine: on every theme. Modes Bentley, Comfort, Sport, Refresh (Refresh = more fresh air, brighter light); car only: Dirt and Trail, Snow and Grass. The mood moves the accent family only."]}
+  "App: follows the phone. Phone in light mode gives Light, phone in dark mode gives Dark (the glass). Reduce Transparency on gives Dark, flat. The owner can override it.",
+  "Car: Dark (the glass), with Light as the daylight theme. Reduce transparency is an HMI setting.",
+  "Web: built from slices. Each slice is Light or Dark, on desktop and mobile.",
+  "Curation Engine: on both modes. Bentley, Comfort, Sport, Refresh (Refresh = more fresh air, brighter light); car only Dirt and Trail, Snow and Grass."]}
 
-# ---- Surfaces: the three cards, one per theme. Glass aligned to Jake's widget library (BY-26 712-1524), 16 Dec.
-tok["surface"]={"note":"One card per theme. Glass: a subtle black fill (about 22%), background blur 24, a soft sheen (white 7.5% to 2%), a bright top edge (white 14%), the outline at 10% at most (default none), radius 0, shadow below only. Light: white paper with a soft Bentley Green shadow. Dark: a flat solid tile, no blur, no transparency.",
+# ---- Surfaces: Light = paper, Dark = the glass card (aligned to the widget library, BY-26 712-1524), and the
+# reduce transparency override set (rt-*), which flattens Dark.
+tok["surface"]={"note":"Light: white paper with a soft Bentley Green shadow. Dark: the glass card, a subtle black fill (about 22%), background blur 24, a soft sheen (white 7.5% to 2%), a bright top edge (white 14%), the outline at 10% at most (default none), radius 0, shadow below only. Reduce transparency (rt-*): the same components flat, #040404 canvas and #121212 surfaces, no blur.",
  "tokens":[
   {"name":"glass-fill","value":"rgba(4, 4, 4, 0.22)","usage":"[Proposal] Glass card fill: Black at 22%, so the light behind always shows through."},
   {"name":"glass-blur","value":"24px","usage":"[Proposal] Background blur behind every glass card, bar and sheet."},
@@ -258,8 +259,11 @@ tok["surface"]={"note":"One card per theme. Glass: a subtle black fill (about 22
   {"name":"glass-canvas","value":"#040404","usage":"[Proposal] Black behind the glass, lit by light streaks in the mood colour."},
   {"name":"paper-fill","value":"#ffffff","usage":"[Brand book] Light card: white on white."},
   {"name":"paper-shadow","value":"0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08)","usage":"[Proposal] Light card shadow: soft, tinted Bentley Green, never grey glass."},
-  {"name":"solid-fill","value":"#181714","usage":"[Proposal] Dark card: flat Ink 100 on Black. No blur, no transparency, so it holds contrast with Reduce Transparency on."},
-  {"name":"solid-outline","value":"rgba(255, 255, 255, 0.10)","usage":"[Proposal] Dark card edge, 10%, so the tile reads on Black without a shadow."}]}
+  {"name":"rt-canvas","value":"#040404","usage":"[Proposal] Reduce transparency: the plain black canvas, no light streaks."},
+  {"name":"rt-surface","value":"#121212","usage":"[Proposal] Reduce transparency: solid surfaces for every card, tile, widget and bar."},
+  {"name":"rt-surface-raised","value":"#1c1c1c","usage":"[Proposal] Reduce transparency: sheets, alerts and toasts, solid."},
+  {"name":"rt-edge","value":"rgba(255, 255, 255, 0.10)","usage":"[Proposal] Reduce transparency: a 1px edge at 10%, so a solid tile reads on black without a shadow."},
+  {"name":"rt-blur","value":"none","usage":"[Proposal] Reduce transparency: no blur, no transparency."}]}
 
 # ---- Part 2 materials [Proposal]: authentic surfaces captured from real cabin materials. Light and glass only; dark goes.
 # base = the composited colour the text sits on, used by check.py for AA.

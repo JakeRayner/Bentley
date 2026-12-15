@@ -45,20 +45,32 @@ Full requirement list: `brief/UX_Technical_exercise.pdf`. Analysis: `docs/brief-
 - The Porsche Cayenne Electric's infotainment runs **Android Automotive OS** (Porsche newsroom). The Torcal's OS is **assumed** to be the same: unconfirmed.
 - Bentley does not fit a front passenger screen.
 
-## Theme roles (Jake, 16 Dec 2026; supersedes the older theme lines marked below)
-One design system, three themes. Underneath they share the variables, type, colour roles, icons, grid and component behaviour. Each theme has a job:
-- **Light = the Brand Book:** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow.
-- **Glass = leads:** how the car looks today, and the app default. Glass on black with light streaks.
-- **Dark = flat and accessible:** the web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent) is on. It is no longer the black car style; the car is glass.
-- **The app follows the phone:** phone dark gives Glass, phone light gives Light, the owner can override.
-- **Web = slices:** each slice Light, Dark or Glass, desktop and mobile.
+## Modes (Jake, 16 Dec 2026, late; overrides the three-theme model)
+- **Two modes (Jake, 16 Dec, late).** Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave.
+  - **Light:** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. You get this when the phone is in light mode.
+  - **Dark:** the shiny dark glass on black, exactly Jake's glass widgets and screens (Figma NEW DESIGNS 716:2191, 810:6078, 743:4844, frame 694:82840). You get this when the phone is in dark mode. Glass IS the dark mode.
+  - **Reduce transparency:** not a theme. A switch inside Dark that turns the components flat: a plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency. It appears when someone turns on Reduce Transparency (iOS Accessibility, Display and Text Size; Android has a similar option), and the HMI offers it as a setting for people who do not like glass.
+- **Resolver:** phone light gives Light, phone dark gives Dark, Reduce Transparency on gives Dark flat; the owner can override.
+- **The web is built from slices,** each Light or Dark, on desktop and mobile.
+- **The Curation Engine sits on both modes.** Bentley, Comfort, Sport and Refresh (car only: Dirt and Trail, Snow and Grass). The mood changes the light and the accent, never the legibility.
+- **Reading older notes:** where a rule says "Glass" it now means Dark; where it says "Dark" for a flat black style it now means Dark with Reduce transparency.
+- **Switcher:** two tabs, Light | Dark. Beside them, only in Dark, a Reduce transparency switch that flattens every component on the page; it persists (localStorage and `?mode=dark&rt=1`). In-car pages and the Widgets page: the same.
+- **Tokens:** colour themes `bentley` to `snow-grass` = Dark per mood; `daylight*` = Light per mood. `modes` in tokens.json holds Light, Dark and the `reduceTransparency` switch; `rt-*` surface tokens are the flat override set. Resolver in code: `modeFor` (TS), `BentleyMode.resolve` (Swift), `resolveBentleyMode` (Kotlin).
+
+## Theme roles (16 Dec 2026, earlier in the day). *Superseded 16 Dec, late:* see "Modes" above. Kept for the record.
+*Superseded 16 Dec, late:* One design system, three themes. Underneath they share the variables, type, colour roles, icons, grid and component behaviour. Each theme has a job:
+- *Superseded 16 Dec, late:* **Light = the Brand Book:** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow.
+- *Superseded 16 Dec, late:* **Glass = leads:** how the car looks today, and the app default. Glass on black with light streaks.
+- *Superseded 16 Dec, late:* **Dark = flat and accessible:** the web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent) is on. It is no longer the black car style; the car is glass.
+- *Superseded 16 Dec, late:* **The app follows the phone:** phone dark gives Glass, phone light gives Light, the owner can override.
+- *Superseded 16 Dec, late:* **Web = slices:** each slice Light, Dark or Glass, desktop and mobile.
 - **Curation Engine on every theme:** the mood changes the light and the accent, never the legibility.
 - **Glass card** (aligned to the widget library, BY-26 712-1524): Black at 22%, background blur 24, a soft sheen, a bright specular inner edge, outline none or 10% at most, radius 0, shadow below only. Tokens `surface` in `design-system/tokens.json`.
 - **Widget library:** one library for car and app, documented on the site page Widget library. Anatomy: icon, label, one value, one line of context, one action. Sentence-case labels.
 - **Motion:** one set of timings for car, app and web: instant 100, quick 200, base 320, slow 560 ms (plus deliberate 800, ambient 1200), with standard, enter, exit, bentley and linear easing.
 - **Part 2 is not part of the design system (Jake, 16 Dec):** the material directions are design concepts, shown only as screens in Figma. No Part 2 tokens, pages or docs in the design system.
 - **Brand Book:** rules in `docs/brand-book-rules.md`, audit in `docs/brand-book-audit.md`.
-- Colour themes in tokens.json: `bentley` to `snow-grass` serve Glass and Dark; `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` serve Light.
+- *Superseded 16 Dec, late:* Colour themes in tokens.json: `bentley` to `snow-grass` serve Glass and Dark; `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` serve Light.
 
 ## The design system: "Bentley Digital" (working name)
 Foundations v1 are built and live as a browsable docs site (a claude.ai design system artifact): https://claude.ai/artifact/CZFZZUYVejBETTj7NEyMFa

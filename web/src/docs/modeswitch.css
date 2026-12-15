@@ -1,0 +1,11 @@
+/* Light | Dark tabs, and the Reduce transparency switch inside Dark. Radius 0, round only for the switch. */
+.ms{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ms-tabs button{min-width:72px}
+.ms-rt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;font-size:14px;font-weight:300;color:var(--text-primary)}
+.ms-rt:focus-visible{outline:1px solid var(--text-primary);outline-offset:2px}
+.ms-sw{position:relative;width:36px;height:20px;border-radius:9999px;background:color-mix(in srgb,currentColor 24%,transparent);transition:background var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease)}
+.ms-sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease)}
+.ms-rt[aria-checked=true] .ms-sw{background:#fff}
+.ms-rt[aria-checked=true] .ms-sw i{left:18px;background:#040404}
+.bb-switch .ms{gap:0}
+.bb-switch .ms-rt{padding:0 16px}

@@ -39,6 +39,8 @@ DL = {
  # because NEW DESIGNS screens are still bound to them. Light resolves to paper (white, no sheen, no edge).
  "glass/fill":["#04040438","#ffffff"],"glass/sheen-top":["#ffffff13","#ffffff00"],"glass/sheen-bottom":["#ffffff05","#ffffff00"],
  "glass/specular":["#ffffff24","#ffffff00"],"glass/outline":["#ffffff1a","#ffffff00"],
+ # Reduce transparency (16 Dec, late): a switch inside Dark that flattens it. Light keeps paper.
+ "rt/canvas":["#040404","#ffffff"],"rt/surface":["#121212","#ffffff"],"rt/edge":["#ffffff1a","#04040400"],
  "light/vignette":["#00000099","#ffffff00"],"light/streaks":[75,0],"light/glow":[100,10],
  "telltale/red":["@Status and telltales/Red"]*2,"telltale/yellow":["@Status and telltales/Yellow"]*2,
  "telltale/green":["@Status and telltales/Green"]*2,"telltale/blue":["@Status and telltales/Blue"]*2,"telltale/white":["#ffffff"]*2,

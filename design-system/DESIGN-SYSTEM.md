@@ -10,14 +10,15 @@ One design system for the car, the app and the website. This file is the referen
 
 Consistency is the point of the task. The brand book is light and the car is glass, so the system has to make both feel like one family.
 
-- **One system, three themes (16 Dec).** Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave. Each theme has a job:
-  - **Light = the Brand Book.** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow.
-  - **Glass = leads.** How the car looks today, and the app default. Glass on black with light streaks.
-  - **Dark = flat and accessible.** The web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent) is on. No blur, no transparency. It is no longer the black car style: the car is glass.
-- **The app follows the phone.** Phone in dark mode gives Glass, phone in light mode gives Light. The owner can override it. Reduce Transparency swaps Glass for Dark.
-- **The web is built from slices.** Each slice is Light, Dark or Glass, on desktop and mobile.
-- **The Curation Engine sits on every theme.** Bentley, Comfort, Sport and Refresh (car only: Dirt and Trail, Snow and Grass). The mood changes the light and the accent, never the legibility.
-- The switch is sun (Light), the Bentley B (Glass) and moon (Dark).
+- **Two modes (Jake, 16 Dec, late).** Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave.
+  - **Light:** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. You get this when the phone is in light mode.
+  - **Dark:** the shiny dark glass on black, exactly Jake's glass widgets and screens (Figma NEW DESIGNS 716:2191, 810:6078, 743:4844, frame 694:82840). You get this when the phone is in dark mode. Glass IS the dark mode.
+  - **Reduce transparency:** not a theme. A switch inside Dark that turns the components flat: a plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency. It appears when someone turns on Reduce Transparency (iOS Accessibility, Display and Text Size; Android has a similar option), and the HMI offers it as a setting for people who do not like glass.
+- **Resolver:** phone light gives Light, phone dark gives Dark, Reduce Transparency on gives Dark flat; the owner can override.
+- **The web is built from slices,** each Light or Dark, on desktop and mobile.
+- **The Curation Engine sits on both modes.** Bentley, Comfort, Sport and Refresh (car only: Dirt and Trail, Snow and Grass). The mood changes the light and the accent, never the legibility.
+- **Reading the older rules below:** where a rule says "Glass" it now means Dark; where it says "Dark" for a flat black style it now means Dark with Reduce transparency.
+- *Superseded 16 Dec, late:* the three themes of earlier that day (Light, Glass leads, Dark flat and accessible) and the sun, B and moon switch. The switch is now Light | Dark, with Reduce transparency inside Dark.
 - **Two experiences, not touch points:** Brand is choosing a Bentley (brochure, website, configurator). Vehicle is owning one (HMI and Kombi, the connected car app, the watch, phone widgets).
 - *Superseded 16 Dec:* "Glass is dark only" and "anything dark uses the car's components and surfaces". Glass is now the car's look; Dark is the flat, accessible theme.
 
@@ -40,10 +41,10 @@ One card per theme. Every card in the system draws from the same tokens (`--card
 | Theme | Background | Card | Card raised |
 |---|---|---|---|
 | **Light** | `#FFFFFF` | Paper: white on white with a soft shadow, `0 1 2 #040404 3%, 0 8 24 #183319 8%` | Deeper shadow |
-| **Glass** | `#040404` lit by light streaks in the mood colour | Glass, aligned to the widget library (BY-26 712-1524): Black at 22% (`glass-fill`), background blur 24 with saturate 140% (`glass-blur`), a soft sheen (white 7.5% at the top to 2%, `glass-sheen`), a bright specular inner edge along the top (white 14%, `glass-specular`), outline none by default and 10% at most (`glass-outline`), shadow below only | Black at 48% (`glass-fill-raised`): alerts, toasts, sheets |
-| **Dark** | `#040404`, flat | The solid tile: Ink 100 `#181714`, a 10% edge, no blur, no transparency (`solid-fill`) | The same tile |
+| **Dark** | `#040404` lit by light streaks in the mood colour | Glass, aligned to the widget library (BY-26 712-1524): Black at 22% (`glass-fill`), background blur 24 with saturate 140% (`glass-blur`), a soft sheen (white 7.5% at the top to 2%, `glass-sheen`), a bright specular inner edge along the top (white 14%, `glass-specular`), outline none by default and 10% at most (`glass-outline`), shadow below only | Black at 48% (`glass-fill-raised`): alerts, toasts, sheets |
+| **Dark, reduce transparency** | `#040404`, flat (`rt-canvas`) | The solid tile: `#121212`, a 10% edge, no blur, no transparency (`rt-surface`) | `#1C1C1C` (`rt-surface-raised`) |
 
-Glass rules: light bleeds through every block, so there is always some transparency. No outlines (10% at most where one is needed), no dark ring around a block, the shadow falls below only. Dark and Light are flat. With Reduce Transparency on, Glass falls back to Dark.
+Glass rules: light bleeds through every block, so there is always some transparency. No outlines (10% at most where one is needed), no dark ring around a block, the shadow falls below only. Light is paper. With Reduce transparency on, Dark goes flat.
 
 *Superseded 16 Dec:* the Glass card was white 13% to 3.5%, blur 28, saturate 160%; the Black card (white 7% to 2%) was the car's card. The car now uses the Glass card.
 
@@ -101,7 +102,7 @@ One page, "FINAL Design System" (735:112575). It matches the site one to one: sa
 
 - **Rows, in menu order:** Foundations, Components, Vehicle Components (In-Car, then App), Brand Components, Examples. One board per site page and mode, named `Section / Page / Mode`.
 - **Components:** named as the site page, with a prefix for where they belong (`In-Car /`, `App /`, `Web /`, none for the shared set) and the mode at the end (`Button / Light`, `Button / Dark`, `Button / Glass`). Pick the mode by picking the component: Light for brand screens, Dark and Glass for anything dark.
-- **Variables, four collections only:** Colour (the Colour page, same names), Mode (Light, Dark, Glass: Surface/Background, Surface/Card, Text/Primary, Action/Primary, Action/Text, Line/Hairline), Spacing (Space/2 to Space/96), Radius (None, Full).
+- **Variables, four collections only:** Colour (the Colour page, same names), Mode (Light, Dark, plus the Reduce transparency set: Surface/Background, Surface/Card, Text/Primary, Action/Primary, Action/Text, Line/Hairline), Spacing (Space/2 to Space/96), Radius (None, Full).
 - **Text styles:** the Typography page, per platform: `Web/`, `App/`, `In-Car/` then Display, H1, H2, H3 (web only), Body, Label, Caption.
 - **Effect styles:** the three cards and their raised states: `Card/White`, `Card/Black`, `Card/Glass`, each with `raised`.
 - **Icons and logos:** the Icon Library and Logos boards on the same page. Every icon in a component is an instance of a library icon.
@@ -133,7 +134,7 @@ The system is the brief. Before building anything:
 ## 9. Before saying anything is done
 
 - `python3 scripts/ds-audit.py` reports 0.
-- The page is checked in Light, Dark and Glass.
+- The page is checked in Light and Dark, and in Dark with Reduce transparency on.
 - Motion is checked in the built site, not only in dev (the build rewrites `320ms` as `.32s`).
 - Icons are library icons at 1 px; close buttons are 16 px.
 - The same change is in Figma, or listed as still open.

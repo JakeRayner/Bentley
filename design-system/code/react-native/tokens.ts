@@ -627,14 +627,19 @@ export const surface = {
   glassCanvas: '#040404',
   paperFill: '#ffffff',
   paperShadow: '0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08)',
-  solidFill: '#181714',
-  solidOutline: 'rgba(255, 255, 255, 0.10)',
+  rtCanvas: '#040404',
+  rtSurface: '#121212',
+  rtSurfaceRaised: '#1c1c1c',
+  rtEdge: 'rgba(255, 255, 255, 0.10)',
+  rtBlur: 'none',
 } as const;
 
-/** Theme role: the app follows the phone (dark = glass, light = light); Reduce Transparency swaps glass for dark. */
-export type ThemeRole = 'light' | 'glass' | 'dark';
-export const themeFor = (scheme: 'light' | 'dark', reduceTransparency: boolean, override?: ThemeRole): ThemeRole =>
-  override ?? (scheme === 'light' ? 'light' : reduceTransparency ? 'dark' : 'glass');
+/** Two modes. The app follows the phone: light gives Light, dark gives Dark (the glass). Reduce Transparency flattens Dark. */
+export type Mode = { base: 'light' | 'dark'; flat: boolean };
+export const modeFor = (scheme: 'light' | 'dark', reduceTransparency: boolean, override?: Partial<Mode>): Mode => {
+  const base = override?.base ?? scheme;
+  return { base, flat: base === 'dark' && (override?.flat ?? reduceTransparency) };
+};
 
 export type ThemeName = keyof typeof themes;
 export type Theme = typeof themes.bentley;

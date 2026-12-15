@@ -10,6 +10,7 @@ import DriveModes from './pages/DriveModes.jsx'
 import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
+import { ModeSwitch } from './docs/ModeSwitch.jsx'
 import { Themes, GlassVsIos, BrandAudit } from './pages/Themes.jsx'
 
 const Glass = lazy(() => import('./pages/Glass.jsx'))
@@ -28,28 +29,31 @@ Object.assign(PAGES, DS)
 Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} entry={r.entry} {...props} /> })
 // examples open inside the shell, with the menu, so every other page is one click away; only the deck is full screen
 const FULL = p => p === '/deck'
-// the car has no Dark theme: Dark is the app and web fallback. Widgets serve the app too, so they keep all three.
-const CAR_PAGE = p => /^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates|prototype\/in-car)/.test(p)
-const CAR_DARK_OK = p => p === '/components/collections/widgets'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-// One design system, three themes (16 Dec). Light = the Brand Book: Bentley Green and Heritage White on white,
-// paper with a soft shadow. Glass = leads: how the car looks today and the app default, glass on black with light
-// streaks (solid/glass-system.css). Dark = flat and accessible: the web's dark slices and the app fallback when
-// Reduce Transparency is on. The app follows the phone (dark gives Glass, light gives Light, the owner can override).
-// The car is Glass, with Light as its daylight theme: in-car pages offer Light and Glass only. solid.html opens in Glass.
+// One design system, two modes (Jake, 16 Dec, late). Light = Bentley Green and Heritage White on white: the phone
+// in light mode. Dark = the shiny dark glass on black (solid/glass-system.css): the phone in dark mode. Glass IS Dark.
+// Reduce transparency is not a theme: a switch inside Dark that flattens every component (black #040404 canvas,
+// #121212 solid surfaces, no blur, no transparency), as iOS Reduce Transparency or the HMI setting does.
+// The choice persists: localStorage, and ?mode=dark&rt=1 in the URL. solid.html opens in Dark.
+const SAVED = (() => { try { return JSON.parse(localStorage.getItem('bds-mode') || '{}') } catch (e) { return {} } })()
+const QS = new URLSearchParams(window.location.search)
 export default function App({ system = 'brand' }) {
   const [path, setPath] = useState(read())
-  const [light, setLightRaw] = useState(system !== 'glass')
-  const [glassOn, setGlassOn] = useState(system === 'glass')
-  const setLight = v => { setGlassOn(false); setLightRaw(v) }
-  const setGlass = () => { setLightRaw(false); setGlassOn(true) }
-  // the website example carries its own themes, slice by slice, so the Glass skin stays off around it
-  const glass = glassOn && !light && read() !== '/prototype/web'
+  const [light, setLightRaw] = useState(QS.get('mode') ? QS.get('mode') !== 'dark' : SAVED.light !== undefined ? !!SAVED.light : system !== 'glass')
+  const [reduce, setReduceRaw] = useState(QS.get('rt') ? QS.get('rt') === '1' : !!SAVED.reduce)
+  const setLight = v => setLightRaw(v)
+  const setGlass = () => setLightRaw(false)
+  const setReduce = v => setReduceRaw(v)
+  useEffect(() => {
+    try { localStorage.setItem('bds-mode', JSON.stringify({ light, reduce })) } catch (e) { /* private mode */ }
+    try { const u = new URL(window.location.href); if (light) u.searchParams.delete('mode'); else u.searchParams.set('mode', 'dark'); if (reduce && !light) u.searchParams.set('rt', '1'); else u.searchParams.delete('rt'); window.history.replaceState(null, '', u.toString()) } catch (e) { /* file:// */ }
+  }, [light, reduce])
+  // the website example carries its own themes, slice by slice, so the glass skin stays off around it
+  const glass = !light && !reduce && read() !== '/prototype/web'
   const [exp, setExpRaw] = useState('brand')
   // Brand or Vehicle on component pages that have both: the choice holds from one component to the next
   const [partExp, setPartExp] = useState('brand')
-  const [reduce, setReduce] = useState(false)
   const [open, setOpen] = useState(false)
   const [groups, setGroups] = useState({})
   const [q, setQ] = useState('')
@@ -66,7 +70,7 @@ export default function App({ system = 'brand' }) {
   // pages that exist in one theme only open in that theme
   useEffect(() => {
     // in-car pages are the vehicle's components in every mode; Light draws them in the daylight theme (15 Dec)
-    if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car'); if (!CAR_DARK_OK(known)) { setLightRaw(l => { if (!l) setGlassOn(true); return l }) } }
+    if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car') }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLightRaw(true); return 'brand' })
   }, [known])
   // L switches light and dark on every documentation page
@@ -74,8 +78,8 @@ export default function App({ system = 'brand' }) {
     if (FULL(known)) return
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
-      if (e.key === 'l' || e.key === 'L') { if (CAR_PAGE(known) && !CAR_DARK_OK(known)) { setLightRaw(v => { setGlassOn(v); return !v }) } else { setGlassOn(false); setLightRaw(v => !v) } }
-      else if (e.key === 'g' || e.key === 'G') { setLightRaw(false); setGlassOn(true) }
+      if (e.key === 'l' || e.key === 'L') setLightRaw(v => !v)
+      else if (e.key === 't' || e.key === 'T') setReduceRaw(v => !v)
       else if (e.key === '/') { const el = document.getElementById('navsearch'); if (el) { e.preventDefault(); el.focus() } }
     }
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
@@ -97,7 +101,7 @@ export default function App({ system = 'brand' }) {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (!light && reduce ? ' rt-flat' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
         <a className="skip" href="#content">Skip to content</a>
         {glass && <div className="cl-dark cl-ambient bb-haze" data-cl-mode="bentley" aria-hidden="true" />}
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
@@ -128,9 +132,7 @@ export default function App({ system = 'brand' }) {
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">
-          <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light: the Brand Book (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
-          {!(CAR_PAGE(known) && !CAR_DARK_OK(known)) && <button className="bb-ic" aria-pressed={!light && !glass} aria-label="Dark" title="Dark: flat and accessible, the Reduce Transparency fallback (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>}
-          <button className="bb-ic" aria-pressed={glass} aria-label="Bentley Glass" title="Bentley Glass: leads, the car and the app default (G)" onClick={setGlass}><Icon name="b" size={18} /></button>
+          <ModeSwitch light={light} setLight={setLight} reduce={reduce} setReduce={setReduce} />
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>

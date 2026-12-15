@@ -13,10 +13,10 @@ Read `reference.md` in this folder (the same text as `design-system/DESIGN-SYSTE
 
 The short version:
 
-- **Themes (16 Dec):** Light = the Brand Book (green and Heritage White on white, paper). Glass = leads: the car and the app default, glass on black with light streaks. Dark = flat and accessible: web dark slices and the app's Reduce Transparency fallback. The app follows the phone (dark gives Glass, light gives Light). Curation sits on every theme. (Superseded: "Glass is dark only", "anything dark uses the car's surfaces".)
+- **Modes (16 Dec, late):** two. Light = Bentley Green and Heritage White on white, paper (phone in light mode). Dark = the shiny dark glass on black (phone in dark mode; the car). Reduce transparency is a switch inside Dark, not a theme: #040404 canvas, #121212 surfaces, no blur. Curation sits on both. (Superseded: the three themes Light, Glass, Dark.)
 - **Radius: 0** on every surface and control. The only other value is full (circles, switches, radios). Native iOS and Android chrome keeps its own corners.
 - **Spacing: 4 px base** (2 for hairline gaps, then 4, 8, 12, 16, 24, 32, 48, 64, 96).
-- **Three cards:** Light paper (white on white, soft shadow); Glass (Black 22%, blur 24, sheen, specular top edge, outline none or 10% at most); Dark solid tile. Tokens `surface` in tokens.json, `--card-*`.
+- **Cards:** Light paper (white on white, soft shadow); Dark glass (Black 22%, blur 24, sheen 7.5% to 2%, top edge 14%, outline none or 10% at most); with Reduce transparency the #121212 solid tile. Tokens `surface` in tokens.json, `--card-*`.
 - **One button set:** Light green, Dark solid white, Glass glass with a quieter grey-glass secondary. Same sizes, all caps, a visible pressed state.
 - **Text** is black or white, never grey. **Icons** come from the library at 1 px.
 - **Motion:** nothing appears instantly. Tokens: instant 100, quick 200, base 320, slow 560 ms.

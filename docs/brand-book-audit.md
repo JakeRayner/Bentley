@@ -88,7 +88,7 @@ Method: read every rule against the token source and site copy; `grep` for banne
 | U1, kept on purpose | Pass, as navigation | Uppercase remains on navigation and buttons: the app nav bar title (the design system rule), header and footer links, page tabs, and the drive mode names in the mode selector and Kombi, which act as the mode navigation. The docs site's own page kicker and specimen labels are documentation chrome, not product UI |
 | V4 Torcal never "new" | **Fixed** | "The all new Torcal" and "The all-new Torcal" now "Introducing the Torcal"; "The new Torcal brings" now "The Torcal brings" (`ds/WebImagery.jsx`, `ds/WebComponents.jsx`, `pages/Website.jsx`) |
 | B3 "Extraordinary" alone | **Fixed** | Two adjective uses removed from the web examples ("an extraordinary journey", "an extraordinary ownership experience") |
-| Theme roles | **Fixed** | "Bentley, Dark" drive mode card now "Bentley, Glass"; Surfaces page rewritten for Light, Glass and Dark; car pages offer Light and Glass only |
+| Modes | **Fixed** | Two modes, Light and Dark (the glass), with Reduce transparency as a switch inside Dark; the Surfaces, Themes, Widgets and in-car pages follow it |
 
 ## What was fixed in this pass (11)
 

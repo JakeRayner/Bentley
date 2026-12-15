@@ -36,7 +36,7 @@ export default function Layout({ shellLight }) {
           <div className="lay-shape" aria-hidden="true" />
           <div className="lay-note lay-note-radius">
             <h3>0px</h3>
-            <p>Radius is a primitive. Every surface and control is sharp: cards, buttons, inputs, tiles, widgets, sheets, imagery, in Light, Dark and Glass.</p>
+            <p>Radius is a primitive. Every surface and control is sharp: cards, buttons, inputs, tiles, widgets, sheets, imagery, in Light and Dark.</p>
             <p>The only other value is full, for circles, switches and radios. Native iOS and Android parts keep the corners their platform draws.</p>
           </div>
         </section>

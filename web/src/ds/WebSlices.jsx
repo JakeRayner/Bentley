@@ -1,6 +1,6 @@
 // Web slices (16 Dec), after the Figma Design System page "Web" boards and the page template 1003:32805.
 // A slice is full width; its content sits in a padded container (desktop 120 / 96, mobile 24 / 48).
-// Each slice takes one theme: Light (white paper), Dark (flat black) or Glass (glass over light or a photograph).
+// Each slice takes Light (white paper) or Dark (the glass: glass over light streaks). Reduce transparency flattens Dark.
 // On a page, slices stack at 0 gap.
 import React, { useState } from 'react'
 import './WebSlices.css'
@@ -78,15 +78,16 @@ export function CurationSlice({ t = 'glass', bp = 'desktop', mode: start = 'bent
 }
 
 // ---- Web / Page template: the Torcal page as the Figma template, slices stacked at 0 gap ----
-export function PageTemplate({ bp = 'desktop' }) {
+export function PageTemplate({ bp = 'desktop', reduce }) {
+  const dk = reduce ? 'dark' : 'glass'
   return (
     <div className={'ws-page ws-page-' + bp}>
       <Slice><Header theme="light" breakpoint={bp} /></Slice>
       <Hero breakpoint={bp} image="hero" title="Torcal" sub="Bentley’s first electric car" action="Discover" />
       <Slice><SectionIntro breakpoint={bp} eyebrow="Torcal" title="A new world of automotive craft" body="The first all-electric Bentley brings a new vision for the electric age." actions={[]} /></Slice>
       <Slice><FeatureSplit breakpoint={bp} image="left" photo="grille" /></Slice>
-      <TechnicalDetail t="dark" bp={bp} />
-      <CurationSlice t="glass" bp={bp} />
+      <TechnicalDetail t={dk} bp={bp} />
+      <CurationSlice t={dk} bp={bp} />
       <ModelSlice t="light" bp={bp} />
       <FrostedPanel align="centre" image="front" eyebrow="Torcal and Torcal S" title="Two ways to drive Bentley’s first electric car" body="Compare the two models side by side." action="Compare models" breakpoint={bp} />
       <Slice t="dark"><Footer breakpoint={bp} /></Slice>
@@ -94,26 +95,27 @@ export function PageTemplate({ bp = 'desktop' }) {
   )
 }
 
-// ---- the parts, one page each: Light, Dark and Glass, Desktop and Mobile ----
-const Set = ({ C, themes = ['light', 'dark', 'glass'] }) => (
+// ---- the parts, one page each: Light and Dark (flat with Reduce transparency), Desktop and Mobile ----
+const NAME = { light: 'Light', glass: 'Dark', dark: 'Dark, reduce transparency' }
+const Set = ({ C, reduce, themes = ['light', reduce ? 'dark' : 'glass'] }) => (
   <div className="ws-set">
-    {themes.map(t => <figure key={t} className="ws-fig"><figcaption>{t[0].toUpperCase() + t.slice(1)}, Desktop</figcaption><div className="ws-scroll"><div style={{ minWidth: 1024 }}><C t={t} bp="desktop" /></div></div></figure>)}
-    <div className="ws-mobs">{themes.map(t => <figure key={t} className="ws-fig"><figcaption>{t[0].toUpperCase() + t.slice(1)}, Mobile</figcaption><div style={{ width: 390 }}><C t={t} bp="mobile" /></div></figure>)}</div>
+    {themes.map(t => <figure key={t} className="ws-fig"><figcaption>{NAME[t]}, Desktop</figcaption><div className="ws-scroll"><div style={{ minWidth: 1024 }}><C t={t} bp="desktop" /></div></div></figure>)}
+    <div className="ws-mobs">{themes.map(t => <figure key={t} className="ws-fig"><figcaption>{NAME[t]}, Mobile</figcaption><div style={{ width: 390 }}><C t={t} bp="mobile" /></div></figure>)}</div>
   </div>
 )
-function TemplatePart() {
+function TemplatePart({ reduce }) {
   const [bp, setBp] = useState('desktop')
   return (
     <div className="ws-set">
       <div className="pp-seg" role="group" aria-label="Breakpoint">{[['desktop', 'Desktop 1440'], ['mobile', 'Mobile 390']].map(([k, l]) => <button key={k} type="button" aria-pressed={bp === k} onClick={() => setBp(k)}>{l}</button>)}</div>
-      <div className="ws-scroll"><PageTemplate bp={bp} /></div>
+      <div className="ws-scroll"><PageTemplate bp={bp} reduce={reduce} /></div>
     </div>
   )
 }
 export const PARTS = [
-  { id: 'model', title: 'Web Slice / Model', Render: () => <Set C={ModelSlice} />, code: `<ModelSlice t="light" bp="desktop" name="Torcal" line="Bentley’s first electric car" />` },
-  { id: 'technical-detail', title: 'Web Slice / Technical Detail', Render: () => <Set C={TechnicalDetail} />, code: `<TechnicalDetail t="dark" bp="desktop" />` },
-  { id: 'curation-engine', title: 'Web Slice / Curation Engine', Render: () => <Set C={CurationSlice} />, code: `<CurationSlice t="glass" bp="desktop" mode="bentley" />  // the mode moves only the accent light` },
+  { id: 'model', title: 'Web Slice / Model', Render: p => <Set C={ModelSlice} reduce={p.reduce} />, code: `<ModelSlice t="light" bp="desktop" name="Torcal" line="Bentley’s first electric car" />` },
+  { id: 'technical-detail', title: 'Web Slice / Technical Detail', Render: p => <Set C={TechnicalDetail} reduce={p.reduce} />, code: `<TechnicalDetail t="dark" bp="desktop" />` },
+  { id: 'curation-engine', title: 'Web Slice / Curation Engine', Render: p => <Set C={CurationSlice} reduce={p.reduce} />, code: `<CurationSlice t="glass" bp="desktop" mode="bentley" />  // the mode moves only the accent light` },
   { id: 'page-template', title: 'Web / Page Template', Render: TemplatePart, code: `<PageTemplate bp="desktop" />
 // Header, Hero, Section Intro, Feature Split, Technical Detail, Curation Engine, Model, Banner, Footer
 // Every slice is full width with a padded container; slices stack at 0 gap.` },

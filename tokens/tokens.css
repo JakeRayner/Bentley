@@ -96,6 +96,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -148,6 +151,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -200,6 +206,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -252,6 +261,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -304,6 +316,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -356,6 +371,9 @@
   --glass-sheen-bottom:#ffffff05;
   --glass-specular:#ffffff24;
   --glass-outline:#ffffff1a;
+  --rt-canvas:#040404;
+  --rt-surface:#121212;
+  --rt-edge:#ffffff1a;
   --light-vignette:#00000099;
   --light-streaks:75;
   --light-glow:100;
@@ -408,6 +426,9 @@
   --glass-sheen-bottom:#ffffff00;
   --glass-specular:#ffffff00;
   --glass-outline:#ffffff00;
+  --rt-canvas:#ffffff;
+  --rt-surface:#ffffff;
+  --rt-edge:#04040400;
   --light-vignette:#ffffff00;
   --light-streaks:0;
   --light-glow:10;
@@ -460,6 +481,9 @@
   --glass-sheen-bottom:#ffffff00;
   --glass-specular:#ffffff00;
   --glass-outline:#ffffff00;
+  --rt-canvas:#ffffff;
+  --rt-surface:#ffffff;
+  --rt-edge:#04040400;
   --light-vignette:#ffffff00;
   --light-streaks:0;
   --light-glow:10;
@@ -512,6 +536,9 @@
   --glass-sheen-bottom:#ffffff00;
   --glass-specular:#ffffff00;
   --glass-outline:#ffffff00;
+  --rt-canvas:#ffffff;
+  --rt-surface:#ffffff;
+  --rt-edge:#04040400;
   --light-vignette:#ffffff00;
   --light-streaks:0;
   --light-glow:10;
@@ -564,6 +591,9 @@
   --glass-sheen-bottom:#ffffff00;
   --glass-specular:#ffffff00;
   --glass-outline:#ffffff00;
+  --rt-canvas:#ffffff;
+  --rt-surface:#ffffff;
+  --rt-edge:#04040400;
   --light-vignette:#ffffff00;
   --light-streaks:0;
   --light-glow:10;

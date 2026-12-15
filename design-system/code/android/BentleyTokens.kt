@@ -638,15 +638,19 @@ object BentleyMotion {
     const val DurationAmbient = 1200
 }
 
-// Glass card (16 Dec). Android has no system glass: draw it with RenderEffect blur (API 31+), else fall back to Solid.
+// Dark is the glass card (16 Dec). Android has no system glass: draw it with RenderEffect blur (API 31+); where blur is unavailable or transparency is reduced, use the flat surfaces.
 object BentleyGlass {
     val Fill = Color(0x38040404)
     val Blur = 24.dp
     val SheenTop = Color(0x1AFFFFFF)
     val Specular = Color(0x8CFFFFFF)
     val OutlineMax = Color(0x1AFFFFFF)
-    val SolidFill = Color(0xFF181714)
+    val FlatCanvas = Color(0xFF040404)
+    val FlatSurface = Color(0xFF121212)
 }
-enum class BentleyThemeRole { Light, Glass, Dark }
-fun resolveThemeRole(darkTheme: Boolean, reduceTransparency: Boolean, override: BentleyThemeRole? = null): BentleyThemeRole =
-    override ?: if (!darkTheme) BentleyThemeRole.Light else if (reduceTransparency) BentleyThemeRole.Dark else BentleyThemeRole.Glass
+enum class BentleyBase { Light, Dark }
+data class BentleyMode(val base: BentleyBase, val flat: Boolean)
+fun resolveBentleyMode(darkTheme: Boolean, reduceTransparency: Boolean, override: BentleyBase? = null): BentleyMode {
+    val b = override ?: if (darkTheme) BentleyBase.Dark else BentleyBase.Light
+    return BentleyMode(b, b == BentleyBase.Dark && reduceTransparency)
+}

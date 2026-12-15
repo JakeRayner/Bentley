@@ -1,67 +1,82 @@
-// Foundations pages added 16 Dec: Themes (the three theme roles), Bentley Glass and iOS Glass, Brand Book Audit.
+// Foundations pages added 16 Dec: Themes (two modes, Light and Dark, and the Reduce transparency switch), Bentley Glass and iOS Glass, Brand Book Audit.
 import React from 'react'
 import { Doc, Sec } from '../docs/DocKit.jsx'
 import { Widget } from '../ds/Widgets.jsx'
+import { ModeSwitch } from '../docs/ModeSwitch.jsx'
 import './themes.css'
 
 const STAGE = { light: 'th-stage light', glass: 'th-stage glass', dark: 'th-stage dark' }
 const Code = ({ children }) => <pre className="th-code" tabIndex={0}><code>{children}</code></pre>
 
-export function Themes() {
+export function Themes({ shellLight, setLight, reduce, setReduce }) {
+  // the demo follows the page's own switch, so the whole page and the widgets change together
+  const light = !!shellLight
+  const t = light ? 'light' : reduce ? 'dark' : 'glass'
   return (
     <Doc wide title="Themes">
-      <p className="lead">One design system, three themes. Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave. Each theme has a job. The Curation Engine sits on top of every theme.</p>
-      <Sec title="Three themes, three jobs">
+      <p className="lead">One design system, two modes: Light and Dark. Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave. Dark is the glass. Reduce transparency is not a third theme: it is a switch inside Dark that turns the components flat. The Curation Engine sits on both modes.</p>
+      <Sec title="Try it">
+        <ModeSwitch light={light} setLight={v => setLight && setLight(v)} reduce={!!reduce} setReduce={v => setReduce && setReduce(v)} inline />
+        <div className={STAGE[t]}><Widget name="Range and charge" size="M" theme={t} /><Widget name="Scheduled charging" size="M" theme={t} /><Widget name="Charge limit" size="S" theme={t} /></div>
+        <p className="th-note">{light ? 'Light: Bentley Green and Heritage White on white. Paper, soft shadow.' : reduce ? 'Dark, reduce transparency: plain black #040404, solid #121212 surfaces, no blur, no transparency.' : 'Dark: the shiny dark glass on black. A subtle black fill, background blur, a soft sheen and a bright top edge, over light streaks.'}</p>
+      </Sec>
+      <Sec title="Two modes">
         <div className="th-three">
-          {[['light', 'Light', 'The Brand Book: Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow.'],
-            ['glass', 'Glass', 'Leads. How the car looks today, and the app default. Glass on black with light streaks.'],
-            ['dark', 'Dark', 'Flat and accessible. The web\'s dark slices, and the app fallback when Reduce Transparency is on. No blur, no transparency.']].map(([k, n, d]) => (
+          {[['light', 'Light', 'Bentley Green #183319 and Heritage White #DCD8C0 on white. You get this when the phone is in light mode.'],
+            ['glass', 'Dark', 'The shiny dark glass on black, as the car looks today. You get this when the phone is in dark mode.'],
+            ['dark', 'Dark, reduce transparency', 'A switch inside Dark: the same components, flat. #040404 canvas, #121212 surfaces, no blur.']].map(([k, n, d]) => (
             <figure key={k} className="th-fig">
-              <div className={STAGE[k]}><Widget name="Range and charge" size="M" theme={k} /><Widget name="Scheduled charging" size="M" theme={k} /></div>
+              <div className={STAGE[k]}><Widget name="Now playing" size="M" theme={k} /></div>
               <figcaption><b>{n}</b><span>{d}</span></figcaption>
             </figure>
           ))}
         </div>
       </Sec>
-      <Sec title="Which theme where">
-        <div className="scroll"><table className="th-table"><thead><tr><th>Touchpoint</th><th>Light</th><th>Glass</th><th>Dark</th></tr></thead><tbody>
-          <tr><th scope="row">Car (head unit and Kombi)</th><td>The daylight theme</td><td>The car theme: how the Torcal looks today</td><td>Not a car theme</td></tr>
-          <tr><th scope="row">App (iOS and Android)</th><td>Phone in light mode</td><td>Default: phone in dark mode</td><td>Fallback when Reduce Transparency (iOS) or the Android equivalent is on</td></tr>
-          <tr><th scope="row">Web (website and configurator)</th><td>Light slices</td><td>Glass slices over full-bleed photography</td><td>Dark slices</td></tr>
-        </tbody></table></div>
+      <Sec title="Reduce transparency">
+        <ul className="th-list">
+          <li><b>App:</b> it appears when someone turns on Reduce Transparency (iOS: Accessibility, Display and Text Size; Android has a similar option).</li>
+          <li><b>Car:</b> the HMI offers it as a setting, for people who prefer the car without glass.</li>
+          <li><b>Web:</b> the site follows the browser's reduced transparency preference where it is available.</li>
+          <li><b>On this site:</b> the switch sits next to Light and Dark, appears only in Dark, and flattens every component on the page. It persists from page to page.</li>
+        </ul>
       </Sec>
       <Sec title="The app follows the phone">
         <ul className="th-list">
-          <li><b>Phone in dark mode:</b> Glass.</li>
           <li><b>Phone in light mode:</b> Light.</li>
-          <li><b>Override:</b> the owner can pin Light, Glass or Dark in Settings.</li>
-          <li><b>Reduce Transparency on:</b> Glass falls back to Dark, so text always sits on a solid surface.</li>
+          <li><b>Phone in dark mode:</b> Dark, the glass.</li>
+          <li><b>Reduce Transparency on:</b> Dark, flat.</li>
+          <li><b>Override:</b> the owner can pin Light or Dark, and reduce transparency, in Settings.</li>
         </ul>
         <Code>{`// iOS (SwiftUI)
 @Environment(\\.colorScheme) var scheme
 @Environment(\\.accessibilityReduceTransparency) var reduce
-let role = BentleyThemeRole.resolve(colorScheme: scheme, reduceTransparency: reduce, override: settings.override)
+let mode = BentleyMode.resolve(colorScheme: scheme, reduceTransparency: reduce, override: settings.override)
+// mode.base is .light or .dark; mode.flat is true when transparency is reduced
 
-// Android (Compose): no system glass, so the system draws its own; Dark where blur is unavailable
-val role = resolveThemeRole(isSystemInDarkTheme(), settings.reduceTransparency, settings.themeOverride)
+// Android (Compose)
+val mode = resolveBentleyMode(isSystemInDarkTheme(), settings.reduceTransparency, settings.modeOverride)
 
 // React Native
-const role = themeFor(useColorScheme(), await AccessibilityInfo.isReduceTransparencyEnabled(), settings.themeOverride)`}</Code>
+const mode = modeFor(useColorScheme(), await AccessibilityInfo.isReduceTransparencyEnabled(), settings.modeOverride)`}</Code>
       </Sec>
-      <Sec title="The web is built from slices">
-        <p>Each slice is Light, Dark or Glass, on desktop and mobile. One page can carry all three, so the site does not switch mode. A component takes its look from its slice: pick the Light, Dark or Glass component, never recolour one. See Web &amp; Configurator, Page Template.</p>
+      <Sec title="Car, app and web">
+        <div className="scroll"><table className="th-table"><thead><tr><th>Touchpoint</th><th>Light</th><th>Dark</th><th>Reduce transparency</th></tr></thead><tbody>
+          <tr><th scope="row">Car (head unit and Kombi)</th><td>The daylight theme</td><td>The glass: how the Torcal looks today</td><td>An HMI setting</td></tr>
+          <tr><th scope="row">App (iOS and Android)</th><td>Phone in light mode</td><td>Phone in dark mode</td><td>Follows the phone's setting</td></tr>
+          <tr><th scope="row">Web (website and configurator)</th><td>Light slices</td><td>Dark slices, glass over photography</td><td>Follows the browser where it can</td></tr>
+        </tbody></table></div>
       </Sec>
-      <Sec title="Curation on every theme">
+      <Sec title="Curation on both modes">
         <p>Modes: Bentley, Comfort, Sport and Refresh (Refresh means more fresh air and brighter light). Car only: Dirt and Trail, Snow and Grass. The mood changes the light and the accent, never the legibility: text, surfaces and the primary action stay fixed, so every mode passes contrast by construction.</p>
-        {['light', 'glass', 'dark'].map(th => (
+        {[['light', 'Light'], ['glass', 'Dark']].map(([th, n]) => (
           <div key={th} className="th-moods">
-            <h3>{({ light: 'Light', glass: 'Glass', dark: 'Dark' })[th]}</h3>
+            <h3>{n}</h3>
             <div className={STAGE[th]}>{['bentley', 'comfort', 'sport', 'refresh'].map(m => <figure key={m} className="th-mood"><Widget name="Charge limit" size="S" theme={th} mood={m} /><figcaption>{m[0].toUpperCase() + m.slice(1)}</figcaption></figure>)}</div>
           </div>
         ))}
       </Sec>
       <Sec title="Superseded">
-        <p>Until 16 December, Glass was dark only and Dark was the black car style. Both are superseded: the car is Glass, with Light for daylight, and Dark is the flat, accessible theme.</p>
+        <p>Earlier on 16 December the system had three themes, Light, Glass and Dark, with Dark as a separate flat theme. Superseded: there are two modes, Light and Dark, and Dark is the glass. Flat is the Reduce transparency switch inside Dark.</p>
       </Sec>
     </Doc>
   )
@@ -82,7 +97,7 @@ export function GlassVsIos() {
         <ul className="th-list">
           <li><b>Layering.</b> Content sits underneath; controls and cards float above it.</li>
           <li><b>Background blur.</b> What passes underneath softens, so the layer reads as a layer.</li>
-          <li><b>Legibility first.</b> Both fall back to a solid surface when Reduce Transparency is on.</li>
+          <li><b>Legibility first.</b> Both go flat when Reduce Transparency is on.</li>
         </ul>
       </Sec>
       <Sec title="What is different">

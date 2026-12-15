@@ -411,12 +411,15 @@
   --glass-canvas: #040404;
   --paper-fill: #ffffff;
   --paper-shadow: 0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08);
-  --solid-fill: #181714;
-  --solid-outline: rgba(255, 255, 255, 0.10);
+  --rt-canvas: #040404;
+  --rt-surface: #121212;
+  --rt-surface-raised: #1c1c1c;
+  --rt-edge: rgba(255, 255, 255, 0.10);
+  --rt-blur: none;
 }
-[data-surface="glass"] { --card-bg: var(--glass-sheen), var(--glass-fill); --card-shadow: var(--glass-specular), var(--glass-shadow); --card-blur: blur(var(--glass-blur)) saturate(var(--glass-saturate)); --card-outline: var(--glass-outline-default); }
-[data-surface="paper"] { --card-bg: var(--paper-fill); --card-shadow: var(--paper-shadow); --card-blur: none; --card-outline: none; }
-[data-surface="solid"] { --card-bg: var(--solid-fill); --card-shadow: none; --card-blur: none; --card-outline: 1px solid var(--solid-outline); }
-/* App: Reduce Transparency swaps Glass for Dark. Web: prefers-reduced-transparency where supported. */
-@media (prefers-reduced-transparency: reduce) { [data-surface="glass"] { --card-bg: var(--solid-fill); --card-shadow: none; --card-blur: none; --card-outline: 1px solid var(--solid-outline); } }
+[data-mode="light"] { --card-bg: var(--paper-fill); --card-shadow: var(--paper-shadow); --card-blur: none; }
+[data-mode="dark"] { --card-bg: var(--glass-sheen), var(--glass-fill); --card-shadow: var(--glass-specular), var(--glass-shadow); --card-blur: blur(var(--glass-blur)) saturate(var(--glass-saturate)); }
+/* Reduce transparency: a switch inside Dark, not a theme. Set by the app from the OS setting or the HMI setting. */
+[data-mode="dark"][data-reduce-transparency] { --surface-canvas: var(--rt-canvas); --card-bg: var(--rt-surface); --card-shadow: inset 0 0 0 1px var(--rt-edge); --card-blur: none; }
+@media (prefers-reduced-transparency: reduce) { [data-mode="dark"] { --surface-canvas: var(--rt-canvas); --card-bg: var(--rt-surface); --card-shadow: inset 0 0 0 1px var(--rt-edge); --card-blur: none; } }
 @media (prefers-reduced-motion: reduce) { :root { --duration-base: var(--duration-quick); --duration-slow: var(--duration-quick); --duration-deliberate: var(--duration-quick); --duration-ambient: var(--duration-quick); } }

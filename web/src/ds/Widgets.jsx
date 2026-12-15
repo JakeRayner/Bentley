@@ -3,7 +3,8 @@
 // Anatomy: label and icon on top, one value, one line of context, one action or control. Sentence case.
 // App sizes: S 175 x 175, M 370 x 175, L 370 x 370, padding 20. Car sizes are native components, not scaled:
 // S 292 x 292, M 608 x 292, padding 32, type 32 / 64 / 24.
-// Themes: Light = paper (white, soft shadow), Glass = the glass card, Dark = the solid tile (Reduce Transparency).
+// Modes: Light = paper (white, soft shadow). Dark = the glass card. Reduce transparency (inside Dark) = the flat #121212 tile.
+// theme prop: 'light' | 'glass' (Dark) | 'dark' (Dark with reduce transparency).
 import React from 'react'
 import { Icon } from '../icons.jsx'
 import { StreetMap } from './Kombi.views.jsx'
@@ -156,7 +157,7 @@ export function Widget({ name, size = 'M', theme = 'glass', platform = 'app', mo
   )
 }
 
-const THEMES = [['light', 'Light'], ['glass', 'Glass'], ['dark', 'Dark']]
+const THEMES = [['light', 'Light'], ['glass', 'Dark'], ['dark', 'Dark, reduce transparency']]
 // The library page: every widget in every size, in the theme the page switch picks; app or car sizes.
 export function WidgetLibrary({ shellLight, glass }) {
   const [plat, setPlat] = React.useState('app')
@@ -165,7 +166,7 @@ export function WidgetLibrary({ shellLight, glass }) {
     <div className={'wg-lib wg-stage-' + theme} data-theme={theme === 'light' ? 'daylight' : 'bentley'}>
       <div className="wg-lib-bar">
         <div className="pp-seg" role="group" aria-label="App or car sizes">{[['app', 'App'], ['car', 'Car']].map(([k, l]) => <button key={k} type="button" aria-pressed={plat === k} onClick={() => setPlat(k)}>{l}</button>)}</div>
-        <p className="wg-lib-note">{THEMES.find(t => t[0] === theme)[1]}. {plat === 'app' ? 'App sizes: S 175 x 175, M 370 x 175, L 370 x 370.' : 'Car sizes, native components: S 292 x 292, M 608 x 292, L 608 x 608.'} Switch Light, Dark or Glass at the top of the page.</p>
+        <p className="wg-lib-note">{THEMES.find(t => t[0] === theme)[1]}. {plat === 'app' ? 'App sizes: S 175 x 175, M 370 x 175, L 370 x 370.' : 'Car sizes, native components: S 292 x 292, M 608 x 292, L 608 x 608.'} Switch Light or Dark, and Reduce transparency, at the top of the page.</p>
       </div>
       {theme === 'glass' && <div className="wg-lights" aria-hidden="true"><i /><i /><i /></div>}
       {GROUPS.map(g => (
@@ -187,7 +188,7 @@ export function WidgetLibrary({ shellLight, glass }) {
 
 export const WIDGET_CODE = `import { Widget } from './ds/Widgets.jsx'
 
-// theme: 'light' | 'glass' | 'dark'   platform: 'app' | 'car'   size: 'S' | 'M' | 'L'
+// theme: 'light' | 'glass' (Dark) | 'dark' (Dark, reduce transparency)   platform: 'app' | 'car'   size: 'S' | 'M' | 'L'
 <Widget name="Range and charge" size="M" theme="glass" platform="app" />
 <Widget name="Charging stop" size="M" theme="glass" platform="car" />
 <Widget name="Now playing" size="L" theme="light" />
@@ -197,4 +198,4 @@ export const WIDGET_CODE = `import { Widget } from './ds/Widgets.jsx'
 .wg[data-wt=glass] { background: linear-gradient(180deg, var(--glass-sheen-top), var(--glass-sheen-bottom)), var(--glass-fill);
   backdrop-filter: blur(24px) saturate(140%);
   box-shadow: inset 0 1px 0 var(--glass-specular), 0 20px 60px -15px var(--glass-shadow); }
-.wg[data-wt=dark]  { background: var(--surface-overlay); }   /* solid: no blur, no transparency */`
+.wg[data-wt=dark]  { background: #121212; }   /* reduce transparency: solid, no blur */`

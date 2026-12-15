@@ -35,20 +35,18 @@ The Brand Book says primary colours form the base of digital designs. Its separa
 - **ink-0 to ink-400**: warm near-blacks for raised layers on dark. `ink-0` *is* Black.
 - **signal-***: status colours, distinct in lightness as well as hue. They replace the lime green and default reds in the current Kombi and app.
 
-### Themes (16 Dec)
+### Modes (16 Dec, late)
 
-One design system, three themes. Each has a job:
-
-| Theme | Job | Where | Surface |
-|---|---|---|---|
-| **Light** | The Brand Book: Bentley Green #183319 and Heritage White #DCD8C0 on white | Web light slices; the app when the phone is in light mode | Paper, soft shadow |
-| **Glass** | Leads. How the car looks today, and the app default | The car; the app when the phone is in dark mode; web glass slices | Glass on black with light streaks |
-| **Dark** | Flat and accessible | Web dark slices; the app fallback when iOS Reduce Transparency (or Android's equivalent) is on | Solid tile, no blur, no transparency |
-
-- **The app follows the phone:** dark gives Glass, light gives Light, and the owner can override it. Reduce Transparency swaps Glass for Dark.
-- **The web is built from slices:** each slice is Light, Dark or Glass, on desktop and mobile.
-- **The Curation Engine sits on every theme.** Modes Bentley, Comfort, Sport and Refresh (Refresh means more fresh air and brighter light); car only, Dirt and Trail and Snow and Grass. The mood changes the light and the accent, never the legibility. In `tokens.json` the colour themes are `bentley` to `snow-grass` (Glass and Dark share them) and `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` (Light). Switching mode cross-fades the accent tokens over `duration-ambient` with `ease-bentley`.
-- *Superseded 16 Dec:* "Bentley (default): in-car, app dark mode" as a dark theme. Dark is no longer the black car style; the car is glass.
+- **Two modes (Jake, 16 Dec, late).** Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave.
+  - **Light:** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. You get this when the phone is in light mode.
+  - **Dark:** the shiny dark glass on black, exactly Jake's glass widgets and screens (Figma NEW DESIGNS 716:2191, 810:6078, 743:4844, frame 694:82840). You get this when the phone is in dark mode. Glass IS the dark mode.
+  - **Reduce transparency:** not a theme. A switch inside Dark that turns the components flat: a plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency. It appears when someone turns on Reduce Transparency (iOS Accessibility, Display and Text Size; Android has a similar option), and the HMI offers it as a setting for people who do not like glass.
+- **Resolver:** phone light gives Light, phone dark gives Dark, Reduce Transparency on gives Dark flat; the owner can override.
+- **The web is built from slices,** each Light or Dark, on desktop and mobile.
+- **The Curation Engine sits on both modes.** Bentley, Comfort, Sport and Refresh (car only: Dirt and Trail, Snow and Grass). The mood changes the light and the accent, never the legibility.
+- **Older wording:** where a rule says "Glass" it now means Dark; where it says "Dark" for a flat black style it now means Dark with Reduce transparency.
+- In `tokens.json` the colour themes `bentley` to `snow-grass` are Dark in each mood; `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` are Light. `modes` holds the two modes and the `reduceTransparency` switch; the `rt-*` surface tokens are its override set.
+- *Superseded 16 Dec, late:* three themes (Light, Glass, Dark).
 
 ### Semantic tokens: use these in components
 
@@ -94,8 +92,8 @@ In-car sizes are for the 1668 x 1592 px centre display at about 188 ppi, viewed 
 ## Surfaces: one card per theme
 
 - **Light:** paper. White on white, `paper-shadow` (soft, tinted Bentley Green).
-- **Glass:** aligned to the widget library (Figma BY-26 712-1524). `glass-fill` Black at 22%, `glass-blur` 24 with `glass-saturate` 140%, `glass-sheen` (white 7.5% at the top to 2%), `glass-specular` (a bright 1px inner edge along the top, white 14%), outline none by default and 10% at most (`glass-outline`), `glass-shadow` below only. Alerts, toasts and sheets use `glass-fill-raised` (48%).
-- **Dark:** `solid-fill` Ink 100 with a 10% edge. No blur, no transparency.
+- **Dark (the glass):** aligned to the widget library (Figma BY-26 712-1524). `glass-fill` Black at 22%, `glass-blur` 24 with `glass-saturate` 140%, `glass-sheen` (white 7.5% at the top to 2%), `glass-specular` (a bright 1px inner edge along the top, white 14%), outline none by default and 10% at most (`glass-outline`), `glass-shadow` below only. Alerts, toasts and sheets use `glass-fill-raised` (48%).
+- **Reduce transparency (inside Dark):** `rt-canvas` #040404 and `rt-surface` #121212 with a 10% edge (`rt-edge`). No blur, no transparency.
 - Active elements get a soft bloom, `glow-accent`, which follows the mood.
 
 

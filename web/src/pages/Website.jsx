@@ -1,6 +1,6 @@
 // Example: the website, built only from design system web components, as the Figma designs
 // "Web A, Home" and "Web A, Torcal range" (3 Web and Configurator, Now, Design System Applied).
-// The website does not switch mode. Each slice of a page picks one of the three themes, Light, Dark or Glass,
+// The website does not switch mode. Each slice of a page picks Light or Dark (a Dark slice is flat black or glass over a photograph),
 // so one page can carry all three. A glass card never carries a glass button: its action is the solid primary.
 import React, { useRef, useState } from 'react'
 import '../ds/board.css'
@@ -67,7 +67,7 @@ export default function Website({ shellLight }) {
   const [page, setPage] = useState('home')
   return (
     <article className="bd pp wx">
-      <header className="pp-head"><h1>Website</h1><p className="pp-desc">The Home and Torcal range pages, built from the web components only. The website does not switch mode: each slice of a page uses Light, Dark or Glass, so one page can carry all three. A glass card over an image takes the solid button, never a glass one.</p></header>
+      <header className="pp-head"><h1>Website</h1><p className="pp-desc">The Home and Torcal range pages, built from the web components only. The website does not switch mode: each slice of a page uses Light or Dark, so one page can carry both. A Dark slice is black with light streaks, or glass over a photograph. A glass card over an image takes the solid button, never a glass one.</p></header>
       <div className="pp-bar"><div className="pp-seg" role="group" aria-label="Page">{[['home', 'Home'], ['range', 'Torcal Range']].map(([k, l]) => <button key={k} type="button" aria-pressed={page === k} onClick={() => setPage(k)}>{l}</button>)}</div></div>
       <Inspector><div className="wx-page wc-r" data-theme="daylight">{page === 'home' ? <Home /> : <Range />}</div></Inspector>
     </article>

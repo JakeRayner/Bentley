@@ -578,3 +578,10 @@ body.s-glass{background-attachment:fixed}
 .prop{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--stroke-strong);margin-left:8px;vertical-align:middle}
 .s-paper.stage,.s-paper.hero,body.s-paper{background:var(--surface-canvas)}
 .s-paper.bd-phone,.s-paper .bd-phone{background:var(--surface-canvas)}
+.rt-btn{gap:8px}
+.rt-sw{position:relative;display:inline-block;width:32px;height:18px;border-radius:9999px;background:color-mix(in srgb,currentColor 24%,transparent)}
+.rt-sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left var(--duration-quick) var(--ease-standard)}
+.rt-btn[aria-checked=true] .rt-sw{background:#fff}
+.rt-btn[aria-checked=true] .rt-sw i{left:16px;background:#040404}
+.s-solid.stage,.s-solid.hero,body.s-solid,.s-solid .bd-incar,.s-solid.bd-phone,.s-solid .bd-phone{background:#040404}
+.s-solid{--card-bg:#121212;--frosted:#121212;--frosted-soft:#121212;--frosted-strong:#1c1c1c}

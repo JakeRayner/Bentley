@@ -629,17 +629,20 @@ enum BentleyMotion {
 }
 
 /// Glass card (16 Dec): Black at 22%, blur 24, sheen, specular top edge, no outline by default.
-/// The app follows the phone: dark = glass, light = light. accessibilityReduceTransparency swaps glass for dark (solid).
+/// Two modes: Light, and Dark (the glass). accessibilityReduceTransparency (or the HMI setting) flattens Dark.
 enum BentleyGlass {
     static let fill = Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.22)
     static let blur: CGFloat = 24
     static let sheenTop = Color.white.opacity(0.10)
     static let specular = Color.white.opacity(0.55)
     static let outlineMax = Color.white.opacity(0.10)
-    static let solidFill = Color(red: 0.094, green: 0.090, blue: 0.078)
+    static let flatCanvas = Color(red: 0.016, green: 0.016, blue: 0.016)
+    static let flatSurface = Color(red: 0.071, green: 0.071, blue: 0.071)
 }
-enum BentleyThemeRole { case light, glass, dark
-    static func resolve(colorScheme: ColorScheme, reduceTransparency: Bool, override: BentleyThemeRole? = nil) -> BentleyThemeRole {
-        override ?? (colorScheme == .light ? .light : (reduceTransparency ? .dark : .glass))
+struct BentleyMode { enum Base { case light, dark }
+    let base: Base; let flat: Bool
+    static func resolve(colorScheme: ColorScheme, reduceTransparency: Bool, override: Base? = nil) -> BentleyMode {
+        let b: Base = override ?? (colorScheme == .light ? .light : .dark)
+        return BentleyMode(base: b, flat: b == .dark && reduceTransparency)
     }
 }

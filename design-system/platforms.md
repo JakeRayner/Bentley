@@ -4,48 +4,47 @@ Every surface runs on a different stack, but they all render from the same token
 
 | Surface | Likely stack | Theme | Token output |
 |---|---|---|---|
-| Web (bentleymotors.com) | HTML and CSS | Slices: each slice is Light, Dark or Glass, desktop and mobile | `code/web/bentley-tokens.css` |
-| My Bentley app | React Native, or native iOS and Android | Follows the phone: dark gives Glass, light gives Light, owner override; Reduce Transparency gives Dark | `code/react-native/tokens.ts`, `code/ios/BentleyTokens.swift`, `code/android/BentleyTokens.kt` |
-| In-car (centre display and Kombi) | Android Automotive OS (assumed, see below) | Glass | `code/android/BentleyTokens.kt` |
+| Web (bentleymotors.com) | HTML and CSS | Slices: each slice is Light or Dark, desktop and mobile; flat where the browser reports reduced transparency | `code/web/bentley-tokens.css` |
+| My Bentley app | React Native, or native iOS and Android | Follows the phone: light gives Light, dark gives Dark (the glass); Reduce Transparency flattens Dark; owner override | `code/react-native/tokens.ts`, `code/ios/BentleyTokens.swift`, `code/android/BentleyTokens.kt` |
+| In-car (centre display and Kombi) | Android Automotive OS (assumed, see below) | Dark (the glass), Light for daylight; Reduce transparency as an HMI setting | `code/android/BentleyTokens.kt` |
 
-## Themes on each platform (16 Dec)
+## Modes on each platform (16 Dec, late)
 
-- **Light** is the Brand Book: Bentley Green and Heritage White on white, paper cards with a soft shadow.
-- **Glass** leads: the car, and the app default. Glass on black with light streaks.
-- **Dark** is flat and accessible: the web's dark slices, and the app fallback when transparency is reduced. It is no longer the black car style.
-- The Curation Engine sits on every theme. The mood changes the light and the accent, never the legibility.
+- **Light:** Bentley Green and Heritage White on white, paper cards with a soft shadow.
+- **Dark:** the shiny dark glass on black. Glass is the dark mode.
+- **Reduce transparency:** a switch inside Dark, not a theme: #040404 canvas, #121212 solid surfaces, no blur.
+- The Curation Engine sits on both modes. The mood changes the light and the accent, never the legibility.
+- *Superseded 16 Dec, late:* three themes (Light, Glass, Dark).
 
-**The app follows the phone.** The generated code carries the rule:
+**The app follows the phone.** The generated code carries the resolver: phone light gives Light, phone dark gives Dark, Reduce Transparency on gives Dark flat, and the owner can override.
 
 ```swift
 // iOS
 @Environment(\.colorScheme) var scheme
 @Environment(\.accessibilityReduceTransparency) var reduce
-let role = BentleyThemeRole.resolve(colorScheme: scheme, reduceTransparency: reduce, override: settings.override)
+let mode = BentleyMode.resolve(colorScheme: scheme, reduceTransparency: reduce, override: settings.override)
 ```
 ```kotlin
-// Android: no system glass, so the system draws its own (RenderEffect blur on API 31+).
-// Fall back to Dark where blur is unavailable or the owner reduces transparency
-// (Android has no single Reduce Transparency switch: use the app's own setting, plus "Remove animations" and high-contrast text as signals).
-val role = resolveThemeRole(isSystemInDarkTheme(), settings.reduceTransparency, settings.themeOverride)
+// Android: no system glass, so the system draws its own (RenderEffect blur on API 31+). Android has no single
+// Reduce Transparency switch: use the app's own setting, plus "Remove animations" and high-contrast text as signals.
+val mode = resolveBentleyMode(isSystemInDarkTheme(), settings.reduceTransparency, settings.modeOverride)
 ```
 ```ts
 // React Native
-const role = themeFor(useColorScheme(), await AccessibilityInfo.isReduceTransparencyEnabled(), settings.themeOverride);
+const mode = modeFor(useColorScheme(), await AccessibilityInfo.isReduceTransparencyEnabled(), settings.modeOverride);
 ```
 ```css
-/* Web: a slice picks its surface; glass falls back where the browser reports reduced transparency */
-<section data-surface="glass" class="t-bentley">…</section>
-@media (prefers-reduced-transparency: reduce) { [data-surface="glass"] { /* solid */ } }
+/* Web */
+<section data-mode="dark" class="t-bentley">…</section>
+<section data-mode="dark" data-reduce-transparency class="t-bentley">…</section>
+@media (prefers-reduced-transparency: reduce) { [data-mode="dark"] { /* flat */ } }
 ```
-
-**In-car stack, assumption:** Porsche states that the Cayenne Electric's infotainment runs Android Automotive OS, and the Torcal shares its platform. So the in-car output targets Jetpack Compose. This needs confirming with the HMI engineering team. If the cluster runs a different stack (Qt or Kanzi are common in clusters), add one more exporter; the tokens stay the same.
 
 ## Pipeline
 
 ```
 tokens.json  (single source, versioned)
-   ├─ Figma variables   → design files: Colour, Mode (Light, Glass, Dark), Spacing, Radius
+   ├─ Figma variables   → design files: Colour, Mode (Light, Dark, Reduce transparency set), Spacing, Radius
    ├─ CSS custom props  → web
    ├─ TypeScript object → React Native
    ├─ SwiftUI           → iOS

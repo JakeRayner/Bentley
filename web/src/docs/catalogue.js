@@ -7,7 +7,7 @@
 // A part with a brand and a vehicle version (themes: true in its PARTS entry) shows brand in Light, vehicle in Dark and Glass.
 export const CATALOGUE = [
   ['Components', {
-    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. One set for every mode: Bentley Green in Light, solid white in Dark, glass in Glass. Icon only where space is tight, with a label for screen readers.' },
+    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. One set for every mode: Bentley Green in Light, glass in Dark, solid white with Reduce transparency. Icon only where space is tight, with a label for screen readers.' },
     '/components/inputs/input': { t: 'Inputs', o: 2, d: 'Takes what people type or choose: text, a password, a choice from a list, several lines, a date or a search. In-car, search also listens.' },
     '/components/controls/radios': { t: 'Radio and Checkbox', o: 3, d: 'A radio picks one option from a short list that stays on screen. A checkbox turns an option on or off, alone or in a list where several can be chosen.' },
     '/components/controls/switches': { t: 'Switch', o: 4, d: 'Turns a setting on or off straight away.' },
@@ -20,7 +20,7 @@ export const CATALOGUE = [
   ['In-Car Components', {
     '/components/assistant/ask-bentley': { t: 'Ask Bentley', d: 'The assistant: a crystal orb. Default, Thinking and Speaking. It sits on a dark surface, and the drive mode colours the glow behind it.' },
     '/components/collections/dials': { t: 'Dials', d: 'Every dial: speed and power in the cluster, the cluster centre view, and the Detox clocks and watches.' },
-    '/components/collections/widgets': { t: 'Widgets', d: 'One widget library for the car and the app (Figma BY-26, 712:1524 and 996:16138). Every widget has the same anatomy: label and icon, one value, one line of context, one action. Labels in sentence case. Sizes S, M and L; in Light (paper), Glass (the glass card) and Dark (the solid tile). Owners add, remove and reorder them in the car and from the app.' },
+    '/components/collections/widgets': { t: 'Widgets', d: 'One widget library for the car and the app (Figma BY-26, 712:1524 and 996:16138). Every widget has the same anatomy: label and icon, one value, one line of context, one action. Labels in sentence case. Sizes S, M and L; in Light (paper) and Dark (the glass card), and flat with Reduce transparency on. Owners add, remove and reorder them in the car and from the app.' },
     '/components/collections/iod': { t: "IOD", d: "Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge." },
     '/components/collections/alerts': { t: "Alerts and Messages", d: "Everything that tells the driver something: toast, alert, notification card and the Kombi message." },
     '/components/collections/vehicle-controls': { t: "Vehicle Controls", d: "The controls that set the car: quick setting tiles, slider, battery slab, battery slab 3D, charge cable, segmented buttons, pill toggle, doors and roof." },
@@ -65,10 +65,10 @@ export const CATALOGUE = [
     '/components/web/slice': { t: 'Slice', d: 'One full-width band of a page: white, black, or a full-bleed photograph for glass. Every component sits in a slice and takes its look from it.' },
     '/components/web/image-mosaic': { t: 'Image Mosaic', d: 'A large image with a tall detail beside it and a strip tucked underneath, overlapping.' },
     '/components/web/card': { t: 'Card', d: 'An image and a title that link to more.' },
-    '/components/web-slices/model': { t: 'Model', d: 'A full-width slice: the whole car, the model name, one line, and Discover and Configure. Light, Dark or Glass, desktop and mobile.' },
+    '/components/web-slices/model': { t: 'Model', d: 'A full-width slice: the whole car, the model name, one line, and Discover and Configure. Light or Dark, desktop and mobile.' },
     '/components/web-slices/technical-detail': { t: 'Technical Detail', d: 'A story with a photograph beside a specs table. Rows divide on the hairline token.' },
     '/components/web-slices/curation-engine': { t: 'Curation Engine', d: 'The cabin in one mode: Bentley, Comfort, Sport or Refresh. The mode changes only the accent light: the glow, the light line and the selected line. Text never changes.' },
-    '/components/web-slices/page-template': { t: 'Page Template', o: 3, d: 'The Torcal page: Header, Hero, Section Intro, Feature Split, Technical Detail, Curation Engine, Model, Banner and Footer. Every slice is full width with a padded container, and slices stack at 0 gap. Each slice picks its own theme.' },
+    '/components/web-slices/page-template': { t: 'Page Template', o: 3, d: 'The Torcal page: Header, Hero, Section Intro, Feature Split, Technical Detail, Curation Engine, Model, Banner and Footer. Every slice is full width with a padded container, and slices stack at 0 gap. Each slice is Light or Dark; Reduce transparency flattens the Dark ones.' },
     '/components/configurator/step-bar': { t: 'Step Bar', d: 'The steps of a journey in order, such as building a car.' },
     '/components/configurator/swatch': { t: 'Swatch', d: 'One colour or finish to choose.' },
     '/components/configurator/option-card': { t: 'Option Card', d: 'One option, with its picture, to choose.' },
