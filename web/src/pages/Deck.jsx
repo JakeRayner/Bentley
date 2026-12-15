@@ -437,7 +437,8 @@ const APPENDIX = [
 
 const MAIN = X.length
 // Export names a slide can take: sNN.jpg, and for stepped slides sNNa, sNNb (to sNNd on slide 38)
-const exportsFor = k => { const s = X[k - 1], base = 's' + nn(k); return [base, ...(s.steps ? 'abcd'.slice(0, Math.max(2, s.steps)).split('').map(c => base + c) : [])] }
+// Every slide can take sNN.jpg; extra frames sNNb, sNNc, sNNd (and sNNa as an alternative first frame) make it a stepped, crossfaded slide.
+const exportsFor = k => { const base = 's' + nn(k); return [base, base + 'a', base + 'b', base + 'c', base + 'd'] }
 export const SLIDES = [
   ...X.map((s, k) => ({ ...s, tone: s.t, no: k + 1, title: SCRIPT[k].title, time: SCRIPT[k].time, section: SECTIONS[SCRIPT[k].section], notes: notesFor(k) })),
   ...APPENDIX,
@@ -475,9 +476,9 @@ export default function Deck() {
   const modeOf = n => {
     const s = SLIDES[n]
     if (s.appendix) return { kind: 'layout', steps: 1 }
-    const ex = exportsFor(s.no), base = ex[0], frames = ex.slice(1)
-    if (frames.length && frames.slice(0, 2).every(f => have.has(f))) { const f = frames.filter(x => have.has(x)); return { kind: 'frames', frames: f, steps: f.length } }
-    if (have.has(base)) return { kind: 'full', steps: 1 }
+    const [base, fa, ...more] = exportsFor(s.no), first = have.has(fa) ? fa : have.has(base) ? base : null, rest = more.filter(f => have.has(f))
+    if (first && rest.length) { const f = [first, ...rest]; return { kind: 'frames', frames: f, steps: f.length } }
+    if (first) return { kind: 'full', steps: 1, file: first }
     return { kind: 'layout', steps: s.steps || 1 }
   }
   const ref = useRef({}); ref.current = { modeOf }
@@ -515,7 +516,7 @@ export default function Deck() {
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); if (e.clientX - r.left < r.width * 0.25) prev(); else next() }
   const body = (x, n, stp) => {
     const m = modeOf(n)
-    if (m.kind === 'full') return <img className="x-full" src={g('s' + nn(x.no))} alt={x.title} />
+    if (m.kind === 'full') return <img className="x-full" src={g(m.file)} alt={x.title} />
     if (m.kind === 'frames') return <div className="x-full">{m.frames.map((f, k) => <img key={f} src={g(f)} alt={k ? '' : x.title} className={'x-l' + (k ? ' x-b' + (stp >= k ? ' on' : '') : '')} />)}</div>
     return x.appendix ? x.render(x) : x.r({ step: stp })
   }

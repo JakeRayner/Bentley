@@ -364,3 +364,4 @@
 .dk-foot .x-ai{font-size:18px;line-height:24px;font-weight:300;opacity:.75}
 .dk-notes .dk-nt{font-size:20px;line-height:26px;font-weight:400;margin:0 0 6px}
 @media print{.dk-in.x .x-b{opacity:1}.dk-in.x .x-board:first-child{opacity:1}}
+.dk-in .x-full .x-b{background:#040404}

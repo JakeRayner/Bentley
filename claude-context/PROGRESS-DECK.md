@@ -14,7 +14,7 @@ Live: https://jakerayner.github.io/Bentley/?slide=1#/deck (N for notes, #/presen
 
 1. Export each section "Deck NN: ..." on the Figma page DECK SCREENS at 1920 x 1080 (3x, then downsize to 1920 or 3840 wide), as JPG.
 2. Name it `sNN.jpg` (s01 to s47) and put it in `web/public/deck/g/` (and in the gh-pages branch under `deck/g/` for the live site).
-3. Stepped slides take start and end frames: `s22a.jpg` + `s22b.jpg` to `s27a.jpg` + `s27b.jpg`, `s14a.jpg` + `s14b.jpg` (wireframe, design), `s38a.jpg` to `s38d.jpg` (mood boards). Both a and b must exist.
+3. Extra frames make a slide stepped and crossfaded (560 ms): `sNNb.jpg`, `sNNc.jpg`, `sNNd.jpg` follow `sNN.jpg` (or `sNNa.jpg` as the first frame). Slides 22 to 27 play the second frame by themselves after 1.5 s; any other slide (for example s11b, s38b to s38d) steps on a click or the next key.
 4. The deck checks for these when it opens: an export replaces that slide's layout full-bleed, with no footer (the title stays in the notes). Then rebuild (`cd web && sh build-public.sh`) and publish, or copy the files straight into gh-pages `deck/g/`.
 5. Refresh `deck/slide-images.json`: open the deck, run `JSON.stringify(window.__deckManifest)` in the console.
 
