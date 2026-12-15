@@ -105,7 +105,7 @@ const ART = {
 }
 const TILES = [
   // every tile opens a page that is in the menu
-  { t: 'Components', g: 'components', h: '#' + first('Components') },
+  { t: 'Core Components', g: 'components', h: '#' + first('Core Components') },
   { t: 'Colour', g: 'colour', h: '#/foundations/colour' },
   { t: 'Typography', g: 'typography', h: '#/foundations/typography' },
   { t: 'Icon Library', g: 'icons', h: '#/foundations/icons' },

@@ -25,13 +25,14 @@ const sections = CATALOGUE.map(([sec, entries]) => {
   // A to Z, unless the entries carry o: their place in the menu
   return [sec, [[null, items.slice().sort(([, a], [, b]) => (a.o || 99) - (b.o || 99) || a.t.localeCompare(b.t, 'en-GB')).map(([p, e]) => [p, e.t])]]]
 })
-// Two experiences, not touch points (14 Dec): Brand is the brochure, the website and the configurator;
-// Vehicle is owning the car: the HMI and Kombi, the connected car app, the watch and the widgets.
+// Menu (15 Dec, Jake): Home, Foundations, Core Components, Vehicle, App, Web & Configurator, Examples.
+// Vehicle is the car (HMI and Kombi); App is the connected car app; Web & Configurator is the brand site.
 const S = n => (sections.find(x => x[0] === n) || [n, [[null, []]]])[1][0][1]
 const EXPERIENCES = [
-  sections.find(x => x[0] === 'Components'),
-  ['Vehicle Components', [['In-Car', S('In-Car Components'), 'head'], ['App', S('App Components'), 'head']]],
-  ['Brand Components', [[null, S('Web Components')]]],
+  ['Core Components', [[null, S('Components')]]],
+  ['Vehicle', [[null, S('In-Car Components')]]],
+  ['App', [[null, S('App Components')]]],
+  ['Web & Configurator', [[null, S('Web Components')]]],
 ]
 const NAV_ALL = [
   ['Foundations', [
@@ -43,9 +44,10 @@ const NAV_ALL = [
   ]],
 ]
 export const NAV = NAV_ALL.filter(([, gs]) => gs.some(g => g[1].length))
-const firstOf = sec => { const s = NAV.find(n => n[0] === sec); return s ? s[1][0][1][0][0] : '/' }
-const SH = firstOf('Components')
-const route = (sec, t) => { const s = NAV.find(n => n[0] === sec); const hit = s && s[1][0][1].find(x => x[1] === t); return hit ? hit[0] : firstOf(sec) }
+const firstOf = sec => { sec = ({ Components: 'Core Components', 'In-Car Components': 'Vehicle', 'App Components': 'App', 'Web Components': 'Web & Configurator', 'Configurator Components': 'Web & Configurator' })[sec] || sec; const s = NAV.find(n => n[0] === sec); return s ? s[1][0][1][0][0] : '/' }
+const SH = firstOf('Core Components')
+const SEC = { Components: 'Core Components', 'In-Car Components': 'Vehicle', 'App Components': 'App', 'Web Components': 'Web & Configurator', 'Configurator Components': 'Web & Configurator' }
+const route = (sec, t) => { sec = SEC[sec] || sec; const s = NAV.find(n => n[0] === sec); const hit = s && s[1][0][1].find(x => x[1] === t); return hit ? hit[0] : firstOf(sec) }
 const RAW = {
   ...GROUP_OF,
   '/brand': '/foundations/colour', '/brand/colour': '/foundations/colour', '/brand/typography': '/foundations/typography', '/brand/logo': '/foundations/logos', '/brand/icons': '/foundations/icons', '/brand/imagery': '/foundations/imagery', '/brand/tone': '/foundations/typography',

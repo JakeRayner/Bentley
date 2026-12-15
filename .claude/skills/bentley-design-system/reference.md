@@ -79,7 +79,7 @@ Glass rules: light bleeds through every block, so there is always some transpare
 
 ## 5. Site structure
 
-Foundations (Colour, Surfaces, Typography, Layout and Frames, Motion, Icon Library, Logos, Imagery, Drive Modes), Components (the shared set), Vehicle Components (In-Car, App), Brand Components (Website and Configurator), Examples (In-Car, App, Website).
+Menu, in order (15 Dec): Home, Foundations, Core Components (the shared set), Vehicle (the car: HMI and Kombi), App (the connected car app), Web & Configurator, Examples. Vehicle and App are separate sections, with no sub-headers inside.
 
 Page rules: one page per component or group, labels above components, specimens sit in a box in every mode, the page's own cards follow the mode, examples are built only from system components.
 
