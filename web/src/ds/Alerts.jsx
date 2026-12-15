@@ -67,6 +67,17 @@ export function Slider({ value = 400, label = 'Brightness' }) {
     </div>
   )
 }
+// Battery Slab (15 Dec, BY DESIGN for Jake): the charge level, 560 x 40. The track is the ink at 8% with a 1 px inside
+// line at 28%; the charge is Status Green, 55% to 95%, with a soft green glow; a 2 px edge in the ink marks the level.
+export function BatterySlab({ value = 80, label = 'Charge' }) {
+  const v = Math.max(0, Math.min(100, value))
+  return (
+    <div className="al-slab" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={v} style={{ '--al-v': v + '%' }}>
+      {v > 0 && <span className="al-slab-charge" />}
+      {v > 0 && v < 100 && <span className="al-slab-edge" />}
+    </div>
+  )
+}
 function Segment({ children }) {
   const [on, setOn] = useState(true)
   return <button type="button" className={'al-glass al-seg' + (on ? ' al-on' : '')} aria-pressed={on} onClick={() => setOn(!on)}>{children}</button>
@@ -119,6 +130,9 @@ export const PARTS = [
   { id: 'slider', title: 'Slider', label: 'HMI / Slider', group: G2,
     Render: part(() => <Slider />),
     code: `<Slider\n  value={400}\n  label="Brightness" />` },
+  { id: 'battery-slab', title: 'Battery Slab', label: 'HMI / Battery slab', group: G2,
+    Render: part(() => <Vars col>{[0, 20, 40, 60, 80, 100].map(v => <Var key={v} name={v + '%'}><BatterySlab value={v} /></Var>)}</Vars>),
+    code: `<BatterySlab value={80} label="Charge" />` },
   { id: 'segmented-buttons', title: 'Segmented Buttons', label: 'HMI / Segmented buttons', group: G2,
     Render: part(() => <SegmentedButtons items={['Driver', 'Passenger', 'Rear left']} />),
     code: `<SegmentedButtons\n  items={['Driver', 'Passenger', 'Rear left']} />` },

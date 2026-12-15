@@ -76,3 +76,10 @@
 .al-alert{animation:al-grow var(--motion-duration-base,320ms) var(--motion-ease-enter,cubic-bezier(.3,.7,.2,1)) both}
 .cx-scrim{animation:al-fade var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease) both}
 @media (prefers-reduced-motion:reduce){.al-toast,.al-note,.al-alert{animation:al-fade 200ms both}}
+/* Battery Slab: track ink 8% with a 1 px inside line at 28%; charge Status Green 55% to 95% with a glow (blur 48;
+   25% on Light, 45% on Dark and Glass); a 2 px edge in the ink at the level. Radius 0. */
+.al-slab{--al-g:63 207 110;--al-glow:.45;position:relative;width:560px;height:40px;border-radius:0;background:color-mix(in srgb,var(--text-primary) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-primary) 28%,transparent)}
+[data-theme^=daylight] .al-slab{--al-glow:.25}
+.al-slab-charge{position:absolute;left:0;top:0;bottom:0;width:var(--al-v);background:linear-gradient(90deg,rgb(var(--al-g)/.55),rgb(var(--al-g)/.95));box-shadow:0 0 48px rgb(var(--al-g)/var(--al-glow))}
+.al-slab-edge{position:absolute;top:0;bottom:0;left:calc(var(--al-v) - 2px);width:2px;background:var(--text-primary)}
+
