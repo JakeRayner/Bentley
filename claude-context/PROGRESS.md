@@ -19,6 +19,8 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - D (new screens), commit 8ab4acd: NEW SCREENS (16 Dec) 993:17401, slides 10, 17 to 20, 22, 24 to 29, 31 (see PROGRESS-SCREENS.md). New widgets section 996:16138 (Charging, Charging stop, Ask Bentley, Wellbeing detail, Sunroof, Doors in Glass and Solid, plus car S/M versions). Reviewed 996:99059 and 996:99257: good.
 - Sentence case on the widget library masters: 11 car widget titles and the hotspot master label switched from uppercase to sentence case (buttons keep capitals, as the Brand Book allows). Every instance updates.
 
+- Web follow-ups (commit 44992df): six Bentley Media images (largest public size, 1562 to 3000 px; originals need a press login) set on the web component image layers; every web slice is full width with content in a padded "Container" (desktop 120 / 96, mobile 24 / 64); WEB SCREENS templates now 0-gap; new Web / Page template Desktop 1003:32805 and Mobile 1003:33101 on the Design System page. Reviewed: good.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
