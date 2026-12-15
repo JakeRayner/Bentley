@@ -13,7 +13,7 @@ import { Inspector, I } from '../docs/Inspect.jsx'
 const ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAction key="b" icon="bell" label="Notifications" />]
 // The nav bar title is all caps. Dashboard has no header, only the status bar. Notifications has its title and no actions.
 const Bar = ({ title, bar }) => bar === 'none'
-  ? <div className="ax-nav"><div className="app-inav ax-bare"><IosStatus /></div></div>
+  ? <div className="ax-nav"><IosNavBar type="bare" /></div>
   : <div className="ax-nav"><IosNavBar type="standard" title={title} back={false}>{bar === 'title' ? [] : ACTIONS}</IosNavBar></div>
 const NOTES = [
   ['Torcal locked', '29 November 2026, 08:46', 'Your Torcal was locked successfully.'],

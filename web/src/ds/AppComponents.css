@@ -74,6 +74,7 @@
 .app-inav{position:relative;width:402px;background:var(--surface-canvas);flex:none}
 .app-inav.large{height:167px}
 .app-inav.standard{height:116px}
+.app-inav.bare{height:62px}
 .app-inav-back{position:absolute;left:16px;top:62px}
 .app-inav-acts{position:absolute;right:16px;top:62px;display:flex;gap:10px}
 .app-inav-t{position:absolute}

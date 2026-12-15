@@ -106,6 +106,8 @@ const NAV_ACTIONS = [<NavAction key="s" icon="search" label="Search" />, <NavAct
 
 // back: false leaves the back button out (a top-level screen). No children: the title alone.
 export function IosNavBar({ type = 'large', title = 'Settings', onBack, back = true, children = NAV_ACTIONS }) {
+  // bare: a screen with no header keeps the status bar alone (the Dashboard)
+  if (type === 'bare') return <div className="app-inav bare"><IosStatus /></div>
   return (
     <div className={'app-inav ' + type}>
       <IosStatus />
@@ -367,7 +369,7 @@ export const PARTS = [
     id: 'nav-bar', title: 'Nav Bar', label: 'Nav Bar', group: 'Navigation',
     Render: () => (
       <Back cls="app-plats">
-        <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}<Var name="Top Level"><IosNavBar type="standard" back={false} /></Var><Var name="Title Only"><IosNavBar type="standard" back={false}>{[]}</IosNavBar></Var></Plat>
+        <Plat name="iOS Nav Bar">{['large', 'standard'].map(t => <Var key={t} name={cap(t)}><IosNavBar type={t} /></Var>)}<Var name="Top Level"><IosNavBar type="standard" back={false} /></Var><Var name="Title Only"><IosNavBar type="standard" back={false}>{[]}</IosNavBar></Var><Var name="Status Only"><IosNavBar type="bare" /></Var></Plat>
         <Plat name="Android Top App Bar">{['large', 'small'].map(t => <Var key={t} name={cap(t)}><AndroidTopAppBar type={t} /></Var>)}</Plat>
       </Back>
     ),

@@ -226,7 +226,7 @@ for (const j of jobs) {
         ['.icc-switch', el => 'Switch|Variant=' + (el.getAttribute('aria-checked') === 'true' ? 'On' : 'Off')],
         ['.ctl-radio', el => 'Radio and Checkbox / Radio|Variant=' + (el.querySelector('input') && el.querySelector('input').checked ? 'Selected' : 'Default')],
         ['.ctl-check', el => { const i = el.querySelector('input'); return i ? 'Radio and Checkbox / Checkbox|Variant=' + (i.disabled ? 'Disabled' : i.checked ? 'Selected' : 'Default') : null }],
-        ['.app-inav', el => el.classList.contains('ax-bare') ? null : 'Nav Bar / iOS Nav Bar|Variant=' + (el.classList.contains('large') ? 'Large' : el.querySelector('.app-inav-back') ? 'Standard' : (el.querySelector('.app-inav-acts') && el.querySelector('.app-inav-acts').children.length ? 'Top Level' : 'Title Only'))],
+        ['.app-inav', el => 'Nav Bar / iOS Nav Bar|Variant=' + (el.classList.contains('bare') ? 'Status Only' : el.classList.contains('large') ? 'Large' : el.querySelector('.app-inav-back') ? 'Standard' : (el.querySelector('.app-inav-acts') && el.querySelector('.app-inav-acts').children.length ? 'Top Level' : 'Title Only'))],
         ['.app-atop', el => 'Nav Bar / Android Top App Bar|Variant=' + (el.classList.contains('large') ? 'Large' : 'Small')],
         ['.app-itab', el => 'Tab Bar / iOS Tab Bar|Variant=' + clean(el.dataset.capName || 'Home')],
         ['.app-anav', el => 'Tab Bar / Android Navigation Bar|Variant=' + clean(el.dataset.capName || 'Home')],

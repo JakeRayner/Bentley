@@ -151,11 +151,10 @@ export function Hero({ breakpoint = 'desktop', image = 'hero', title = 'The Torc
     </div>
   )
 }
-// Desktop then Mobile, each named: the layout the fluid parts share. Mobile sits beside Desktop where the page
-// has room for both (Desktop is never narrower than 1024), otherwise under it.
+// Desktop then Mobile, each named, one under the other: Desktop keeps its full design width (1440).
 const ByBreakpoint = ({ shellLight, Part }) => (
   <Stage fill shellLight={shellLight}>
-    <Vars>
+    <Vars col>
       <Var name="Desktop"><Part breakpoint="desktop" /></Var>
       <Var name="Mobile"><Part breakpoint="mobile" /></Var>
     </Vars>

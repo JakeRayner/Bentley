@@ -13,18 +13,16 @@ import { HeadUnit, InCarHome, Kombi, Dial, Wing, WingDefs, RESTING, OPERATIONAL 
 import { DialDefs } from '../ds/Kombi.dial.jsx'
 import { MapView, AdasView } from '../ds/Kombi.views.jsx'
 import { Alert, SegmentedButtons, Slider, DoorTile } from '../ds/Alerts.jsx'
+import { MenuRowCell, SettingsRowCell, HeadingText } from '../ds/InCarComponents.jsx'
 import { Inspector, I } from '../docs/Inspect.jsx'
 import './incarx.css'
 
 const MODES = [['bentley', 'Bentley', 'b'], ['comfort', 'Comfort', 'comfort'], ['sport', 'Sport', 'sport'], ['refresh', 'Refresh', 'refresh'], ['dirt-trail', 'Dirt & Trail', 'dirt'], ['snow-grass', 'Snow & Grass', 'snow']]
 const C = '/components/'
-const Rail = ({ items, active }) => (
-  <I n="Menu Row" to={C + 'in-car/menu-row'}>
-    <div className="cx-rail">{items.map(([ic, l]) => <button key={l} type="button" className="icc-row" aria-current={l === active ? 'true' : undefined}>{l === active && <span className="icc-ug" aria-hidden="true" />}<Icon name={ic} size={36} /><span>{l}</span>{l === active && <><span className="icc-sg" /><span className="icc-sh" /></>}</button>)}</div>
-  </I>
-)
-const Rows = ({ rows }) => <I n="Settings Row" to={C + 'in-car/settings-row'}><div className="cx-rows">{rows.map(([l, v]) => <button key={l} type="button" className="icc-srow"><span className="icc-grow">{l}</span>{v && <span className="cx-v">{v}</span>}<Icon name="chevron" size={32} /></button>)}</div></I>
-const Title = ({ children }) => <I n="Heading" to={C + 'in-car/heading'}><h3 className="cx-h">{children}</h3></I>
+// The rail, the rows and the heading are the design system's own parts (In-Car, Menus and Headings), not copies.
+const Rail = ({ items, active }) => <div className="cx-rail">{items.map(([ic, l]) => <MenuRowCell key={l} icon={ic} label={l} active={l === active} />)}</div>
+const Rows = ({ rows }) => <div className="cx-rows">{rows.map(([l, v]) => <SettingsRowCell key={l} label={l} value={v} />)}</div>
+const Title = ({ children }) => <HeadingText kind="title">{children}</HeadingText>
 
 function CarMenu({ mode, s }) {
   const name = MODES.find(m => m[0] === mode)[1]
@@ -76,7 +74,7 @@ function KombiAdas({ s }) {
   return (
     <Kombi s={s} label="Kombi, two dials, assisted driving" gear="D">
       <Dial x={110} value={65} unit="mph" frac={65 / 180} />
-      <I n="Centre View, ADAS" to={C + 'kombi/centre-view'}><div className="cx-kc"><AdasView /></div></I>
+      <I n="Centre View" to={C + 'kombi/centre-view'}><div className="cx-kc"><AdasView /></div></I>
       <Dial x={1310} value={42} unit="kW" power={42} />
     </Kombi>
   )

@@ -133,6 +133,8 @@
 .icc-ovh .icc-ovt{position:absolute;left:384px;width:900px;text-align:center}
 
 .icc-hd{white-space:nowrap}
+.icc-hdbox{display:flex}
+.icc-sval{font-size:28px;line-height:38px;font-weight:300}
 .icc-hd-title{font-size:40px;line-height:55px;font-weight:300}
 .icc-hd-sub{font-size:32px;line-height:44px;font-weight:300}
 .icc-hd-acc{font-size:28px;line-height:38px;font-weight:400;color:var(--accent)}

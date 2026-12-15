@@ -219,7 +219,7 @@ function GlassTile({ shellLight }) {
 
 /* ---------- Cells ---------- */
 const Lit = ({ on }) => on ? <><span className="icc-sg" aria-hidden="true" /><span className="icc-sh" aria-hidden="true" /></> : null
-function MenuRowCell({ icon, label, active, rail }) {
+export function MenuRowCell({ icon, label, active, rail }) {
   return (
     <button className={'icc-row' + (rail ? ' icc-rail' : '')} aria-current={active ? 'true' : undefined}>
       {active && <span className="icc-ug" aria-hidden="true" />}
@@ -229,22 +229,23 @@ function MenuRowCell({ icon, label, active, rail }) {
   )
 }
 function MenuRow({ shellLight }) {
-  return <Stage light={shellLight}><Vars col><Var name="Default"><MenuRowCell icon="steering" label="Driving" /></Var><Var name="Active"><MenuRowCell icon="steering" label="Driving" active /></Var></Vars></Stage>
+  return <Stage light={shellLight}><Vars col><Var name="Default"><MenuRowCell icon="car" label="Driving" /></Var><Var name="Active"><MenuRowCell icon="car" label="Driving" active /></Var></Vars></Stage>
 }
 function SettingsRailItem({ shellLight }) {
   return <Stage light={shellLight}><Vars col><Var name="Default"><MenuRowCell icon="gear" label="General" rail /></Var><Var name="Active"><MenuRowCell icon="gear" label="General" rail active /></Var></Vars></Stage>
 }
-function SettingsRowCell({ label, selected }) {
+// value: what the setting is now, shown before the chevron
+export function SettingsRowCell({ label, value, selected }) {
   return (
     <button className="icc-srow" aria-current={selected ? 'true' : undefined}>
       {selected && <span className="icc-ug" aria-hidden="true" />}
-      <span className="icc-grow">{label}</span><Ic name="chevron" size={32} />
+      <span className="icc-grow">{label}</span>{value && <span className="icc-sval">{value}</span>}<Ic name="chevron" size={32} />
       <Lit on={selected} />
     </button>
   )
 }
 function SettingsRow({ shellLight }) {
-  return <Stage light={shellLight}><Vars col><Var name="Default"><SettingsRowCell label="Language" /></Var><Var name="Selected"><SettingsRowCell label="Language" selected /></Var></Vars></Stage>
+  return <Stage light={shellLight}><Vars col><Var name="Default"><SettingsRowCell label="Language" /></Var><Var name="Selected"><SettingsRowCell label="Language" selected /></Var><Var name="With Value"><SettingsRowCell label="Language" value="English" /></Var></Vars></Stage>
 }
 
 /* ---------- Controls ---------- */
@@ -297,11 +298,12 @@ function OverlayHeader({ shellLight }) {
   )
 }
 const HEADS = [['title', 'Title'], ['sub', 'Subtitle'], ['acc', 'Accent'], ['mode', 'Mode Name'], ['desc', 'Mode Description']]
+export const HeadingText = ({ kind = 'title', children }) => <div className="icc-hdbox"><span className={'icc-hd icc-hd-' + kind}>{children}</span></div>
 function Heading({ shellLight }) {
   return (
     <Stage light={shellLight}>
       <Vars col>
-        {HEADS.map(([k, n]) => <Var key={k} name={n}><span className={'icc-hd icc-hd-' + k}>Ride height</span></Var>)}
+        {HEADS.map(([k, n]) => <Var key={k} name={n}><HeadingText kind={k}>Ride height</HeadingText></Var>)}
       </Vars>
     </Stage>
   )

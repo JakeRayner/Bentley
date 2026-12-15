@@ -4,10 +4,10 @@
 .cx-stage .ctl-stage{background:none;padding:0}
 .cx-rail{position:absolute;left:48px;top:150px;width:560px;display:grid;gap:4px}
 .cx-col{position:absolute;left:672px;top:150px;width:948px;display:grid;gap:28px;align-content:start}
-.cx-h{margin:0;font-size:56px;line-height:64px;font-weight:300;color:var(--text-primary)}
+
 .cx-rows{display:grid}
 .cx-rows .icc-srow{width:948px}
-.cx-v{font-size:28px;margin-right:12px;color:var(--text-primary)}
+
 .cx-seg .al-segs{width:948px}
 .cx-exp{position:absolute;left:0;right:0;top:220px;display:grid;justify-items:center;gap:28px;text-align:center}
 .cx-sel{transform:scale(1.4);margin:40px 0}
