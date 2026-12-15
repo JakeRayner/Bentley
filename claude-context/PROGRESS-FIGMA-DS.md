@@ -15,3 +15,6 @@ Counts before (Design System page): 1,755 components, 239 sets.
 - Descriptions on every Mode, Colour, Spacing, Radius and Motion variable.
 - Effect styles: Card/Glass and Card/Glass raised now blur 24 with the widget top edge (white 14% / 20%) and the widget shadow (was blur 28); descriptions on all six Card styles; Card/Black marked superseded (Dark is flat).
 - Note: DESIGN-SYSTEM.md section 6 says "four collections only"; Motion makes five. Flag for the web agent / Jake.
+
+## 2. Themes board (done)
+- "Foundations / Themes" [1013:33095](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1013-33095), top of the page (y -4400, above Foundations). Three columns Light, Glass, Dark, each bound to the Mode variables by setting the column's mode (so the board itself proves the variables): icon (sun, B, moon), job, who uses it, a widget instance (Range and charge M) and the primary button from that theme, spec card. Rule cards: the app follows the phone, Reduce Transparency, car, web, motion. Theme switch row with the library icons.
