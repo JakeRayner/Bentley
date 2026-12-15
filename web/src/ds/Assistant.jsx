@@ -1,5 +1,6 @@
 // Ask Bentley: the assistant's presence. A crystal orb in three states, from Jake's artwork (Figma, NEW DESIGNS:
 // Default 791:118556, Thinking 791:118555, Speaking 791:118554, each 400 x 400 with the orb centred and the same size).
+// Voice Waveform (16 Dec, Glass only so far): shown while Ask Bentley listens; from Figma, it breathes slowly.
 // Default: the orb. Thinking: two arcs of light round it. Speaking: rings rippling out.
 // 15 Dec (Jake's new artwork, as Figma In-Car / Ask Bentley / States): Light uses the white set as drawn;
 // Dark and Glass use the black set with the black taken out (its light is its opacity), the same as Screen. The drive mode colours the glow behind it.
@@ -30,6 +31,7 @@ function AskBentleyPart() {
     <Stage exp="car" shellLight={false} cls="ctl">
       <Groups>
         <Group title="States"><Vars>{STATES.map(st => <Var key={st} name={st}><AskBentley state={st} size={280} /></Var>)}</Vars></Group>
+        <Group title="Voice Waveform"><div className="ab-wave-wrap"><img className="ab-wave" src="./ds/car-hmi/voice-waveform.svg" width="1424" height="240" alt="" /><p className="ab-note">Glass only. Not drawn for Light yet.</p></div></Group>
         <Group title="Drive Mode Light"><Vars>{MODES.map(([id, name]) => <Var key={id} name={name}><AskBentley mode={id} size={200} /></Var>)}</Vars></Group>
       </Groups>
     </Stage>

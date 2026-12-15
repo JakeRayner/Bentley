@@ -82,4 +82,17 @@
 [data-theme^=daylight] .al-slab{--al-glow:.25}
 .al-slab-charge{position:absolute;left:0;top:0;bottom:0;width:var(--al-v);background:linear-gradient(90deg,rgb(var(--al-g)/.55),rgb(var(--al-g)/.95));box-shadow:0 0 48px rgb(var(--al-g)/var(--al-glow))}
 .al-slab-edge{position:absolute;top:0;bottom:0;left:calc(var(--al-v) - 2px);width:2px;background:var(--text-primary)}
+/* Battery Slab 3D: paints from Figma. Rest face white 14% to 30% (Glass), ink 6% to 14% (Light); glow blur 36 (Light 28). */
+.al-slab3d{display:block;overflow:visible;--s3-r0:rgb(255 255 255/.14);--s3-r1:rgb(255 255 255/.3);--s3-rf:rgb(255 255 255/.1);--s3-edge:rgb(255 255 255/.45);--s3-level:#fff;--s3-glow:.55;--s3-blur:36px}
+[data-theme^=daylight] .al-slab3d{--s3-r0:rgb(4 4 4/.06);--s3-r1:rgb(4 4 4/.14);--s3-rf:rgb(4 4 4/.2);--s3-edge:rgb(255 255 255/.7);--s3-level:#040404;--s3-glow:.35;--s3-blur:28px}
+.al-s3-r0{stop-color:var(--s3-r0)}.al-s3-r1{stop-color:var(--s3-r1)}
+.al-s3-rf{fill:var(--s3-rf)}
+.al-s3-glow{fill:rgb(63 207 110/.9);opacity:var(--s3-glow);filter:blur(var(--s3-blur))}
+.al-s3-cells{fill:none;stroke:rgb(4 4 4/.16);stroke-width:1}
+.al-s3-edge{fill:none;stroke:var(--s3-edge);stroke-width:1}
+.al-s3-level{fill:none;stroke:var(--s3-level);stroke-width:2}
+.al-cable{display:block}
+.al-note{display:none;margin:0;font-size:14px;color:var(--text-primary)}
+[data-theme^=daylight] .al-glass-only .al-cable{display:none}
+[data-theme^=daylight] .al-glass-only .al-note{display:block}
 

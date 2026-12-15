@@ -19,3 +19,10 @@
 @media (prefers-reduced-motion:reduce){.ab *{animation:none!important;transition:none!important}}
 .ab-ex{display:grid;justify-items:center;gap:24px;padding:24px}
 .ab-ex-t{margin:0;font-size:32px;line-height:44px;font-weight:300;color:var(--text-primary)}
+.ab-wave{display:block;width:712px;height:auto;animation:ab-wave var(--motion-duration-ambient,1200ms) var(--motion-ease-standard,ease) infinite alternate}
+@keyframes ab-wave{from{transform:scaleY(.82);opacity:.8}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ab-wave{animation:none}}
+.ab-note{display:none;margin:0;font-size:14px;color:var(--text-primary)}
+[data-theme^=daylight] .ab-wave{display:none}
+[data-theme^=daylight] .ab-note{display:block}
+

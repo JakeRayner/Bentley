@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useId } from 'react'
 import './board.css'
 import './Alerts.css'
 import { AIC } from './Alerts.icons.js'
@@ -78,6 +78,32 @@ export function BatterySlab({ value = 80, label = 'Charge' }) {
     </div>
   )
 }
+// Battery Slab 3D (16 Dec, BY DESIGN for Jake; Figma In-Car / Vehicle Controls / Battery Slab 3D): the pack in
+// perspective. The top face runs from 72 to 616 at the back and 0 to 640 at the front, so the level line at w runs
+// from 72 + 0.85w at the back to w at the front. Charge in Status Green with a soft glow; a 2 px level line.
+export function BatterySlab3D({ value = 80, label = 'Charge' }) {
+  const id = useId().replace(/:/g, '')
+  const v = Math.max(0, Math.min(100, value)), w = 6.4 * v, a = 72 + 0.85 * w
+  const top = (x0, x1, b0, b1) => `M${x0} 0L${x1} 0L${b1} 128L${b0} 128Z`
+  return (
+    <svg className="al-slab3d" viewBox="0 0 640 148" width="640" height="148" role="meter" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={v}>
+      <defs>
+        <linearGradient id={id + 'c'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#299e54" /><stop offset="1" stopColor="#5ceb85" /></linearGradient>
+        <linearGradient id={id + 'r'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" className="al-s3-r0" /><stop offset="1" className="al-s3-r1" /></linearGradient>
+      </defs>
+      {v > 0 && <path className="al-s3-glow" d={top(72, a, 0, w)} />}
+      {v < 100 && <path d={top(a, 616, w, 640)} fill={`url(#${id}r)`} />}
+      {v > 0 && <path d={top(72, a, 0, w)} fill={`url(#${id}c)`} />}
+      {v > 0 && <rect x="0" y="128" width={w} height="20" fill="#1a7a3c" />}
+      {v < 100 && <rect className="al-s3-rf" x={w} y="128" width={640 - w} height="20" />}
+      <path className="al-s3-cells" d="M140 0L80 128M208 0L160 128M276 0L240 128M344 0L320 128M412 0L400 128M480 0L480 128M548 0L560 128M36 64L628 64" />
+      <path className="al-s3-edge" d="M0 128L640 128" />
+      {v > 0 && v < 100 && <path className="al-s3-level" d={`M${a} 0L${w} 128L${w} 148`} />}
+    </svg>
+  )
+}
+// Charge Cable (16 Dec, Glass only so far): the charger post and the glowing cable, from Figma.
+export const ChargeCable = () => <img className="al-cable" src="./ds/car-hmi/charge-cable.svg" width="253" height="431" alt="" />
 function Segment({ children }) {
   const [on, setOn] = useState(true)
   return <button type="button" className={'al-glass al-seg' + (on ? ' al-on' : '')} aria-pressed={on} onClick={() => setOn(!on)}>{children}</button>
@@ -133,6 +159,12 @@ export const PARTS = [
   { id: 'battery-slab', title: 'Battery Slab', label: 'HMI / Battery slab', group: G2,
     Render: part(() => <Vars col>{[0, 20, 40, 60, 80, 100].map(v => <Var key={v} name={v + '%'}><BatterySlab value={v} /></Var>)}</Vars>),
     code: `<BatterySlab value={80} label="Charge" />` },
+  { id: 'battery-slab-3d', title: 'Battery Slab 3D', label: 'HMI / Battery slab 3D', group: G2,
+    Render: part(() => <Vars col>{[0, 20, 40, 60, 80, 100].map(v => <Var key={v} name={v + '%'}><BatterySlab3D value={v} /></Var>)}</Vars>),
+    code: `<BatterySlab3D value={80} label="Charge" />` },
+  { id: 'charge-cable', title: 'Charge Cable', label: 'HMI / Charge cable', group: G2,
+    Render: part(() => <div className="al-glass-only"><ChargeCable /><p className="al-note">Glass only. Not drawn for Light yet.</p></div>),
+    code: `<ChargeCable />` },
   { id: 'segmented-buttons', title: 'Segmented Buttons', label: 'HMI / Segmented buttons', group: G2,
     Render: part(() => <SegmentedButtons items={['Driver', 'Passenger', 'Rear left']} />),
     code: `<SegmentedButtons\n  items={['Driver', 'Passenger', 'Rear left']} />` },

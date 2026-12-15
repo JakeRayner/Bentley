@@ -23,7 +23,7 @@ export const CATALOGUE = [
     '/components/collections/widgets': { t: 'Widgets', d: 'Every home screen widget: a glass tile the same width, as tall as its content needs.' },
     '/components/collections/iod': { t: "IOD", d: "Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge." },
     '/components/collections/alerts': { t: "Alerts and Messages", d: "Everything that tells the driver something: toast, alert, notification card and the Kombi message." },
-    '/components/collections/vehicle-controls': { t: "Vehicle Controls", d: "The controls that set the car: quick setting tiles, slider, battery slab, segmented buttons, pill toggle, doors and roof." },
+    '/components/collections/vehicle-controls': { t: "Vehicle Controls", d: "The controls that set the car: quick setting tiles, slider, battery slab, battery slab 3D, charge cable, segmented buttons, pill toggle, doors and roof." },
     '/components/collections/drive-mode': { t: "Drive Mode", d: "One drive mode, off or on, and the selector that picks it." },
     '/components/collections/menus': { t: "Menus and Headings", d: "Menu rows, the settings rail and rows, headings, the overlay header and the accent divider." },
     '/components/collections/screen': { t: "Screen Furniture", d: "What every head unit screen carries: the status bar, the climate strip, page dots, the app dock and the curved zone." },
