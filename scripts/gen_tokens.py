@@ -78,11 +78,31 @@ add("signal-yellow-dark","#946300","Yellow on light surfaces: telltale yellow hu
 add("signal-red-dark","#d32021","Red on light surfaces: telltale red hue darkened to 5.3:1 on white.")
 add("signal-blue-dark","#2563e3","Blue on light surfaces: telltale blue hue darkened to 5.3:1 on white.")
 
-themes=[{"id":"bentley","name":"Bentley (dark, default)"},{"id":"comfort","name":"Comfort"},{"id":"sport","name":"Sport"},{"id":"refresh","name":"Refresh"},{"id":"dirt-trail","name":"Dirt and Trail"},{"id":"snow-grass","name":"Snow and Grass"},{"id":"daylight","name":"Daylight (app and web)"}]
+# Colour themes = surface family x Curation mood (16 Dec). The surface family is the theme role:
+#   Light = the Brand Book (paper). Glass and Dark share the dark colour tokens; they differ in surface
+#   treatment only (see "surface" below), so every dark mood serves both. Curation sits on every theme:
+#   in Light the mood moves the accent family only; action-primary stays Bentley Green.
+themes=[{"id":"bentley","name":"Bentley mood on Glass and Dark (default)"},{"id":"comfort","name":"Comfort on Glass and Dark"},{"id":"sport","name":"Sport on Glass and Dark"},{"id":"refresh","name":"Refresh on Glass and Dark"},{"id":"dirt-trail","name":"Dirt and Trail on Glass and Dark (car only)"},{"id":"snow-grass","name":"Snow and Grass on Glass and Dark (car only)"},{"id":"daylight","name":"Light (Brand Book), Bentley mood"},{"id":"daylight-comfort","name":"Light, Comfort mood"},{"id":"daylight-sport","name":"Light, Sport mood"},{"id":"daylight-refresh","name":"Light, Refresh mood"}]
+LMOODS=["comfort","sport","refresh"]
+# Light-theme accent family per mood: the Figma Theme collection values (tokens/build_tokens.py), darkened for AA on white.
+LM={"accent":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"},
+    "accent-neon-start":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"},
+    "accent-neon-end":{"comfort":"#c45200","sport":"#3858e8","refresh":"#2f7a23"},
+    "accent-switch-start":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"},
+    "accent-switch-end":{"comfort":"#c45200","sport":"#3858e8","refresh":"#2f7a23"},
+    "accent-strong":{"comfort":"#b83a00","sport":"#23339e","refresh":"#2d6a22"},
+    "text-on-neon":{"comfort":"#ffffff","sport":"#ffffff","refresh":"#ffffff"},
+    "text-on-accent":{"comfort":"#ffffff","sport":"#ffffff","refresh":"#ffffff"},
+    "accent-subtle":{"comfort":"#fdeee6","sport":"#eceffc","refresh":"#ebf5e8"},
+    "accent-secondary":{"comfort":"#991902","sport":"#13207a","refresh":"#0f3a12"},
+    "accent-deep":{"comfort":"#991902","sport":"#13207a","refresh":"#0f3a12"},
+    "focus-ring":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"},
+    "gauge-needle":{"comfort":"#c43c00","sport":"#2a44d0","refresh":"#2a7d1e"}}
 def sem(name,dark,light,usage,mood=None):
     v={"bentley":dark,"daylight":light}
     if mood:
         for m in ["comfort","sport","refresh","dirt-trail","snow-grass"]: v[m]=mood.replace("*",m)
+    for m in LMOODS: v["daylight-"+m]=LM.get(name,{}).get(m,light)
     add(name,v,usage)
 sem("surface-canvas","{ink-0}","{brand-white}","Base layer: the screen background. OLED black in the car; pure white in Daylight.")
 sem("surface-raised","{ink-100}","{heritage-50}","Cards, tiles and widgets on the canvas.")
@@ -141,14 +161,14 @@ tok={"name":"Bentley Digital","version":2,
      {"name":"car-headline","fontSize":"64px","lineHeight":"72px","fontWeight":300,"letterSpacing":"-0.015em","sample":"22.5°","usage":"Climate temperature, range, large values."},
      {"name":"car-title","fontSize":"44px","lineHeight":"52px","fontWeight":400,"sample":"Good evening, Jake","usage":"Widget and screen titles."},
      {"name":"car-body","fontSize":"32px","lineHeight":"44px","fontWeight":400,"sample":"Next: The Ivy, Manchester","usage":"Default in-car text."},
-     {"name":"car-label","fontSize":"28px","lineHeight":"36px","fontWeight":400,"letterSpacing":"0.06em","sample":"AUTO","usage":"Buttons and status chips. Uppercase is allowed here."},
-     {"name":"car-caption","fontSize":"24px","lineHeight":"32px","fontWeight":400,"sample":"Updated just now","usage":"Smallest permitted in-car size. Never for driving-critical information."}]},
+     {"name":"car-label","fontSize":"28px","lineHeight":"36px","fontWeight":400,"letterSpacing":"0.06em","sample":"START ROUTE","usage":"Buttons and navigation only, the Brand Book's uppercase exceptions. Status chips use car-body in sentence case."},
+     {"name":"car-caption","fontSize":"24px","lineHeight":"32px","fontWeight":400,"sample":"Updated just now","usage":"Smallest permitted in-car size. Never for driving-critical information. Sentence case."}]},
    {"name":"App (iOS and Android, 1x)","family":"brand","styles":[
      {"name":"app-display","fontSize":"44px","lineHeight":"48px","fontWeight":300,"letterSpacing":"-0.015em","sample":"231 miles","usage":"Hero value on the app dashboard."},
      {"name":"app-title","fontSize":"32px","lineHeight":"38px","fontWeight":300,"letterSpacing":"-0.015em","sample":"Good afternoon","usage":"Screen titles."},
      {"name":"app-headline","fontSize":"20px","lineHeight":"26px","fontWeight":300,"letterSpacing":"-0.015em","sample":"Your Torcal","usage":"Section and card headings."},
      {"name":"app-body","fontSize":"17px","lineHeight":"24px","fontWeight":300,"sample":"Vehicle locked","usage":"Default app text. Scales with Dynamic Type and font scale."},
-     {"name":"app-label","fontSize":"13px","lineHeight":"16px","fontWeight":400,"letterSpacing":"0.08em","sample":"LOCK","usage":"Buttons and tab bar. Uppercase allowed."},
+     {"name":"app-label","fontSize":"13px","lineHeight":"16px","fontWeight":400,"letterSpacing":"0.08em","sample":"LOCK","usage":"Buttons only, uppercase per the Brand Book. Tab bar labels are sentence case."},
      {"name":"app-caption","fontSize":"13px","lineHeight":"18px","fontWeight":400,"sample":"Last updated 2 min ago","usage":"Timestamps and meta."}]},
    {"name":"Web","family":"brand","styles":[
      {"name":"web-display","fontSize":"104px","lineHeight":"104px","fontWeight":300,"letterSpacing":"-0.015em","sample":"Extraordinary","usage":"Hero headlines over photography. Keep short, no widows."},
@@ -173,19 +193,22 @@ tok={"name":"Bentley Digital","version":2,
    {"name":"blur-lg","value":"48px","usage":"Sheets and overlays over photography."}]},
  "shadow":{"note":"On dark themes elevation comes from surface lightness and hairlines, plus a soft mood glow on active elements. Shadows apply in Daylight only: white paper on white, shadow tinted Bentley Green. Glass is for dark themes.","tokens":[
    {"name":"elevation-1","value":{"bentley":"none","daylight":"0 1px 4px rgba(24,51,25,0.10), 0 20px 60px -15px rgba(24,51,25,0.16)"},"usage":"Raised cards. Daylight = white paper tiles with a soft Bentley Green shadow (never grey glass, never a black shadow)."},
-   {"name":"elevation-2","value":{"bentley":"0 16px 48px rgba(0,0,0,0.6)","daylight":"0 8px 32px rgba(24,51,25,0.18)"},"usage":"Overlays, sheets, dialogs."},
+   {"name":"elevation-2","value":{"bentley":"0 16px 48px rgba(4,4,4,0.6)","daylight":"0 8px 32px rgba(24,51,25,0.18)"},"usage":"Overlays, sheets, dialogs."},
    {"name":"glow-accent","value":{"bentley":"0 0 24px "+C(glow['bentley']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"dirt-trail":"0 0 24px "+C(glow['dirt-trail']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"snow-grass":"0 0 24px "+C(glow['snow-grass']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"comfort":"0 0 24px "+C(glow['comfort']).set('alpha',.32).convert('srgb').to_string(comma=True,precision=3),"sport":"0 0 24px "+C(glow['sport']).set('alpha',.34).convert('srgb').to_string(comma=True,precision=3),"refresh":"0 0 24px "+C(glow['refresh']).set('alpha',.3).convert('srgb').to_string(comma=True,precision=3),"daylight":"none"},"usage":"Light bloom on an active control or needle tip. Follows the mood."}]},
- "duration":{"note":"One motion language on every platform. Mood changes are slow, ambient cross-fades.","tokens":[
+
+ "duration":{"note":"[Proposal] One set of timings for the car, the app and the web (16 Dec): instant 100, quick 200, base 320, slow 560 ms, plus deliberate 800 and ambient 1200. Nothing appears instantly. Reduced motion: a short fade at duration-quick.","tokens":[
    {"name":"duration-instant","value":"100ms","usage":"Pressed states, toggles."},
    {"name":"duration-quick","value":"200ms","usage":"Hover, small reveals."},
    {"name":"duration-base","value":"320ms","usage":"Screen and panel transitions."},
-   {"name":"duration-slow","value":"480ms","usage":"Large surfaces, sheets."},
+   {"name":"duration-slow","value":"560ms","usage":"Large surfaces: sheets sliding up, the climate bar expanding, page changes."},
+   {"name":"duration-deliberate","value":"800ms","usage":"Hero moments: the car render turning, the splash B resolving."},
    {"name":"duration-ambient","value":"1200ms","usage":"Curation mode cross-fade of accent, light and glow, in step with cabin lighting."}]},
  "easing":{"tokens":[
    {"name":"ease-standard","value":"cubic-bezier(0.2, 0, 0, 1)","usage":"Default: quick out, long settle. Effortless."},
    {"name":"ease-enter","value":"cubic-bezier(0, 0, 0.2, 1)","usage":"Elements arriving."},
    {"name":"ease-exit","value":"cubic-bezier(0.4, 0, 1, 1)","usage":"Elements leaving."},
-   {"name":"ease-ambient","value":"cubic-bezier(0.65, 0, 0.35, 1)","usage":"Mood cross-fades and needle sweeps."}]},
+   {"name":"ease-ambient","value":"cubic-bezier(0.65, 0, 0.35, 1)","usage":"Mood cross-fades and needle sweeps."},
+   {"name":"ease-linear","value":"cubic-bezier(0, 0, 1, 1)","usage":"Progress, loading and charging fills only."}]},
  "borderWidth":{"tokens":[
    {"name":"border-hairline","value":"1px","usage":"Dividers and card edges."},
    {"name":"border-strong","value":"2px","usage":"Selected states, control borders in the car."},
@@ -200,4 +223,59 @@ tok={"name":"Bentley Digital","version":2,
    {"name":"incar-touch-min","value":"96px","usage":"Minimum in-car target, about 13mm at 188 ppi, for use while moving."},
    {"name":"app-touch-min","value":"44px","usage":"Minimum app target (iOS 44pt, Android 48dp)."},
    {"name":"web-content-max","value":"1440px","usage":"Maximum web content width; photography can bleed beyond it."}]}}
+# Light + mood themes share the Light shadows (paper, soft shadow).
+for sh in tok["shadow"]["tokens"]:
+    if isinstance(sh["value"],dict):
+        for m in LMOODS: sh["value"].setdefault("daylight-"+m, sh["value"]["daylight"])
+
+# ---- Theme roles (Jake, 16 Dec). Supersedes "Glass is dark only" and "Dark = the car's black style".
+tok["themeRoles"]={"note":"One design system, three themes. Underneath they share the variables, type, colour roles, icons, grid and component behaviour. Each theme has a job. The Curation Engine sits on top of every theme: the mood changes the light and the accent, never the legibility.",
+ "tokens":[
+  {"name":"light","label":"Light","colourThemes":["daylight","daylight-comfort","daylight-sport","daylight-refresh"],"surface":"paper",
+   "usage":"[Brand book] The Brand Book: Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow. Used by the web's light slices and by the app when the phone is in light mode."},
+  {"name":"glass","label":"Glass","colourThemes":["bentley","comfort","sport","refresh","dirt-trail","snow-grass"],"surface":"glass",
+   "usage":"[Proposal] Leads. How the car looks today, and the app default. Glass on black with light streaks. Used by the car, the app when the phone is in dark mode, and the web's glass slices."},
+  {"name":"dark","label":"Dark","colourThemes":["bentley","comfort","sport","refresh"],"surface":"solid",
+   "usage":"[Proposal] Flat and accessible: no blur, no transparency. The web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent: remove animations, or high-contrast text) is on. No longer the black car style; the car is glass."}],
+ "rules":[
+  "Car: Glass. Light exists for daylight use; Dark is not a car theme.",
+  "App: follows the phone. Phone in dark mode gives Glass, phone in light mode gives Light. The owner can override it in Settings. Reduce Transparency (iOS) or the Android equivalent swaps Glass for Dark.",
+  "Web: built from slices. Each slice is Light, Dark or Glass, on desktop and mobile. A page can carry all three; the site does not switch mode.",
+  "Curation Engine: on every theme. Modes Bentley, Comfort, Sport, Refresh (Refresh = more fresh air, brighter light); car only: Dirt and Trail, Snow and Grass. The mood moves the accent family only."]}
+
+# ---- Surfaces: the three cards, one per theme. Glass aligned to Jake's widget library (BY-26 712-1524), 16 Dec.
+tok["surface"]={"note":"One card per theme. Glass: a subtle black fill (about 22%), background blur 24, a soft sheen, a bright specular inner edge, the outline at 10% at most (default none), radius 0, shadow below only. Light: white paper with a soft Bentley Green shadow. Dark: a flat solid tile, no blur, no transparency.",
+ "tokens":[
+  {"name":"glass-fill","value":"rgba(4, 4, 4, 0.22)","usage":"[Proposal] Glass card fill: Black at 22%, so the light behind always shows through."},
+  {"name":"glass-blur","value":"24px","usage":"[Proposal] Background blur behind every glass card, bar and sheet."},
+  {"name":"glass-saturate","value":"140%","usage":"[Proposal] Saturation lift with the blur, so the light streaks keep their colour."},
+  {"name":"glass-sheen","value":"linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%)","usage":"[Proposal] Soft sheen over the fill, brightest at the top edge."},
+  {"name":"glass-specular","value":"inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06)","usage":"[Proposal] Bright specular inner edge along the top, a faint return along the foot."},
+  {"name":"glass-outline","value":"rgba(255, 255, 255, 0.10)","usage":"[Proposal] Optional 1px outline, 10% at most. Default is none: the specular edge defines the card."},
+  {"name":"glass-outline-default","value":"none","usage":"[Proposal] Default: no outline."},
+  {"name":"glass-shadow","value":"0 24px 48px -24px rgba(4, 4, 4, 0.55)","usage":"[Proposal] Shadow below only, never a dark ring around the card."},
+  {"name":"glass-fill-raised","value":"rgba(4, 4, 4, 0.48)","usage":"[Proposal] Alerts, toasts and sheets: a darker tint so they read over busy screens."},
+  {"name":"glass-canvas","value":"#040404","usage":"[Proposal] Black behind the glass, lit by light streaks in the mood colour."},
+  {"name":"paper-fill","value":"#ffffff","usage":"[Brand book] Light card: white on white."},
+  {"name":"paper-shadow","value":"0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08)","usage":"[Proposal] Light card shadow: soft, tinted Bentley Green, never grey glass."},
+  {"name":"solid-fill","value":"#181714","usage":"[Proposal] Dark card: flat Ink 100 on Black. No blur, no transparency, so it holds contrast with Reduce Transparency on."},
+  {"name":"solid-outline","value":"rgba(255, 255, 255, 0.10)","usage":"[Proposal] Dark card edge, 10%, so the tile reads on Black without a shadow."}]}
+
+# ---- Part 2 materials [Proposal]: authentic surfaces captured from real cabin materials. Light and glass only; dark goes.
+# base = the composited colour the text sits on, used by check.py for AA.
+MAT=[("crystal","Glass (cut crystal)","Cut crystal: facets catch the light; inspired by the Cumbria Crystal filmed for the Torcal display graphics.",
+       {"fill":"linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(70, 136, 194, 0.06) 55%, rgba(4, 4, 4, 0.22))","edge":"inset 0 1px 0 rgba(255, 255, 255, 0.6)","base":"#1c232b","text":"#ffffff"},
+       {"fill":"linear-gradient(160deg, #ffffff, #eef3f8)","edge":"inset 0 1px 0 #ffffff, 0 8px 24px rgba(70, 136, 194, 0.14)","base":"#eef3f8","text":"#040404"}),
+     ("metal","Metal","Brushed metal: a fine horizontal grain and a cool highlight. Stone is not yet captured.",
+       {"fill":"linear-gradient(180deg, #34373b, #222427)","edge":"inset 0 1px 0 rgba(255, 255, 255, 0.35)","base":"#2b2e31","text":"#ffffff"},
+       {"fill":"linear-gradient(180deg, #eceef0, #d6dadd)","edge":"inset 0 1px 0 #ffffff, 0 8px 24px rgba(4, 4, 4, 0.08)","base":"#d6dadd","text":"#040404"}),
+     ("wood-copper","Wood and copper","Open-pore veneer with a copper inlay along the edge.",
+       {"fill":"linear-gradient(170deg, #3a2618, #24170e)","edge":"inset 0 1px 0 #b87333","base":"#2f1f14","text":"#ffffff"},
+       {"fill":"linear-gradient(170deg, #f3ebe0, #e6d8c6)","edge":"inset 0 1px 0 #9a5b26, 0 8px 24px rgba(58, 38, 24, 0.10)","base":"#e6d8c6","text":"#040404"}),
+     ("solid","Solid","No material: the control. Renamed from Flat (16 Dec).",
+       {"fill":"#181714","edge":"none","base":"#181714","text":"#ffffff"},
+       {"fill":"#ffffff","edge":"0 8px 24px rgba(24, 51, 25, 0.08)","base":"#ffffff","text":"#040404"})]
+tok["material"]={"note":"[Proposal] Part 2, a new direction: four surface materials, each in Light and Glass. The same layout and widgets in every direction; only the card surface changes. All text passes AA 4.5:1 on its material (checked by scripts/check.py). Backgrounds are AI-generated stand-ins until captured from real cabin materials.",
+ "tokens":[{"name":f"material-{k}-{th}","label":f"{lab}, {('Glass' if th=='glass' else 'Light')}","fill":v["fill"],"edge":v["edge"],"base":v["base"],"text":v["text"],"usage":f"[Proposal] {d}"} for k,lab,d,g,l in MAT for th,v in (("glass",g),("light",l))]}
+
 json.dump(tok,open(sys.argv[1],'w'),indent=1,ensure_ascii=False)

@@ -159,12 +159,14 @@
   --duration-instant: 100ms;
   --duration-quick: 200ms;
   --duration-base: 320ms;
-  --duration-slow: 480ms;
+  --duration-slow: 560ms;
+  --duration-deliberate: 800ms;
   --duration-ambient: 1200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-ambient: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-linear: cubic-bezier(0, 0, 1, 1);
   --border-hairline: 1px;
   --border-strong: 2px;
   --border-focus: 3px;
@@ -282,4 +284,163 @@
   --gauge-needle: #183319;
   --gauge-redline: #d32021;
 }
-@media (prefers-reduced-motion: reduce) { :root { --duration-base: 0ms; --duration-slow: 0ms; --duration-ambient: 0ms; } }
+[data-theme="daylight-comfort"] {
+  --surface-canvas: #ffffff;
+  --surface-raised: #fbfaf5;
+  --surface-overlay: #ffffff;
+  --surface-sunken: #f1efe3;
+  --surface-inverse: #183319;
+  --stroke-hairline: #c2beaa;
+  --stroke-strong: #5d5b52;
+  --text-primary: #040404;
+  --text-secondary: #414039;
+  --text-inverse: #ffffff;
+  --accent: #c43c00;
+  --accent-subtle: #fdeee6;
+  --text-on-accent: #ffffff;
+  --accent-neon-start: #c43c00;
+  --accent-neon-end: #c45200;
+  --accent-switch-start: #c43c00;
+  --accent-switch-end: #c45200;
+  --accent-strong: #b83a00;
+  --text-on-neon: #ffffff;
+  --accent-secondary: #991902;
+  --accent-deep: #991902;
+  --action-primary: #183319;
+  --action-primary-pressed: #0f2210;
+  --text-on-action: #ffffff;
+  --frosted: #0404040d;
+  --frosted-soft: #04040408;
+  --frosted-strong: #04040417;
+  --focus-ring: #c43c00;
+  --status-success: #007d38;
+  --status-warning: #946300;
+  --status-error: #d32021;
+  --status-info: #2563e3;
+  --gauge-track: #f1efe3;
+  --gauge-tick: #7d7b6f;
+  --gauge-needle: #c43c00;
+  --gauge-redline: #d32021;
+}
+[data-theme="daylight-sport"] {
+  --surface-canvas: #ffffff;
+  --surface-raised: #fbfaf5;
+  --surface-overlay: #ffffff;
+  --surface-sunken: #f1efe3;
+  --surface-inverse: #183319;
+  --stroke-hairline: #c2beaa;
+  --stroke-strong: #5d5b52;
+  --text-primary: #040404;
+  --text-secondary: #414039;
+  --text-inverse: #ffffff;
+  --accent: #2a44d0;
+  --accent-subtle: #eceffc;
+  --text-on-accent: #ffffff;
+  --accent-neon-start: #2a44d0;
+  --accent-neon-end: #3858e8;
+  --accent-switch-start: #2a44d0;
+  --accent-switch-end: #3858e8;
+  --accent-strong: #23339e;
+  --text-on-neon: #ffffff;
+  --accent-secondary: #13207a;
+  --accent-deep: #13207a;
+  --action-primary: #183319;
+  --action-primary-pressed: #0f2210;
+  --text-on-action: #ffffff;
+  --frosted: #0404040d;
+  --frosted-soft: #04040408;
+  --frosted-strong: #04040417;
+  --focus-ring: #2a44d0;
+  --status-success: #007d38;
+  --status-warning: #946300;
+  --status-error: #d32021;
+  --status-info: #2563e3;
+  --gauge-track: #f1efe3;
+  --gauge-tick: #7d7b6f;
+  --gauge-needle: #2a44d0;
+  --gauge-redline: #d32021;
+}
+[data-theme="daylight-refresh"] {
+  --surface-canvas: #ffffff;
+  --surface-raised: #fbfaf5;
+  --surface-overlay: #ffffff;
+  --surface-sunken: #f1efe3;
+  --surface-inverse: #183319;
+  --stroke-hairline: #c2beaa;
+  --stroke-strong: #5d5b52;
+  --text-primary: #040404;
+  --text-secondary: #414039;
+  --text-inverse: #ffffff;
+  --accent: #2a7d1e;
+  --accent-subtle: #ebf5e8;
+  --text-on-accent: #ffffff;
+  --accent-neon-start: #2a7d1e;
+  --accent-neon-end: #2f7a23;
+  --accent-switch-start: #2a7d1e;
+  --accent-switch-end: #2f7a23;
+  --accent-strong: #2d6a22;
+  --text-on-neon: #ffffff;
+  --accent-secondary: #0f3a12;
+  --accent-deep: #0f3a12;
+  --action-primary: #183319;
+  --action-primary-pressed: #0f2210;
+  --text-on-action: #ffffff;
+  --frosted: #0404040d;
+  --frosted-soft: #04040408;
+  --frosted-strong: #04040417;
+  --focus-ring: #2a7d1e;
+  --status-success: #007d38;
+  --status-warning: #946300;
+  --status-error: #d32021;
+  --status-info: #2563e3;
+  --gauge-track: #f1efe3;
+  --gauge-tick: #7d7b6f;
+  --gauge-needle: #2a7d1e;
+  --gauge-redline: #d32021;
+}
+:root {
+  --glass-fill: rgba(4, 4, 4, 0.22);
+  --glass-blur: 24px;
+  --glass-saturate: 140%;
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --glass-outline: rgba(255, 255, 255, 0.10);
+  --glass-outline-default: none;
+  --glass-shadow: 0 24px 48px -24px rgba(4, 4, 4, 0.55);
+  --glass-fill-raised: rgba(4, 4, 4, 0.48);
+  --glass-canvas: #040404;
+  --paper-fill: #ffffff;
+  --paper-shadow: 0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08);
+  --solid-fill: #181714;
+  --solid-outline: rgba(255, 255, 255, 0.10);
+  --material-crystal-glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(70, 136, 194, 0.06) 55%, rgba(4, 4, 4, 0.22));
+  --material-crystal-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --material-crystal-glass-text: #ffffff;
+  --material-crystal-light-fill: linear-gradient(160deg, #ffffff, #eef3f8);
+  --material-crystal-light-edge: inset 0 1px 0 #ffffff, 0 8px 24px rgba(70, 136, 194, 0.14);
+  --material-crystal-light-text: #040404;
+  --material-metal-glass-fill: linear-gradient(180deg, #34373b, #222427);
+  --material-metal-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --material-metal-glass-text: #ffffff;
+  --material-metal-light-fill: linear-gradient(180deg, #eceef0, #d6dadd);
+  --material-metal-light-edge: inset 0 1px 0 #ffffff, 0 8px 24px rgba(4, 4, 4, 0.08);
+  --material-metal-light-text: #040404;
+  --material-wood-copper-glass-fill: linear-gradient(170deg, #3a2618, #24170e);
+  --material-wood-copper-glass-edge: inset 0 1px 0 #b87333;
+  --material-wood-copper-glass-text: #ffffff;
+  --material-wood-copper-light-fill: linear-gradient(170deg, #f3ebe0, #e6d8c6);
+  --material-wood-copper-light-edge: inset 0 1px 0 #9a5b26, 0 8px 24px rgba(58, 38, 24, 0.10);
+  --material-wood-copper-light-text: #040404;
+  --material-solid-glass-fill: #181714;
+  --material-solid-glass-edge: none;
+  --material-solid-glass-text: #ffffff;
+  --material-solid-light-fill: #ffffff;
+  --material-solid-light-edge: 0 8px 24px rgba(24, 51, 25, 0.08);
+  --material-solid-light-text: #040404;
+}
+[data-surface="glass"] { --card-bg: var(--glass-sheen), var(--glass-fill); --card-shadow: var(--glass-specular), var(--glass-shadow); --card-blur: blur(var(--glass-blur)) saturate(var(--glass-saturate)); --card-outline: var(--glass-outline-default); }
+[data-surface="paper"] { --card-bg: var(--paper-fill); --card-shadow: var(--paper-shadow); --card-blur: none; --card-outline: none; }
+[data-surface="solid"] { --card-bg: var(--solid-fill); --card-shadow: none; --card-blur: none; --card-outline: 1px solid var(--solid-outline); }
+/* App: Reduce Transparency swaps Glass for Dark. Web: prefers-reduced-transparency where supported. */
+@media (prefers-reduced-transparency: reduce) { [data-surface="glass"] { --card-bg: var(--solid-fill); --card-shadow: none; --card-blur: none; --card-outline: 1px solid var(--solid-outline); } }
+@media (prefers-reduced-motion: reduce) { :root { --duration-base: var(--duration-quick); --duration-slow: var(--duration-quick); --duration-deliberate: var(--duration-quick); --duration-ambient: var(--duration-quick); } }

@@ -8,11 +8,18 @@ One design system for the car, the app and the website. This file is the referen
 
 ## 1. The idea
 
-Consistency is the point of the task. The brand book is light and the car is dark, so the system has to make both feel like one family.
+Consistency is the point of the task. The brand book is light and the car is glass, so the system has to make both feel like one family.
 
-- **Three modes:** Light, Dark and Bentley Glass (Glass for short). The switch is sun, moon and the Bentley B. Glass is dark only.
+- **One system, three themes (16 Dec).** Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave. Each theme has a job:
+  - **Light = the Brand Book.** Bentley Green #183319 and Heritage White #DCD8C0 on white. Paper, soft shadow.
+  - **Glass = leads.** How the car looks today, and the app default. Glass on black with light streaks.
+  - **Dark = flat and accessible.** The web's dark slices, and the app fallback when iOS Reduce Transparency (or Android's equivalent) is on. No blur, no transparency. It is no longer the black car style: the car is glass.
+- **The app follows the phone.** Phone in dark mode gives Glass, phone in light mode gives Light. The owner can override it. Reduce Transparency swaps Glass for Dark.
+- **The web is built from slices.** Each slice is Light, Dark or Glass, on desktop and mobile.
+- **The Curation Engine sits on every theme.** Bentley, Comfort, Sport and Refresh (car only: Dirt and Trail, Snow and Grass). The mood changes the light and the accent, never the legibility.
+- The switch is sun (Light), the Bentley B (Glass) and moon (Dark).
 - **Two experiences, not touch points:** Brand is choosing a Bentley (brochure, website, configurator). Vehicle is owning one (HMI and Kombi, the connected car app, the watch, phone widgets).
-- **One rule ties them:** anything dark uses the car's components and surfaces. Put the app or the website into Dark and it matches the car. Light uses the brand components. There is no Brand / Vehicle toggle.
+- *Superseded 16 Dec:* "Glass is dark only" and "anything dark uses the car's components and surfaces". Glass is now the car's look; Dark is the flat, accessible theme.
 
 ## 2. Primitives
 
@@ -24,19 +31,23 @@ Consistency is the point of the task. The brand book is light and the car is dar
 | **Text colour** | Black on light, white on dark. No grey for labels, values or descriptions: build hierarchy with size and weight. |
 | **Type** | Bentley (Light and Regular), Bentley Expanded for small caps labels. Web: Display 104/104, H1 64/68, H2 40/46, H3 24/32, Body 18/28, Label 14/20 caps. App: Display 44/48, H1 32/38, H2 20/26, Body 17/24, Label 13/16 caps. In-car: Display 112/120, H1 64/72, H2 44/52, Body 32/44, Label 28/36 caps. |
 | **Icons** | The library only (`web/src/icon-paths.js`, Figma "Icon Library" board on the FINAL Design System page). 24 px box, 1 px line at any size. Add to the Figma library first, then the site. |
-| **Motion** | Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, bentley, linear. Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade. |
+| **Motion** | One set for the car, the app and the web. Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, ambient, linear (`design-system/tokens.json`, site page Motion). Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade at quick. |
 
 ## 3. Surfaces: three cards
 
-One card per mode. Every card in the system draws from the same tokens (`--card-bg`, `--card-shadow`, `--card-raised-shadow`, `--card-blur` in `web/src/bb.css`).
+One card per theme. Every card in the system draws from the same tokens (`--card-bg`, `--card-shadow`, `--card-blur`; source `surface` in `design-system/tokens.json`, generated into `design-system/code/web/bentley-tokens.css` as `[data-surface="paper|glass|solid"]`).
 
-| Mode | Background | Card | Card raised |
+| Theme | Background | Card | Card raised |
 |---|---|---|---|
-| **White** | `#FFFFFF` | White on white, with a shadow: `0 1 2 #040404 3%, 0 8 24 #040404 5%` | Deeper shadow: `0 2 4 3%, 0 16 48 7%` |
-| **Black** | `#040404`, lit by the drive mode | The dark tile, the car's card: white 7% to 2% top to bottom, blur 24, a shine along the top edge | The same tile with a stronger shine |
-| **Glass** | `#050505` with the haze: heavy blurred light behind everything | Frosted block: white 13% to 3.5%, blur 28, saturate 160%, a subtle top shine | The same block with a stronger shine |
+| **Light** | `#FFFFFF` | Paper: white on white with a soft shadow, `0 1 2 #040404 3%, 0 8 24 #183319 8%` | Deeper shadow |
+| **Glass** | `#040404` lit by light streaks in the mood colour | Glass, aligned to the widget library (BY-26 712-1524): Black at 22% (`glass-fill`), background blur 24 with saturate 140% (`glass-blur`), a soft sheen (white 10% at the top to 0, `glass-sheen`), a bright specular inner edge along the top (white 55%, `glass-specular`), outline none by default and 10% at most (`glass-outline`), shadow below only | Black at 48% (`glass-fill-raised`): alerts, toasts, sheets |
+| **Dark** | `#040404`, flat | The solid tile: Ink 100 `#181714`, a 10% edge, no blur, no transparency (`solid-fill`) | The same tile |
 
-Glass rules: light bleeds through every block, so there is always some transparency. No outlines, no dark ring around a block, the shadow falls below only. White is the only flat app.
+Glass rules: light bleeds through every block, so there is always some transparency. No outlines (10% at most where one is needed), no dark ring around a block, the shadow falls below only. Dark and Light are flat. With Reduce Transparency on, Glass falls back to Dark.
+
+*Superseded 16 Dec:* the Glass card was white 13% to 3.5%, blur 28, saturate 160%; the Black card (white 7% to 2%) was the car's card. The car now uses the Glass card.
+
+**Bentley glass and iOS glass.** Shared: layering, background blur, a solid fallback with Reduce Transparency. Different: Bentley glass is tinted black (22%), has a specular top edge rather than a refracting rim, square corners, carries the mood, and works on Android and the web too because the system draws it. Native iOS bars keep Apple's glass. Site page: Bentley glass and iOS glass.
 
 ## 4. Components
 
@@ -57,13 +68,14 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **Kombi camera area:** Jake's shape (Figma 839:188858), grey at 20%, no outline, wherever the Kombi is drawn. The Kombi's range, time, mode and gear are components too (Screen Furniture).
 - **Drive mode rings** are the glass ring: a 2.5 px stroke of white light that brightens and fades round the circle, never a flat outline.
 - **Widgets hug:** 520 wide, as tall as what is in them.
+- **Widget library (16 Dec, Figma BY-26 712-1524, site page Widget library).** One library for the car and the app. Groups: Drive (Navigation S/M/L, Range and charge S/M, Trip energy, Next appointment, Charge limit, Scheduled charging), Comfort (Cabin, Climate, Massage, Air quality), Curation (Curation mood S/M, Prepare my Torcal L, Fragrance, Crystal light, Wellbeing), Media and people (Now playing M/L, Favourites, Phone), Car and home (Torcal L, Tyres, Service, Weather at destination, Home gate, Location M/L). Themes Light, Glass, Dark. Sizes S (1 x 1, 175), M (2 x 1, 370 x 175), L (2 x 2, 370); the car uses native car-size components. Anatomy: icon, label, one value, one line of context, one action. Labels in sentence case.
 - **In the car a part is the system part at 1.5:** scale it, so the text scales with it. Never stretch it.
 - **Labels** (was Environment): dock item, launcher item, hotspot marker.
 - **Doors diagram** uses the top-down render of the car in every mode.
 - **Climate strip** follows Figma 534:32576.
-- **Car:** Dark and Glass are the designed modes. The in-car components also exist in Light (the daylight theme), so the light car in the examples is built from components too.
+- **Car:** Glass is the car's theme. The in-car components also exist in Light (the daylight theme). *Superseded 16 Dec: "Dark and Glass are the designed modes".*
 - **App nav bar:** four variants: Large, Standard, Top Level (no back button) and Title Only. The buttons and the tab bar sit on Apple's glass exactly as the iOS kit draws it (two layers, Fill + Shadow and Glass Effect; no stroke), in Light, Dark and Glass. It is its own component, iOS Glass. In Dark the header has no fill. On Android the gesture bar carries the fill of the navigation bar above it. Titles are all caps in Bentley Light. The Dashboard has no header, only the status bar. A page with nothing to act on shows its title alone (Notifications has no search or bell). In Glass the header has no fill. The tab bar is frosted (background blur 24) so content blurs as it passes under.
-- **App:** Light is flat. Dark follows the car (lit black screen, dark tiles). Glass follows the car glass. Native iOS and Android bars stay as the platform draws them.
+- **App:** follows the phone (dark gives Glass, light gives Light, the owner can override). Light is paper. Glass follows the car glass. Dark is the flat fallback for Reduce Transparency. Native iOS and Android bars stay as the platform draws them. *Superseded 16 Dec: "Dark follows the car (lit black screen, dark tiles)".*
 - **Ask Bentley:** the assistant is a crystal orb in three states: Default, Thinking (two arcs of light), Speaking (rings rippling out). Jake's artwork, 400 x 400 with the orb centred; the black behind it is taken out of the files and the edge feathered in a circle. It sits on a dark surface, in every mode, and the drive mode colours the glow behind it. In the app, talking to it is a dark screen: what you said, the orb, what it says, then the replies as buttons.
 - **Page indicator:** dashes, not dots. In-car 32 x 4 with an 8 gap, app 16 x 2 with a 4 gap, radius 0. The current page is 100% opacity, the others 30%.
 - **Glass uses the glass buttons (15 Dec).** Every glass component, including a glass card, an alert, a sheet and a frosted panel over an image, uses the Glass button set (`Buttons / Glass`).
@@ -76,6 +88,8 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **Everything used in a screen lives in the system.** No private one-off components. If a part is missing, add it to the system first (Figma master and a page on the site), then use it.
 
 - **Never scaled.** Examples and specimens are drawn at real size. A page never shrinks a component with a transform: a 1 px outline must land on a whole pixel. The Surfaces examples are columns of 520 that wrap to fit the page, and they use each component at its own size (no local restyling; a part only takes the width of its cell).
+
+- **Part 2 materials [Proposal] (16 Dec).** Four surface directions, each in Light and Glass, all text AA (checked by `scripts/check.py`): Glass (cut crystal), Metal, Wood and copper, Solid (no material; renamed from Flat). Tokens `material-*` in `design-system/tokens.json`. Same layout and widgets in every direction; only the card surface changes.
 
 ## 5. Site structure
 
@@ -107,7 +121,7 @@ One page, "FINAL Design System" (735:112575). It matches the site one to one: sa
 
 ## 7. Writing
 
-British English. No em dashes. No middle dots as separators. Bentley voice: simple, confident, authentic (skill: `bentley-writing`).
+British English. No em dashes. No middle dots as separators. Bentley voice: simple, confident, authentic (skill: `bentley-writing`). Uppercase only for navigation, buttons and retailer names: labels, kickers, chips and widget titles are sentence case. The Brand Book rules are in `docs/brand-book-rules.md`; the audit of this system against them is `docs/brand-book-audit.md`.
 
 ## 8. When a request breaks the system
 

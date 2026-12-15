@@ -473,6 +473,144 @@ val DaylightScheme = BentleyColors(
     telltaleWhite = Color(0xFFFFFFFF)
 )
 
+val DaylightComfortScheme = BentleyColors(
+    surfaceCanvas = Color(0xFFFFFFFF),
+    surfaceRaised = Color(0xFFFBFAF5),
+    surfaceOverlay = Color(0xFFFFFFFF),
+    surfaceSunken = Color(0xFFF1EFE3),
+    surfaceInverse = Color(0xFF183319),
+    strokeHairline = Color(0xFFC2BEAA),
+    strokeStrong = Color(0xFF5D5B52),
+    textPrimary = Color(0xFF040404),
+    textSecondary = Color(0xFF414039),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFFFFFFFF),
+    accent = Color(0xFFC43C00),
+    accentSubtle = Color(0xFFFDEEE6),
+    textOnAccent = Color(0xFFFFFFFF),
+    accentNeonStart = Color(0xFFC43C00),
+    accentNeonEnd = Color(0xFFC45200),
+    accentSwitchStart = Color(0xFFC43C00),
+    accentSwitchEnd = Color(0xFFC45200),
+    switchKnob = Color(0xFFFFFFFF),
+    accentStrong = Color(0xFFB83A00),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF991902),
+    accentDeep = Color(0xFF991902),
+    actionPrimary = Color(0xFF183319),
+    actionPrimaryPressed = Color(0xFF0F2210),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x0D040404),
+    frostedSoft = Color(0x08040404),
+    frostedStrong = Color(0x17040404),
+    focusRing = Color(0xFFC43C00),
+    statusSuccess = Color(0xFF007D38),
+    statusWarning = Color(0xFF946300),
+    statusError = Color(0xFFD32021),
+    statusInfo = Color(0xFF2563E3),
+    gaugeTrack = Color(0xFFF1EFE3),
+    gaugeTick = Color(0xFF7D7B6F),
+    gaugeNeedle = Color(0xFFC43C00),
+    gaugeRedline = Color(0xFFD32021),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleYellow = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val DaylightSportScheme = BentleyColors(
+    surfaceCanvas = Color(0xFFFFFFFF),
+    surfaceRaised = Color(0xFFFBFAF5),
+    surfaceOverlay = Color(0xFFFFFFFF),
+    surfaceSunken = Color(0xFFF1EFE3),
+    surfaceInverse = Color(0xFF183319),
+    strokeHairline = Color(0xFFC2BEAA),
+    strokeStrong = Color(0xFF5D5B52),
+    textPrimary = Color(0xFF040404),
+    textSecondary = Color(0xFF414039),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFFFFFFFF),
+    accent = Color(0xFF2A44D0),
+    accentSubtle = Color(0xFFECEFFC),
+    textOnAccent = Color(0xFFFFFFFF),
+    accentNeonStart = Color(0xFF2A44D0),
+    accentNeonEnd = Color(0xFF3858E8),
+    accentSwitchStart = Color(0xFF2A44D0),
+    accentSwitchEnd = Color(0xFF3858E8),
+    switchKnob = Color(0xFFFFFFFF),
+    accentStrong = Color(0xFF23339E),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF13207A),
+    accentDeep = Color(0xFF13207A),
+    actionPrimary = Color(0xFF183319),
+    actionPrimaryPressed = Color(0xFF0F2210),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x0D040404),
+    frostedSoft = Color(0x08040404),
+    frostedStrong = Color(0x17040404),
+    focusRing = Color(0xFF2A44D0),
+    statusSuccess = Color(0xFF007D38),
+    statusWarning = Color(0xFF946300),
+    statusError = Color(0xFFD32021),
+    statusInfo = Color(0xFF2563E3),
+    gaugeTrack = Color(0xFFF1EFE3),
+    gaugeTick = Color(0xFF7D7B6F),
+    gaugeNeedle = Color(0xFF2A44D0),
+    gaugeRedline = Color(0xFFD32021),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleYellow = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
+val DaylightRefreshScheme = BentleyColors(
+    surfaceCanvas = Color(0xFFFFFFFF),
+    surfaceRaised = Color(0xFFFBFAF5),
+    surfaceOverlay = Color(0xFFFFFFFF),
+    surfaceSunken = Color(0xFFF1EFE3),
+    surfaceInverse = Color(0xFF183319),
+    strokeHairline = Color(0xFFC2BEAA),
+    strokeStrong = Color(0xFF5D5B52),
+    textPrimary = Color(0xFF040404),
+    textSecondary = Color(0xFF414039),
+    textTertiary = Color(0xFF7D7B6F),
+    textInverse = Color(0xFFFFFFFF),
+    accent = Color(0xFF2A7D1E),
+    accentSubtle = Color(0xFFEBF5E8),
+    textOnAccent = Color(0xFFFFFFFF),
+    accentNeonStart = Color(0xFF2A7D1E),
+    accentNeonEnd = Color(0xFF2F7A23),
+    accentSwitchStart = Color(0xFF2A7D1E),
+    accentSwitchEnd = Color(0xFF2F7A23),
+    switchKnob = Color(0xFFFFFFFF),
+    accentStrong = Color(0xFF2D6A22),
+    textOnNeon = Color(0xFFFFFFFF),
+    accentSecondary = Color(0xFF0F3A12),
+    accentDeep = Color(0xFF0F3A12),
+    actionPrimary = Color(0xFF183319),
+    actionPrimaryPressed = Color(0xFF0F2210),
+    textOnAction = Color(0xFFFFFFFF),
+    frosted = Color(0x0D040404),
+    frostedSoft = Color(0x08040404),
+    frostedStrong = Color(0x17040404),
+    focusRing = Color(0xFF2A7D1E),
+    statusSuccess = Color(0xFF007D38),
+    statusWarning = Color(0xFF946300),
+    statusError = Color(0xFFD32021),
+    statusInfo = Color(0xFF2563E3),
+    gaugeTrack = Color(0xFFF1EFE3),
+    gaugeTick = Color(0xFF7D7B6F),
+    gaugeNeedle = Color(0xFF2A7D1E),
+    gaugeRedline = Color(0xFFD32021),
+    telltaleRed = Color(0xFFF2453D),
+    telltaleYellow = Color(0xFFFFB020),
+    telltaleGreen = Color(0xFF3FCF6E),
+    telltaleBlue = Color(0xFF3D7DFF),
+    telltaleWhite = Color(0xFFFFFFFF)
+)
+
 object BentleySpacing {
     val Space05 = 2.dp
     val Space1 = 4.dp
@@ -495,6 +633,20 @@ object BentleyMotion {
     const val DurationInstant = 100
     const val DurationQuick = 200
     const val DurationBase = 320
-    const val DurationSlow = 480
+    const val DurationSlow = 560
+    const val DurationDeliberate = 800
     const val DurationAmbient = 1200
 }
+
+// Glass card (16 Dec). Android has no system glass: draw it with RenderEffect blur (API 31+), else fall back to Solid.
+object BentleyGlass {
+    val Fill = Color(0x38040404)
+    val Blur = 24.dp
+    val SheenTop = Color(0x1AFFFFFF)
+    val Specular = Color(0x8CFFFFFF)
+    val OutlineMax = Color(0x1AFFFFFF)
+    val SolidFill = Color(0xFF181714)
+}
+enum class BentleyThemeRole { Light, Glass, Dark }
+fun resolveThemeRole(darkTheme: Boolean, reduceTransparency: Boolean, override: BentleyThemeRole? = null): BentleyThemeRole =
+    override ?: if (!darkTheme) BentleyThemeRole.Light else if (reduceTransparency) BentleyThemeRole.Dark else BentleyThemeRole.Glass

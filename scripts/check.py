@@ -17,3 +17,18 @@ for theme in th:
     if r<mn: bad+=1; print("FAIL",theme,a,b,round(r,2),mn)
 print("fails",bad)
 for theme in th: print(theme, res('accent',theme), res('surface-raised',theme), round(C(res('accent',theme)).contrast(C(res('surface-raised',theme))),2))
+# Part 2 materials [Proposal]: text on each material's composited base, AA 4.5:1 (16 Dec).
+mb=0
+for m in t.get('material',{}).get('tokens',[]):
+    r=C(m['text']).contrast(C(m['base']))
+    if r<4.5: mb+=1; print("FAIL material",m['name'],round(r,2))
+print("material fails",mb,"of",len(t.get('material',{}).get('tokens',[])))
+# Glass: white text on the glass fill over the lit canvas (black lifted by a light streak to 30% white, the brightest the system draws behind text).
+if 'surface' in t:
+    sv={x['name']:x['value'] for x in t['surface']['tokens']}
+    a=float(re.findall(r'[\d.]+',sv['glass-fill'])[3]); lit=C('srgb',[.30,.30,.30]); blk=C('#040404')
+    comp=C('srgb',[lit['r']*(1-a)+blk['r']*a, lit['g']*(1-a)+blk['g']*a, lit['b']*(1-a)+blk['b']*a])
+    r=C('#ffffff').contrast(comp); print("glass text on lit canvas", round(r,2), "PASS" if r>=4.5 else "FAIL")
+    bad+=0 if r>=4.5 else 1
+bad+=mb
+sys.exit(1 if bad else 0)

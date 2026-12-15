@@ -13,7 +13,7 @@ The Brand Core describes Bentley as fusing contrasting qualities: performance an
 1. **One brand, many surfaces.** The four primary colours, the Bentley typeface and a shared motion language are fixed everywhere. Layout, density and type size adapt to each platform.
 2. **Mood changes light, never legibility.** Curation Engine modes change only the accent family (`accent`, `gauge-needle`, `focus-ring`, `glow-accent`). Text, surfaces and primary actions stay fixed, so every mode passes contrast checks by construction.
 3. **Effortless first.** One clear primary action per view. Status is prioritised, not dumped. Information the driver needs is never smaller than `car-body`.
-4. **Crafted, not decorated.** Small radii, hairlines rather than heavy borders, Light-weight display type, real photography. No AI-generated imagery (a Brand Book rule).
+4. **Crafted, not decorated.** Square edges, light rather than borders, Light-weight display type, real photography. No AI imagery in the real product (a Brand Book rule).
 
 ## Colour
 
@@ -35,17 +35,20 @@ The Brand Book says primary colours form the base of digital designs. Its separa
 - **ink-0 to ink-400**: warm near-blacks for raised layers on dark. `ink-0` *is* Black.
 - **signal-***: status colours, distinct in lightness as well as hue. They replace the lime green and default reds in the current Kombi and app.
 
-### Themes
+### Themes (16 Dec)
 
-| Theme | Where | What changes |
-|---|---|---|
-| **Bentley** (default) | In-car, app dark mode | The base. Heritage White accent on OLED black. |
-| **Comfort** | In-car Curation mode | Accent becomes warm amber `mood-comfort`. |
-| **Sport** | In-car Curation mode | Accent becomes ember `mood-sport`. |
-| **Refresh** | In-car Curation mode | Accent becomes cool aqua `mood-refresh`. |
-| **Daylight** | App and web light mode | Warm off-white canvas, Bentley Green actions. |
+One design system, three themes. Each has a job:
 
-The four Curation modes match the Torcal's published Bentley, Comfort, Sport and Refresh modes. The mood colours are proposals to be matched to the cabin's actual lighting values. Switching mode cross-fades the accent tokens over `duration-ambient` with `ease-ambient`, in step with the ambient lighting.
+| Theme | Job | Where | Surface |
+|---|---|---|---|
+| **Light** | The Brand Book: Bentley Green #183319 and Heritage White #DCD8C0 on white | Web light slices; the app when the phone is in light mode | Paper, soft shadow |
+| **Glass** | Leads. How the car looks today, and the app default | The car; the app when the phone is in dark mode; web glass slices | Glass on black with light streaks |
+| **Dark** | Flat and accessible | Web dark slices; the app fallback when iOS Reduce Transparency (or Android's equivalent) is on | Solid tile, no blur, no transparency |
+
+- **The app follows the phone:** dark gives Glass, light gives Light, and the owner can override it. Reduce Transparency swaps Glass for Dark.
+- **The web is built from slices:** each slice is Light, Dark or Glass, on desktop and mobile.
+- **The Curation Engine sits on every theme.** Modes Bentley, Comfort, Sport and Refresh (Refresh means more fresh air and brighter light); car only, Dirt and Trail and Snow and Grass. The mood changes the light and the accent, never the legibility. In `tokens.json` the colour themes are `bentley` to `snow-grass` (Glass and Dark share them) and `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` (Light). Switching mode cross-fades the accent tokens over `duration-ambient` with `ease-ambient`.
+- *Superseded 16 Dec:* "Bentley (default): in-car, app dark mode" as a dark theme. Dark is no longer the black car style; the car is glass.
 
 ### Semantic tokens: use these in components
 
@@ -58,7 +61,7 @@ Components never reference primitives such as `green-600`. They use the semantic
 - **Status:** `status-success`, `status-warning`, `status-error`, `status-info`. Always pair with an icon or label, never colour alone.
 - **Gauges:** `gauge-track`, `gauge-tick`, `gauge-needle`, `gauge-redline`
 
-**Accessibility:** every text pair meets WCAG 4.5:1 and every control, focus ring, status and needle pair meets 3:1, in all five themes. These are checked automatically whenever tokens change.
+**Accessibility:** every text pair meets WCAG 4.5:1 and every control, focus ring, status and needle pair meets 3:1, in every theme and mood, and text passes 4.5:1 on every Part 2 material. These are checked automatically whenever tokens change (`python3 scripts/check.py design-system/tokens.json`).
 
 ## Typography
 
@@ -66,7 +69,7 @@ Components never reference primitives such as `green-600`. They use the semantic
 
 > Font files still to be added from the Brand Book download. Until then, previews fall back to Gill Sans or Helvetica Neue. Licence: the typeface is reserved for official Bentley use.
 
-**Rules [Brand book]:** sentence case for headlines (title case where appropriate). Keep headlines short and avoid widows. **Uppercase only for navigation, buttons and retailer names.** The `*-label` styles are the only uppercase styles, with letter spacing.
+**Rules [Brand book]:** sentence case for headlines (title case where appropriate). Keep headlines short and avoid widows. **Uppercase only for navigation, buttons and retailer names.** The `*-label` styles are the only uppercase styles, used for buttons and navigation only; labels, chips and widget titles are sentence case. Full rules: `docs/brand-book-rules.md`.
 
 **Scales [Proposal]:** one typeface, three platform scales.
 
@@ -84,25 +87,34 @@ In-car sizes are for the 1668 x 1592 px centre display at about 188 ppi, viewed 
 ## Spacing, radius and layout
 
 - **Spacing:** a 4px base (`space-1` = 4px up to `space-24` = 96px). In-car layouts use 24px and above.
-- **Radius:** tailored, not soft. `radius-sm` (4px) for buttons and inputs, `radius-md` (8px) for cards and in-car widgets, `radius-lg` (16px) for sheets. Pills are for toggles and tracks only. The diamond motif appears as 45-degree facets in component details, not as rounded corners.
+- **Radius:** 0 on every surface and control (`radius-none`). `radius-full` only where round is the meaning: switches, radios, dots, the play control.
 - **Touch targets:** `incar-touch-min` 96px (about 13mm) for use on the move; `app-touch-min` 44pt.
 - **Canvases:** `incar-display-width` / `incar-display-height` 1668 x 1592; `incar-margin` 48px; `web-content-max` 1440px, with photography allowed to bleed past it.
 
-## Elevation and light
+## Surfaces: one card per theme
 
-On dark themes, depth comes from surface lightness (`ink-0` to `ink-200`) and hairlines, not drop shadows. Shadows are invisible on OLED and look cheap. Active elements get a soft bloom, `glow-accent`, which follows the mood: the UI echoes the cabin's light. Daylight uses `elevation-1` and `elevation-2`.
+- **Light:** paper. White on white, `paper-shadow` (soft, tinted Bentley Green).
+- **Glass:** aligned to the widget library (Figma BY-26 712-1524). `glass-fill` Black at 22%, `glass-blur` 24 with `glass-saturate` 140%, `glass-sheen` (white 10% at the top fading to nothing), `glass-specular` (a bright inner edge along the top), outline none by default and 10% at most (`glass-outline`), `glass-shadow` below only. Alerts, toasts and sheets use `glass-fill-raised` (48%).
+- **Dark:** `solid-fill` Ink 100 with a 10% edge. No blur, no transparency.
+- Active elements get a soft bloom, `glow-accent`, which follows the mood.
+
+### Part 2 materials [Proposal]
+
+Four surface directions, each in Light and Glass: Glass (cut crystal), Metal, Wood and copper, Solid (no material, renamed from Flat). Tokens `material-<direction>-<light|glass>` with fill, edge and text. Every text pair passes AA 4.5:1 on its material, checked by `scripts/check.py`.
 
 ## Motion
 
-The same timing on every platform:
+One set of timings for the car, the app and the web:
 
-- `duration-instant` 100ms (press) · `duration-quick` 200ms (hover) · `duration-base` 320ms (transitions) · `duration-slow` 480ms (sheets) · `duration-ambient` 1200ms (mood changes)
+- `duration-instant` 100ms (press), `duration-quick` 200ms (small changes), `duration-base` 320ms (transitions), `duration-slow` 560ms (sheets, large surfaces), `duration-deliberate` 800ms (hero moments), `duration-ambient` 1200ms (mood changes)
+- Nothing appears instantly. Toasts rise from the foot, sheets slide up, alerts fade in.
 - `ease-standard` is the default: a quick start and a long, effortless settle. `ease-ambient` is for mood cross-fades and needle sweeps.
-- Motion respects reduce-motion settings on every platform; ambient fades become instant.
+- Motion respects reduce-motion settings on every platform: every movement becomes a short fade at `duration-quick`.
+- The same timings in the car, the app and the web. See the site's Motion page.
 
 ## Voice in the interface [Brand book]
 
-Explorer archetype: simple, confident, authentic. Write as if talking face to face. Avoid clichés such as "luxury" and "peerless". "Extraordinary" is the brand promise: use it on its own and never swap in a synonym.
+Explorer archetype: simple, confident, authentic. Write as if talking face to face. Banned words and clichés are listed in `docs/brand-book-rules.md` (section 7). "Extraordinary" is the brand promise: use it on its own and never swap in a synonym.
 
 ## Imagery [Brand book]
 

@@ -327,7 +327,7 @@ struct BentleyTheme {
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
     )
-    static let dirt-trail = BentleyTheme(
+    static let dirtTrail = BentleyTheme(
         surfaceCanvas: Color(red: 0.016, green: 0.016, blue: 0.016),
         surfaceRaised: Color(red: 0.094, green: 0.090, blue: 0.078),
         surfaceOverlay: Color(red: 0.129, green: 0.125, blue: 0.114),
@@ -372,7 +372,7 @@ struct BentleyTheme {
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
     )
-    static let snow-grass = BentleyTheme(
+    static let snowGrass = BentleyTheme(
         surfaceCanvas: Color(red: 0.016, green: 0.016, blue: 0.016),
         surfaceRaised: Color(red: 0.094, green: 0.090, blue: 0.078),
         surfaceOverlay: Color(red: 0.129, green: 0.125, blue: 0.114),
@@ -462,6 +462,141 @@ struct BentleyTheme {
         telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
         telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
     )
+    static let daylightComfort = BentleyTheme(
+        surfaceCanvas: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceRaised: Color(red: 0.984, green: 0.980, blue: 0.961),
+        surfaceOverlay: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceSunken: Color(red: 0.945, green: 0.937, blue: 0.890),
+        surfaceInverse: Color(red: 0.094, green: 0.200, blue: 0.098),
+        strokeHairline: Color(red: 0.761, green: 0.745, blue: 0.667),
+        strokeStrong: Color(red: 0.365, green: 0.357, blue: 0.322),
+        textPrimary: Color(red: 0.016, green: 0.016, blue: 0.016),
+        textSecondary: Color(red: 0.255, green: 0.251, blue: 0.224),
+        textTertiary: Color(red: 0.490, green: 0.482, blue: 0.435),
+        textInverse: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accent: Color(red: 0.769, green: 0.235, blue: 0.000),
+        accentSubtle: Color(red: 0.992, green: 0.933, blue: 0.902),
+        textOnAccent: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentNeonStart: Color(red: 0.769, green: 0.235, blue: 0.000),
+        accentNeonEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        accentSwitchStart: Color(red: 0.769, green: 0.235, blue: 0.000),
+        accentSwitchEnd: Color(red: 0.769, green: 0.322, blue: 0.000),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentStrong: Color(red: 0.722, green: 0.227, blue: 0.000),
+        textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentSecondary: Color(red: 0.600, green: 0.098, blue: 0.008),
+        accentDeep: Color(red: 0.600, green: 0.098, blue: 0.008),
+        actionPrimary: Color(red: 0.094, green: 0.200, blue: 0.098),
+        actionPrimaryPressed: Color(red: 0.059, green: 0.133, blue: 0.063),
+        textOnAction: Color(red: 1.000, green: 1.000, blue: 1.000),
+        frosted: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.051),
+        frostedSoft: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.031),
+        frostedStrong: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.090),
+        focusRing: Color(red: 0.769, green: 0.235, blue: 0.000),
+        statusSuccess: Color(red: 0.000, green: 0.490, blue: 0.220),
+        statusWarning: Color(red: 0.580, green: 0.388, blue: 0.000),
+        statusError: Color(red: 0.827, green: 0.125, blue: 0.129),
+        statusInfo: Color(red: 0.145, green: 0.388, blue: 0.890),
+        gaugeTrack: Color(red: 0.945, green: 0.937, blue: 0.890),
+        gaugeTick: Color(red: 0.490, green: 0.482, blue: 0.435),
+        gaugeNeedle: Color(red: 0.769, green: 0.235, blue: 0.000),
+        gaugeRedline: Color(red: 0.827, green: 0.125, blue: 0.129),
+        telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
+        telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
+        telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
+    )
+    static let daylightSport = BentleyTheme(
+        surfaceCanvas: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceRaised: Color(red: 0.984, green: 0.980, blue: 0.961),
+        surfaceOverlay: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceSunken: Color(red: 0.945, green: 0.937, blue: 0.890),
+        surfaceInverse: Color(red: 0.094, green: 0.200, blue: 0.098),
+        strokeHairline: Color(red: 0.761, green: 0.745, blue: 0.667),
+        strokeStrong: Color(red: 0.365, green: 0.357, blue: 0.322),
+        textPrimary: Color(red: 0.016, green: 0.016, blue: 0.016),
+        textSecondary: Color(red: 0.255, green: 0.251, blue: 0.224),
+        textTertiary: Color(red: 0.490, green: 0.482, blue: 0.435),
+        textInverse: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accent: Color(red: 0.165, green: 0.267, blue: 0.816),
+        accentSubtle: Color(red: 0.925, green: 0.937, blue: 0.988),
+        textOnAccent: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentNeonStart: Color(red: 0.165, green: 0.267, blue: 0.816),
+        accentNeonEnd: Color(red: 0.220, green: 0.345, blue: 0.910),
+        accentSwitchStart: Color(red: 0.165, green: 0.267, blue: 0.816),
+        accentSwitchEnd: Color(red: 0.220, green: 0.345, blue: 0.910),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentStrong: Color(red: 0.137, green: 0.200, blue: 0.620),
+        textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentSecondary: Color(red: 0.075, green: 0.125, blue: 0.478),
+        accentDeep: Color(red: 0.075, green: 0.125, blue: 0.478),
+        actionPrimary: Color(red: 0.094, green: 0.200, blue: 0.098),
+        actionPrimaryPressed: Color(red: 0.059, green: 0.133, blue: 0.063),
+        textOnAction: Color(red: 1.000, green: 1.000, blue: 1.000),
+        frosted: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.051),
+        frostedSoft: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.031),
+        frostedStrong: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.090),
+        focusRing: Color(red: 0.165, green: 0.267, blue: 0.816),
+        statusSuccess: Color(red: 0.000, green: 0.490, blue: 0.220),
+        statusWarning: Color(red: 0.580, green: 0.388, blue: 0.000),
+        statusError: Color(red: 0.827, green: 0.125, blue: 0.129),
+        statusInfo: Color(red: 0.145, green: 0.388, blue: 0.890),
+        gaugeTrack: Color(red: 0.945, green: 0.937, blue: 0.890),
+        gaugeTick: Color(red: 0.490, green: 0.482, blue: 0.435),
+        gaugeNeedle: Color(red: 0.165, green: 0.267, blue: 0.816),
+        gaugeRedline: Color(red: 0.827, green: 0.125, blue: 0.129),
+        telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
+        telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
+        telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
+    )
+    static let daylightRefresh = BentleyTheme(
+        surfaceCanvas: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceRaised: Color(red: 0.984, green: 0.980, blue: 0.961),
+        surfaceOverlay: Color(red: 1.000, green: 1.000, blue: 1.000),
+        surfaceSunken: Color(red: 0.945, green: 0.937, blue: 0.890),
+        surfaceInverse: Color(red: 0.094, green: 0.200, blue: 0.098),
+        strokeHairline: Color(red: 0.761, green: 0.745, blue: 0.667),
+        strokeStrong: Color(red: 0.365, green: 0.357, blue: 0.322),
+        textPrimary: Color(red: 0.016, green: 0.016, blue: 0.016),
+        textSecondary: Color(red: 0.255, green: 0.251, blue: 0.224),
+        textTertiary: Color(red: 0.490, green: 0.482, blue: 0.435),
+        textInverse: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accent: Color(red: 0.165, green: 0.490, blue: 0.118),
+        accentSubtle: Color(red: 0.922, green: 0.961, blue: 0.910),
+        textOnAccent: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentNeonStart: Color(red: 0.165, green: 0.490, blue: 0.118),
+        accentNeonEnd: Color(red: 0.184, green: 0.478, blue: 0.137),
+        accentSwitchStart: Color(red: 0.165, green: 0.490, blue: 0.118),
+        accentSwitchEnd: Color(red: 0.184, green: 0.478, blue: 0.137),
+        switchKnob: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentStrong: Color(red: 0.176, green: 0.416, blue: 0.133),
+        textOnNeon: Color(red: 1.000, green: 1.000, blue: 1.000),
+        accentSecondary: Color(red: 0.059, green: 0.227, blue: 0.071),
+        accentDeep: Color(red: 0.059, green: 0.227, blue: 0.071),
+        actionPrimary: Color(red: 0.094, green: 0.200, blue: 0.098),
+        actionPrimaryPressed: Color(red: 0.059, green: 0.133, blue: 0.063),
+        textOnAction: Color(red: 1.000, green: 1.000, blue: 1.000),
+        frosted: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.051),
+        frostedSoft: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.031),
+        frostedStrong: Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.090),
+        focusRing: Color(red: 0.165, green: 0.490, blue: 0.118),
+        statusSuccess: Color(red: 0.000, green: 0.490, blue: 0.220),
+        statusWarning: Color(red: 0.580, green: 0.388, blue: 0.000),
+        statusError: Color(red: 0.827, green: 0.125, blue: 0.129),
+        statusInfo: Color(red: 0.145, green: 0.388, blue: 0.890),
+        gaugeTrack: Color(red: 0.945, green: 0.937, blue: 0.890),
+        gaugeTick: Color(red: 0.490, green: 0.482, blue: 0.435),
+        gaugeNeedle: Color(red: 0.165, green: 0.490, blue: 0.118),
+        gaugeRedline: Color(red: 0.827, green: 0.125, blue: 0.129),
+        telltaleRed: Color(red: 0.949, green: 0.271, blue: 0.239),
+        telltaleYellow: Color(red: 1.000, green: 0.690, blue: 0.125),
+        telltaleGreen: Color(red: 0.247, green: 0.812, blue: 0.431),
+        telltaleBlue: Color(red: 0.239, green: 0.490, blue: 1.000),
+        telltaleWhite: Color(red: 1.000, green: 1.000, blue: 1.000)
+    )
 }
 
 enum BentleySpacing {
@@ -486,8 +621,25 @@ enum BentleyMotion {
     static let durationInstant: Double = 0.1
     static let durationQuick: Double = 0.2
     static let durationBase: Double = 0.32
-    static let durationSlow: Double = 0.48
+    static let durationSlow: Double = 0.56
+    static let durationDeliberate: Double = 0.8
     static let durationAmbient: Double = 1.2
     static let easeStandard = Animation.timingCurve(0.2, 0, 0, 1, duration: 0.32)
     static let easeAmbient = Animation.timingCurve(0.65, 0, 0.35, 1, duration: 1.2)
+}
+
+/// Glass card (16 Dec): Black at 22%, blur 24, sheen, specular top edge, no outline by default.
+/// The app follows the phone: dark = glass, light = light. accessibilityReduceTransparency swaps glass for dark (solid).
+enum BentleyGlass {
+    static let fill = Color(red: 0.016, green: 0.016, blue: 0.016).opacity(0.22)
+    static let blur: CGFloat = 24
+    static let sheenTop = Color.white.opacity(0.10)
+    static let specular = Color.white.opacity(0.55)
+    static let outlineMax = Color.white.opacity(0.10)
+    static let solidFill = Color(red: 0.094, green: 0.090, blue: 0.078)
+}
+enum BentleyThemeRole { case light, glass, dark
+    static func resolve(colorScheme: ColorScheme, reduceTransparency: Bool, override: BentleyThemeRole? = nil) -> BentleyThemeRole {
+        override ?? (colorScheme == .light ? .light : (reduceTransparency ? .dark : .glass))
+    }
 }

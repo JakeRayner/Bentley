@@ -2,11 +2,42 @@
 
 Every surface runs on a different stack, but they all render from the same tokens. Code differs; the result does not.
 
-| Surface | Likely stack | Token output |
-|---|---|---|
-| Web (bentleymotors.com) | HTML and CSS | `code/web/bentley-tokens.css` |
-| My Bentley app | React Native, or native iOS and Android | `code/react-native/tokens.ts`, `code/ios/BentleyTokens.swift`, `code/android/BentleyTokens.kt` |
-| In-car (centre display and Kombi) | Android Automotive OS (assumed, see below) | `code/android/BentleyTokens.kt` |
+| Surface | Likely stack | Theme | Token output |
+|---|---|---|---|
+| Web (bentleymotors.com) | HTML and CSS | Slices: each slice is Light, Dark or Glass, desktop and mobile | `code/web/bentley-tokens.css` |
+| My Bentley app | React Native, or native iOS and Android | Follows the phone: dark gives Glass, light gives Light, owner override; Reduce Transparency gives Dark | `code/react-native/tokens.ts`, `code/ios/BentleyTokens.swift`, `code/android/BentleyTokens.kt` |
+| In-car (centre display and Kombi) | Android Automotive OS (assumed, see below) | Glass | `code/android/BentleyTokens.kt` |
+
+## Themes on each platform (16 Dec)
+
+- **Light** is the Brand Book: Bentley Green and Heritage White on white, paper cards with a soft shadow.
+- **Glass** leads: the car, and the app default. Glass on black with light streaks.
+- **Dark** is flat and accessible: the web's dark slices, and the app fallback when transparency is reduced. It is no longer the black car style.
+- The Curation Engine sits on every theme. The mood changes the light and the accent, never the legibility.
+
+**The app follows the phone.** The generated code carries the rule:
+
+```swift
+// iOS
+@Environment(\.colorScheme) var scheme
+@Environment(\.accessibilityReduceTransparency) var reduce
+let role = BentleyThemeRole.resolve(colorScheme: scheme, reduceTransparency: reduce, override: settings.override)
+```
+```kotlin
+// Android: no system glass, so the system draws its own (RenderEffect blur on API 31+).
+// Fall back to Dark where blur is unavailable or the owner reduces transparency
+// (Android has no single Reduce Transparency switch: use the app's own setting, plus "Remove animations" and high-contrast text as signals).
+val role = resolveThemeRole(isSystemInDarkTheme(), settings.reduceTransparency, settings.themeOverride)
+```
+```ts
+// React Native
+const role = themeFor(useColorScheme(), await AccessibilityInfo.isReduceTransparencyEnabled(), settings.themeOverride);
+```
+```css
+/* Web: a slice picks its surface; glass falls back where the browser reports reduced transparency */
+<section data-surface="glass" class="t-bentley">…</section>
+@media (prefers-reduced-transparency: reduce) { [data-surface="glass"] { /* solid */ } }
+```
 
 **In-car stack, assumption:** Porsche states that the Cayenne Electric's infotainment runs Android Automotive OS, and the Torcal shares its platform. So the in-car output targets Jetpack Compose. This needs confirming with the HMI engineering team. If the cluster runs a different stack (Qt or Kanzi are common in clusters), add one more exporter; the tokens stay the same.
 
@@ -14,7 +45,7 @@ Every surface runs on a different stack, but they all render from the same token
 
 ```
 tokens.json  (single source, versioned)
-   ├─ Figma variables   → design files: Primitives, Semantic (5 theme modes), Platform scales
+   ├─ Figma variables   → design files: Colour, Mode (Light, Glass, Dark), Spacing, Radius
    ├─ CSS custom props  → web
    ├─ TypeScript object → React Native
    ├─ SwiftUI           → iOS
@@ -33,7 +64,7 @@ The primary action fill, `action-primary`, on each platform:
 .btn-primary {
   background: var(--action-primary);
   color: var(--text-on-action);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   transition: background var(--duration-instant) var(--ease-standard);
 }
 /* Switch mood or theme on any container */
@@ -44,7 +75,7 @@ The primary action fill, `action-primary`, on each platform:
 ```tsx
 import { themes, radius } from './tokens';
 const t = themes.bentley; // or themes[mode]
-<Pressable style={{ backgroundColor: t.actionPrimary, borderRadius: radius.radiusSm }}>
+<Pressable style={{ backgroundColor: t.actionPrimary, borderRadius: radius.radiusNone }}>
   <Text style={{ color: t.textOnAction }}>UNLOCK</Text>
 </Pressable>
 ```
@@ -54,7 +85,7 @@ const t = themes.bentley; // or themes[mode]
 let t = BentleyTheme.bentley
 Text("UNLOCK")
   .foregroundStyle(t.textOnAction)
-  .background(t.actionPrimary, in: RoundedRectangle(cornerRadius: BentleyRadius.radiusSm))
+  .background(t.actionPrimary, in: Rectangle())
 ```
 
 **Android app and Android Automotive: Jetpack Compose**
@@ -62,10 +93,14 @@ Text("UNLOCK")
 val c = BentleyScheme   // ComfortScheme when Curation = Comfort
 Button(
   onClick = {},
-  shape = RoundedCornerShape(BentleyRadius.RadiusSm),
+  shape = RectangleShape,
   colors = ButtonDefaults.buttonColors(containerColor = c.actionPrimary, contentColor = c.textOnAction)
 ) { Text("UNLOCK") }
 ```
+
+## Motion
+
+One set of timings in every output: `duration-instant` 100, `quick` 200, `base` 320, `slow` 560, `deliberate` 800, `ambient` 1200 ms, with `ease-standard`, `ease-enter`, `ease-exit`, `ease-ambient` and `ease-linear`. CSS custom properties on the web, `duration` in React Native, `BentleyMotion` in SwiftUI and Compose.
 
 ## Curation Engine hook (in-car)
 

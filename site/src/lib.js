@@ -82,7 +82,7 @@
   const iconTitle = n => n.split('-').map(cap).join(' ');
   L.iconTitle = iconTitle;
   L.icon = (name, size = 24, hints) =>
-    `<svg${nm('Icon / ' + iconTitle(name), hints)} class="bd-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;
+    `<svg${nm('Icon / ' + iconTitle(name), hints)} class="bd-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(I[name] || '').replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b/g, '<$1 vector-effect="non-scaling-stroke"')}</svg>`;
 
   /* ---------- Buttons ---------- */
   const BTN = {
@@ -209,7 +209,7 @@
   L.climate = (o = {}) => {
     const side = (t, mirror) => `<div class="bd-climate__side${mirror ? ' is-r' : ''}"${nm(mirror ? 'Passenger' : 'Driver')}>
       <span class="bd-climate__temp"${nm('Temperature', 'fg:text-primary')}>${t}<small>°</small></span>
-      <span class="bd-climate__chip"${nm('Mode', 'bg:frosted;fg:text-primary')}>AUTO</span>
+      <span class="bd-climate__chip"${nm('Mode', 'bg:frosted;fg:text-primary')}>Auto</span>
       <span class="bd-climate__icon is-on"${nm('Seat heat', 'fg:accent')}>${L.icon('seat-heat', 44)}<i class="bd-climate__level"><b></b><b></b><b class="off"></b></i></span>
     </div>`;
     return `<div class="bd-climate"${nm('Climate bar', (o.comp ? 'comp:Climate bar;' : '') + 'bg:surface-sunken;bd:stroke-hairline')}>${side(o.left || '22.5')}<div class="bd-climate__mid"${nm('Fan', 'fg:text-primary')}>${L.icon('airflow', 44)}<span class="bd-climate__fan"><b></b><b></b><b></b><b class="off"></b><b class="off"></b></span></div>${side(o.right || '21.0', true)}</div>`;
@@ -242,6 +242,21 @@
   };
   L.carTile = (o = {}) => `<div class="bd-ctile"${nm('App tile', (o.comp ? 'comp:App tile;' : '') + 'bg:surface-raised;bd:stroke-hairline;fg:text-primary')}>${L.icon(o.icon || 'navigate', 48)}<span>${o.label || 'Navigation'}</span></div>`;
 
+  /* ---------- Widget library (BY-26 712-1524, 16 Dec) ----------
+     Anatomy: icon, label, one value, one line of context, one action. Sizes S 1x1, M 2x1, L 2x2.
+     Theme comes from the surface it sits on: Light (paper), Glass, Dark (solid). */
+  L.WIDGETS = [
+    ['Drive', [['Navigation', 'navigate', ['S', 'M', 'L'], '11 min', 'The Ivy, Manchester', 'Start route'], ['Range and charge', 'bolt', ['S', 'M'], '231 miles', '74% charged, full by 06:40', 'Charge settings'], ['Trip energy', 'route', ['S'], '21.4 kWh/100 km', 'This trip, 42 miles', 'Trips'], ['Next appointment', 'calendar', ['M'], '10:00', 'Bentley Manchester, service', 'Send to car'], ['Charge limit', 'bolt', ['S'], '80%', 'Daily driving', 'Change'], ['Scheduled charging', 'plug', ['M'], '00:30', 'Off-peak, until 05:30', 'Edit']]],
+    ['Comfort', [['Cabin', 'thermometer', ['S', 'M'], '21°C', 'Pre-conditioning until 07:30', 'Climate'], ['Climate', 'snow', ['M'], '22.5°', 'Auto, fan 3', 'Open'], ['Massage', 'seat-heat', ['S'], 'Wave', 'Driver, medium', 'Change'], ['Air quality', 'airflow', ['S'], 'Good', 'Cabin filter on', 'Details']]],
+    ['Curation', [['Curation mood', 'diamond', ['S', 'M'], 'Comfort', 'Softer light, warmer air', 'Change mood'], ['Prepare my Torcal', 'car', ['L'], 'Ready at 07:30', 'Comfort, 21°C, your morning playlist', 'Edit'], ['Fragrance', 'leaf', ['S'], 'On', 'Intensity low', 'Change'], ['Crystal light', 'bulb', ['S'], '60%', 'Follows the mood', 'Adjust'], ['Wellbeing', 'user', ['M'], 'Calm', 'Proposal: seat sensor data', 'Details']]],
+    ['Media and people', [['Now playing', 'music', ['M', 'L'], 'Clair de lune', 'Claude Debussy', 'Pause'], ['Favourites', 'user', ['M'], 'Three contacts', 'Most called this week', 'Open'], ['Phone', 'phone', ['S'], 'Connected', 'iPhone', 'Call']]],
+    ['Car and home', [['Torcal', 'car', ['L'], 'Locked', 'All doors closed, updated two minutes ago', 'Unlock'], ['Tyres', 'gauge', ['S'], 'All good', '2.6 bar front, 2.8 rear', 'Details'], ['Service', 'wrench', ['S'], '21 days', 'Collection available', 'Book'], ['Weather at destination', 'sun', ['S'], '9°C', 'Light rain on arrival', 'Forecast'], ['Home gate', 'home', ['S'], 'Closed', 'Opens as you arrive', 'Open'], ['Location', 'pin', ['M', 'L'], 'Deansgate', 'Parked, 0.4 miles away', 'Directions']]]
+  ];
+  L.widgetCard = (o = {}) => {
+    const sz = o.size || 'S';
+    return `<div class="bd-wcard bd-wcard--${sz}"${nm('Widget / ' + (o.label || 'Widget') + ' / ' + sz)}><span class="bd-wcard__top"><span class="bd-wcard__icon">${L.icon(o.icon || 'grid', 24)}</span><span class="bd-wcard__label">${o.label || 'Widget'}</span></span><span class="bd-wcard__value">${o.value || ''}</span><span class="bd-wcard__ctx">${o.ctx || ''}</span>${sz === 'L' ? '<span class="bd-wcard__visual" aria-hidden="true"></span>' : ''}<span class="bd-wcard__act">${o.action || 'Open'}${L.icon('chevron-right', 16)}</span></div>`;
+  };
+
   /* ---------- Patterns ---------- */
   L.inCarHome = (o = {}) => `<div class="bd-incar t-${o.mood || 'bentley'}"${nm('In-car home / ' + cap(o.mood || 'bentley'), 'mode:' + (o.mood || 'bentley') + ';bg:surface-canvas')}>
     ${L.statusBar({ mood: cap(o.mood || 'bentley') })}
@@ -265,16 +280,16 @@
     const mood = (k, n, d) => `<div class="bd-web__mood t-${k}"${nm('Mood / ' + n, 'mode:' + k + ';bg:surface-raised;bd:stroke-hairline')}><i${nm('Bloom')}></i><span class="bd-web__dot"${nm('Dot', 'bg:accent')}></span><span class="bd-web__h2"${nm('Name', 'fg:text-primary')}>${n}</span><span class="bd-web__body"${nm('Description', 'fg:text-secondary')}>${d}</span></div>`;
     return `<div class="bd-web t-bentley"${nm('Web / Torcal model page', 'mode:bentley;bg:surface-canvas')}>
     <div class="bd-web__nav"${nm('Navigation', 'bd:stroke-hairline')}><span class="bd-web__links bd-web__links--l"${nm('Links', 'fg:text-secondary')}>${['MODELS', 'TORCAL', 'OWNERSHIP'].map(x => `<span>${x}</span>`).join('')}</span><img src="${o.logo || ''}" alt="Bentley"${nm('Bentley Wings')}><span class="bd-web__links bd-web__links--r"${nm('Links right', 'fg:text-secondary')}><span>MULLINER</span><span>EXPERIENCES</span>${L.button({ variant: 'secondary', size: 'sm', label: 'Enquire' })}</span></div>
-    <div class="bd-web__hero"${nm('Hero')}><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>TORCAL</span><span class="bd-web__display"${nm('Headline', 'fg:text-primary')}>Electric. Entirely Bentley.</span><span class="bd-web__lead"${nm('Lead', 'fg:text-secondary')}>Performance and comfort, fused. A cabin that changes its light to suit you.</span><span class="bd-web__cta"${nm('Actions')}>${L.button({ size: 'lg', label: 'Discover the Torcal' })}${L.button({ variant: 'secondary', size: 'lg', label: 'Find a retailer' })}</span><span class="bd-web__slot"${nm('Photo note', 'fg:text-tertiary')}>Hero photography slot · official Bentley media only</span></div>
-    <div class="bd-web__figs"${nm('Key figures')}>${['Range (WLTP)', '0 - 60 mph', 'Power', 'Charging'].map(x => `<div class="bd-web__fig"${nm('Figure')}><span class="bd-web__num"${nm('Value', 'fg:text-tertiary')}>000</span><span class="bd-web__label"${nm('Label', 'fg:text-secondary')}>${x.toUpperCase()}</span><span class="bd-web__cap"${nm('Note', 'fg:text-tertiary')}>Figure to be confirmed</span></div>`).join('')}</div>
+    <div class="bd-web__hero"${nm('Hero')}><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>Torcal</span><span class="bd-web__display"${nm('Headline', 'fg:text-primary')}>Electric. Entirely Bentley.</span><span class="bd-web__lead"${nm('Lead', 'fg:text-secondary')}>Performance and comfort, fused. A cabin that changes its light to suit you.</span><span class="bd-web__cta"${nm('Actions')}>${L.button({ size: 'lg', label: 'Discover the Torcal' })}${L.button({ variant: 'secondary', size: 'lg', label: 'Find a retailer' })}</span><span class="bd-web__slot"${nm('Photo note', 'fg:text-tertiary')}>Hero photography slot: official Bentley media only</span></div>
+    <div class="bd-web__figs"${nm('Key figures')}>${['Range (WLTP)', '0 - 60 mph', 'Power', 'Charging'].map(x => `<div class="bd-web__fig"${nm('Figure')}><span class="bd-web__num"${nm('Value', 'fg:text-tertiary')}>000</span><span class="bd-web__label"${nm('Label', 'fg:text-secondary')}>${x}</span><span class="bd-web__cap"${nm('Note', 'fg:text-tertiary')}>Figure to be confirmed</span></div>`).join('')}</div>
     <div class="bd-web__bento"${nm('Bento')}>
-      <div class="bd-web__card bd-web__card--big"${nm('Card / Crystal', 'bg:surface-raised;bd:stroke-hairline')}><i${nm('Bloom')}></i><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>THE STORY</span><span class="bd-web__h1"${nm('Title', 'fg:text-primary')}>Light, cut by hand</span><span class="bd-web__body"${nm('Body', 'fg:text-secondary')}>For the Torcal's display graphics, Bentley filmed light passing through hand-cut crystal made by Cumbria Crystal. The startup graphic is real footage, not an animation.</span>${L.pure()}</div>
+      <div class="bd-web__card bd-web__card--big"${nm('Card / Crystal', 'bg:surface-raised;bd:stroke-hairline')}><i${nm('Bloom')}></i><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>The story</span><span class="bd-web__h1"${nm('Title', 'fg:text-primary')}>Light, cut by hand</span><span class="bd-web__body"${nm('Body', 'fg:text-secondary')}>For the Torcal's display graphics, Bentley filmed light passing through hand-cut crystal made by Cumbria Crystal. The startup graphic is real footage, not an animation.</span>${L.pure()}</div>
       <div class="bd-web__col">
         <div class="bd-web__card t-daylight"${nm('Card / Controls', 'mode:daylight;bg:surface-raised;bd:stroke-hairline')}><span class="bd-web__h2"${nm('Title', 'fg:text-primary')}>Touch where it helps. Physical where it matters.</span><span class="bd-web__body"${nm('Body', 'fg:text-secondary')}>Climate, volume and a rotary dial stay below the screen.</span></div>
         <div class="bd-web__card t-sport"${nm('Card / Curation', 'mode:sport;bg:surface-raised;bd:stroke-hairline')}><i${nm('Bloom')}></i><span class="bd-web__h2"${nm('Title', 'fg:text-primary')}>Four moods, one cabin.</span><span class="bd-web__body"${nm('Body', 'fg:text-secondary')}>Bentley, Comfort, Sport and Refresh.</span></div>
       </div>
     </div>
-    <div class="bd-web__cur"${nm('Curation')}><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>CURATION ENGINE</span><span class="bd-web__h1 is-c"${nm('Title', 'fg:text-primary')}>Mood changes the light. Never the legibility.</span><div class="bd-web__moods"${nm('Moods')}>${mood('bentley', 'Bentley', 'The default.')}${mood('comfort', 'Comfort', 'Softer light, with a digital detox option.')}${mood('sport', 'Sport', 'Detail to be confirmed.')}${mood('refresh', 'Refresh', 'More fresh air and brighter light. Torcal only.')}</div></div>
+    <div class="bd-web__cur"${nm('Curation')}><span class="bd-web__label"${nm('Kicker', 'fg:accent')}>Curation Engine</span><span class="bd-web__h1 is-c"${nm('Title', 'fg:text-primary')}>Mood changes the light. Never the legibility.</span><div class="bd-web__moods"${nm('Moods')}>${mood('bentley', 'Bentley', 'The default.')}${mood('comfort', 'Comfort', 'Softer light, with a digital detox option.')}${mood('sport', 'Sport', 'Detail to be confirmed.')}${mood('refresh', 'Refresh', 'More fresh air and brighter light. Torcal only.')}</div></div>
     <div class="bd-web__end"${nm('Closing')}><span class="bd-web__h1"${nm('Title', 'fg:text-primary')}>See it in person.</span><span class="bd-web__cta">${L.button({ size: 'lg', label: 'Find a retailer' })}${L.button({ variant: 'tertiary', size: 'lg', label: 'Register interest' })}</span></div>
     <div class="bd-web__foot"${nm('Footer', 'bd:stroke-hairline;fg:text-secondary')}><span>Concept layout on the Bentley Digital design system</span><span class="bd-web__links"><span>PRIVACY</span><span>COOKIES</span><span>CONTACT</span></span></div>
   </div>`;
