@@ -1,8 +1,8 @@
 // Ask Bentley: the assistant's presence. A crystal orb in three states, from Jake's artwork (Figma, NEW DESIGNS:
 // Default 791:118556, Thinking 791:118555, Speaking 791:118554, each 400 x 400 with the orb centred and the same size).
 // Default: the orb. Thinking: two arcs of light round it. Speaking: rings rippling out.
-// The artwork sat on black; the black is taken out of the files, so the orb is light on whatever is behind it.
-// It belongs on a dark surface (Dark and Glass). The drive mode colours the glow behind it.
+// 15 Dec (Jake's new artwork, as Figma In-Car / Ask Bentley / States): Light uses the white set as drawn;
+// Dark and Glass use the black set with the black taken out (its light is its opacity), the same as Screen. The drive mode colours the glow behind it.
 import React, { useState } from 'react'
 import './board.css'
 import './Controls.css'
@@ -19,7 +19,8 @@ export function AskBentley({ mode = 'bentley', state = 'Default', size = 280 }) 
   return (
     <div className={'ab ab-' + s} style={{ '--ab-c': m[2], width: size, height: size }} role="img" aria-label={'Ask Bentley, ' + s + ', ' + m[1] + ' mode'}>
       <span className="ab-glow" aria-hidden="true" />
-      <img className="ab-orb" src={'./ds/assistant/orb-' + s + '.webp'} alt="" width="400" height="400" />
+      <img className="ab-orb ab-orb-l" src={'./ds/assistant/orb-light-' + s + '.webp'} alt="" width="400" height="400" />
+      <img className="ab-orb ab-orb-d" src={'./ds/assistant/orb-dark-' + s + '.webp'} alt="" width="400" height="400" />
     </div>
   )
 }

@@ -3,6 +3,10 @@
 .ab{position:relative;flex:none;display:grid;place-items:center}
 .ab>*{position:absolute}
 .ab-orb{inset:0;width:100%;height:100%;display:block}
+.ab-orb-d{position:absolute}
+.ab-orb-l{display:none}
+[data-theme^=daylight] .ab-orb-l{display:block}
+[data-theme^=daylight] .ab-orb-d{display:none}
 .ab-glow{width:74%;height:74%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ab-c) 34%,transparent),color-mix(in srgb,var(--ab-c) 12%,transparent) 62%,transparent);filter:blur(12px)}
 /* Motion. Default: the glow breathes (ambient). Thinking: the orb pulses slowly. Speaking: it swells with the voice.
    Reduced motion: still. */
