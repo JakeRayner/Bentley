@@ -7,3 +7,10 @@ node_modules/
 __pycache__/
 *.pyc
 .claude/settings.local.json
+# Source font and logo packs stay outside the repo; the web build carries its own copies in web/src/fonts and web/public/assets
+Bentley Fonts/
+Bentley Logo/
+site/dist/
+# Figma reference exports are working files only: nothing in the design system is an imported picture
+web/public/figma/
+web/src/docs/FigmaPage.jsx

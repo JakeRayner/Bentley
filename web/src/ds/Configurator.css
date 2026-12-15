@@ -1,0 +1,114 @@
+/* Configurator components, after the Figma board "11 Configurator components" (237:73813 light, 408:25006 dark).
+   Every size is the Figma size: 1 Figma px = 1 CSS px. Colours are tokens only. Prefix: cfc- */
+
+/* Page layout (specimens, stages, variants, captions) is shared: board.css, with the stage from WebComponents.kit.jsx. */
+
+/* shared type */
+/* Figma leaves out the letter spacing after the last letter, so it is taken off the right-hand side */
+.cfc-up{margin-right:-.12em;font-size:14px;font-weight:400;line-height:20px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.cfc-t24{font-size:24px;font-weight:300;line-height:32px;letter-spacing:-.015em;white-space:nowrap}
+
+/* ---- Config / Nav ---- */
+.cfc-nav,.cfc-nav[data-theme]{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1440px;height:80px;padding:0 48px;background:var(--surface-canvas);box-shadow:inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.cfc-brand{display:flex;align-items:center;gap:20px}
+.cfc-brand i{width:1px;height:24px;background:var(--stroke-hairline)}
+.cfc-brand .cfc-up{letter-spacing:.14em;margin-right:-.14em}
+.cfc-model{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cfc-nav-act{display:flex;align-items:center;gap:24px}
+
+/* ---- Config / Step bar and Config / Step ---- */
+.cfc-steps{display:flex;align-items:flex-start;justify-content:center;gap:40px;width:100%;max-width:1440px;height:64px;padding:0 48px;background:var(--surface-canvas);box-shadow:inset 0 -1px 0 var(--stroke-hairline)}
+.cfc-step{display:inline-flex;align-items:center;gap:8px;flex:none;height:60px;padding:20px 0;color:var(--text-secondary)}
+.cfc-step .cfc-up{color:inherit}
+.cfc-step[aria-current=step],.cfc-step.done{color:var(--text-primary)}
+.cfc-step[aria-current=step]{box-shadow:inset 0 -2px 0 var(--accent)}
+.cfc-step:hover{color:var(--text-primary)}
+
+/* ---- Config / Mode tab ---- */
+.cfc-mode{display:inline-flex;align-items:center;height:44px;padding:12px 28px;background:var(--frosted);color:var(--text-primary)}
+.cfc-mode[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 14%,transparent),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end));color:var(--text-on-neon)}
+
+/* ---- the selection ring on swatches and material tiles ---- */
+.cfc-ring{display:block;padding:4px}
+[aria-pressed=true]>.cfc-ring{box-shadow:inset 0 0 0 1.5px var(--text-primary)}
+
+/* ---- Config / Swatch ---- */
+.cfc-swatch{display:flex;flex-direction:column;align-items:center;gap:12px;width:112px;color:var(--text-primary)}
+.cfc-swatch .cfc-ring{width:80px;height:80px}
+.cfc-paint{display:block;width:72px;height:72px}
+.cfc-swatch-n{align-self:stretch;font-size:14px;font-weight:400;line-height:20px;text-align:center}
+
+/* ---- Config / Option card ---- */
+.cfc-opt{position:relative;display:flex;flex-direction:column;width:360px;height:388px;background:var(--surface-raised);color:var(--text-primary);text-align:left}
+.cfc-opt img{width:360px;height:220px;object-fit:cover}
+.cfc-opt-body{display:flex;flex-direction:column;gap:8px;padding:20px 24px 24px}
+.cfc-opt-tag{font-size:14px;font-weight:400;line-height:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cfc-opt-t{white-space:normal}
+.cfc-opt-c{font-size:18px;font-weight:300;line-height:28px;color:var(--text-secondary)}
+/* as in Figma, the selection line sits under the photograph and shows around the text */
+.cfc-opt[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--text-primary)}
+
+/* ---- Config / Material tile ---- */
+.cfc-mat{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:208px;color:var(--text-primary);text-align:left}
+.cfc-mat .cfc-ring{width:208px;height:208px}
+.cfc-mat img{width:200px;height:200px;object-fit:cover}
+.cfc-mat-txt{display:flex;flex-direction:column;gap:4px;padding-left:4px}
+.cfc-mat-o{font-size:14px;font-weight:400;line-height:20px;color:var(--text-secondary)}
+
+/* ---- Config / Mood card ---- */
+.cfc-mood{display:flex;flex-direction:column;justify-content:space-between;width:320px;height:440px;padding:32px 32px 36px;border:0 solid var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 40%,transparent),transparent 75%) border-box,var(--surface-canvas);color:var(--text-primary);text-align:left}
+.cfc-mood[aria-pressed=true]{border-width:2px}
+.cfc-mood-top{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.cfc-mood-bot{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cfc-mood-m{font-size:40px;font-weight:300;line-height:46px;letter-spacing:-.015em}
+.cfc-mood-l{font-size:18px;font-weight:300;line-height:28px}
+.cfc-mood-bar{width:56px;height:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 14%,transparent),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end))}
+
+/* ---- Config / Hotspot ---- */
+.cfc-hot{display:flex;align-items:center;gap:12px;height:36px;color:var(--text-primary)}
+.cfc-hot-pt{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--frosted);box-shadow:inset 0 0 0 1.5px var(--text-primary)}
+.cfc-hot-pt::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.cfc-hot-lab{margin-right:0;padding:8px calc(12px - .1em) 8px 12px;background:var(--frosted-strong);letter-spacing:.1em}
+.cfc-hot-lab[hidden]{display:none}
+
+/* ---- Config / Spec stat ---- */
+.cfc-stat{display:inline-flex;flex-direction:column;gap:8px;color:var(--text-primary)}
+.cfc-stat-fig{display:flex;align-items:baseline;gap:8px}
+.cfc-stat-v{font-size:64px;font-weight:300;line-height:68px;letter-spacing:-.015em}
+.cfc-stat-l{color:var(--text-secondary)}
+
+/* ---- Config / Summary row ---- */
+.cfc-sum{display:flex;align-items:center;gap:24px;width:640px;height:68px;box-shadow:inset 0 -1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.cfc-sum-k{flex:none;width:180px;margin-right:0;color:var(--text-secondary)}
+.cfc-sum-v{flex:1;min-width:0;font-size:18px;font-weight:300;line-height:28px}
+.cfc-sum-a{flex:none;text-decoration:underline;text-underline-offset:3px}
+.cfc-sum-a:hover{text-decoration-thickness:2px}
+.cfc-sum.mobile{gap:16px;width:362px;height:76px}
+.cfc-sum-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cfc-sum.mobile .cfc-sum-k{width:auto}
+.cfc-sum.mobile :is(.cfc-sum-k,.cfc-sum-a){font-size:13px;line-height:16px;letter-spacing:.1em}
+.cfc-sum.mobile .cfc-sum-a{margin-right:-.1em}
+.cfc-sum.mobile .cfc-sum-v{flex:none;font-size:17px;line-height:24px}
+
+/* ---- Config / Commission bar ---- */
+.cfc-bar,.cfc-bar[data-theme]{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1440px;height:96px;padding:0 48px;background:var(--surface-raised);box-shadow:inset 0 1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.cfc-bar-com{display:flex;flex-direction:column;gap:4px}
+.cfc-code{font-size:14px;font-weight:400;line-height:20px;color:var(--text-secondary);white-space:nowrap}
+.cfc-facts{display:flex;gap:40px}
+.cfc-facts li{letter-spacing:.1em;margin-right:-.1em}
+.cfc-bar-act{display:flex;align-items:center;gap:12px}
+
+/* ---- Config / Mobile bar ---- */
+.cfc-mbar{display:flex;align-items:center;justify-content:space-between;width:402px;height:56px;padding:0 20px;background:var(--surface-canvas);color:var(--text-primary)}
+.cfc-mbar button{display:block}
+.cfc-mbar-t{font-size:20px;font-weight:300;line-height:26px;letter-spacing:-.015em}
+
+/* ---- Config / Mobile steps ---- */
+.cfc-steps.mobile{justify-content:flex-start;gap:28px;width:402px;min-width:0;height:60px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.cfc-steps.mobile::-webkit-scrollbar{display:none}
+
+/* ---- Config / Mobile CTA ---- */
+.cfc-mcta{display:flex;flex-direction:column;gap:12px;width:402px;padding:16px 20px 32px;background:var(--surface-raised);box-shadow:inset 0 1px 0 var(--stroke-hairline);color:var(--text-primary)}
+.cfc-mcta-row{display:flex;align-items:center;justify-content:space-between}
+.cfc-mcta-t{font-size:17px;font-weight:300;line-height:24px}
+.cfc-mcta-code{margin-right:-.08em;font-size:13px;font-weight:400;line-height:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}

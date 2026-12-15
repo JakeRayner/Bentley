@@ -1,0 +1,45 @@
+/* Surfaces, Examples: a screen of design system components on White, Black and Glass.
+   Drawn at real size, never scaled, so every outline is a true 1 px. Four columns of 520 (the widget width) that wrap to fit the page.
+   Every part is the design system component at its own size: nothing is restyled here, parts only take the width of their cell. */
+.sfd{position:relative;overflow:hidden;padding:40px 16px;color:var(--text-primary)}
+.sfd-white{background:#ffffff;box-shadow:inset 0 0 0 1px rgb(4 4 4/.06)}
+.sfd-black{background:#040404}
+.sfd-glass{padding:0;background:#050505}
+.sfd-amb{padding:40px 16px;--cl-base:#050505}
+.sfd-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:center;color:var(--text-primary)}
+.sfd-col{display:grid;gap:24px;flex:none;width:520px;max-width:100%;min-width:0;align-content:start}
+.sfd .sfd-col.ctl-stage{background:none!important;padding:0!important;width:520px;box-shadow:none!important;overflow:visible}
+/* widgets: the design system widget, drawn without its specimen stage */
+.sfd .pp-ex.sfd-w{background:none!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
+.sfd .sfd-w.pp-ex>.bd-stage{background:none!important;padding:0!important;box-shadow:none!important;min-height:0!important}
+/* cards: the system card of the mode (bb.css --card-*). White on white with a shadow, the black card, the glass card. */
+.sfd-card{background:var(--card-bg);box-shadow:var(--card-shadow);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
+.sfd-card.is-raised{box-shadow:var(--card-raised-shadow)}
+.sfd-card{position:relative;display:grid;gap:20px;padding:28px;min-width:0;border-radius:0}
+.sfd-card>*{min-width:0;max-width:100%}
+/* Glass: one block for cards and widgets. A soft shine along the top, no outline, a shadow that falls below only. */
+/* widgets: the same card as the cards beside them, on every surface (bb.css --card-*). The wrappers the widget
+   comes in add nothing: no margin, no fill, no shadow, so the card sits flush in its 520 column. */
+.sfd .sfd-w,.sfd .sfd-w>.bd-stage,.sfd .sfd-w .icc-wbox{display:block;margin:0!important;padding:0!important;width:100%;background:none!important;box-shadow:none!important;overflow:visible!important}
+.sfd .icc-w{width:100%;box-sizing:border-box;background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur)!important;backdrop-filter:var(--card-blur)!important;border-radius:0!important}
+.sfd-glass-legacy{background:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%)!important;backdrop-filter:blur(28px) saturate(160%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgb(0 0 0/.5)!important;border:0!important;border-radius:0 !important;outline:0!important}
+.sfd-glass .icc-w::before,.sfd-glass .icc-w::after{display:none!important}
+.sfd-h{margin:0;font-size:28px;line-height:34px;font-weight:300;color:var(--text-primary)}
+.sfd-p{margin:0;font-size:16px;line-height:1.6;color:var(--text-primary)}
+.sfd-k{margin:0;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.sfd-btns{display:grid;gap:12px}
+.sfd-btns .ctl-btn{width:100%}
+.sfd-list{display:grid;gap:12px;min-width:0}
+.sfd-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sfd .ctl-ex-row,.sfd .ctl-cell{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
+.sfd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sfd-cards .ctl-card{width:auto;min-width:0}
+.sfd-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sfd-inputs{display:grid;gap:16px}
+.sfd-inputs .inp-wrap{width:100%;max-width:none}
+.sfd .ctl-segs{display:flex;width:100%}
+.sfd .ctl-segs .ctl-seg{flex:1;width:auto;min-width:0}
+.sfd .ctl-tabs{width:100%}
+.sf-ex{margin:40px 0 12px}
+.sf-bar{margin-bottom:16px}
+.sfd .sfd-grid{background:none!important}

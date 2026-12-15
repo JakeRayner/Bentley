@@ -217,3 +217,22 @@ Open:
 - [ ] App, Web, Configurator kits exist in Brand light only: mirror to Brand dark and HMI once the core sheets are signed off.
 - [ ] Sheet lead texts on the dark and HMI copies still carry the Brand light wording.
 - [ ] Icons: relink about 100 detached icons; add masters for app tab bar, status bar glyphs, notification Close / Status, search Clear, Kombi arrows, Charge ring.
+
+## Q. Design system review, 14 Dec (Jake's 11 points, Solid Light, everything in the DS)
+Site (jakerayner.github.io/Bentley):
+- [x] Surfaces page (White Brand, Black Brand, In-Car, Bentley Knurled, Bentley Glass); Materials and Cut Light Patterns removed (redirect to Surfaces)
+- [x] Motion opens with real components animating (Brand and In-Car), then tokens
+- [x] Drive Modes / Themes as Figma 353:25829, hexes from the Figma variables
+- [x] Buttons and Inputs as type x state grids (TypeGrid); In-Car same sizes as Brand, styling only differs
+- [x] App: Device Frames out of the list, Nav Bar, Tab Bar, Templates first; Android large top app bar 178 (Material 3)
+- [x] Web: Header, Footer first; web and configurator parts use the DS Button (WBtn wraps ctl-btn)
+- [x] In-Car: Dock Item, Launcher Item, Hotspot Marker added (from the environment home new ideas)
+- [x] Solid Light design system: solid.html (20 components + Colour, Surfaces, Typography, light and dark)
+Figma (BY-26):
+- [x] 01 Surfaces board 662:17659 (Design System page); old Surfaces masters moved to Archive (285:31773)
+- [x] Drive mode hex captions fixed to the variable values; 16 Motion "In Use" 664:18168
+- [x] App and Web boards reordered; Android Type=Large 357:23546 fixed
+- [x] Web / Button replaced by DS Button everywhere (63 instances); set 118:1626 now unused
+- [x] Page "7 Solid Light Design System" 666:18223: variables Solid Light (Light/Dark) + Drive Mode, masters, boards Light 669:19942 and Dark 669:20598
+- [ ] Figma HMI components keep their in-car pixel sizes (used on 1668 x 1592 screens); the site shows In-Car at Brand sizes. Decide whether the Figma HMI boards should also show Brand-size versions
+- [ ] Delete Web / Button 118:1626 once checked (0 uses)

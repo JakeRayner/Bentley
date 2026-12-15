@@ -1,0 +1,22 @@
+/* Climate strip (Figma 534:32576) */
+.cb{position:relative;width:1668px;height:140px;color:var(--text-primary);--cb-dim:color-mix(in srgb,var(--text-primary) 79%,transparent)}
+.cb::before{content:'';position:absolute;left:56px;top:0;width:1556px;height:1px;background:#2c2b28}
+[data-theme=daylight] .cb::before,[data-theme^=daylight] .cb::before{background:var(--stroke-hairline)}
+.cb>*{position:absolute}
+.cb-t{top:27px;height:87px;font-size:64px;line-height:87px;font-weight:300;white-space:nowrap}
+.cb-t small{font-size:34px;font-weight:300}
+.cb-u{top:51px;height:38px;font-size:28px;line-height:38px;font-weight:400;letter-spacing:.06em;text-align:center}
+.cb-max{top:37px;width:60px;display:grid;justify-items:center;font-size:26px;line-height:35px;letter-spacing:.06em;color:var(--cb-dim)}
+.cb-max small{font-size:14px;line-height:16px;letter-spacing:.06em}
+.cb-ind{position:absolute;left:50%;top:48px;width:22px;height:3px;margin-left:-11px;background:var(--cb-dim)}
+.cb-max .cb-ind{top:61px}
+.cb-gold{top:32px;width:3px;height:76px;background:linear-gradient(180deg,#6b572e,#e3c98c 50%,#6b572e)}
+.cb-seat{top:46px;width:48px;height:48px}
+.cb-glow{position:absolute;left:-6px;top:-6px;width:60px;height:60px;border-radius:50%;filter:blur(20px);opacity:.3}
+.cb-seat.hot{--cb-c:#f2453d}.cb-seat.cool{--cb-c:#3d7dff}
+.cb-glow{background:var(--cb-c)}
+.cb-ic{position:relative;display:block;width:48px;height:48px}
+.cb-ic.flip{transform:scaleX(-1)}
+.cb-lv{position:absolute;left:1px;top:60px;display:flex;gap:4px}
+.cb-lv i{width:12px;height:3px;background:var(--cb-c)}
+.cb-fan{top:46px;width:48px;height:48px;color:var(--cb-dim)}

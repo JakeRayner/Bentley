@@ -1,0 +1,98 @@
+/* Alerts and controls, after Figma board 14 (260:77948). Sizes are Figma pixels. */
+/* Page layout (specimens, stages, variants, captions) is shared: board.css. */
+.hmi-stage.al-stage{--al-hi:color-mix(in srgb,var(--c-core-white) 14%,transparent);--al-shine:var(--c-core-white)}
+.hmi-stage.al-stage[data-theme^=daylight]{--al-shine:var(--accent)}
+.al-glass p,.al-glass h4{margin:0;max-width:none;font-weight:300;letter-spacing:0}
+.al-ic{display:block;flex:none}
+
+/* glass panel with the shine along its lower edge */
+.al-glass{position:relative;box-sizing:border-box;border-radius:var(--car-r,0px);color:var(--text-primary);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 var(--al-hi),0 20px 60px -15px var(--glass-shadow)}
+.al-glass.al-strong{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-canvas) 62%,transparent),color-mix(in srgb,var(--surface-canvas) 48%,transparent)),linear-gradient(180deg,var(--glass-tint-strong),var(--glass-tint-top))}
+.al-glass::before{content:'';position:absolute;left:0;right:0;bottom:-2px;height:16px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--al-shine) 7%,transparent),transparent);filter:blur(6px);pointer-events:none}
+.al-glass::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--al-shine) 42%,transparent),transparent);pointer-events:none}
+/* selected, on and open: layered black lit along the lower edge by the mode colour (tokens --sel-*: Controls.css), white text.
+   The alert's action button is the primary: the stronger surface with the lit hairline. */
+.al-glass.al-on{color:var(--sel-text);background:var(--sel-fill);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--sel-top)}
+.al-glass.al-on::before{background:linear-gradient(90deg,var(--sel-clear),var(--sel-glow),var(--sel-clear))}
+.al-glass.al-on::after{background:linear-gradient(90deg,var(--sel-clear),var(--sel-shine) 12%,var(--sel-shine) 62%,var(--sel-clear))}
+.al-btn{border-radius:var(--car-r,0px);color:var(--text-primary);background:linear-gradient(180deg,var(--glass-tint-top),var(--glass-tint-bottom));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 60px -15px var(--glass-shadow),0 1px 4px var(--glass-shadow-soft)}
+.al-x{display:block;flex:none;color:inherit}
+
+/* messages */
+.al-toast{display:flex;align-items:center;gap:28px;width:1000px;padding:28px 32px 28px 40px}
+.al-toast p{flex:1;font-size:30px;line-height:41px}
+.al-alert{display:flex;flex-direction:column;gap:24px;width:1000px;padding:40px 40px 40px 48px}
+.al-alert-h{display:flex;align-items:center;gap:24px}
+.al-alert h4{flex:1;font-size:40px;line-height:55px}
+.al-alert>p{font-size:30px;line-height:41px}
+.al-alert-a{display:flex;align-items:center;gap:24px;padding-top:16px}
+.al-link{flex:1;text-align:left;font-size:30px;line-height:41px;font-weight:300}
+.al-btn{flex:none;width:240px;height:84px;font-size:30px;line-height:41px;font-weight:300}
+.al-note{display:flex;flex-direction:column;gap:12px;width:760px;padding:28px 32px 32px 36px}
+.al-note-s{display:flex;align-items:center;gap:16px;font-size:24px;line-height:33px;font-weight:400}
+.al-note-s span{flex:1}
+.al-note h4{font-size:30px;line-height:41px}
+.al-note>p{font-size:26px;line-height:35px}
+
+/* controls */
+.bd-vars.al-pair{gap:16px}
+.al-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:168px;height:148px;font-size:24px;line-height:33px;font-weight:400}
+.al-slider{position:relative;width:760px;height:88px}
+.al-sl-lo,.al-sl-hi{position:absolute;display:block}
+.al-sl-lo{left:0;top:28px}
+.al-sl-hi{left:716px;top:22px}
+.al-sl-track{position:absolute;left:72px;top:41px;width:612px;height:6px;border-radius:0;background:var(--gauge-track)}
+.al-sl-fill{position:absolute;left:0;top:0;height:6px;width:var(--al-x);border-radius:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c-core-white) 14%,transparent),transparent 45%),linear-gradient(180deg,var(--accent-neon-start),var(--accent-neon-end))}
+.al-sl-knob{position:absolute;left:calc(var(--al-x) - 18px);top:-15px;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--c-core-white),var(--c-core-heritage-100));box-shadow:0 2px 6px var(--glass-shadow);pointer-events:none}
+.al-sl-track input{position:absolute;left:-18px;top:-15px;width:648px;height:36px;margin:0;opacity:0;cursor:pointer}
+.al-sl-track input::-webkit-slider-thumb{width:36px;height:36px}
+.al-sl-track input::-moz-range-thumb{width:36px;height:36px}
+.al-sl-track input:focus-visible+.al-sl-knob{outline:2px solid var(--focus-ring);outline-offset:3px}
+.al-segs{display:flex;gap:16px;width:max-content}
+.al-seg{width:300px;height:62px;font-size:26px;line-height:35px;font-weight:300}
+
+/* doors and roof */
+.al-door{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:232px;height:176px;padding:28px 28px 0;text-align:left}
+.al-door b{font-size:28px;line-height:38px;font-weight:300}
+.al-door span{font-size:24px;line-height:33px;font-weight:400}
+.al-roofopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:248px;height:156px;font-size:26px;line-height:35px;font-weight:300}
+.al-roof{position:relative;flex:none;width:272px;height:576px}
+.al-roof img{position:absolute;left:0;top:0;width:272px;height:575.73px;display:block}
+.al-pane{position:absolute;left:65px;width:142px;height:61px;border-radius:0;overflow:hidden;background:color-mix(in srgb,var(--c-core-white) 7%,transparent);color:color-mix(in srgb,var(--c-core-white) 90%,transparent)}
+.al-pane.al-frost{background:color-mix(in srgb,var(--c-core-white) 38%,transparent)}
+.al-pane svg{display:block}
+/* casing matches the brand buttons everywhere (14 Dec): uppercase, .12em */
+.al-btn,.al-seg{text-transform:uppercase;letter-spacing:.12em}
+
+/* The alert's action is the design system primary: solid white in Dark, glass in Glass */
+.al-btn{background:var(--action-primary,#fff);color:var(--text-on-action,#040404);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:400}
+.sys-glass .al-btn{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+/* Motion: toasts, alerts and notification cards arrive, they never just appear.
+   Toast and card: base, enter, 16 px up and a fade. Alert: base, enter, from 96%. Reduced motion: a short fade. */
+@keyframes al-rise{from{opacity:0;transform:translateY(64px)}72%{opacity:1;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes al-grow{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes al-fade{from{opacity:0}to{opacity:1}}
+.al-toast,.al-note{animation:al-rise var(--motion-duration-base,320ms) var(--motion-ease-enter,cubic-bezier(.3,.7,.2,1)) both}
+.al-alert{animation:al-grow var(--motion-duration-base,320ms) var(--motion-ease-enter,cubic-bezier(.3,.7,.2,1)) both}
+.cx-scrim{animation:al-fade var(--motion-duration-quick,200ms) var(--motion-ease-standard,ease) both}
+@media (prefers-reduced-motion:reduce){.al-toast,.al-note,.al-alert{animation:al-fade 200ms both}}
+/* Battery Slab: track ink 8% with a 1 px inside line at 28%; charge Status Green 55% to 95% with a glow (blur 48;
+   25% on Light, 45% on Dark and Glass); a 2 px edge in the ink at the level. Radius 0. */
+.al-slab{--al-g:63 207 110;--al-glow:.45;position:relative;width:560px;height:40px;border-radius:0;background:color-mix(in srgb,var(--text-primary) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text-primary) 28%,transparent)}
+[data-theme^=daylight] .al-slab{--al-glow:.25}
+.al-slab-charge{position:absolute;left:0;top:0;bottom:0;width:var(--al-v);background:linear-gradient(90deg,rgb(var(--al-g)/.55),rgb(var(--al-g)/.95));box-shadow:0 0 48px rgb(var(--al-g)/var(--al-glow))}
+.al-slab-edge{position:absolute;top:0;bottom:0;left:calc(var(--al-v) - 2px);width:2px;background:var(--text-primary)}
+/* Battery Slab 3D: paints from Figma. Rest face white 14% to 30% (Glass), ink 6% to 14% (Light); glow blur 36 (Light 28). */
+.al-slab3d{display:block;overflow:visible;--s3-r0:rgb(255 255 255/.14);--s3-r1:rgb(255 255 255/.3);--s3-rf:rgb(255 255 255/.1);--s3-edge:rgb(255 255 255/.45);--s3-level:#fff;--s3-glow:.55;--s3-blur:36px}
+[data-theme^=daylight] .al-slab3d{--s3-r0:rgb(4 4 4/.06);--s3-r1:rgb(4 4 4/.14);--s3-rf:rgb(4 4 4/.2);--s3-edge:rgb(255 255 255/.7);--s3-level:#040404;--s3-glow:.35;--s3-blur:28px}
+.al-s3-r0{stop-color:var(--s3-r0)}.al-s3-r1{stop-color:var(--s3-r1)}
+.al-s3-rf{fill:var(--s3-rf)}
+.al-s3-glow{fill:rgb(63 207 110/.9);opacity:var(--s3-glow);filter:blur(var(--s3-blur))}
+.al-s3-cells{fill:none;stroke:rgb(4 4 4/.16);stroke-width:1}
+.al-s3-edge{fill:none;stroke:var(--s3-edge);stroke-width:1}
+.al-s3-level{fill:none;stroke:var(--s3-level);stroke-width:2}
+.al-cable{display:block}
+.al-note{display:none;margin:0;font-size:14px;color:var(--text-primary)}
+[data-theme^=daylight] .al-glass-only .al-cable{display:none}
+[data-theme^=daylight] .al-glass-only .al-note{display:block}
+

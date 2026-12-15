@@ -1,0 +1,285 @@
+/* Cut Light: three materials. Facet Field with embossed cards, Solid Light, Chrome Rim.
+   Every pattern reads its colours from custom properties, so one class works in dark and light:
+   wrap it in .cl-dark or .cl-light (the tone) and set data-cl-mode (the drive mode) on the tone or anywhere above it.
+   --cl-mode is the drive mode colour: glow colours in dark, daylight colours in light.
+   --cl-wash is the colour of the light itself; it follows the mode, and is a neutral silver in Bentley mode.
+   Reduced motion: nothing moves. */
+
+/* ---------- tone and mode ---------- */
+[data-cl-mode=bentley]{--cl-mode-d:var(--c-core-white,#ffffff);--cl-mode-l:var(--c-core-bentley-green,#183319);--cl-wash-d:#ffffff;--cl-wash-l:#7f8782}
+[data-cl-mode=comfort]{--cl-mode-d:#e0541e;--cl-mode-l:#ee4903;--cl-wash-d:#e0541e;--cl-wash-l:#ee4903}
+[data-cl-mode=sport]{--cl-mode-d:#5aa5f2;--cl-mode-l:#2a44d0;--cl-wash-d:#5aa5f2;--cl-wash-l:#2a44d0}
+[data-cl-mode=refresh]{--cl-mode-d:#9cc46a;--cl-mode-l:#2a7d1e;--cl-wash-d:#9cc46a;--cl-wash-l:#2a7d1e}
+.cl-dark{
+  --cl-mode:var(--cl-mode-d,var(--c-core-white,#ffffff));--cl-wash:var(--cl-wash-d,#ffffff);
+  --cl-base:#050505;--cl-ink:var(--c-core-white,#ffffff);--cl-hair:rgba(255,255,255,.16);
+  /* Facet Field and its embossed cards */
+  --cl-field:#050505;--cl-card:#0a0a0a;--cl-well:#030303;
+  --cl-f-tl:rgba(255,255,255,.10);--cl-f-tr:rgba(255,255,255,.05);--cl-f-bl:rgba(255,255,255,.075);--cl-f-br:rgba(255,255,255,.04);
+  --cl-emboss:8px 8px 24px rgba(0,0,0,.7),-4px -4px 16px rgba(255,255,255,.07),inset 1px 1px 0 rgba(255,255,255,.13),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-deboss:inset 6px 6px 14px rgba(0,0,0,.9),inset -3px -3px 10px rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.04);
+  /* Solid Light and the ambient wash */
+  --cl-sl-fill:rgba(255,255,255,.08);--cl-sl-solid:#1b1b1b;--cl-sl-glow:38%;--cl-sl-quiet:20%;
+  --cl-sl-top:rgba(255,255,255,.3);--cl-sl-drop:0 24px 60px rgba(0,0,0,.35);--cl-wash-a:40%;
+  /* Chrome Rim */
+  --cl-cr-fill:rgba(0,0,0,.4);
+  color:var(--cl-ink);
+}
+.cl-light{
+  --cl-mode:var(--cl-mode-l,var(--c-core-bentley-green,#183319));--cl-wash:var(--cl-wash-l,#7f8782);
+  --cl-base:#ffffff;--cl-ink:var(--c-core-black,#040404);--cl-hair:rgba(0,0,0,.12);
+  --cl-field:#f1f0ec;--cl-card:#f6f5f2;--cl-well:#eceae5;
+  --cl-f-tl:rgba(0,0,0,.03);--cl-f-tr:rgba(0,0,0,.05);--cl-f-bl:rgba(0,0,0,.04);--cl-f-br:rgba(0,0,0,.07);
+  --cl-emboss:10px 10px 30px rgba(0,0,0,.12),-8px -8px 24px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-deboss:inset 6px 6px 14px rgba(0,0,0,.13),inset -6px -6px 12px #ffffff;
+  --cl-sl-fill:rgba(255,255,255,.62);--cl-sl-solid:#f4f4f4;--cl-sl-glow:52%;--cl-sl-quiet:18%;
+  --cl-sl-top:#ffffff;--cl-sl-drop:0 24px 60px rgba(4,4,4,.10);--cl-wash-a:36%;
+  --cl-cr-fill:rgba(255,255,255,.7);
+  color:var(--cl-ink);
+}
+/* Bentley mode in dark is white light: a silver wash with a clearer top highlight, held low enough that white text keeps its contrast */
+.cl-dark[data-cl-mode=bentley],[data-cl-mode=bentley] .cl-dark{--cl-sl-glow:27%;--cl-sl-quiet:11%;--cl-wash-a:21%;--cl-sl-top:rgba(255,255,255,.55)}
+
+/* ---------- 1. Facet Field: the background material, with flat cards embossed out of it ----------
+   Diamonds in four triangles, lit from top left, covering the whole surface and easing off gently at the edges.
+   Each half-cell is cut on one diagonal; a checkerboard mask flips the diagonal every other cell,
+   which draws every diamond as four triangles. Text never sits on the field: it sits on .cl-emboss cards. */
+.cl-facet-field{--cl-s:var(--cl-facet,56px);--cl-fade:radial-gradient(130% 130% at 40% 36%,#000 30%,rgba(0,0,0,.45) 100%);position:relative;isolation:isolate;background:var(--cl-field,#050505);overflow:hidden}
+.cl-facet-field.is-app{--cl-facet:28px}
+.cl-facet-field::before,.cl-facet-field::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background-size:calc(var(--cl-s) / 2) calc(var(--cl-s) / 2)}
+.cl-facet-field::before{
+  background-image:linear-gradient(to bottom right,var(--cl-f-br,rgba(255,255,255,.04)) 50%,var(--cl-f-tl,rgba(255,255,255,.1)) 50%);
+  -webkit-mask:conic-gradient(transparent 25%,#000 0 50%,transparent 0 75%,#000 0) 0 0/var(--cl-s) var(--cl-s),var(--cl-fade);
+  -webkit-mask-composite:source-in;
+  mask:conic-gradient(transparent 25%,#000 0 50%,transparent 0 75%,#000 0) 0 0/var(--cl-s) var(--cl-s),var(--cl-fade);
+  mask-composite:intersect;
+}
+.cl-facet-field::after{
+  background-image:linear-gradient(to bottom left,var(--cl-f-bl,rgba(255,255,255,.075)) 50%,var(--cl-f-tr,rgba(255,255,255,.05)) 50%);
+  -webkit-mask:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0) 0 0/var(--cl-s) var(--cl-s),var(--cl-fade);
+  -webkit-mask-composite:source-in;
+  mask:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0) 0 0/var(--cl-s) var(--cl-s),var(--cl-fade);
+  mask-composite:intersect;
+}
+/* a captured photograph replaces the drawn facets */
+.cl-facet-field.has-photo::before{background:var(--cl-photo) center/cover no-repeat;opacity:.55;-webkit-mask:var(--cl-fade);mask:var(--cl-fade)}
+.cl-light .cl-facet-field.has-photo::before{mix-blend-mode:multiply;filter:invert(1) grayscale(1);opacity:.18}
+.cl-facet-field.has-photo::after{display:none}
+
+/* the flat card: the same tone as the field, no texture, raised by a light edge top left and a shadow bottom right.
+   .is-pressed sinks it into the field instead: the selected state. */
+.cl-emboss{position:relative;border-radius:0;background:var(--cl-card,#0a0a0a);color:var(--cl-ink,#fff);box-shadow:var(--cl-emboss);transition:box-shadow .25s cubic-bezier(.6,0,.1,1),background-color .25s cubic-bezier(.6,0,.1,1)}
+.cl-emboss.is-pressed{background:var(--cl-well,#030303);box-shadow:var(--cl-deboss)}
+
+/* ---------- 2. Solid Light: a frosted block lit from within by the drive mode ----------
+   The light fills the whole block: strongest low on the left, fading right across, ending outside the block,
+   so no edge of the glow is ever visible. One focal block; .is-quiet for the blocks around it.
+   .cl-ambient is the same light on the surface behind: a very wide, soft wash that reaches every corner. */
+.cl-solid-light{
+  --cl-g:var(--cl-sl-glow,52%);
+  position:relative;isolation:isolate;overflow:hidden;border-radius:0;color:var(--cl-ink,#040404);
+  background:var(--cl-sl-fill,rgba(255,255,255,.62));
+  -webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px);
+  box-shadow:var(--cl-sl-drop,0 24px 60px rgba(4,4,4,.1));
+}
+.cl-solid-light.is-quiet{--cl-g:var(--cl-sl-quiet,18%)}
+.cl-solid-light::before,.cl-solid-light::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit}
+.cl-solid-light::before{
+  background:
+    radial-gradient(160% 150% at 4% 112%,color-mix(in srgb,var(--cl-wash,#183319) var(--cl-g),transparent) 0%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-g) * .72),transparent) 30%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-g) * .4),transparent) 62%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-g) * .16),transparent) 100%),
+    radial-gradient(120% 140% at 104% -12%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-g) * .3),transparent) 0%,transparent 100%);
+}
+/* the top highlight and the 1 px inner edge */
+.cl-solid-light::after{box-shadow:inset 0 1px 0 var(--cl-sl-top,#fff),inset 0 0 0 1px rgba(255,255,255,.1)}
+
+.cl-ambient{position:relative;isolation:isolate;overflow:hidden;background:var(--cl-base,#fff)}
+.cl-ambient::before{
+  content:'';position:absolute;inset:-25%;z-index:-1;pointer-events:none;filter:blur(48px);
+  background:
+    radial-gradient(62% 70% at 24% 74%,color-mix(in srgb,var(--cl-wash,#183319) var(--cl-wash-a,36%),transparent) 0%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-wash-a,36%) * .55),transparent) 45%,transparent 100%),
+    radial-gradient(58% 64% at 80% 26%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-wash-a,36%) * .7),transparent) 0%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-wash-a,36%) * .3),transparent) 50%,transparent 100%),
+    radial-gradient(70% 50% at 62% 96%,color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-wash-a,36%) * .5),transparent) 0%,transparent 100%),
+    linear-gradient(color-mix(in srgb,var(--cl-wash,#183319) calc(var(--cl-wash-a,36%) * .22),transparent) 0 0);
+}
+
+/* ---------- 3. Chrome Rim: a 2 px metallic ring with a red and blue split ----------
+   Round and pill controls only: selectors, dials, icon buttons, the primary action.
+   .is-glass fills the inside with blurred glass, for a control that sits on the ambient light or a Solid Light block. */
+.cl-chrome-rim{position:relative;isolation:isolate;border-radius:0}
+.cl-chrome-rim::before,.cl-chrome-rim::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.cl-chrome-rim::before{z-index:1;padding:4px;
+  background:conic-gradient(from 200deg,#2a2a2a,#f2f2f2,#6e6e6e,#ffffff,#3a3a3a,#d8d8d8,#2a2a2a);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* the split: a red copy 0.75 px up and left, its drop shadow the blue copy 0.75 px down and right */
+.cl-chrome-rim::after{z-index:0;border:1px solid rgba(255,59,48,.35);transform:translate(-.75px,-.75px);filter:drop-shadow(1.5px 1.5px 0 #0a84ff)}
+.cl-light .cl-chrome-rim::before{background:conic-gradient(from 200deg,#2a2a2a,#d6d6d6,#6e6e6e,#bdbdbd,#3a3a3a,#c4c4c4,#2a2a2a)}
+.cl-chrome-rim.is-glass{background:var(--cl-cr-fill,rgba(0,0,0,.4));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--cl-ink,#fff)}
+
+/* ---------- where blur is missing or transparency is reduced: solid fills ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .cl-solid-light{background:var(--cl-sl-solid,#f4f4f4)}
+  .cl-chrome-rim.is-glass{background:var(--cl-base,#050505)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .cl-solid-light{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--cl-sl-solid,#f4f4f4)}
+  .cl-chrome-rim.is-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--cl-base,#050505)}
+}
+
+/* ---------- reduced motion: the press changes without a transition ---------- */
+@media (prefers-reduced-motion:reduce){
+  .cl-emboss{transition:none}
+}
+
+/* ---------- surfaces of the two directions (Surfaces page) ----------
+   Bentley Knurled: background = .cl-facet-field, card = .cl-emboss, raised card = .cl-emboss.is-raised.
+   Bentley Glass: background = .cl-ambient, card = .cl-solid-light.is-quiet, raised card = .cl-solid-light. */
+.cl-dark{--cl-raised:#0e0e0e;--cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-6px -6px 22px rgba(255,255,255,.09),inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(0,0,0,.6)}
+.cl-light{--cl-raised:#faf9f7;--cl-emboss-raised:18px 18px 48px rgba(0,0,0,.16),-12px -12px 32px #ffffff,inset 1px 1px 0 #ffffff}
+.cl-emboss.is-raised{background:var(--cl-raised);box-shadow:var(--cl-emboss-raised)}
+
+/* =====================================================================================================
+   Bentley Glass (14 Dec, Jake): iOS glass, Bentley-ified.
+   - The base is always black (default) or white. The drive mode is light: heavy blurred colour spreads and
+     soft prismatic streaks over the base, never a fill.
+   - Every element is a glass panel: frosted, saturated, a specular highlight along the top edge and a soft
+     inner rim of light. No outlines, no chrome rims.
+   - Changing mode is slow and soft: the light cross-fades (ambient, bentley curve), the lens glides,
+     values soften in. Reduced motion: the change is a short fade.
+   ===================================================================================================== */
+@property --gw1{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --gw2{syntax:'<color>';inherits:true;initial-value:#9fb4d8}
+@property --gw3{syntax:'<color>';inherits:true;initial-value:#e8d9c0}
+[data-cl-mode=bentley]{--gw1:#f4f6fa;--gw2:#8fa6d0;--gw3:#e6d6bc}
+[data-cl-mode=comfort]{--gw1:#e0541e;--gw2:#ff9a3d;--gw3:#a8200a}
+[data-cl-mode=sport]{--gw1:#3d6bff;--gw2:#5aa5f2;--gw3:#6a3dff}
+[data-cl-mode=refresh]{--gw1:#6fbf3a;--gw2:#c4e06a;--gw3:#1f9e7a}
+.cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--gw1:#183319;--gw2:#254325;--gw3:#466f47}
+.cl-dark{--gw-a:.55;--gw-streak:.28;--gl-hi:rgba(255,255,255,.13);--gl-lo:rgba(255,255,255,.035);--gl-spec:rgba(255,255,255,.42);--gl-rim:rgba(255,255,255,.10);--gl-drop:0 16px 48px rgba(0,0,0,.45);--gl-lens:rgba(255,255,255,.20);--gl-lens-ink:#ffffff}
+.cl-light{--gw-a:.38;--gw-streak:.18;--gl-hi:rgba(255,255,255,.78);--gl-lo:rgba(255,255,255,.42);--gl-spec:rgba(255,255,255,1);--gl-rim:rgba(255,255,255,.65);--gl-drop:0 16px 48px rgba(4,4,4,.10);--gl-lens:rgba(255,255,255,.95);--gl-lens-ink:#040404}
+/* one change, one timing: the light, the lens and the values all move together, 560 ms, easing out.
+   The colours animate only where the mode is set; everything inside inherits the moving value, so nothing lags behind. */
+[data-cl-mode]{transition:--gw1 560ms cubic-bezier(.2,.8,.2,1),--gw2 560ms cubic-bezier(.2,.8,.2,1),--gw3 560ms cubic-bezier(.2,.8,.2,1)}
+
+/* the base and its light */
+.cl-ambient{background:var(--cl-base)}
+.cl-ambient::before{inset:-30%;filter:blur(80px) saturate(150%);opacity:var(--gw-a);
+  background:
+    radial-gradient(34% 30% at 20% 78%,var(--gw1) 0%,transparent 70%),
+    radial-gradient(30% 26% at 72% 26%,var(--gw2) 0%,transparent 70%),
+    radial-gradient(26% 34% at 88% 86%,var(--gw3) 0%,transparent 70%),
+    radial-gradient(22% 18% at 46% 52%,color-mix(in srgb,var(--gw1) 70%,transparent) 0%,transparent 70%)}
+.cl-ambient::after{content:'';position:absolute;inset:-10%;z-index:-1;pointer-events:none;filter:blur(26px);opacity:var(--gw-streak);
+  background:
+    linear-gradient(118deg,transparent 38%,color-mix(in srgb,var(--gw2) 75%,transparent) 45%,transparent 51%),
+    linear-gradient(162deg,transparent 56%,color-mix(in srgb,var(--gw1) 70%,transparent) 61%,transparent 65%),
+    linear-gradient(28deg,transparent 64%,color-mix(in srgb,var(--gw3) 60%,transparent) 69%,transparent 73%)}
+.cl-dark .cl-ambient::after,.cl-dark.cl-ambient::after{mix-blend-mode:screen}
+
+/* the glass panel */
+.cl-solid-light,.sl-b{
+  background:
+    radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--gw1) calc(var(--cl-g,var(--g,18%)) * .5),transparent) 0%,transparent 70%),
+    linear-gradient(160deg,var(--gl-hi) 0%,var(--gl-lo) 62%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 -1px 1px color-mix(in srgb,var(--gl-spec) 25%,transparent),inset 0 0 0 1px var(--gl-rim),inset 0 0 24px color-mix(in srgb,var(--gl-spec) 8%,transparent),var(--gl-drop)}
+.cl-solid-light::before{display:none}
+.cl-solid-light::after{box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--gl-spec) 18%,transparent),transparent 30%)}
+.sl-b.raised{box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 0 0 1px var(--gl-rim),inset 0 0 24px color-mix(in srgb,var(--gl-spec) 8%,transparent),0 28px 70px rgba(0,0,0,.35)}
+
+/* the selector: a glass track, a glass lens that glides */
+.gl-seg{position:relative;display:flex;padding:4px;border-radius:0;
+  background:linear-gradient(160deg,var(--gl-hi),var(--gl-lo));-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 0 0 1px var(--gl-rim)}
+.gl-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / var(--n));border-radius:0;transform:translateX(calc(var(--i) * 100%));
+  background:linear-gradient(180deg,var(--gl-lens),color-mix(in srgb,var(--gl-lens) 70%,transparent));
+  box-shadow:inset 0 1px 1px var(--gl-spec),inset 0 -1px 2px color-mix(in srgb,var(--gw1) 40%,transparent),0 4px 14px rgba(0,0,0,.25),0 0 22px color-mix(in srgb,var(--gw1) 35%,transparent);
+  transition:transform 560ms cubic-bezier(.2,.8,.2,1)}
+.gl-seg .gl-seg-b{position:relative;z-index:1;background:none!important;color:inherit;transition:color 560ms cubic-bezier(.2,.8,.2,1)}
+.clp .gl-seg .gl-seg-b[aria-pressed=true],.gl-seg .gl-seg-b[aria-pressed=true]{color:var(--gl-lens-ink);background:none}
+
+/* the dial: round glass */
+.gl-dial{border-radius:50%}
+
+/* values soften in when the mode changes */
+.gl-swap{animation:gl-swap 560ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes gl-swap{from{opacity:0;filter:blur(6px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .gl-lens{transition:none}.gl-swap{animation:gl-fade 200ms both}
+  .cl-ambient,.cl-solid-light,.sl-b{transition-duration:320ms}
+}
+@keyframes gl-fade{from{opacity:0}to{opacity:1}}
+
+/* the dial arc takes the same moving light, so it changes with everything else */
+.gl-dial .clp-arc{background:conic-gradient(from 225deg,var(--gw1) 0 232deg,var(--cl-hair) 0 270deg,transparent 0)}
+
+/* Bentley Glass, 14 Dec (Jake): solid glass, like the web Frosted Panel. 2 px corners.
+   No outline on cards, buttons or controls: just the frosted fill and the light inside. Only a raised card carries an edge. */
+.cl-solid-light,.sl-b{border-radius:0;box-shadow:var(--gl-drop)}
+.cl-solid-light::after{display:none}
+.cl-solid-light.is-raised,.sl-b.raised{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gl-spec) 55%,transparent),inset 0 0 0 1px var(--gl-rim),0 28px 70px rgba(0,0,0,.35)}
+.gl-seg,.gl-lens{border-radius:0;box-shadow:none}
+.gl-lens{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gl-dial{border-radius:50%}
+
+/* =====================================================================================================
+   Bentley Knurled, 14 Dec (Jake): the drive mode is light in the material, never a coloured line.
+   --kn is the light: white in Bentley mode (with a faint grey in the field), the mode colour otherwise,
+   always very faint. It tints the raised edge, the facets, the field and the glow inside a pressed key,
+   and it changes with everything else: 560 ms, easing out.
+   ===================================================================================================== */
+@property --kn{syntax:'<color>';inherits:true;initial-value:#ffffff}
+[data-cl-mode=bentley]{--kn:#ffffff}
+[data-cl-mode=comfort]{--kn:#e0541e}
+[data-cl-mode=sport]{--kn:#4f8dff}
+[data-cl-mode=refresh]{--kn:#7fc24a}
+.cl-light[data-cl-mode=bentley],.cl-light [data-cl-mode=bentley],[data-cl-mode=bentley] .cl-light{--kn:#8a9096}
+[data-cl-mode]{transition:--gw1 560ms cubic-bezier(.2,.8,.2,1),--gw2 560ms cubic-bezier(.2,.8,.2,1),--gw3 560ms cubic-bezier(.2,.8,.2,1),--kn 560ms cubic-bezier(.2,.8,.2,1)}
+.cl-dark{
+  --cl-field:color-mix(in srgb,var(--kn) 3.5%,#050505);--cl-card:color-mix(in srgb,var(--kn) 3%,#0a0a0a);--cl-well:color-mix(in srgb,var(--kn) 2%,#030303);--cl-raised:color-mix(in srgb,var(--kn) 3.5%,#0e0e0e);
+  --cl-f-tl:color-mix(in srgb,var(--kn) 10%,transparent);--cl-f-tr:color-mix(in srgb,var(--kn) 5%,transparent);--cl-f-bl:color-mix(in srgb,var(--kn) 7.5%,transparent);--cl-f-br:color-mix(in srgb,var(--kn) 4%,transparent);
+  --cl-emboss:8px 8px 24px rgba(0,0,0,.7),-4px -4px 16px color-mix(in srgb,var(--kn) 9%,transparent),inset 1px 1px 0 color-mix(in srgb,var(--kn) 16%,transparent),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-6px -6px 22px color-mix(in srgb,var(--kn) 11%,transparent),inset 1px 1px 0 color-mix(in srgb,var(--kn) 20%,transparent),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-deboss:inset 6px 6px 14px rgba(0,0,0,.9),inset -3px -3px 10px color-mix(in srgb,var(--kn) 8%,transparent),inset 0 0 22px color-mix(in srgb,var(--kn) 10%,transparent),0 0 0 1px color-mix(in srgb,var(--kn) 5%,transparent);
+}
+.cl-light{
+  --cl-field:color-mix(in srgb,var(--kn) 4%,#f1f0ec);--cl-card:color-mix(in srgb,var(--kn) 4%,#f6f5f2);--cl-well:color-mix(in srgb,var(--kn) 6%,#eceae5);--cl-raised:color-mix(in srgb,var(--kn) 3%,#faf9f7);
+  --cl-f-tl:color-mix(in srgb,var(--kn) 4%,rgba(0,0,0,.03));--cl-f-br:color-mix(in srgb,var(--kn) 6%,rgba(0,0,0,.07));
+  --cl-emboss:10px 10px 30px color-mix(in srgb,var(--kn) 14%,rgba(0,0,0,.12)),-8px -8px 24px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-emboss-raised:18px 18px 48px color-mix(in srgb,var(--kn) 16%,rgba(0,0,0,.16)),-12px -12px 32px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-deboss:inset 6px 6px 14px color-mix(in srgb,var(--kn) 18%,rgba(0,0,0,.13)),inset -6px -6px 12px #ffffff,inset 0 0 20px color-mix(in srgb,var(--kn) 10%,transparent);
+}
+.cl-emboss{transition:box-shadow 560ms cubic-bezier(.2,.8,.2,1),background-color 560ms cubic-bezier(.2,.8,.2,1)}
+
+/* =====================================================================================================
+   Bentley Knurled, second pass (Jake, 14 Dec): knurled metal, like the dials and watches on the mood board.
+   The field is a fine knurl, very low contrast, with one soft shine of light across it. The mode is a very
+   faint distant light and a tint in the shadows; the progress bar and the like carry the mode colour.
+   ===================================================================================================== */
+.cl-facet-field{--cl-facet:14px}
+.cl-facet-field.is-app{--cl-facet:10px}
+.cl-dark{
+  --cl-field:#0b0b0c;--cl-card:#111112;--cl-well:#080809;--cl-raised:#141415;
+  --cl-f-tl:rgba(255,255,255,.055);--cl-f-tr:rgba(255,255,255,.03);--cl-f-bl:rgba(255,255,255,.04);--cl-f-br:rgba(255,255,255,.018);
+  --cl-emboss:8px 8px 22px rgba(0,0,0,.75),-3px -3px 12px color-mix(in srgb,var(--kn) 6%,rgba(255,255,255,.03)),inset 1px 1px 0 color-mix(in srgb,var(--kn) 10%,rgba(255,255,255,.08)),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-emboss-raised:16px 16px 40px rgba(0,0,0,.8),-5px -5px 18px color-mix(in srgb,var(--kn) 7%,rgba(255,255,255,.04)),inset 1px 1px 0 color-mix(in srgb,var(--kn) 12%,rgba(255,255,255,.1)),inset -1px -1px 0 rgba(0,0,0,.6);
+  --cl-deboss:inset 5px 5px 12px rgba(0,0,0,.9),inset -2px -2px 8px rgba(255,255,255,.04),inset 0 0 18px color-mix(in srgb,var(--kn) 7%,transparent);
+  --kn-shine:rgba(255,255,255,.06);--kn-far:7%;
+}
+.cl-light{
+  --cl-field:#e7e7e5;--cl-card:#efefed;--cl-well:#e2e2df;--cl-raised:#f3f3f1;
+  --cl-f-tl:rgba(255,255,255,.55);--cl-f-tr:rgba(0,0,0,.025);--cl-f-bl:rgba(255,255,255,.3);--cl-f-br:rgba(0,0,0,.045);
+  --cl-emboss:8px 8px 22px color-mix(in srgb,var(--kn) 10%,rgba(0,0,0,.14)),-6px -6px 18px rgba(255,255,255,.9),inset 1px 1px 0 #ffffff;
+  --cl-emboss-raised:16px 16px 40px color-mix(in srgb,var(--kn) 12%,rgba(0,0,0,.18)),-10px -10px 28px #ffffff,inset 1px 1px 0 #ffffff;
+  --cl-deboss:inset 5px 5px 12px color-mix(in srgb,var(--kn) 12%,rgba(0,0,0,.14)),inset -5px -5px 10px #ffffff,inset 0 0 16px color-mix(in srgb,var(--kn) 6%,transparent);
+  --kn-shine:rgba(255,255,255,.55);--kn-far:6%;
+}
+/* the metal: the knurl (::before, ::after), one soft diagonal shine, and the far light in the mode colour */
+.cl-facet-field{background:
+  radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--kn) var(--kn-far),transparent),transparent 70%),
+  linear-gradient(118deg,transparent 28%,var(--kn-shine) 46%,transparent 62%),
+  linear-gradient(180deg,color-mix(in srgb,#fff 2%,var(--cl-field)),var(--cl-field) 60%,color-mix(in srgb,#000 8%,var(--cl-field)))}
+/* cards: brushed metal, a faint highlight from the top left */
+.cl-emboss{background:linear-gradient(155deg,color-mix(in srgb,#fff 5%,var(--cl-card)),var(--cl-card) 45%,color-mix(in srgb,#000 6%,var(--cl-card)))}
+.cl-emboss.is-raised{background:linear-gradient(155deg,color-mix(in srgb,#fff 6%,var(--cl-raised)),var(--cl-raised) 45%,color-mix(in srgb,#000 6%,var(--cl-raised)))}
+.cl-emboss.is-pressed{background:var(--cl-well)}

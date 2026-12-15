@@ -1,0 +1,11 @@
+/* Website example: the web components stacked as a page, 1440 wide at most, scrolling sideways below 1024 */
+.wx-page{width:100%;max-width:1440px;overflow-x:auto;background:var(--surface-canvas);box-shadow:0 1px 2px rgba(4,4,4,.05),0 8px 30px rgba(4,4,4,.08)}
+.wx-page :is(.wc-hdr,.wc-hero,.wc-intro,.wi-frost,.wi-fstack,.wc-foot,.wc-anchor,.wx-cards,.wx-own){min-width:1024px}
+/* four cards, each the Card component at its own size (320), 24 apart */
+.wx-cards{display:flex;gap:24px;justify-content:center;padding:0 0 80px;background:var(--surface-canvas)}
+.wx-own{display:grid;padding:40px 80px 80px;max-width:720px;margin-left:auto;background:var(--surface-canvas)}
+.wx-sticky{position:sticky;top:0;z-index:5}
+.wx .wi-fstack{width:100%}
+
+/* Slices are a design system component (WebComponents: Slice). The page gives them their colour of text only. */
+.wx-slice{color:var(--text-primary)}

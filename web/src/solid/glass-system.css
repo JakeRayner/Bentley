@@ -1,0 +1,77 @@
+/* =====================================================================================================
+   Glass mode, the third mode of the Bentley Design System beside Light and Dark (App.jsx adds .sys-glass
+   with the dark theme). Black, lit by blurred silver light; surfaces are frosted glass, sharp corners (radius 0),
+   no outlines; only raised pieces carry an edge. Native iOS parts (nav bar, tab bar) stay as Apple draws them.
+   ===================================================================================================== */
+.sys-glass{
+  --g-ink:var(--text-primary);
+  --g-hi:rgba(255,255,255,.72);--g-lo:rgba(255,255,255,.38);--g-glow:rgb(24 51 25/.22);--g-sel:rgb(24 51 25/.92);--g-line:#183319;
+  --g-drop:0 10px 30px rgb(24 51 25/.10),0 1px 2px rgb(4 4 4/.04);
+  --g-stage:radial-gradient(55% 60% at 14% 86%,rgb(24 51 25/.30),transparent 72%),radial-gradient(48% 55% at 86% 14%,rgb(37 67 37/.22),transparent 72%),radial-gradient(40% 45% at 58% 104%,rgb(70 111 71/.16),transparent 72%),#ffffff;
+}
+.sys-glass[data-theme=bentley]{
+  --g-hi:rgba(255,255,255,.13);--g-lo:rgba(255,255,255,.035);--g-glow:rgb(255 255 255/.16);--g-sel:rgb(255 255 255/.9);--g-line:#ffffff;
+  --g-drop:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgba(0,0,0,.5);
+  --g-stage:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+}
+.sys-glass .bb-sys{margin:4px 0 0 32px;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-primary)}
+
+/* the stage: the light behind every component (replaces the Heritage box) */
+.sys-glass .pp-ex>.bd-stage,.sys-glass .pp-ex>.bd>.bd-stage,.sys-glass .mc-stage,.sys-glass .ax-row,.sys-glass .wx-page{background:var(--g-stage)!important}
+.sys-glass .pp-ex.pp-car>.bd-stage{background:radial-gradient(55% 60% at 18% 80%,color-mix(in srgb,var(--accent-glow,#fff) 18%,transparent),transparent 70%),#060606!important}
+
+/* the glass recipe */
+.sys-glass :is(.ctl-btn.primary,.ctl-btn.secondary,.ctl-btn.tertiary,.ctl-segs,.ctl-cell,.ctl-card,.inp-field,.ctl-ibtn,.ctl-abtn,.wc-card,.wc-menu,.al-glass,.icc-glass,.mc-toast,.mc-alert,.mc-sheet){
+  background:radial-gradient(150% 140% at 6% 112%,var(--g-glow),transparent 70%),linear-gradient(160deg,var(--g-hi),var(--g-lo) 62%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+  box-shadow:var(--g-drop)!important;border-radius:0 !important;border:0!important;color:var(--g-ink)!important}
+/* Glass buttons. Primary: the glass block, holding the most light. Secondary: the quieter grey glass, as the car
+   HMI uses today. Tertiary: clear glass. Text: a label. Every one has a touchdown state (.is-pressed and :active):
+   the light goes out of the block and it sits into the surface, so a press always shows. */
+.sys-glass .ctl-btn{transition:background-color var(--motion-duration-instant,100ms),box-shadow var(--motion-duration-instant,100ms),transform var(--motion-duration-instant,100ms)}
+.sys-glass .ctl-btn.primary{background:radial-gradient(150% 140% at 6% 112%,color-mix(in srgb,var(--g-line) 45%,transparent),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 62%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 24px 40px -24px rgba(0,0,0,.5)!important}
+.sys-glass .ctl-btn.secondary{background:linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 12px 32px -12px rgb(0 0 0/.6)!important}
+.sys-glass .ctl-btn.tertiary{background:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.02))!important;box-shadow:none!important}
+.sys-glass .ctl-btn.text{color:var(--g-ink)}
+/* touchdown */
+.sys-glass .ctl-btn.primary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.42)),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 62%)!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.985)}
+.sys-glass .ctl-btn.secondary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(rgb(0 0 0/.4),rgb(0 0 0/.4)),linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.06))!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.985)}
+.sys-glass .ctl-btn.tertiary:is(.is-pressed,:active:not(:disabled)){background:linear-gradient(180deg,rgb(255 255 255/.14),rgb(255 255 255/.08))!important;transform:scale(.985)}
+.sys-glass .ctl-btn.text:is(.is-pressed,:active:not(:disabled)){opacity:.55}
+.sys-glass .ctl-btn:disabled{opacity:.4}
+.sys-glass .ctl-ibtn:is(:active,.is-pressed){box-shadow:inset 0 2px 8px rgb(0 0 0/.55)!important;transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sys-glass .ctl-btn,.sys-glass .ctl-ibtn{transition:none;transform:none!important}}
+/* selection: the light deepens; the line is Bentley Green (light) or white (dark) */
+.sys-glass .ctl-seg{background:none!important;box-shadow:none!important;color:var(--g-ink)!important}
+/* selected: no fill, the white line and its glow along the foot (Jake's Figma edit, 14 Dec) */
+.sys-glass .ctl-seg[aria-pressed=true]{background:none!important;box-shadow:none!important}
+.sys-glass .ctl-tab[aria-selected=true]{border-bottom-color:var(--g-line)!important}
+.sys-glass .ctl-cell[aria-current=true]{--g-glow:color-mix(in srgb,var(--g-line) 30%,transparent);box-shadow:var(--g-drop),inset 0 -2px 0 var(--g-line)!important}
+.sys-glass .ctl-sw{background:linear-gradient(160deg,var(--g-hi),var(--g-lo))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g-ink) 10%,transparent)}
+.sys-glass .ctl-sw[data-on=true]{background:var(--g-sel)!important;box-shadow:0 0 16px color-mix(in srgb,var(--g-line) 35%,transparent)}
+.sys-glass .ctl-sw[data-on=true]::after{background:#fff!important}
+.sys-glass[data-theme=bentley] .ctl-sw[data-on=true]::after{background:#060606!important}
+.sys-glass .ctl-radio input:checked+i{box-shadow:inset 0 0 0 1px #fff!important}
+.sys-glass .ctl-card[aria-checked=true]{--g-glow:color-mix(in srgb,var(--g-line) 35%,transparent)}
+/* inputs: frosted, no box; focus draws the line in Bentley Green */
+.sys-glass .inp-field.is-active,.sys-glass .inp-field:has(.inp-ctl:focus){box-shadow:var(--g-drop),inset 0 -2px 0 var(--g-line)!important}
+.sys-glass .inp-field.is-error{box-shadow:var(--g-drop),inset 0 -2px 0 var(--status-error)!important}
+/* raised pieces carry an edge */
+.sys-glass :is(.mc-alert,.mc-sheet,.al-alert,.al-toast){box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 28px 48px -24px rgba(0,0,0,.55)!important}
+/* web: page sections take the light behind them; the frosted banner and imagery stay as they are */
+.sys-glass :is(.wc-intro,.wi-fstack,.wc-anchor,.wc-foot,.wc-hdr.light){background:transparent!important}
+/* native iOS: leave the nav bar and tab bar as Apple draws them */
+.sys-glass :is(.app-inav,.app-itab,.app-atop,.app-anav) *{backdrop-filter:revert}
+
+/* the haze: the glass example's lit background behind the whole design system */
+.shell.ds.bb.sys-glass{background:#050505}
+.bb-haze{position:fixed!important;inset:0;z-index:0;pointer-events:none;--cl-base:#050505}
+.sys-glass>.bb-side,.sys-glass>main{z-index:1}
+.sys-glass>.bb-switch,.sys-glass>.bb-menu{z-index:6}
+.sys-glass>main{position:relative}
+.sys-glass .bb-side{background:transparent!important}
+.sys-glass .pp-code,.sys-glass .pp-code pre{background:rgba(255,255,255,.04)!important}
+.sys-glass>main,.sys-glass>main>*{background:transparent!important}
+.bb-haze{--gw-a:.32;--gw-streak:.18}
+
+/* Glass components use the glass buttons (Jake, 15 Dec): no solid or outline override on glass cards, alerts or sheets. */

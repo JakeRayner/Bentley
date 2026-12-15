@@ -1,0 +1,143 @@
+/* Site chrome measured from the Bentley Brand Book (brand.bentley.co.uk) at 1440 wide, so the two feel the same:
+   280 px white sidebar; logo 150 x 84 at 57, 48; search at 181; menu from 216; rows 38 px with Heritage White hairlines. */
+.shell.ds.bb{--shell-bg:#f7f6f1;--pill:rgba(4,4,4,.06);--pill-h:rgba(4,4,4,.12);--stroke-hairline:#dcd8c0;display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;background:var(--surface-canvas)}
+.shell.ds.bb[data-theme=bentley]{--shell-bg:#141414;--pill:rgba(255,255,255,.09);--pill-h:rgba(255,255,255,.18);--stroke-hairline:#3a392f}
+.bb-side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface-canvas);display:flex;flex-direction:column}
+.bb-logo{display:block;margin:48px 0 0 56px;width:150px;height:84px;flex:none}
+.bb-logo img{display:block;width:150px;height:84px}
+.bb-search{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;margin:36px 28px 0 32px;flex:none;font-size:14px;color:#767676}
+.bb-search label{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.bb-search input{flex:1;min-width:0;font:inherit;font-weight:300;color:var(--text-primary);background:none;border:0;outline:0;padding:0;-webkit-appearance:none;appearance:none}
+.bb-search input::placeholder{color:#767676}
+.bb-search input::-webkit-search-cancel-button{display:none}
+.bb-book{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text-primary);font-weight:300;white-space:nowrap;flex:none}
+.bb-book:hover{text-decoration:underline}
+.bb-book svg{transform:rotate(-45deg)}
+.bb-nav{margin:20px 28px 0;flex:none}
+.bb-nav ul{list-style:none;margin:0;padding:0}
+.bb-top{display:flex;align-items:center;justify-content:space-between;width:100%;height:37px;padding:0 8px 0 4px;font-size:16px;font-weight:300;line-height:24px;text-decoration:none;text-align:left;color:var(--text-primary)}
+.bb-l1>li.line{border-top:1px solid var(--stroke-hairline)}
+.bb-top.cur,.bb-top[aria-expanded=true] span{font-weight:600}
+.bb-top svg{transition:transform .2s}
+.bb-top[aria-expanded=true] svg{transform:rotate(90deg)}
+.bb-top:hover span,.bb-l2 a:hover{text-decoration:underline}
+.bb-l2{padding:0 0 8px}
+.bb-l2 a{display:block;padding:8px 0 8px 12px;font-size:14px;font-weight:300;line-height:16px;text-decoration:none;color:var(--text-primary)}
+.bb-l2 a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}
+.bb-l3 a{padding-left:28px}
+.bb-l2.hits{border-top:1px solid var(--stroke-hairline);padding-top:8px}
+.bb-l2 .none{padding:8px 12px;font-size:14px}
+.bb-note{margin:auto 28px 24px 32px;padding-top:32px;font-size:12px;line-height:1.5;color:#767676;max-width:none}
+.bb-switch{position:fixed;top:24px;left:336px;z-index:30;display:flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb-switch>div{display:flex}
+.bb-switch button{height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.bb-switch button[aria-pressed=true]{background:var(--tab-sel-bg);color:var(--tab-sel-fg);font-weight:400}
+.bb-switch button:disabled{color:#767676;cursor:not-allowed}
+.bb-switch .bb-ic{width:44px;padding:0;display:grid;place-items:center}
+/* component pages carry the same switch in the page, under the description */
+.bb.on-part .bb-switch{display:none}
+.bb-menu{display:none}
+.bb main{min-width:0;outline:none;background:var(--surface-canvas)}
+/* pages: a small uppercase page label at the top, then 40 px Light section titles, as in the Brand Book */
+.bb .bd,.bb .doc,.bb .fig{padding:96px 56px 72px;margin:0;max-width:none}
+.bb .doc{gap:48px}
+.bb .bd>header h1,.bb .doc-head h1{font-size:14px;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;line-height:18.2px}
+.bb .bd>header,.bb .doc-head{min-height:40px}
+.bb .bd-sec>h2,.bb .sec>h2{font-size:40px;line-height:44px;font-weight:300;letter-spacing:-.015em}
+.bb .bd-sec>h3{font-size:36px;line-height:39.6px;font-weight:300}
+.bb .pager{max-width:none;margin:0;padding:28px 56px 56px;border-top:1px solid var(--stroke-hairline)}
+.bb .ov-hero{min-height:min(820px,100vh)}
+.bb .ov-rh{top:32px}
+@media (max-width:900px){
+  .shell.ds.bb{grid-template-columns:minmax(0,1fr)}
+  .bb-side{display:none;position:fixed;inset:0;z-index:40;height:auto}
+  .bb.nav-open .bb-side{display:flex}
+  .bb-menu{display:grid;place-items:center;position:fixed;left:12px;top:16px;z-index:41;width:40px;height:40px;background:var(--surface-canvas);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+  .bb .bd,.bb .doc,.bb .fig{padding:88px 16px 56px}
+  .bb .bd>header,.bb .doc-head,.bb .pp-tabs{padding-right:0;margin-right:0}
+  .bb-switch{top:16px;left:64px}
+  .bb-switch button{padding:0 12px}
+  .bb .pager{padding:24px 16px 48px}
+}
+/* Materials page: cut crystal is parked for now */
+.m22-c.off{opacity:.32;filter:grayscale(1);pointer-events:none}
+/* Rules box, one style everywhere (Placement and Behaviour, Logo Rules, Imagery Rules, every rules list):
+   a white surface (the dark raised surface in dark), a soft shadow, no outline, the small title inside. */
+.bb .rules-box,.bb ol.rules{box-sizing:border-box;max-width:720px;margin:0;padding:24px 28px;background:#fff;box-shadow:0 8px 30px rgba(4,4,4,.08);display:grid;gap:12px}
+.bb[data-theme=bentley] .rules-box,.bb[data-theme=bentley] ol.rules{background:var(--surface-raised);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bb .rules-box>h3{margin:0;font-size:16px;line-height:1.36;font-weight:400}
+.bb .rules-box ol{list-style:decimal inside;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:22px;font-weight:300}
+.bb ol.rules{gap:8px}
+.bb ol.rules li{padding:0;border:0;font-size:14px;line-height:22px;font-weight:300}
+/* Component pages: a big title, a line on what it is for, the component, then the code with a tab per language */
+.bb .bd.pp{display:grid;gap:40px;align-content:start;padding-top:136px}
+.bb .pp>.pp-head{display:grid;gap:12px;padding:0;min-height:0}
+.bb .pp>.pp-head h1{font-size:64px;line-height:1.05;font-weight:300;letter-spacing:-.015em;text-transform:none}
+.bb .pp-desc{margin:0;max-width:62ch;font-size:18px;line-height:1.6;font-weight:300}
+.bb .pp-ex{gap:40px}
+.bb .pp-v{display:grid;gap:16px;min-width:0}
+.bb .pp-vh{margin:0;font-family:'Bentley Expanded',Bentley,sans-serif;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.bb .pp-codebox{display:grid;gap:0;min-width:0}
+.bb .pp-codebox .pp-tabs{box-shadow:none;background:var(--surface-sunken)}
+.bb .pp-codebox .pp-code{width:auto;min-width:0;background:var(--surface-sunken);box-shadow:none;padding:24px 28px;max-height:560px;overflow:auto}
+/* the menu: a filled row for the page you are on, no underline */
+.bb .bb-l2 a[aria-current=page]{text-decoration:none;background:var(--pill);font-weight:400}
+.bb .bb-l2 a{padding-left:12px;margin-left:0}
+@media (max-width:900px){.bb .pp>.pp-head h1{font-size:44px}.bb .bd.pp{gap:32px;padding-top:96px}}
+/* Components sit on the page itself: no shadow box behind them (Jake, 10 Dec) */
+.bb .bd-stage,.bb [data-theme] .bd-stage,.bb .bd-stage[data-theme]{padding:0;background:transparent;box-shadow:none}
+.bb .bd-stage.hmi-stage{background:transparent}
+.bb .bd-stage>*{margin:4px}
+/* the switches under the description: light or dark (sun, moon), then Component or Example. The selected one is filled. */
+.bb .pp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:-8px}
+.bb .pp-seg{display:inline-flex;background:var(--surface-canvas);color:var(--text-primary);box-shadow:0 2px 14px rgba(4,4,4,.14)}
+.bb[data-theme=bentley] .pp-seg{box-shadow:0 0 1px color-mix(in srgb,var(--c-core-white) 40%,transparent),0 2px 14px rgba(0,0,0,.5)}
+.bb .pp-seg button{display:grid;place-items:center;min-width:44px;height:40px;padding:0 16px;font-size:14px;font-weight:300}
+.bb .pp-seg button[aria-pressed=true]{background:var(--tab-sel-bg);color:var(--tab-sel-fg);font-weight:400}
+.bb .pp-seg button:focus-visible{position:relative;z-index:1}
+/* Materials: the surfaces side by side */
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.m3.phones{grid-template-columns:repeat(3,minmax(0,280px));justify-content:start}
+@media (max-width:1100px){.m3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.m3,.m3.phones{grid-template-columns:1fr}}
+.bb .bd-stage.back{background:transparent}
+/* the code box never pushes the page wider than the screen: long lines scroll inside it */
+.bb .pp-codebox{grid-template-columns:minmax(0,1fr)}
+.bb .pp-codebox>*{min-width:0;max-width:100%}
+.bb .pp-codebox .pp-code pre{padding-right:0;padding-top:40px}
+@media (min-width:901px){.bb .pp-codebox .pp-code pre{padding-top:0;padding-right:96px}}
+/* Brand or In-Car: In-Car is dark only. On a light page the part sits on a panel of the in-car black; on a dark page the page is that black already. */
+.bb .pp-ex.pp-car{color:var(--text-primary)}
+/* in-car pages: the parts never sit on the edge of the black */
+.bb[data-theme=bentley] .pp-ex>.col-set{padding:32px}
+.bb[data-theme^=daylight] .pp-ex.pp-car{padding:32px;background:var(--surface-canvas)}
+@media (max-width:900px){.bb[data-theme^=daylight] .pp-ex.pp-car{padding:16px}}
+/* Home: the light and dark switch lines up with the content, 80 in and 40 down (Figma 525:218) */
+.bb.on-home .bb-switch{top:40px;left:360px}
+@media (max-width:900px){.bb.on-home .bb-switch{top:16px;left:64px}}
+
+/* Light pages: every component sits on a Heritage 50 box (no outline, no shadow), so a white component never sits
+   white on white and its edges show. Dark pages need none. */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage),.bb[data-theme^=daylight] .pp-ex>.bd>.bd-stage:not(.hmi-stage){background:var(--c-core-heritage-50,#FBFAF5);padding:32px}
+@media (max-width:900px){.bb[data-theme^=daylight] .pp-ex>.bd-stage:not(.hmi-stage){padding:16px}}
+/* fluid web parts keep their full width: the Heritage box shows above and below them, not at the sides */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll),.bb[data-theme^=daylight] .pp-ex .bd-stage.wc-r:has(.wc-hdr,.wc-foot){padding:24px 0}
+.bb .bb-glass{display:flex;justify-content:space-between;align-items:center;margin:24px 28px 0;padding:16px 0;border-top:1px solid var(--stroke-hairline);color:var(--text-primary);text-decoration:none;font-size:14px}
+
+/* Dark pages: the same box, a slightly lighter black, so a component is never black on black (Jake, 14 Dec) */
+.bb[data-theme=bentley] .pp-ex>.bd-stage,.bb[data-theme=bentley] .pp-ex>.bd>.bd-stage,.bb[data-theme=bentley] .pp-ex.pp-car>.bd-stage{background:#141414;padding:32px}
+.bb[data-theme=bentley] .pp-ex>.bd-stage:is(.wc-fill,.wc-scroll){padding:24px 0}
+.bb[data-theme=bentley] .ax-row{background:#141414;padding:32px}
+.bb .bb-sys{margin:4px 0 0 32px}
+.bb-l2 .bb-grp{margin:16px 0 4px;padding:0 12px;font-family:"Bentley Expanded",Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+/* The design system follows itself (14 Dec): cards on every page are the Surfaces cards of the mode.
+   White: white card with its shadow. Black: the black card #181714. Glass: glass-system.css. */
+/* The three cards, one per mode. Every card in the system draws from these.
+   White: white on white, with a shadow. Black: the dark tile, the car's card. Glass: frosted, lit from behind. Radius 0. */
+[data-theme^=daylight]{--card-bg:#ffffff;--card-shadow:0 1px 2px rgb(4 4 4/.03),0 8px 24px rgb(4 4 4/.05);--card-raised-shadow:0 2px 4px rgb(4 4 4/.03),0 16px 48px rgb(4 4 4/.07);--card-blur:none}
+[data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-tint-top,#ffffff13),var(--glass-tint-bottom,#ffffff08));--card-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 20px 60px -15px var(--glass-shadow,#00000073);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 20px 60px -15px var(--glass-shadow,#00000073);--card-blur:blur(24px)}
+.sys-glass.sys-glass{--card-bg:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%);--card-shadow:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgb(0 0 0/.5);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 24px 40px -24px rgb(0 0 0/.5);--card-blur:blur(28px) saturate(160%)}
+.bb :is(.bd-box,.mo-row,.mo-box,.logo-rules){background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);border-radius:0;color:var(--text-primary)}
+.bb[data-theme=bentley] .col-panel-light{background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;color:var(--text-primary)}
+/* every specimen stage has its box in light too, in-car ones included: Heritage 50 */
+.bb[data-theme^=daylight] .pp-ex>.bd-stage.hmi-stage,.bb[data-theme^=daylight] .pp-ex>.bd>.bd-stage.hmi-stage{background:var(--c-core-heritage-50,#FBFAF5);padding:32px}

@@ -9,6 +9,9 @@ You are helping Jake Rayner prepare for an in-person assessment for the **Senior
 - Verify facts (product names, specs, dates) before stating them. No confidently invented details.
 - Use **only publicly available material**. Never use or reference confidential material from any employer, past or present.
 
+## The design system is the brief
+Before building, changing or reviewing anything visual, use the `bentley-design-system` skill and read `design-system/DESIGN-SYSTEM.md`. Radius is 0, spacing sits on a 4 px base, there are three cards and one button set. If a request contradicts the system, say so first. Run `python3 scripts/ds-audit.py` before saying anything is done.
+
 ## Key dates
 - **Fri 4 Dec 2026, 5:00pm:** email the finished PowerPoint to the recruitment contact (address in `claude-context/private.local.md`, local only; ask Jake if it is missing). Aim to send Thursday night.
 - **Mon 7 Dec 2026, 11:00am:** assessment at Bentley Motors, Pyms Lane, Crewe CW1 3PL. Arrive at CW1 House (the glass showroom building); Jai meets you there. About 2 hours. Smart casual.

@@ -1,0 +1,66 @@
+/* Web imagery and layout (WebImagery.jsx). Square corners, images cover their frame.
+   Parallax: layers move by a few pixels only (--p from -1 to 1): the back image drifts up, the front down, so the stack opens. */
+.wi-stack{position:relative;width:100%;aspect-ratio:1110/860;--d:14px}
+.wi-stack img{position:absolute;width:88%;height:88%;object-fit:cover;display:block;will-change:transform;transition:transform 120ms linear}
+.wi-stack.right .wi-stack-back{right:0;top:0;transform:translate(calc(var(--p,0) * var(--d) * .4),calc(var(--p,0) * var(--d) * -1))}
+.wi-stack.left .wi-stack-back{left:0;top:0;transform:translate(calc(var(--p,0) * var(--d) * -.4),calc(var(--p,0) * var(--d) * -1))}
+.wi-stack.right .wi-stack-front{left:0;bottom:0;transform:translateY(calc(var(--p,0) * var(--d) * .6))}
+.wi-stack.left .wi-stack-front{right:0;bottom:0;transform:translateY(calc(var(--p,0) * var(--d) * .6))}
+
+.wi-mosaic{position:relative;width:100%;aspect-ratio:1880/1020}
+.wi-mosaic img{position:absolute;object-fit:cover;display:block;will-change:transform;transition:transform 120ms linear}
+.wi-m-main{left:0;top:0;width:79%;height:82%;z-index:2}
+.wi-m-strip{left:32%;top:80%;width:39%;height:8.5%;z-index:1;transform:translateY(calc(var(--p,0) * 8px))}
+.wi-m-tall{left:71%;top:21%;width:29%;height:79%;z-index:3;transform:translateY(calc(var(--p,0) * -12px))}
+
+.wi-grid{display:grid;gap:24px;width:100%}
+.wi-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.wi-grid.feature{grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:16/9}
+.wi-grid.feature .wi-g0{grid-row:1/3}
+.wi-grid.row{grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:3/1.1}
+
+/* the frosted panel: the photo bleeds through the glass, a lighter pane sits behind it, offset up and to the left */
+.wi-frost{position:relative;width:100%;max-width:1440px;height:700px;overflow:hidden;display:flex;align-items:center;color:#fff;--focus-ring:#fff}
+.wi-frost.centre{justify-content:center}
+.wi-frost.left{justify-content:flex-start;padding-left:80px}
+.wi-frost.right{justify-content:flex-end;padding-right:80px}
+.wi-frost-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wi-frost-panel{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:560px;padding:64px 56px;box-sizing:border-box;
+  background:linear-gradient(170deg,rgb(255 255 255/.16),rgb(255 255 255/.04) 55%,rgb(0 0 0/.25));-webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%)}
+.wi-frost.centre .wi-frost-panel{align-items:center;text-align:center;width:700px}
+/* a square, 236 a side, sitting 32 up and 32 out behind the panel: its top strip and its side strip are what show */
+.wi-frost-panel{--ts:236px;--to:32px}
+.wi-frost-tab{position:absolute;z-index:-1;background:rgb(255 255 255/.12);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.wi-frost-tab.a{left:calc(-1*var(--to));top:calc(-1*var(--to));width:var(--ts);height:var(--to)}
+.wi-frost-tab.b{left:calc(-1*var(--to));top:0;width:var(--to);height:calc(var(--ts) - var(--to))}
+.wi-frost.right .wi-frost-tab.a{left:auto;right:calc(-1*var(--to))}
+.wi-frost.right .wi-frost-tab.b{left:auto;right:calc(-1*var(--to))}
+.wi-frost.centre .wi-frost-tab.a{left:calc(50% - var(--ts)/2)}
+.wi-frost.centre .wi-frost-tab.b{display:none}
+.wi-frost.mobile .wi-frost-panel{--ts:160px;--to:16px}
+.wi-frost-k{font-size:14px;line-height:20px;font-weight:300}
+.wi-frost-h{margin:0;font-size:44px;line-height:56px;font-weight:300}
+.wi-frost.left .wi-frost-h{font-family:'Bentley Expanded',Bentley,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:40px}
+.wi-frost-b{margin:0 0 16px;font-size:18px;line-height:1.6;font-weight:300}
+/* A glass card never carries a glass button. The frosted panel's action is the solid primary: white, in every mode. */
+/* Light and Dark only: on Glass the banner uses the Glass buttons */
+.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary:not(.sys-glass *){background:#fff!important;color:#040404!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary:not(.sys-glass *):is(.is-pressed,:active){background:#c9cdd3!important;transform:none}
+.wi-frost.mobile{width:390px;height:620px;padding:0 16px;justify-content:center;align-items:flex-end;padding-bottom:24px}
+.wi-frost.mobile .wi-frost-panel{width:100%;padding:36px 24px}
+.wi-frost.mobile .wi-frost-h{font-size:30px;line-height:40px}
+
+/* feature stack: text beside the stack */
+.wi-fstack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:80px;width:1440px;max-width:100%;padding:80px;box-sizing:border-box;background:var(--surface-canvas);color:var(--text-primary)}
+.wi-fstack.left{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.wi-fstack.left .wi-fstack-txt{order:2}
+.wi-fstack-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.wi-fstack-h{margin:0;font-size:44px;line-height:56px;font-weight:300}
+.wi-fstack-b{margin:0 0 8px;font-size:18px;line-height:1.6;font-weight:300}
+.wi-fstack.mobile{grid-template-columns:minmax(0,1fr);width:390px;padding:40px 16px;gap:40px}
+.wi-fstack.mobile .wi-fstack-txt{order:2}
+.wi-fstack.mobile .wi-fstack-h{font-size:28px;line-height:38px}
+@media (prefers-reduced-motion:reduce){.wi-stack img,.wi-mosaic img{transform:none!important;transition:none}}
+/* the pane behind is cut out by the panel on top: only the part that sticks out shows (Jake, 14 Dec).
+   Left and right: an L along the top and the left edge. Centre: a strip above the panel. */
+

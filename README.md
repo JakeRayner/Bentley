@@ -13,11 +13,11 @@ Concept work for the Bentley Motors Senior UX Designer assessment (December 2026
 | `docs/task-list.md` | Every request in order, with what is done and what is next. |
 | `docs/torcal-requirements.md` | Torcal context and functional requirements (when present). |
 | `design-system/` | `tokens.json` (single source of truth) and generated code: web CSS, React Native, SwiftUI, Jetpack Compose. |
-| `site/` | Docs site source (`node site/build.mjs`); `site/dist/online.html` is the public build. |
+| `web/` | Design system site, prototypes and browser deck (React and Vite). `site/` is the older docs site source. |
 | `scripts/` | Token generation, export and the contrast check (`python3 scripts/check.py design-system/tokens.json` must print "fails 0"). |
 
 ## Figma
 The main body of work lives in Figma (file BY-26): design system boards, screens, Kombi cluster templates, concepts and benchmarking. See the handover for links and node IDs.
 
 ## Kept out of this public repo
-The licensed Bentley typeface and logo files, the assessment brief and handbook, wireframes shared by Bentley, the Brand Book PDF and third-party reference images. They stay on the original machine; the Figma file holds the visual references.
+The source font and logo packs (the web build carries its own copies), the assessment brief and handbook, wireframes shared by Bentley, the Brand Book PDF and third-party reference images. They stay on the original machine; the Figma file holds the visual references.
