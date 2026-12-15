@@ -26,6 +26,8 @@ Never move frames between pages. Clone to the target, verify, leave the original
 
 - E (deck): 47 slides in clean-script order, notes word for word, 15:00, black editorial style, Bentley Light, mockup-only screen slides, SVG diagrams 4 / 8 / 14 / 45, crossfades 22 to 27, wireframe-then-design on 14, AI stand-in captions, run sheet rebuilt, Bentley Media images on 1, 2, 33, 44, 47. Live: main-B50nXStH.js. Drop-in: web/public/deck/g/sNN.jpg shows full-bleed.
 
+- Jake (late): the deck stays pure HTML; no whole-slide exports from DECK SCREENS (stopped, nothing pushed). Deck now gets individual 3x screen exports composed in HTML, with Jake's in-car mockup 995:72077 (cabin photo 995:72078, head unit box 832, 336, 332 x 317): in situ first, then the screen large. In progress (deck agent).
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
