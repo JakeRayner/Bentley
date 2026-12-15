@@ -11,6 +11,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
   - Slide 38 mood boards (Jake's four, centred titles): https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29258 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29260 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29262 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29264.
   - Slide 39 all directions, slide 41 Solid designs https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28875, slide 43 Bentley glass vs iOS glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28969 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29113.
 
+- C (repo and site), commit b50e20e: theme roles Light / Glass / Dark (Dark = flat accessible, Reduce Transparency fallback, app follows the phone) across tokens, code, site, docs and CLAUDE.md (old lines marked "Superseded 16 Dec"); glass tokens matched to the widget library; widget library page; motion tokens (slow 560); Bentley glass vs iOS glass page; Part 2 materials as Proposal; docs/brand-book-rules.md and docs/brand-book-audit.md (11 fixes). check.py pass (0 contrast fails), ds-audit.py pass (0), site/dist offline (no http URLs).
+  Open from C: in-car widget titles in Figma are still block capitals; tokens/build_tokens.py has #000000 in three Figma-bound places; the global skill copy in ~/.claude/skills could not be updated (permission).
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
