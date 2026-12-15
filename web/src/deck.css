@@ -387,3 +387,4 @@
 .dk-in.x .x-web>img{position:absolute;left:0;top:32px;width:100%;height:calc(100% - 32px);object-fit:cover;object-position:top;display:block}
 .dk-in.x .x-top img{object-fit:cover;object-position:top}
 @media print{.dk-in.x .x-view{opacity:0}.dk-in.x .x-view:last-of-type{opacity:1}}
+.dk-in.x .xc .x-lab{width:100%;text-align:center;font-size:20px;line-height:26px;font-weight:300}

@@ -364,7 +364,7 @@ const X = [
   { t: 'dark', ai: 1, r: () => <Pic n={S_('40-surfaces')} l={(1920 - 860 * 4096 / 2669) / 2} t={TOP} h={860} /> },
   { t: 'dark', ai: 1, views: [situ('41-car-1'), () => <Duo car="41-car-1" phone="41-app-1" />, () => <Duo car="41-car-2" phone="41-app-2" />] },
   { t: 'dark', ai: 1, views: [situ('42-1'), () => <Grid4 ns={['42-1', '42-2', '42-3', '42-4']} />] },
-  { t: 'dark', ai: 1, r: () => { const h = BIG, w = h * 1930 / 4196, l = (1920 - 2 * w - 200) / 2; return (<><Pic n={S_('43-a')} l={l} t={TOP} h={h} /><Pic n={S_('43-b')} l={l + w + 200} t={TOP} h={h} /></>) } },
+  { t: 'dark', ai: 1, r: () => { const h = BIG, w = h * 1930 / 4196, l = (1920 - 2 * w - 200) / 2; return (<><Pic n={S_('43-a')} l={l} t={TOP - 20} h={h - 40} cls="xc" label="iOS-style glass" /><Pic n={S_('43-b')} l={l + w + 200} t={TOP - 20} h={h - 40} cls="xc" label="Bentley glass" /></>) } },
   { t: 'dark', ai: 1, r: () => {
     const items = [['bm-crystal-cut', 'Develop'], ['bm-crystal-hand', 'Capture'], ['bg-inlay', 'Digital material'], ['f-car-glass', 'The UI on top']], w = 390, base = 760
     return (<>
