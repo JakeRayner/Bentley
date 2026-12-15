@@ -1,3 +1,37 @@
+# Update, 16 December, morning: Part 2 material directions and the car and app screens
+
+## Figma (BY-26)
+- Page "Part 2: material directions" https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-9293
+  - Components https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12837: P2 / Card https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12838, P2 / Ring Control https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12839, P2 / Climate Bar https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12840. Property Material (Flat, Glass, Metal, Wood) x Mode (Light, Dark; Glass is dark only) x Size (Car, App). Backgrounds are DS Surfaces instances. Metal adds a knurled diamond edge (P2 / Part / Knurl Strip, Knurl Ring), Wood a hairline copper edge. Flat dark is a Bentley Green tile, new to the system: BY DS to review.
+  - Directions: car + app home for Flat light https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-11837 / https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-17612, Flat dark https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-12361 / https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-17868, Glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-12805 / https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18067, Metal and stone https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-13097 / https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18205, Wood and copper https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-16686 / https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-19581. Comparison, the same app home in four materials https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-17129.
+- Page "Car and app screens" https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=965-9350, Glass layout
+  - Group 1 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=965-9351: car home with ring controls next to Doors, Frunk, Boot, Squat, Sunroof, Charge port, plus Hide; four rest states (widgets, clock and photo with charge, wallpaper, black with the time); car charge (side view, Battery Slab 3D, charge widgets); app home; app charge; app Curation preconditioning.
+  - Group 2 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=968-10067: Ask Bentley car and app (plans the charge and departure), app edit the car home, app calendar to car, car home with the calendar destination at the front.
+  - Group 3 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=969-10629: app wellbeing (seat heart data, Apple Health), app music queued to the car.
+- Plates are placeholder rectangles named "Plate: [material] [car/phone] dark", each frame labelled "AI-generated stand-in for a captured surface". Flat has no plate.
+- PROPOSAL labels on: departure with a Curation mood, Curation preconditioning, scent, remote music, Ask Bentley planning and learning habits, calendar and home automations, seat heart sensors, mood sensing, Apple Health.
+- Glass surfaces for Fable: claude-context/FABLE-TASKS.md.
+
+## Proposed, not designed
+- Digital key.
+- Metal and Wood in light mode (components exist, no screens).
+- Lock, doors and sunroof sheets opened from the rings (the rings exist; the sheets don't).
+
+## Open
+- Flat light app: the iOS status bar text stays white (SF Pro: Figma needs the Apple font licence accepted before it can be recoloured). Fix by hand in Figma.
+- The rest state photo is the existing photo from the file; swap for the owner photo Jake wants.
+- Contrast on glass, metal and wood cards is estimated (translucent surfaces); measure once the surfaces are final.
+- Group 1 and 2 screens are not yet in the deck (waits for Jake's deck templates).
+
+# Deck feedback from Jake, 16 December (logged, not acted on yet)
+Deck changes wait until the designs are finished and Jake sends templates and examples.
+- Use the Light font weight more.
+- Some screens in the deck are wrong; some are clipped too much.
+- The diagram slides don't look good.
+- Export everything as high-res 3x PNGs (some assets are still too low res).
+- More web design screens are needed.
+- The Figma outline page (DECK 16 Dec: screens by beat) is a good starter; the Part 2 work will bulk it out and may replace some screens.
+
 # Update, 16 December, early hours: final script in, deck on the 14 beats, Figma outline of every deck screen
 
 ## Deck
