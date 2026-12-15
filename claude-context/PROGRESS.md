@@ -37,6 +37,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - Figma design system (commit be42a7b): Mode collection Light / Dark (glass) / "Dark, reduce transparency" (fallback); Motion collection 1011:24208; Modes board 1013:33095; Widget library board 1014:33150 (128 instances); Screen parts board 1017:35366 (+9 components); descriptions on 391 DS components and 79 widget masters; EXAMPLES rebuilt from instances, section 1021:24664 (old ones kept in 1021:24663). Components on the DS page 1,755 to 1,764. Reviewed: good.
   Open: components still named "/ Glass" for Dark (rename is Jake's call); no Light car widgets; hotspot ring has no Light version.
 
+- Figma: Dark examples on the ChatGPT glass plates (car a483..., phone 164d...): car home 1021:24666, Kombis 1021:24882 / 1022:38207, app home 1022:39248, Modes board Dark column 1013:33132, widget board Dark columns 1015:35173 / 1015:33836. Light and reduce transparency unchanged. Open: blurred light-streak ellipses still on top in those board columns; website Dark examples keep slice backgrounds.
+- Live site (running): structure restored to pre-tonight nav (extra pages out), Light page background Heritage with white containers, all text on Heritage black, contrast sweep, Dark examples on the glass plates.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
