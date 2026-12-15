@@ -39,7 +39,7 @@ export default function AppProto() {
   const [alerts, setAlerts] = useState('Actions')
   return (
     <article className="bd pp">
-      <header className="pp-head"><h1>App</h1><p className="pp-desc">Dashboard, Car remote, Notifications and Ask Bentley, built from the design system components only.</p></header>
+      <header className="pp-head"><h1>App</h1><p className="pp-desc">Dashboard, Car remote, Notifications and Ask Bentley, built from the design system components only. The app follows the phone: dark gives Glass, light gives Light, and the owner can override it. With Reduce Transparency on, Glass falls back to Dark.</p></header>
       <Inspector><div className="ax-row app-x">
         <figure className="ax-fig"><figcaption className="bd-cap">Dashboard</figcaption>
           <Phone title="Dashboard" bar="none" tab={tab} setTab={setTab}>

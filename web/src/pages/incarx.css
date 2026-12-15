@@ -23,7 +23,7 @@
 .cx-kc{position:absolute;left:700px;top:40px;width:520px;height:426px;overflow:hidden}
 .cx-bar{display:grid;gap:16px;justify-items:start}
 .cx-ctl{display:grid;gap:8px}
-.cx-lab{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
+.cx-lab{font-size:13px;letter-spacing:0;text-transform:none;color:var(--text-primary)}
 .cx-pair{display:flex;align-items:flex-start;gap:40px;width:100%}
 .cx-kombi{flex:none;padding-top:2%}
 .cx-hu{flex:none}

@@ -102,7 +102,7 @@ export default function InCar({ shellLight }) {
   const Seg = ({ label, items, value, set }) => <div className="cx-ctl"><span className="cx-lab">{label}</span><div className="pp-seg" role="group" aria-label={label}>{items.map(([id, l]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => set(id)}>{l}</button>)}</div></div>
   return (
     <article className="bd pp">
-      <header className="pp-head"><h1>In-Car</h1><p className="pp-desc">The Kombi and the head unit together, as in the car, built from the in-car components only. Switch each screen and the drive mode; click any part to see what it is.</p></header>
+      <header className="pp-head"><h1>In-Car</h1><p className="pp-desc">The Kombi and the head unit together, as in the car, built from the in-car components only. The car is Glass, with Light as its daylight theme. Switch each screen and the drive mode; click any part to see what it is.</p></header>
       <div className="pp-bar cx-bar">
         <Seg label="Kombi" items={KO} value={ko} set={setKo} />
         <Seg label="Head unit" items={HU} value={hu} set={setHu} />

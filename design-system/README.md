@@ -47,7 +47,7 @@ One design system, three themes. Each has a job:
 
 - **The app follows the phone:** dark gives Glass, light gives Light, and the owner can override it. Reduce Transparency swaps Glass for Dark.
 - **The web is built from slices:** each slice is Light, Dark or Glass, on desktop and mobile.
-- **The Curation Engine sits on every theme.** Modes Bentley, Comfort, Sport and Refresh (Refresh means more fresh air and brighter light); car only, Dirt and Trail and Snow and Grass. The mood changes the light and the accent, never the legibility. In `tokens.json` the colour themes are `bentley` to `snow-grass` (Glass and Dark share them) and `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` (Light). Switching mode cross-fades the accent tokens over `duration-ambient` with `ease-ambient`.
+- **The Curation Engine sits on every theme.** Modes Bentley, Comfort, Sport and Refresh (Refresh means more fresh air and brighter light); car only, Dirt and Trail and Snow and Grass. The mood changes the light and the accent, never the legibility. In `tokens.json` the colour themes are `bentley` to `snow-grass` (Glass and Dark share them) and `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` (Light). Switching mode cross-fades the accent tokens over `duration-ambient` with `ease-bentley`.
 - *Superseded 16 Dec:* "Bentley (default): in-car, app dark mode" as a dark theme. Dark is no longer the black car style; the car is glass.
 
 ### Semantic tokens: use these in components
@@ -94,7 +94,7 @@ In-car sizes are for the 1668 x 1592 px centre display at about 188 ppi, viewed 
 ## Surfaces: one card per theme
 
 - **Light:** paper. White on white, `paper-shadow` (soft, tinted Bentley Green).
-- **Glass:** aligned to the widget library (Figma BY-26 712-1524). `glass-fill` Black at 22%, `glass-blur` 24 with `glass-saturate` 140%, `glass-sheen` (white 10% at the top fading to nothing), `glass-specular` (a bright inner edge along the top), outline none by default and 10% at most (`glass-outline`), `glass-shadow` below only. Alerts, toasts and sheets use `glass-fill-raised` (48%).
+- **Glass:** aligned to the widget library (Figma BY-26 712-1524). `glass-fill` Black at 22%, `glass-blur` 24 with `glass-saturate` 140%, `glass-sheen` (white 7.5% at the top to 2%), `glass-specular` (a bright 1px inner edge along the top, white 14%), outline none by default and 10% at most (`glass-outline`), `glass-shadow` below only. Alerts, toasts and sheets use `glass-fill-raised` (48%).
 - **Dark:** `solid-fill` Ink 100 with a 10% edge. No blur, no transparency.
 - Active elements get a soft bloom, `glow-accent`, which follows the mood.
 
@@ -105,7 +105,7 @@ One set of timings for the car, the app and the web:
 
 - `duration-instant` 100ms (press), `duration-quick` 200ms (small changes), `duration-base` 320ms (transitions), `duration-slow` 560ms (sheets, large surfaces), `duration-deliberate` 800ms (hero moments), `duration-ambient` 1200ms (mood changes)
 - Nothing appears instantly. Toasts rise from the foot, sheets slide up, alerts fade in.
-- `ease-standard` is the default: a quick start and a long, effortless settle. `ease-ambient` is for mood cross-fades and needle sweeps.
+- `ease-standard` is the default: a quick start and a long, effortless settle. `ease-bentley` is for mood cross-fades and needle sweeps.
 - Motion respects reduce-motion settings on every platform: every movement becomes a short fade at `duration-quick`.
 - The same timings in the car, the app and the web. See the site's Motion page.
 

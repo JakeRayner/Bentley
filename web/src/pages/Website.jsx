@@ -25,19 +25,19 @@ const CARDS = [
   [IMG.seats, 'Our Commitment', 'Explore what drives us.'],
 ]
 
-// One slice of a page, in one theme. light: white. dark: black, the car's surfaces. glass: black with the haze, glass parts.
+// One slice of a page, in one theme. light: white paper. dark: flat black. glass: glass over a full-bleed photograph.
 
 function Home() {
   return (
     <>
       <Slice><I n="Header" to="/components/web/header"><Header theme="light" breakpoint="desktop" /></I></Slice>
-      <I n="Hero" to="/components/web/hero"><Hero title="The all-new Torcal" sub="The first all-electric Bentley" /></I>
+      <I n="Hero" to="/components/web/hero"><Hero title="Introducing the Torcal" sub="The first all-electric Bentley" /></I>
       <Slice><I n="Section Intro" to="/components/web/section-intro"><SectionIntro eyebrow="Since 1919" title="Bentley Motors" body="From W.O. Bentley, who founded Bentley Motors in 1919, to a team of over 4,000 people in Crewe today. In 2020 we launched Beyond100, our plan to lead the way in sustainable automotive craft." /></I></Slice>
       <Slice t="dark"><div className="wx-cards">{CARDS.map(([img, t, b]) => <I key={t} n="Card" to="/components/web/card"><Card img={img[0]} alt={img[1]} title={t} body={b} /></I>)}</div></Slice>
       <I n="Banner" to="/components/web/banner"><FrostedPanel align="left" image="grille" title="Mulliner" body="The bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></I>
       <I n="Banner" to="/components/web/banner"><FrostedPanel align="centre" image="green" /></I>
       <I n="Banner" to="/components/web/banner"><FrostedPanel align="right" image="app" title="Ownership" body="Discover a connected ownership experience, from the app on your phone to the car on your drive." action="Explore" /></I>
-      <Slice t="glass" image="quilt"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="left" back="dash" front="rear" title="About Bentley" body="Bentley is on an extraordinary journey into the future, one in which sustainability will be paramount." /></I></Slice>
+      <Slice t="glass" image="quilt"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="left" back="dash" front="rear" title="About Bentley" body="Bentley is on a journey into the future, one in which sustainability will be paramount." /></I></Slice>
       <Slice t="dark"><I n="Footer" to="/components/web/footer"><Footer breakpoint="desktop" /></I></Slice>
     </>
   )
@@ -50,7 +50,7 @@ function Range() {
     <div ref={root}>
       <Slice><I n="Header" to="/components/web/header"><Header theme="light" breakpoint="desktop" /></I></Slice>
       <I n="Hero" to="/components/web/hero"><Hero image="road" /></I>
-      <Slice><I n="Section Intro" to="/components/web/section-intro"><SectionIntro eyebrow="Torcal" title="The first all-new Bentley in a decade" body="The new Torcal brings a groundbreaking vision to the electric age, with a progressive design and a cabin shaped around the people inside it." actions={[]} /></I></Slice>
+      <Slice><I n="Section Intro" to="/components/web/section-intro"><SectionIntro eyebrow="Torcal" title="The first all-new Bentley in a decade" body="The Torcal brings a groundbreaking vision to the electric age, with a progressive design and a cabin shaped around the people inside it." actions={[]} /></I></Slice>
       <div className="wx-sticky"><Slice><I n="Anchor Nav" to="/components/web/anchor-nav"><AnchorNav breakpoint="desktop" current={current} onChange={go} /></I></Slice></div>
       <div data-anchor="The Range"><Slice t="light"><I n="Section Intro" to="/components/web/section-intro"><SectionIntro /></I></Slice></div>
       <div data-anchor="Torcal S"><Slice t="dark"><I n="Feature Stack" to="/components/web/feature-stack"><FeatureStack image="right" back="cabin" front="silver" title="Torcal S" body="Delivering 876 bhp and 1,350 Nm of torque, the Torcal S is the most powerful production Bentley ever built." /></I></Slice></div>

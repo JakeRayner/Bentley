@@ -181,7 +181,7 @@ button.app-info:focus-visible{outline-offset:-2px}
 .app-remote{width:402px;background:var(--app-card);flex:none}
 .app-remote img{display:block;width:402px;height:190px;object-fit:cover}
 .app-remote-t{display:grid;gap:4px;justify-items:start;padding:16px 0 16px 20px}
-.app-remote-t b{font-size:18px;line-height:25px;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.app-remote-t b{font-size:18px;line-height:25px;font-weight:400;letter-spacing:0;text-transform:none}
 .app-remote-t span{display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:300;color:var(--text-secondary)}
 .app-remote-t i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--c-core-black) 40%,var(--c-core-white))}
 .app-remote.active .app-remote-t span{color:var(--status-success)}

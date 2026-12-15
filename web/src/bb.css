@@ -132,11 +132,13 @@
 .bb-l2 .bb-grp{margin:16px 0 4px;padding:0 12px;font-family:"Bentley Expanded",Bentley,sans-serif;font-size:11px;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-primary)}
 /* The design system follows itself (14 Dec): cards on every page are the Surfaces cards of the mode.
    White: white card with its shadow. Black: the black card #181714. Glass: glass-system.css. */
-/* The three cards, one per mode. Every card in the system draws from these.
-   White: white on white, with a shadow. Black: the dark tile, the car's card. Glass: frosted, lit from behind. Radius 0. */
+/* The three cards, one per theme. Every card in the system draws from these. Radius 0. */
 [data-theme^=daylight]{--card-bg:#ffffff;--card-shadow:0 1px 2px rgb(4 4 4/.03),0 8px 24px rgb(4 4 4/.05);--card-raised-shadow:0 2px 4px rgb(4 4 4/.03),0 16px 48px rgb(4 4 4/.07);--card-blur:none}
-[data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-tint-top,#ffffff13),var(--glass-tint-bottom,#ffffff08));--card-shadow:inset 0 1px 0 rgb(255 255 255/.14),0 20px 60px -15px var(--glass-shadow,#00000073);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 20px 60px -15px var(--glass-shadow,#00000073);--card-blur:blur(24px)}
-.sys-glass.sys-glass{--card-bg:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%);--card-shadow:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgb(0 0 0/.5);--card-raised-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 24px 40px -24px rgb(0 0 0/.5);--card-blur:blur(28px) saturate(160%)}
+/* 16 Dec: Light = paper. Dark = the solid tile, flat and accessible (no blur, no transparency).
+   Glass = the glass card of the widget library (Figma 712:1524): Black 22%, sheen 7.5% to 2%, blur 24,
+   a bright top edge, outline none (10% at most), shadow below only. */
+[data-theme=bentley]{--card-bg:#181714;--card-shadow:inset 0 0 0 1px rgb(255 255 255/.10);--card-raised-shadow:inset 0 0 0 1px rgb(255 255 255/.10),0 16px 48px rgb(4 4 4/.6);--card-blur:none}
+.sys-glass.sys-glass,.sys-glass [data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-sheen-top,#ffffff13),var(--glass-sheen-bottom,#ffffff05)),var(--glass-fill,#04040438);--card-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-raised-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-blur:blur(24px) saturate(140%)}
 .bb :is(.bd-box,.mo-row,.mo-box,.logo-rules){background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);border-radius:0;color:var(--text-primary)}
 .bb[data-theme=bentley] .col-panel-light{background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;color:var(--text-primary)}
 /* every specimen stage has its box in light too, in-car ones included: Heritage 50 */

@@ -624,8 +624,8 @@ enum BentleyMotion {
     static let durationSlow: Double = 0.56
     static let durationDeliberate: Double = 0.8
     static let durationAmbient: Double = 1.2
-    static let easeStandard = Animation.timingCurve(0.2, 0, 0, 1, duration: 0.32)
-    static let easeAmbient = Animation.timingCurve(0.65, 0, 0.35, 1, duration: 1.2)
+    static let easeStandard = Animation.timingCurve(0.4, 0, 0.2, 1, duration: 0.32)
+    static let easeBentley = Animation.timingCurve(0.6, 0, 0.1, 1, duration: 0.56)
 }
 
 /// Glass card (16 Dec): Black at 22%, blur 24, sheen, specular top edge, no outline by default.

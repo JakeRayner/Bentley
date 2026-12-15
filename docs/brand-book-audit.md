@@ -1,6 +1,6 @@
 # Design system audit against the Brand Book (15 to 16 Dec 2026)
 
-Rules: `docs/brand-book-rules.md` (rule numbers below). Scope: everything in the design system in this repository: `design-system/` (rules, README, platforms, `tokens.json`, generated code), `scripts/gen_tokens.py` (the token source), `tokens/` (the Figma variable export), and the docs site `site/src/` and its build `site/build.mjs`. The deck (`web/`) and the Figma file are outside this audit and are listed under "Open" where they carry a known breach.
+Rules: `docs/brand-book-rules.md` (rule numbers below). Scope: everything in the design system in this repository: `design-system/` (rules, README, platforms, `tokens.json`, generated code), `scripts/gen_tokens.py` (the token source), `tokens/` (the Figma variable export), the offline docs site `site/`, and the live design system site in `web/src` (jakerayner.github.io/Bentley), except the deck files (`Deck.jsx`, `deck.css`, `deck-script.js`, `Presenter.jsx`). The Figma file is outside this audit and is listed under "Open" where it carries a known breach.
 
 Method: read every rule against the token source and site copy; `grep` for banned words, uppercase strings, middle dots, em dashes and `#000000`; `python3 scripts/check.py design-system/tokens.json` for contrast; `python3 scripts/ds-audit.py` for radius and spacing.
 
@@ -79,6 +79,16 @@ Method: read every rule against the token source and site copy; `grep` for banne
 | Icons at 1 px | **Fixed** | Site icons were drawn at 1.5 px; now 1 px with a non-scaling stroke (`site/src/lib.js`, `L.icon`) |
 | Contrast AA | Pass | `check.py`: fails 0 across 10 colour themes, glass text on a lit canvas 10.94:1 |
 | Radius and spacing in `web/src` | Pass | `ds-audit.py`: found 0 |
+
+## The live site (`web/src`), 16 Dec
+
+| Rule | Result | Evidence |
+|---|---|---|
+| U1 Uppercase | **Fixed** | Sentence case now on the web eyebrow (`.wc-eyebrow`, `ds/WebComponents.css`), the Banner left heading (`ds/WebImagery.css`), the configurator option tag (`ds/Configurator.css`), the Detox kicker (`ds/Detox.css`), the in-car example labels (`pages/incarx.css`), the Ask Bentley prompt (`pages/appx.css`) and the app remote card titles (`ds/AppComponents.css`). Every widget label is sentence case (`ds/Widgets.jsx`) |
+| U1, kept on purpose | Pass, as navigation | Uppercase remains on navigation and buttons: the app nav bar title (the design system rule), header and footer links, page tabs, and the drive mode names in the mode selector and Kombi, which act as the mode navigation. The docs site's own page kicker and specimen labels are documentation chrome, not product UI |
+| V4 Torcal never "new" | **Fixed** | "The all new Torcal" and "The all-new Torcal" now "Introducing the Torcal"; "The new Torcal brings" now "The Torcal brings" (`ds/WebImagery.jsx`, `ds/WebComponents.jsx`, `pages/Website.jsx`) |
+| B3 "Extraordinary" alone | **Fixed** | Two adjective uses removed from the web examples ("an extraordinary journey", "an extraordinary ownership experience") |
+| Theme roles | **Fixed** | "Bentley, Dark" drive mode card now "Bentley, Glass"; Surfaces page rewritten for Light, Glass and Dark; car pages offer Light and Glass only |
 
 ## What was fixed in this pass (11)
 

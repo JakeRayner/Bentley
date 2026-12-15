@@ -31,7 +31,7 @@ Consistency is the point of the task. The brand book is light and the car is gla
 | **Text colour** | Black on light, white on dark. No grey for labels, values or descriptions: build hierarchy with size and weight. |
 | **Type** | Bentley (Light and Regular), Bentley Expanded for small caps labels. Web: Display 104/104, H1 64/68, H2 40/46, H3 24/32, Body 18/28, Label 14/20 caps. App: Display 44/48, H1 32/38, H2 20/26, Body 17/24, Label 13/16 caps. In-car: Display 112/120, H1 64/72, H2 44/52, Body 32/44, Label 28/36 caps. |
 | **Icons** | The library only (`web/src/icon-paths.js`, Figma "Icon Library" board on the FINAL Design System page). 24 px box, 1 px line at any size. Add to the Figma library first, then the site. |
-| **Motion** | One set for the car, the app and the web. Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, ambient, linear (`design-system/tokens.json`, site page Motion). Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade at quick. |
+| **Motion** | One set for the car, the app and the web. Durations: instant 100, quick 200, base 320, slow 560, deliberate 800, ambient 1200 ms. Easings: standard, enter, exit, bentley, linear (`design-system/tokens.json`, site page Motion). Nothing appears instantly: toasts pop up from the foot, sheets slide up, alerts fade in from 96%, tabs move on one sliding line. Reduced motion: a short fade at quick. |
 
 ## 3. Surfaces: three cards
 
@@ -40,7 +40,7 @@ One card per theme. Every card in the system draws from the same tokens (`--card
 | Theme | Background | Card | Card raised |
 |---|---|---|---|
 | **Light** | `#FFFFFF` | Paper: white on white with a soft shadow, `0 1 2 #040404 3%, 0 8 24 #183319 8%` | Deeper shadow |
-| **Glass** | `#040404` lit by light streaks in the mood colour | Glass, aligned to the widget library (BY-26 712-1524): Black at 22% (`glass-fill`), background blur 24 with saturate 140% (`glass-blur`), a soft sheen (white 10% at the top to 0, `glass-sheen`), a bright specular inner edge along the top (white 55%, `glass-specular`), outline none by default and 10% at most (`glass-outline`), shadow below only | Black at 48% (`glass-fill-raised`): alerts, toasts, sheets |
+| **Glass** | `#040404` lit by light streaks in the mood colour | Glass, aligned to the widget library (BY-26 712-1524): Black at 22% (`glass-fill`), background blur 24 with saturate 140% (`glass-blur`), a soft sheen (white 7.5% at the top to 2%, `glass-sheen`), a bright specular inner edge along the top (white 14%, `glass-specular`), outline none by default and 10% at most (`glass-outline`), shadow below only | Black at 48% (`glass-fill-raised`): alerts, toasts, sheets |
 | **Dark** | `#040404`, flat | The solid tile: Ink 100 `#181714`, a 10% edge, no blur, no transparency (`solid-fill`) | The same tile |
 
 Glass rules: light bleeds through every block, so there is always some transparency. No outlines (10% at most where one is needed), no dark ring around a block, the shadow falls below only. Dark and Light are flat. With Reduce Transparency on, Glass falls back to Dark.

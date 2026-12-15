@@ -42,7 +42,7 @@
 .cfc-opt{position:relative;display:flex;flex-direction:column;width:360px;height:388px;background:var(--surface-raised);color:var(--text-primary);text-align:left}
 .cfc-opt img{width:360px;height:220px;object-fit:cover}
 .cfc-opt-body{display:flex;flex-direction:column;gap:8px;padding:20px 24px 24px}
-.cfc-opt-tag{font-size:14px;font-weight:400;line-height:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cfc-opt-tag{font-size:14px;font-weight:400;line-height:20px;letter-spacing:0;text-transform:none;color:var(--accent)}
 .cfc-opt-t{white-space:normal}
 .cfc-opt-c{font-size:18px;font-weight:300;line-height:28px;color:var(--text-secondary)}
 /* as in Figma, the selection line sits under the photograph and shows around the text */

@@ -178,7 +178,7 @@ export function SectionIntro({ breakpoint = 'desktop', eyebrow = 'The Range', ti
 const SectionIntroPart = ({ shellLight }) => <ByBreakpoint shellLight={shellLight} Part={SectionIntro} />
 
 // ---- Web / Feature split: Image (Left, Right) by Breakpoint (Desktop, Mobile) ----
-function FeatureSplit({ image = 'left', breakpoint = 'desktop', photo, bg = 'quilt' }) {
+export function FeatureSplit({ image = 'left', breakpoint = 'desktop', photo, bg = 'quilt' }) {
   const [src, alt] = IMG[photo || (image === 'left' ? 'front' : 'silver')]
   return (
     <div className={'wc-split ' + image + ' ' + breakpoint}>
@@ -212,7 +212,7 @@ const BannerPart = ({ shellLight }) => (
     <Vars col>
       <Var name="Centre, Desktop"><FrostedPanel align="centre" image="green" /></Var>
       <Var name="Left, Desktop"><FrostedPanel align="left" image="grille" eyebrow="Explore" title="Mulliner" body="This is the bespoke offering at Bentley. A place where dreams are made real and nothing is impossible." action="Explore" /></Var>
-      <Var name="Right, Desktop"><FrostedPanel align="right" image="app" eyebrow="Explore" title="Ownership" body="Discover a connected and extraordinary ownership experience." action="Explore" /></Var>
+      <Var name="Right, Desktop"><FrostedPanel align="right" image="app" eyebrow="Explore" title="Ownership" body="Discover a connected ownership experience, from the app to the car." action="Explore" /></Var>
       <Var name="Mobile"><FrostedPanel align="centre" image="door" breakpoint="mobile" /></Var>
     </Vars>
   </Stage>
@@ -352,7 +352,7 @@ export const PARTS = [
   },
   {
     id: 'feature-stack', wide: true, title: 'Web / Feature Stack', label: 'Web / Feature stack', group: 'Page Sections', Render: FeatureStackPart,
-    code: `<FeatureStack image="right" title="The all new Torcal" body="…" action="Explore">
+    code: `<FeatureStack image="right" title="Introducing the Torcal" body="…" action="Explore">
   <ImageStack back={detail} front={hero} side="right" />
 </FeatureStack>`,
   },

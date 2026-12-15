@@ -36,7 +36,7 @@ const EXPERIENCES = [
 ]
 const NAV_ALL = [
   ['Foundations', [
-    [null, [...['/foundations/colour', '/foundations/surfaces', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes']]],
+    [null, [['/foundations/themes', 'Themes'], ...['/foundations/colour', '/foundations/surfaces'].filter(has).map(f), ['/foundations/glass-ios', 'Bentley Glass and iOS Glass'], ...['/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes'], ['/foundations/brand-book-audit', 'Brand Book Audit']]],
   ]],
   ...EXPERIENCES,
   ['Examples', [

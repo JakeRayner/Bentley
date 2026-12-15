@@ -10,6 +10,7 @@ import DriveModes from './pages/DriveModes.jsx'
 import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
+import { Themes, GlassVsIos, BrandAudit } from './pages/Themes.jsx'
 
 const Glass = lazy(() => import('./pages/Glass.jsx'))
 const InCar = lazy(() => import('./pages/InCar.jsx'))
@@ -20,16 +21,23 @@ const Deck = lazy(() => import('./pages/Deck.jsx'))
 const PAGES = {
   '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes,
   '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
+  '/foundations/themes': Themes, '/foundations/glass-ios': GlassVsIos, '/foundations/brand-book-audit': BrandAudit,
   '/prototype/in-car': InCar, '/prototype/app': AppProto, '/prototype/web': Website, '/deck': Deck,
 }
 Object.assign(PAGES, DS)
 Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} entry={r.entry} {...props} /> })
 // examples open inside the shell, with the menu, so every other page is one click away; only the deck is full screen
 const FULL = p => p === '/deck'
+// the car has no Dark theme: Dark is the app and web fallback. Widgets serve the app too, so they keep all three.
+const CAR_PAGE = p => /^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates|prototype\/in-car)/.test(p)
+const CAR_DARK_OK = p => p === '/components/collections/widgets'
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
-// One design system, three modes: Light, Dark and Glass. Glass is the dark theme with frosted glass
-// surfaces and blurred light behind the controls (solid/glass-system.css). solid.html opens in Glass.
+// One design system, three themes (16 Dec). Light = the Brand Book: Bentley Green and Heritage White on white,
+// paper with a soft shadow. Glass = leads: how the car looks today and the app default, glass on black with light
+// streaks (solid/glass-system.css). Dark = flat and accessible: the web's dark slices and the app fallback when
+// Reduce Transparency is on. The app follows the phone (dark gives Glass, light gives Light, the owner can override).
+// The car is Glass, with Light as its daylight theme: in-car pages offer Light and Glass only. solid.html opens in Glass.
 export default function App({ system = 'brand' }) {
   const [path, setPath] = useState(read())
   const [light, setLightRaw] = useState(system !== 'glass')
@@ -58,7 +66,7 @@ export default function App({ system = 'brand' }) {
   // pages that exist in one theme only open in that theme
   useEffect(() => {
     // in-car pages are the vehicle's components in every mode; Light draws them in the daylight theme (15 Dec)
-    if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car') }
+    if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car'); if (!CAR_DARK_OK(known)) { setLightRaw(l => { if (!l) setGlassOn(true); return l }) } }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLightRaw(true); return 'brand' })
   }, [known])
   // L switches light and dark on every documentation page
@@ -66,7 +74,7 @@ export default function App({ system = 'brand' }) {
     if (FULL(known)) return
     const key = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
-      if (e.key === 'l' || e.key === 'L') { setGlassOn(false); setLightRaw(v => !v) }
+      if (e.key === 'l' || e.key === 'L') { if (CAR_PAGE(known) && !CAR_DARK_OK(known)) { setLightRaw(v => { setGlassOn(v); return !v }) } else { setGlassOn(false); setLightRaw(v => !v) } }
       else if (e.key === 'g' || e.key === 'G') { setLightRaw(false); setGlassOn(true) }
       else if (e.key === '/') { const el = document.getElementById('navsearch'); if (el) { e.preventDefault(); el.focus() } }
     }
@@ -120,9 +128,9 @@ export default function App({ system = 'brand' }) {
           <p className="bb-note">Concept. Not an official Bentley Motors product.</p>
         </aside>
         <div className="bb-switch">
-          <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
-          <button className="bb-ic" aria-pressed={!light && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>
-          <button className="bb-ic" aria-pressed={glass} aria-label="Bentley Glass" title="Bentley Glass (G)" onClick={setGlass}><Icon name="b" size={18} /></button>
+          <button className="bb-ic" aria-pressed={light} aria-label="Light" title="Light: the Brand Book (L)" onClick={() => setLight(true)}><Icon name="sun" size={18} /></button>
+          {!(CAR_PAGE(known) && !CAR_DARK_OK(known)) && <button className="bb-ic" aria-pressed={!light && !glass} aria-label="Dark" title="Dark: flat and accessible, the Reduce Transparency fallback (L)" onClick={() => setLight(false)}><Icon name="moon" size={18} /></button>}
+          <button className="bb-ic" aria-pressed={glass} aria-label="Bentley Glass" title="Bentley Glass: leads, the car and the app default (G)" onClick={setGlass}><Icon name="b" size={18} /></button>
         </div>
         <main id="content" tabIndex={-1}>
           <Suspense fallback={loading}><Page {...props} /></Suspense>

@@ -66,7 +66,7 @@ L.append("}\n\nenum BentleySpacing {")
 L+= [f"    static let {camel(x['name'])}: CGFloat = {x['value'].replace('px','')}" for x in other['spacing']]
 L.append("}\n\nenum BentleyRadius {"); L+= [f"    static let {camel(x['name'])}: CGFloat = {x['value'].replace('px','')}" for x in other['radius']]
 L.append("}\n\nenum BentleyMotion {"); L+= [f"    static let {camel(x['name'])}: Double = {int(x['value'][:-2])/1000}" for x in other['duration']]
-L.append("    static let easeStandard = Animation.timingCurve(0.2, 0, 0, 1, duration: 0.32)\n    static let easeAmbient = Animation.timingCurve(0.65, 0, 0.35, 1, duration: 1.2)\n}")
+L.append("    static let easeStandard = Animation.timingCurve(0.4, 0, 0.2, 1, duration: 0.32)\n    static let easeBentley = Animation.timingCurve(0.6, 0, 0.1, 1, duration: 0.56)\n}")
 sv={x['name']:x['value'] for x in t.get('surface',{}).get('tokens',[])}
 if sv:
     L.append("\n/// Glass card (16 Dec): Black at 22%, blur 24, sheen, specular top edge, no outline by default.")

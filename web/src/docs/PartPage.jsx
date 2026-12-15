@@ -56,7 +56,9 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
   // `themes` on the part decides. Until a part says either way, the old catalogue flag `both` counts as themes.
   const themed = part.themes === true || (part.themes === undefined && entry.both === true)
   const carOnly = CAR_ONLY.test(location.hash.slice(1))
-  // One system: Light draws the brand components, Dark and Glass draw the vehicle's. No Brand / Vehicle switch.
+  // One system, three themes (16 Dec): Light is the Brand Book, Glass leads (the car, the app default), Dark is flat
+  // and accessible. Themed parts draw the brand version in Light and the vehicle's in Glass and Dark. The car itself
+  // is Glass, with Light for daylight: car-only pages offer no Dark.
   const exp = themed ? (shellLight ? 'brand' : 'car') : carOnly ? 'car' : 'brand'
   const car = themed && exp === 'car'
   const lit = shellLight
@@ -69,9 +71,9 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
       <header className="pp-head"><h1>{title}</h1>{entry.d && <p className="pp-desc">{entry.d}</p>}</header>
       <div className="pp-bar">
         <div className="pp-seg" role="group" aria-label="Light, Dark or Bentley Glass">
-          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
-          <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>
-          {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Bentley Glass" title="Bentley Glass (G)" onClick={setGlass}><Icon name="b" size={18} /></button>}
+          <button type="button" aria-pressed={!!shellLight} aria-label="Light" title="Light: the Brand Book (L)" onClick={() => setLight && setLight(true)}><Icon name="sun" size={18} /></button>
+          {!(carOnly && !/widgets$/.test(location.hash)) && <button type="button" aria-pressed={!shellLight && !glass} aria-label="Dark" title="Dark: flat and accessible (L)" onClick={() => setLight && setLight(false)}><Icon name="moon" size={18} /></button>}
+          {setGlass && <button type="button" aria-pressed={!!glass} aria-label="Bentley Glass" title="Bentley Glass: leads, the car and the app default (G)" onClick={setGlass}><Icon name="b" size={18} /></button>}
         </div>
         {part.Example && (
           <div className="pp-seg" role="group" aria-label="Component or example">
@@ -80,7 +82,7 @@ export default function PartPage({ part, entry = {}, shellLight, setLight, glass
         )}
       </div>
       <div className={'pp-ex' + (car ? ' pp-car' : '')} data-theme={car ? 'bentley' : undefined} ref={ex}>
-        <R key={exp + (car && shellLight ? '-panel' : '')} exp={exp} shellLight={lit} raw={raw} />
+        <R key={exp + (car && shellLight ? '-panel' : '')} exp={exp} shellLight={lit} glass={glass} raw={raw} />
       </div>
       <section className="pp-codebox" aria-label={title + ', code'}>
         <div className="pp-tabs" role="tablist" aria-label="Code">{tabs.map(t => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}</div>

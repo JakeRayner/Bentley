@@ -100,11 +100,11 @@ Button(
 
 ## Motion
 
-One set of timings in every output: `duration-instant` 100, `quick` 200, `base` 320, `slow` 560, `deliberate` 800, `ambient` 1200 ms, with `ease-standard`, `ease-enter`, `ease-exit`, `ease-ambient` and `ease-linear`. CSS custom properties on the web, `duration` in React Native, `BentleyMotion` in SwiftUI and Compose.
+One set of timings in every output: `duration-instant` 100, `quick` 200, `base` 320, `slow` 560, `deliberate` 800, `ambient` 1200 ms, with `ease-standard`, `ease-enter`, `ease-exit`, `ease-bentley` and `ease-linear`. CSS custom properties on the web, `duration` in React Native, `BentleyMotion` in SwiftUI and Compose.
 
 ## Curation Engine hook (in-car)
 
-The vehicle publishes the current mode, the HMI maps it to a theme, and the accent tokens cross-fade over `duration-ambient` (1200ms) with `ease-ambient`, in step with the cabin lighting. Only accent-family tokens change between modes.
+The vehicle publishes the current mode, the HMI maps it to a theme, and the accent tokens cross-fade over `duration-ambient` (1200ms) with `ease-bentley`, in step with the cabin lighting. Only accent-family tokens change between modes.
 
 ## Component code
 

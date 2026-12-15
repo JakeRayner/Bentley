@@ -162,10 +162,10 @@
   --duration-slow: 560ms;
   --duration-deliberate: 800ms;
   --duration-ambient: 1200ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.3, 0.7, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-ambient: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bentley: cubic-bezier(0.6, 0, 0.1, 1);
   --ease-linear: cubic-bezier(0, 0, 1, 1);
   --border-hairline: 1px;
   --border-strong: 2px;
@@ -402,11 +402,11 @@
   --glass-fill: rgba(4, 4, 4, 0.22);
   --glass-blur: 24px;
   --glass-saturate: 140%;
-  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --glass-outline: rgba(255, 255, 255, 0.10);
   --glass-outline-default: none;
-  --glass-shadow: 0 24px 48px -24px rgba(4, 4, 4, 0.55);
+  --glass-shadow: 0 20px 60px -15px rgba(4, 4, 4, 0.45);
   --glass-fill-raised: rgba(4, 4, 4, 0.48);
   --glass-canvas: #040404;
   --paper-fill: #ffffff;

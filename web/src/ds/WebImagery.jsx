@@ -101,7 +101,7 @@ export function FrostedPanel({ align = 'centre', image = 'green', eyebrow = 'Exp
 }
 
 // ---- Feature Stack: text beside an image stack (the Feature Split with stacked imagery)
-export function FeatureStack({ image = 'right', breakpoint = 'desktop', back, front, title = 'The all new Torcal', body = 'With a progressive new look inspired by Bentley’s historic design DNA, it combines lifestyle-enhancing connectivity with intelligent passenger wellbeing and truly magnificent craftsmanship.' }) {
+export function FeatureStack({ image = 'right', breakpoint = 'desktop', back, front, title = 'Introducing the Torcal', body = 'With a progressive new look inspired by Bentley’s historic design DNA, it combines lifestyle-enhancing connectivity with intelligent passenger wellbeing and truly magnificent craftsmanship.' }) {
   return (
     <div className={'wi-fstack ' + image + ' ' + breakpoint}>
       <div className="wi-fstack-txt"><h4 className="wi-fstack-h">{title}</h4><p className="wi-fstack-b">{body}</p><WBtn kind="primary">Explore</WBtn></div>

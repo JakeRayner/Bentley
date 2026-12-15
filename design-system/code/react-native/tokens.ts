@@ -587,10 +587,10 @@ export const duration = {
 } as const;
 
 export const easing = {
-  easeStandard: 'cubic-bezier(0.2, 0, 0, 1)',
-  easeEnter: 'cubic-bezier(0, 0, 0.2, 1)',
+  easeStandard: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  easeEnter: 'cubic-bezier(0.3, 0.7, 0.2, 1)',
   easeExit: 'cubic-bezier(0.4, 0, 1, 1)',
-  easeAmbient: 'cubic-bezier(0.65, 0, 0.35, 1)',
+  easeBentley: 'cubic-bezier(0.6, 0, 0.1, 1)',
   easeLinear: 'cubic-bezier(0, 0, 1, 1)',
 } as const;
 
@@ -618,11 +618,11 @@ export const surface = {
   glassFill: 'rgba(4, 4, 4, 0.22)',
   glassBlur: '24px',
   glassSaturate: '140%',
-  glassSheen: 'linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%)',
-  glassSpecular: 'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06)',
+  glassSheen: 'linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%)',
+  glassSpecular: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
   glassOutline: 'rgba(255, 255, 255, 0.10)',
   glassOutlineDefault: 'none',
-  glassShadow: '0 24px 48px -24px rgba(4, 4, 4, 0.55)',
+  glassShadow: '0 20px 60px -15px rgba(4, 4, 4, 0.45)',
   glassFillRaised: 'rgba(4, 4, 4, 0.48)',
   glassCanvas: '#040404',
   paperFill: '#ffffff',

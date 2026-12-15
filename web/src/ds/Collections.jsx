@@ -8,6 +8,7 @@ import { PARTS as DX } from './Detox.jsx'
 import { PARTS as AL } from './Alerts.jsx'
 import { PARTS as TP } from './Templates.jsx'
 import { GROUPS } from './collections.map.js'
+import { WidgetLibrary, WIDGET_CODE } from './Widgets.jsx'
 
 const pick = (list, ids) => ids.map(id => list.find(p => p.id === id)).filter(Boolean)
 const Collection = ({ items, shellLight, exp }) => (
@@ -38,9 +39,9 @@ export const PARTS = [
 <AnalogueDial />
 <ChronographWatch />
 <BreathingRing />` },
-  { id: 'widgets', title: 'Widgets', Render: props => <Collection items={WIDGETS()} {...props} />, code: `<MediaWidget title="Clair de Lune" artist="Debussy" />
-<AgendaWidget next="Lunch in Bray" time="12:30" />
-<AssistantWidget greeting="Good morning, Jake" />
-…  every widget is a glass tile, 520 wide, the height its content needs` },
+  { id: 'widgets', title: 'Widgets', Render: props => <WidgetLibrary {...props} />, code: WIDGET_CODE },
+  // the earlier in-car home screen tiles, kept for the screens that still use them
+  { id: 'home-widgets', title: 'Home Screen Tiles', Render: props => <Collection items={WIDGETS()} {...props} />, code: `<MediaWidget title="Clair de Lune" artist="Debussy" />
+<AgendaWidget next="Lunch in Bray" time="12:30" />` },
 ]
 export default function Collections() { return null }

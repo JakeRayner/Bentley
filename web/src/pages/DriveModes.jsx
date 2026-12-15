@@ -10,7 +10,7 @@ import './drivemodes.css'
 const MODES = [
   { id: 'bentley-light', theme: 'daylight', name: 'Bentley', title: 'Bentley, Light', light: true, icon: 'b', desc: 'A signature balance of performance and comfort',
     grad: ['#183319', '#2F5A31'], on: '#FFFFFF', accent: '#183319', second: '#466F47', deep: '#0F2210', calm: '#183319', off: '#EFF8EF', note: 'Bentley Green on white' },
-  { id: 'bentley', theme: 'bentley', name: 'Bentley', title: 'Bentley, Dark', icon: 'b', desc: 'A signature balance of performance and comfort',
+  { id: 'bentley', theme: 'bentley', name: 'Bentley', title: 'Bentley, Glass', icon: 'b', desc: 'A signature balance of performance and comfort',
     grad: ['#FFFFFF', '#C9CDD3'], on: '#040404', accent: '#F2F4F7', second: '#B9BEC6', deep: '#3A3D42', calm: '#C9CDD3', off: '#2A2C30', note: 'White and silver, no tint' },
   { id: 'comfort', theme: 'comfort', name: 'Comfort', title: 'Comfort', icon: 'comfort', desc: 'A cocoon of extraordinary calm',
     grad: ['#D04A16', '#E2632A'], on: '#040404', accent: '#E0541E', second: '#991902', deep: '#7A170A', calm: '#C03C0E', off: '#3A1103', note: 'The darker, redder orange' },

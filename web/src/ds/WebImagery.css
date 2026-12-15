@@ -40,7 +40,7 @@
 .wi-frost.mobile .wi-frost-panel{--ts:160px;--to:16px}
 .wi-frost-k{font-size:14px;line-height:20px;font-weight:300}
 .wi-frost-h{margin:0;font-size:44px;line-height:56px;font-weight:300}
-.wi-frost.left .wi-frost-h{font-family:'Bentley Expanded',Bentley,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:40px}
+.wi-frost.left .wi-frost-h{font-family:'Bentley Expanded',Bentley,sans-serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:40px}
 .wi-frost-b{margin:0 0 16px;font-size:18px;line-height:1.6;font-weight:300}
 /* A glass card never carries a glass button. The frosted panel's action is the solid primary: white, in every mode. */
 /* Light and Dark only: on Glass the banner uses the Glass buttons */

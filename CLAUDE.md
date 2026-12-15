@@ -55,7 +55,7 @@ One design system, three themes. Underneath they share the variables, type, colo
 - **Curation Engine on every theme:** the mood changes the light and the accent, never the legibility.
 - **Glass card** (aligned to the widget library, BY-26 712-1524): Black at 22%, background blur 24, a soft sheen, a bright specular inner edge, outline none or 10% at most, radius 0, shadow below only. Tokens `surface` in `design-system/tokens.json`.
 - **Widget library:** one library for car and app, documented on the site page Widget library. Anatomy: icon, label, one value, one line of context, one action. Sentence-case labels.
-- **Motion:** one set of timings for car, app and web: instant 100, quick 200, base 320, slow 560 ms (plus deliberate 800, ambient 1200), with standard, enter, exit, ambient and linear easing.
+- **Motion:** one set of timings for car, app and web: instant 100, quick 200, base 320, slow 560 ms (plus deliberate 800, ambient 1200), with standard, enter, exit, bentley and linear easing.
 - **Part 2 is not part of the design system (Jake, 16 Dec):** the material directions are design concepts, shown only as screens in Figma. No Part 2 tokens, pages or docs in the design system.
 - **Brand Book:** rules in `docs/brand-book-rules.md`, audit in `docs/brand-book-audit.md`.
 - Colour themes in tokens.json: `bentley` to `snow-grass` serve Glass and Dark; `daylight`, `daylight-comfort`, `daylight-sport`, `daylight-refresh` serve Light.

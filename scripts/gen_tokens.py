@@ -203,11 +203,11 @@ tok={"name":"Bentley Digital","version":2,
    {"name":"duration-slow","value":"560ms","usage":"Large surfaces: sheets sliding up, the climate bar expanding, page changes."},
    {"name":"duration-deliberate","value":"800ms","usage":"Hero moments: the car render turning, the splash B resolving."},
    {"name":"duration-ambient","value":"1200ms","usage":"Curation mode cross-fade of accent, light and glow, in step with cabin lighting."}]},
- "easing":{"tokens":[
-   {"name":"ease-standard","value":"cubic-bezier(0.2, 0, 0, 1)","usage":"Default: quick out, long settle. Effortless."},
-   {"name":"ease-enter","value":"cubic-bezier(0, 0, 0.2, 1)","usage":"Elements arriving."},
-   {"name":"ease-exit","value":"cubic-bezier(0.4, 0, 1, 1)","usage":"Elements leaving."},
-   {"name":"ease-ambient","value":"cubic-bezier(0.65, 0, 0.35, 1)","usage":"Mood cross-fades and needle sweeps."},
+ "easing":{"note":"One set for the car, the app and the web, the same as the live design system (materials.css) and the Figma Motion collection.","tokens":[
+   {"name":"ease-standard","value":"cubic-bezier(0.4, 0, 0.2, 1)","usage":"State changes on screen."},
+   {"name":"ease-enter","value":"cubic-bezier(0.3, 0.7, 0.2, 1)","usage":"Things arriving."},
+   {"name":"ease-exit","value":"cubic-bezier(0.4, 0, 1, 1)","usage":"Things leaving."},
+   {"name":"ease-bentley","value":"cubic-bezier(0.6, 0, 0.1, 1)","usage":"Drive mode changes, start-up and big moments; mood cross-fades and needle sweeps."},
    {"name":"ease-linear","value":"cubic-bezier(0, 0, 1, 1)","usage":"Progress, loading and charging fills only."}]},
  "borderWidth":{"tokens":[
    {"name":"border-hairline","value":"1px","usage":"Dividers and card edges."},
@@ -244,16 +244,16 @@ tok["themeRoles"]={"note":"One design system, three themes. Underneath they shar
   "Curation Engine: on every theme. Modes Bentley, Comfort, Sport, Refresh (Refresh = more fresh air, brighter light); car only: Dirt and Trail, Snow and Grass. The mood moves the accent family only."]}
 
 # ---- Surfaces: the three cards, one per theme. Glass aligned to Jake's widget library (BY-26 712-1524), 16 Dec.
-tok["surface"]={"note":"One card per theme. Glass: a subtle black fill (about 22%), background blur 24, a soft sheen, a bright specular inner edge, the outline at 10% at most (default none), radius 0, shadow below only. Light: white paper with a soft Bentley Green shadow. Dark: a flat solid tile, no blur, no transparency.",
+tok["surface"]={"note":"One card per theme. Glass: a subtle black fill (about 22%), background blur 24, a soft sheen (white 7.5% to 2%), a bright top edge (white 14%), the outline at 10% at most (default none), radius 0, shadow below only. Light: white paper with a soft Bentley Green shadow. Dark: a flat solid tile, no blur, no transparency.",
  "tokens":[
   {"name":"glass-fill","value":"rgba(4, 4, 4, 0.22)","usage":"[Proposal] Glass card fill: Black at 22%, so the light behind always shows through."},
   {"name":"glass-blur","value":"24px","usage":"[Proposal] Background blur behind every glass card, bar and sheet."},
   {"name":"glass-saturate","value":"140%","usage":"[Proposal] Saturation lift with the blur, so the light streaks keep their colour."},
-  {"name":"glass-sheen","value":"linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%)","usage":"[Proposal] Soft sheen over the fill, brightest at the top edge."},
-  {"name":"glass-specular","value":"inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06)","usage":"[Proposal] Bright specular inner edge along the top, a faint return along the foot."},
+  {"name":"glass-sheen","value":"linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%)","usage":"[Proposal] Soft sheen over the fill: white 7.5% at the top to 2% at the foot (Figma glass/tint-top, tint-bottom)."},
+  {"name":"glass-specular","value":"inset 0 1px 0 rgba(255, 255, 255, 0.14)","usage":"[Proposal] Bright inner edge along the top: a 1px line of white 14%, as the widget library draws it."},
   {"name":"glass-outline","value":"rgba(255, 255, 255, 0.10)","usage":"[Proposal] Optional 1px outline, 10% at most. Default is none: the specular edge defines the card."},
   {"name":"glass-outline-default","value":"none","usage":"[Proposal] Default: no outline."},
-  {"name":"glass-shadow","value":"0 24px 48px -24px rgba(4, 4, 4, 0.55)","usage":"[Proposal] Shadow below only, never a dark ring around the card."},
+  {"name":"glass-shadow","value":"0 20px 60px -15px rgba(4, 4, 4, 0.45)","usage":"[Proposal] Shadow below only, never a dark ring around the card."},
   {"name":"glass-fill-raised","value":"rgba(4, 4, 4, 0.48)","usage":"[Proposal] Alerts, toasts and sheets: a darker tint so they read over busy screens."},
   {"name":"glass-canvas","value":"#040404","usage":"[Proposal] Black behind the glass, lit by light streaks in the mood colour."},
   {"name":"paper-fill","value":"#ffffff","usage":"[Brand book] Light card: white on white."},

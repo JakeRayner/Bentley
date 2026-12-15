@@ -72,8 +72,8 @@ main{padding:56px max(5vw,24px) 96px;max-width:1280px;width:100%}
 .ex__toggle{display:inline-flex;padding:4px;border-radius:0;background:var(--frosted)}
 .ex__toggle button{all:unset;cursor:pointer;font-size:13px;padding:6px 12px;border-radius:0;color:var(--text-secondary)}
 .ex__toggle button.is-on{background:transparent;color:var(--text-primary)}
-.stage{position:relative;overflow:hidden;border-radius:0;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;min-height:220px;background:var(--surface-canvas);color:var(--text-primary);border:1px solid var(--stroke-hairline);transition:background var(--duration-ambient) var(--ease-ambient)}
-.stage::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,var(--accent-a22),transparent 70%);pointer-events:none;transition:background var(--duration-ambient) var(--ease-ambient)}
+.stage{position:relative;overflow:hidden;border-radius:0;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;min-height:220px;background:var(--surface-canvas);color:var(--text-primary);border:1px solid var(--stroke-hairline);transition:background var(--duration-ambient) var(--ease-bentley)}
+.stage::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,var(--accent-a22),transparent 70%);pointer-events:none;transition:background var(--duration-ambient) var(--ease-bentley)}
 .t-daylight.stage::before,.t-daylight .stage::before{display:none}
 .t-daylight.stage{background:var(--surface-raised)}
 .stage>*{position:relative}
@@ -117,7 +117,7 @@ a.dcard:hover{transform:translateY(-2px);border-color:var(--stroke-strong)}
 
 /* Home hero */
 .hero{position:relative;overflow:hidden;border-radius:0;padding:clamp(40px,6vw,88px);min-height:520px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;background:var(--surface-canvas);color:var(--text-primary);border:1px solid var(--stroke-hairline)}
-.hero::before{content:"";position:absolute;width:1200px;height:900px;right:-360px;top:-380px;background:radial-gradient(closest-side,var(--accent-a34),transparent);transition:background var(--duration-ambient) var(--ease-ambient)}
+.hero::before{content:"";position:absolute;width:1200px;height:900px;right:-360px;top:-380px;background:radial-gradient(closest-side,var(--accent-a34),transparent);transition:background var(--duration-ambient) var(--ease-bentley)}
 .hero::after{content:"";position:absolute;width:700px;height:500px;left:-260px;bottom:-320px;background:radial-gradient(closest-side,var(--accent-a14),transparent)}
 .hero>*{position:relative;z-index:1}
 .hero__top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -374,7 +374,7 @@ a.dcard:hover{transform:translateY(-2px);border-color:var(--stroke-strong)}
 .bd-w-cur__opt.is-on{border-color:var(--accent);box-shadow:var(--glow-accent)}
 .bd-ctile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:180px;border-radius:0;background:var(--surface-raised);border:1px solid var(--stroke-hairline);font-size:26px;color:var(--text-primary)}
 .bd-incar{width:1668px;height:1592px;padding:24px 48px 48px;display:flex;flex-direction:column;gap:32px;background:var(--surface-canvas);color:var(--text-primary);position:relative;overflow:hidden;border-radius:0}
-.bd-incar::before{content:"";position:absolute;width:1600px;height:1000px;left:50%;top:-520px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--accent-a18),transparent);pointer-events:none;transition:background var(--duration-ambient) var(--ease-ambient)}
+.bd-incar::before{content:"";position:absolute;width:1600px;height:1000px;left:50%;top:-520px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--accent-a18),transparent);pointer-events:none;transition:background var(--duration-ambient) var(--ease-bentley)}
 .bd-incar>*{position:relative}
 .bd-incar__greet{display:flex;flex-direction:column;gap:8px;padding:16px 0 8px}
 .bd-incar__hello{font-size:64px;font-weight:300;letter-spacing:-.015em;line-height:1.05}

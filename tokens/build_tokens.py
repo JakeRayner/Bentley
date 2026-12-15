@@ -37,8 +37,8 @@ DL = {
  "glass/shadow":["#00000073","#18331929"],"glass/shadow-soft":["#00000000","#1833191a"],
  # Glass card aligned to Jake's widget library (BY-26 712-1524), 16 Dec. Added alongside the old tints, which stay
  # because NEW DESIGNS screens are still bound to them. Light resolves to paper (white, no sheen, no edge).
- "glass/fill":["#04040438","#ffffff"],"glass/sheen-top":["#ffffff1a","#ffffff00"],"glass/sheen-bottom":["#ffffff00","#ffffff00"],
- "glass/specular":["#ffffff8c","#ffffff00"],"glass/outline":["#ffffff1a","#ffffff00"],
+ "glass/fill":["#04040438","#ffffff"],"glass/sheen-top":["#ffffff13","#ffffff00"],"glass/sheen-bottom":["#ffffff05","#ffffff00"],
+ "glass/specular":["#ffffff24","#ffffff00"],"glass/outline":["#ffffff1a","#ffffff00"],
  "light/vignette":["#00000099","#ffffff00"],"light/streaks":[75,0],"light/glow":[100,10],
  "telltale/red":["@Status and telltales/Red"]*2,"telltale/yellow":["@Status and telltales/Yellow"]*2,
  "telltale/green":["@Status and telltales/Green"]*2,"telltale/blue":["@Status and telltales/Blue"]*2,"telltale/white":["#ffffff"]*2,
