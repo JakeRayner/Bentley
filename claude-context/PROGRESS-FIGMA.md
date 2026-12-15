@@ -64,5 +64,65 @@ Known: 239:35447 and 240:49032 (configurator Paint) already had 9 instances each
 | 46 | Critical analysis and AI | [998:65986](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-65986) | DECK ONLY | 998:65988 |
 | 47 | Thank you | [998:65990](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-65990) | DECK ONLY | 998:65992 |
 
-## Task C: DECK SCREENS mockups (to do)
-## Task D: page tidy (to do)
+## Integration of NEW SCREENS / WEB SCREENS into ALL DESIGNS (done)
+Each ALL DESIGNS slide section got a row "From NEW/WEB SCREENS (16 Dec)" with clones; the MISSING placeholders they replace are hidden, not deleted.
+Slides updated: 10, 11, 12, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 31. Still MISSING after this: slide 2 (old app and Continental GT images, Jake to supply), slide 44 (Cumbria Crystal capture photos).
+Web screens (slides 11, 12, 21) are re-cloned at the very end because WEB SCREENS was being updated (see below).
+
+## Task C: DECK SCREENS mockups (done)
+- Component **Deck / Car interior mockup** [999:16841](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=999-16841) on DECK SCREENS: Torcal press cabin photo (152:31517, cropped 3x) with a skewed "Screen slot" rectangle 999:16843 over the head unit (approximate perspective) and a hidden flat Kombi slot 999:16844. The head unit clone sits on the slot via relativeTransform [[0.9683, -0.4396 f, 1165], [0.2499, 0.8982 f, 182]] (f = 527.7 / clone height), times the instance scale. Recipe in the component description.
+- Phone: 426 x 898 black device, radius 56, 12 px bezel, screen clipped at radius 44. Browser: light grey bar with three dots, page cropped to the first 1600 px (900 on 05 and 07, built before the change).
+- Each slide: section "Deck NN: title" with a 1920 x 1080 frame. Older outline sections (01 Opening etc.) left as they were.
+
+| # | Section | Frame |
+|---|---|---|
+| 01 | [1001:5072](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-5072) | 1001:5074 |
+| 02 | [1001:5422](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-5422) | 1001:5424 |
+| 03 | [1001:5429](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-5429) | 1001:5431 |
+| 04 | [1001:22174](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-22174) | 1001:22176 |
+| 05 | [1001:22178](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-22178) | 1001:22180 |
+| 06 | [1001:23840](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-23840) | 1001:23842 |
+| 07 | [1001:23853](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-23853) | 1001:23855 |
+| 08 | [1001:25007](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-25007) | 1001:25009 |
+| 09 | [1001:26062](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-26062) | 1001:26064 |
+| 10 | [1001:26412](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-26412) | 1002:7755 (v2; v1 1001:26414 hidden) |
+| 11 | [1001:27426](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-27426) | 1001:27428 (to be replaced by v2 with the new web screens) |
+| 12 | [1001:29533](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-29533) | 1001:29535 (to be replaced by v2) |
+| 13 | [1001:31099](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31099) | 1001:31101 |
+| 14 | [1001:31103](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31103) | 1001:31105 |
+| 15 | [1001:31548](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31548) | 1001:31550 |
+| 16 | [1001:32211](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-32211) | 1001:32213 |
+| 17 | [1001:32724](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-32724) | 1002:8760 (v2; v1 1001:32726 hidden) |
+| 18 | [1002:9668](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-9668) | 1002:9670 |
+| 19 | [1002:10082](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-10082) | 1002:10084 |
+| 20 | [1002:10849](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-10849) | 1002:10851 |
+| 22 | [1002:11877](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-11877) | 1002:11879 |
+| 23 | [1002:13286](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-13286) | 1002:13288 |
+| 24 | [1002:14410](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-14410) | 1002:14412 |
+| 25 | [1002:15391](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-15391) | 1002:15393 |
+| 26 | [1002:15652](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-15652) | 1002:15654 |
+| 27 | [1002:16631](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-16631) | 1002:16633 |
+| 28 | [1002:26296](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-26296) | 1002:26298 |
+| 29 | [1002:27732](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-27732) | 1002:27734 |
+| 30 | [1002:28243](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-28243) | 1002:28245 |
+| 31 | [1002:28248](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-28248) | 1002:28250 |
+| 32 | [1003:22624](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-22624) | 1003:22626 (tiled overview, no mockups) |
+| 33 | [1003:27383](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-27383) | 1003:27385 |
+| 34 | [1003:27387](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-27387) | 1003:27389 |
+| 35 | [1003:28508](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-28508) | 1003:28510 |
+| 36 | [1003:29124](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-29124) | 1003:29126 |
+| 37 | [1003:29740](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-29740) | 1003:29742 |
+| 38 | [1003:34072](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-34072) | 1003:34074, 1003:34078, 1003:34082, 1003:34086 (one per mood board) |
+| 39 | [1003:34090](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-34090) | 1003:34092 |
+| 40 | [1003:35405](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-35405) | 1003:35407 (clone of 988:5074) |
+| 41 | [1003:44106](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-44106) | 1003:44108 |
+| 42 | [1003:45331](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-45331) | 1003:54848 (v2, four explorations in mockups; v1 1003:45333 hidden) |
+| 43 | [1003:54247](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-54247) | 1003:54249 |
+| 44 | [1003:54780](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-54780) | 1003:54782 |
+| 45 | [1003:54836](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-54836) | 1003:54838 |
+| 46 | [1003:54840](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-54840) | 1003:54842 |
+| 47 | [1003:54844](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-54844) | 1003:54846 |
+
+## Task D: page tidy (done)
+- "Car and app screens" (empty) renamed "ARCHIVED, Car and app screens" and moved to the end of the archive block.
+- Order: DECK SCREENS, ALL DESIGNS, PART 2 SCREENS (16 Dec), NEW SCREENS (16 Dec), WEB SCREENS (16 Dec), -----, Design System, 7 Bentley Glass Design System, Mood Board, Reference, PRESENTATION INSPO, NEW DESIGNS, EXAMPLES, ----, numbered pages and explorations, ---- ALSO TO REVIEW ----, ---- RESEARCH ----, ---- ARCHIVE ---- and archived pages. No other renames.
