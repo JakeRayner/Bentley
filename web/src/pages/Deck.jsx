@@ -78,25 +78,25 @@ const ProcessSVG = () => {
 }
 const ThemesSVG = () => {
   const P = [
-    { x: 0, name: 'Light', job: 'The Brand Book', lines: ['Bentley Green and', 'Heritage White on white'], fill: '#ffffff', ink: '#040404', head: GREEN, sw: true },
-    { x: 580, name: 'Glass', job: 'Leads', lines: ['The car today', 'The app default'], fill: 'url(#gl)', ink: '#ffffff', head: '#ffffff', edge: 'rgba(255,255,255,.34)' },
-    { x: 1160, name: 'Dark', job: 'Flat and accessible', lines: ['Web dark slices', 'The Reduce Transparency', 'fallback'], fill: '#151515', ink: '#ffffff', head: HW, edge: 'rgba(255,255,255,.2)' },
+    { x: 0, name: 'Light', job: 'The Brand Book', lines: ['Bentley Green and Heritage White on white', 'Phone in light mode'], fill: '#ffffff', ink: '#040404', head: GREEN, sw: true },
+    { x: 860, name: 'Dark', job: 'Dark glass on black', lines: ['The car, and the app by default', 'Phone in dark mode'], fill: 'url(#gl)', ink: '#ffffff', head: '#ffffff', edge: 'rgba(255,255,255,.34)', glass: true },
   ]
   return (
-    <svg className="x-svg" style={{ left: 120, top: 250, width: 1680, height: 700 }} viewBox="0 0 1680 700" aria-label="Three themes and their jobs, on one shared system">
+    <svg className="x-svg" style={{ left: 120, top: 250, width: 1680, height: 700 }} viewBox="0 0 1680 700" aria-label="Two modes, Light and Dark, on one shared system">
       <defs>
         <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".2" /><stop offset=".55" stopColor="#ffffff" stopOpacity=".06" /><stop offset="1" stopColor="#ffffff" stopOpacity=".12" /></linearGradient>
       </defs>
       {P.map(p => (
         <g key={p.name}>
-          <rect x={p.x} y="0" width="520" height="460" fill={p.fill} stroke={p.edge || 'none'} strokeWidth="1" />
-          {p.name === 'Glass' && <line x1={p.x + 1} y1="1" x2={p.x + 519} y2="1" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1" />}
-          <T x={p.x + 48} y={110} size={72} fill={p.head}>{p.name}</T>
-          <T x={p.x + 48} y={200} size={32} fill={p.ink}>{p.job}</T>
-          <line x1={p.x + 48} y1="236" x2={p.x + 472} y2="236" stroke={p.ink} strokeOpacity=".25" strokeWidth="1" />
-          <T x={p.x + 48} y={290} size={26} fill={p.ink}>{p.lines}</T>
-          {p.sw && <g><rect x={p.x + 48} y="380" width="40" height="40" fill={GREEN} /><rect x={p.x + 100} y="380" width="40" height="40" fill={HW} /><rect x={p.x + 152} y="380" width="40" height="40" fill="#ffffff" stroke="#040404" strokeOpacity=".3" strokeWidth="1" /></g>}
-          <line x1={p.x + 260} y1="460" x2={p.x + 260} y2="560" stroke="#ffffff" strokeOpacity=".5" strokeWidth="1" />
+          <rect x={p.x} y="0" width="820" height="460" fill={p.fill} stroke={p.edge || 'none'} strokeWidth="1" />
+          {p.glass && <line x1={p.x + 1} y1="1" x2={p.x + 819} y2="1" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1" />}
+          <T x={p.x + 56} y={116} size={80} fill={p.head}>{p.name}</T>
+          <T x={p.x + 56} y={206} size={34} fill={p.ink}>{p.job}</T>
+          <line x1={p.x + 56} y1="244" x2={p.x + 764} y2="244" stroke={p.ink} strokeOpacity=".25" strokeWidth="1" />
+          <T x={p.x + 56} y={300} size={28} fill={p.ink}>{p.lines}</T>
+          {p.sw && <g><rect x={p.x + 56} y="384" width="40" height="40" fill={GREEN} /><rect x={p.x + 108} y="384" width="40" height="40" fill={HW} /><rect x={p.x + 160} y="384" width="40" height="40" fill="#ffffff" stroke="#040404" strokeOpacity=".3" strokeWidth="1" /></g>}
+          {p.glass && <T x={p.x + 56} y={414} size={22} fill={HW}>Reduce transparency falls back to flat</T>}
+          <line x1={p.x + 410} y1="460" x2={p.x + 410} y2="560" stroke="#ffffff" strokeOpacity=".5" strokeWidth="1" />
         </g>
       ))}
       <rect x="0.5" y="560.5" width="1679" height="139" fill="none" stroke={HW} strokeOpacity=".7" strokeWidth="1" />
@@ -262,11 +262,11 @@ const X = [
     <Phone n="app-today" l={880} t={250} h={600} />
     <Car n="car-today" l={1172} t={250} h={600} />
   </>) },
-  { t: 'dark', r: () => (<><No top={96}>04</No><H top={140}>One system, three themes</H><ThemesSVG /></>) },
+  { t: 'dark', r: () => (<><No top={96}>04</No><H top={140}>One system, two modes</H><ThemesSVG /></>) },
   // 9 car screen
   { t: 'dark', ai: 1, views: [situ('09-car-home'), () => <Big n="09-car-home" />] },
-  // 10 app: today and the rebuilt reference, then glass, light and flat dark
-  { t: 'dark', ai: 1, views: [() => <Phones ns={['10-app-today', '10-app-glass']} gap={200} />, () => <Phones ns={['10-app-glass', '10-app-light', '10-app-flatdark']} />] },
+  // 10 app: today and the rebuilt reference, then Light and Dark, then Dark with Reduce transparency (flat)
+  { t: 'dark', ai: 1, views: [() => <Phones ns={['10-app-today', '10-app-glass']} gap={200} />, () => <Phones ns={['10-app-light', '10-app-glass']} gap={200} />, () => <Phones ns={['10-app-glass', '10-app-flatdark']} gap={200} />] },
   // 11 web: the Torcal page desktop and mobile, today's flat green slice, then the configurator
   { t: 'dark', ai: 1, views: [
     () => (<><Browser n="11-web-desktop" l={120} t={TOP} w={1800 - 120 - PH(BIG) - 60} h={BIG} /><PhoneF n="11-web-mobile" l={1800 - PH(BIG)} t={TOP} h={BIG} /></>),
@@ -344,7 +344,7 @@ const X = [
       <No top={96}>Part one</No>
       {cars.map((n, k) => <CarS key={n} n={n} l={120 + k * (cw + 24)} t={t1} h={h} />)}
       <Phone n={S_('10-app-glass')} l={120 + 4 * (cw + 24)} t={t1} h={h} />
-      {['10-app-light', '10-app-flatdark', '24-app-doors', '17-app-charging', '28-app-ask'].map((n, k) => <Phone key={n} n={S_(n)} l={120 + k * (pw + 24)} t={t2} h={h} />)}
+      {['10-app-light', '16-app-home', '24-app-doors', '17-app-charging', '28-app-ask'].map((n, k) => <Phone key={n} n={S_(n)} l={120 + k * (pw + 24)} t={t2} h={h} />)}
       <Frame n={S_('11-web-desktop')} l={120 + 5 * (pw + 24)} t={t2} w={h * 0.8} h={h} cls="x-top" />
       <CarS n="20-full-2" l={120 + 5 * (pw + 24) + h * 0.8 + 24} t={t2} h={h} />
     </>)
