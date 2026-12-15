@@ -275,7 +275,10 @@ MAT=[("crystal","Glass (cut crystal)","Cut crystal: facets catch the light; insp
      ("solid","Solid","No material: the control. Renamed from Flat (16 Dec).",
        {"fill":"#181714","edge":"none","base":"#181714","text":"#ffffff"},
        {"fill":"#ffffff","edge":"0 8px 24px rgba(24, 51, 25, 0.08)","base":"#ffffff","text":"#040404"})]
-tok["material"]={"note":"[Proposal] Part 2, a new direction: four surface materials, each in Light and Glass. The same layout and widgets in every direction; only the card surface changes. All text passes AA 4.5:1 on its material (checked by scripts/check.py). Backgrounds are AI-generated stand-ins until captured from real cabin materials.",
+# Part 2 is a design concept, shown only as screens in Figma (Jake, 16 Dec). Not exported by default:
+# set BENTLEY_PART2=1 to write the proposal into tokens.json for exploration.
+import os as _os
+if _os.environ.get("BENTLEY_PART2") == "1": tok["material"]={"note":"[Proposal] Part 2, a new direction: four surface materials, each in Light and Glass. The same layout and widgets in every direction; only the card surface changes. All text passes AA 4.5:1 on its material (checked by scripts/check.py). Backgrounds are AI-generated stand-ins until captured from real cabin materials.",
  "tokens":[{"name":f"material-{k}-{th}","label":f"{lab}, {('Glass' if th=='glass' else 'Light')}","fill":v["fill"],"edge":v["edge"],"base":v["base"],"text":v["text"],"usage":f"[Proposal] {d}"} for k,lab,d,g,l in MAT for th,v in (("glass",g),("light",l))]}
 
 json.dump(tok,open(sys.argv[1],'w'),indent=1,ensure_ascii=False)

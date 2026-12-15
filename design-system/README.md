@@ -61,7 +61,7 @@ Components never reference primitives such as `green-600`. They use the semantic
 - **Status:** `status-success`, `status-warning`, `status-error`, `status-info`. Always pair with an icon or label, never colour alone.
 - **Gauges:** `gauge-track`, `gauge-tick`, `gauge-needle`, `gauge-redline`
 
-**Accessibility:** every text pair meets WCAG 4.5:1 and every control, focus ring, status and needle pair meets 3:1, in every theme and mood, and text passes 4.5:1 on every Part 2 material. These are checked automatically whenever tokens change (`python3 scripts/check.py design-system/tokens.json`).
+**Accessibility:** every text pair meets WCAG 4.5:1 and every control, focus ring, status and needle pair meets 3:1, in every theme and mood. These are checked automatically whenever tokens change (`python3 scripts/check.py design-system/tokens.json`).
 
 ## Typography
 
@@ -98,9 +98,6 @@ In-car sizes are for the 1668 x 1592 px centre display at about 188 ppi, viewed 
 - **Dark:** `solid-fill` Ink 100 with a 10% edge. No blur, no transparency.
 - Active elements get a soft bloom, `glow-accent`, which follows the mood.
 
-### Part 2 materials [Proposal]
-
-Four surface directions, each in Light and Glass: Glass (cut crystal), Metal, Wood and copper, Solid (no material, renamed from Flat). Tokens `material-<direction>-<light|glass>` with fill, edge and text. Every text pair passes AA 4.5:1 on its material, checked by `scripts/check.py`.
 
 ## Motion
 

@@ -51,8 +51,8 @@ Method: read every rule against the token source and site copy; `grep` for banne
 | Rule | Result | Evidence |
 |---|---|---|
 | I1, I3 Authentic photography, official media | Pass | Site photography slots are marked "official Bentley media only" (`site/src/lib.js`); no stock or generated photography in the site |
-| I2 No AI imagery in the real product | Pass | No AI imagery in `site/` or `design-system/`. Part 2 material backgrounds are documented as AI-generated stand-ins until captured (`tokens.json` `material.note`) |
-| I4 Stand-ins captioned | Open (deck) | The deck's car renders, Ask Bentley orb and material plates need the "AI-generated stand-in" caption: owned by the deck (`web/`) |
+| I2 No AI imagery in the real product | Pass | No AI imagery in `site/` or `design-system/`. Part 2 concepts are not part of the design system; they live as screens in Figma |
+| I4 Stand-ins captioned | Open (deck) | The deck's car renders, Ask Bentley orb and Part 2 backgrounds need the "AI-generated stand-in" caption: owned by the deck (`web/`) |
 
 ## Tone of voice
 
@@ -77,7 +77,7 @@ Method: read every rule against the token source and site copy; `grep` for banne
 |---|---|---|
 | Radius 0 | **Fixed** | Site copy still described 12, 16 and 24 px radii (Button, Cards, Radius page leads, board 04 and 06, platform code samples) and a rounded in-car frame (48 px) and progress bars: all now 0 (`site/src/app.js`, `site/src/styles.css`, `site/build.mjs`, `design-system/README.md`, `design-system/platforms.md`). Left round on purpose: phone device frame, switches, radios, dots, and the iOS glass comparison card |
 | Icons at 1 px | **Fixed** | Site icons were drawn at 1.5 px; now 1 px with a non-scaling stroke (`site/src/lib.js`, `L.icon`) |
-| Contrast AA | Pass | `check.py`: fails 0 across 10 colour themes, material fails 0 of 8, glass text on a lit canvas 10.94:1 |
+| Contrast AA | Pass | `check.py`: fails 0 across 10 colour themes, glass text on a lit canvas 10.94:1 |
 | Radius and spacing in `web/src` | Pass | `ds-audit.py`: found 0 |
 
 ## What was fixed in this pass (11)
@@ -99,4 +99,4 @@ Method: read every rule against the token source and site copy; `grep` for banne
 - **Figma, in-car widget titles** are 32 px block capitals (memory note, 14 Dec): U1 says sentence case. Fix in BY-26 (712-1524 and the `Widget / Car / …` masters).
 - **Figma variable export** (`tokens/build_tokens.py`) still carries `#000000` in `Extended/HMI/Pure black`, `glass/shadow` and `light/vignette`. They are bound in the NEW DESIGNS screens; change them in Figma first, then re-export.
 - **Deck** (`web/`): the "AI-generated stand-in" captions (I4) and the mobile web header Wings at 62 px (L4, from the 1 Dec audit).
-- **Brand Book coverage:** the digital colour palette and the Digital section are behind a login, so the scales, moods, surfaces and materials are proposals and stay labelled as such.
+- **Brand Book coverage:** the digital colour palette and the Digital section are behind a login, so the scales, moods and surfaces are proposals and stay labelled as such.

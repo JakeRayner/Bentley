@@ -575,14 +575,6 @@ body.s-glass{background-attachment:fixed}
 .vs__card b{font-weight:400;font-size:13px}.vs__card span{font-size:28px;font-weight:300;line-height:1.1}.vs__card small{font-size:13px}
 .vs__bentley{border-radius:0;background:var(--glass-sheen),var(--glass-fill);box-shadow:var(--glass-specular),var(--glass-shadow);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate))}
 .vs__ios{border-radius:26px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 8px 24px rgba(4,4,4,.25);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
-.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
-.mat{display:flex;flex-direction:column;gap:12px}
-.mat__pair{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.mat__pane{padding:20px;min-height:200px;display:flex;align-items:flex-end}
-.mat__pane--glass{background:linear-gradient(112deg,transparent 30%,rgba(242,244,247,.12) 45%,transparent 60%),#040404}
-.mat__pane--light{background:#ffffff}
-.mat__card{width:100%;padding:16px;display:flex;flex-direction:column;gap:4px;border-radius:0}
-.mat__card b{font-weight:400;font-size:13px}.mat__card span{font-size:22px;font-weight:300}
 .prop{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--stroke-strong);margin-left:8px;vertical-align:middle}
 .s-paper.stage,.s-paper.hero,body.s-paper{background:var(--surface-canvas)}
 .s-paper.bd-phone,.s-paper .bd-phone{background:var(--surface-canvas)}

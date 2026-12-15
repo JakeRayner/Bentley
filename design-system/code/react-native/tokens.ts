@@ -631,18 +631,6 @@ export const surface = {
   solidOutline: 'rgba(255, 255, 255, 0.10)',
 } as const;
 
-// [Proposal] Part 2 materials, Light and Glass.
-export const material = {
-  materialCrystalGlass: { fill: 'linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(70, 136, 194, 0.06) 55%, rgba(4, 4, 4, 0.22))', edge: 'inset 0 1px 0 rgba(255, 255, 255, 0.6)', text: '#ffffff' },
-  materialCrystalLight: { fill: 'linear-gradient(160deg, #ffffff, #eef3f8)', edge: 'inset 0 1px 0 #ffffff, 0 8px 24px rgba(70, 136, 194, 0.14)', text: '#040404' },
-  materialMetalGlass: { fill: 'linear-gradient(180deg, #34373b, #222427)', edge: 'inset 0 1px 0 rgba(255, 255, 255, 0.35)', text: '#ffffff' },
-  materialMetalLight: { fill: 'linear-gradient(180deg, #eceef0, #d6dadd)', edge: 'inset 0 1px 0 #ffffff, 0 8px 24px rgba(4, 4, 4, 0.08)', text: '#040404' },
-  materialWoodCopperGlass: { fill: 'linear-gradient(170deg, #3a2618, #24170e)', edge: 'inset 0 1px 0 #b87333', text: '#ffffff' },
-  materialWoodCopperLight: { fill: 'linear-gradient(170deg, #f3ebe0, #e6d8c6)', edge: 'inset 0 1px 0 #9a5b26, 0 8px 24px rgba(58, 38, 24, 0.10)', text: '#040404' },
-  materialSolidGlass: { fill: '#181714', edge: 'none', text: '#ffffff' },
-  materialSolidLight: { fill: '#ffffff', edge: '0 8px 24px rgba(24, 51, 25, 0.08)', text: '#040404' },
-} as const;
-
 /** Theme role: the app follows the phone (dark = glass, light = light); Reduce Transparency swaps glass for dark. */
 export type ThemeRole = 'light' | 'glass' | 'dark';
 export const themeFor = (scheme: 'light' | 'dark', reduceTransparency: boolean, override?: ThemeRole): ThemeRole =>

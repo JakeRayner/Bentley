@@ -146,7 +146,7 @@ P.intro = () => `
   <div><h1>Bentley Digital</h1><p class="hero__lead">One design system for every Bentley screen: the in-car displays, the My Bentley app and bentleymotors.com. Built from one set of tokens, on the Bentley Brand Book.</p>
   <div class="hero__cta"><a class="bd-btn bd-btn--primary bd-btn--lg" href="#button">Explore components</a><a class="bd-btn bd-btn--secondary bd-btn--lg" href="#colour">Browse tokens</a></div></div>
 </div>
-${sec('At a glance', null, `<div class="stats"><div class="stat"><b>3</b><span>Themes: Light, Glass and Dark, with the Curation moods on every one</span></div><div class="stat"><b>${nTokens}</b><span>Colour tokens, every one labelled brand book or proposal</span></div><div class="stat"><b>0</b><span>Contrast failures across all themes and materials, checked on every change</span></div><div class="stat"><b>4</b><span>Platforms generated from one source: web, React Native, SwiftUI, Compose</span></div></div>`)}
+${sec('At a glance', null, `<div class="stats"><div class="stat"><b>3</b><span>Themes: Light, Glass and Dark, with the Curation moods on every one</span></div><div class="stat"><b>${nTokens}</b><span>Colour tokens, every one labelled brand book or proposal</span></div><div class="stat"><b>0</b><span>Contrast failures across all themes, checked on every change</span></div><div class="stat"><b>4</b><span>Platforms generated from one source: web, React Native, SwiftUI, Compose</span></div></div>`)}
 ${sec('Start here', null, `<div class="cards">${[['diamond', 'Principles', 'Four rules that turn the Brand Core into interface decisions.', 'principles'], ['sun', 'Themes', 'Light, Glass and Dark, and how the Curation Engine sits on each.', 'themes'], ['grid', 'Components', 'Buttons, inputs, selection, cards and in-car widgets.', 'button'], ['car', 'Widgets', 'One widget library for the car and the app.', 'widget-library'], ['phone', 'App home', 'My Bentley, prioritised: state, freshness and one clear action.', 'app-home'], ['sliders', 'Icons', 'A 56-icon line set on a 24px grid.', 'icons']].map(([i, t, d, h]) => `<a class="dcard" href="#${h}">${L.icon(i, 28)}<h3>${t}</h3><p>${d}</p></a>`).join('')}</div>`)}
 ${sec('What is new in v2', 'Informed by the Porsche Design System, the clearest public reference for a Volkswagen Group brand system.', `<ul class="list"><li><strong>Three themes, one system.</strong> Light is the Brand Book, Glass leads, Dark is flat and accessible.</li><li><strong>Bentley Green actions</strong> in Light, at the exact brand code. Solid white on dark.</li><li><strong>Audited against the Brand Book.</strong> Every rule, pass or fail, with what was fixed: see Brand Book audit.</li><li><strong>Square edges.</strong> No radius on cards, buttons, inputs or tiles: Bentley's visual style.</li><li><strong>Validated Bentley mood.</strong> Crystal blue, sampled from official Torcal press imagery.</li><li><strong>Frosted secondary surfaces</strong> with blur tokens, so controls can sit over photography and cabin light.</li><li><strong>Pure white Daylight canvas</strong> for web and app light mode.</li><li><strong>An icon library,</strong> 56 line icons, drawn for this system.</li></ul>`)}
 `;
@@ -220,7 +220,7 @@ P.ai = () => head({ crumb: 'Resources', title: 'How AI was used', lead: 'The bri
   sec('Division of work', null, `<div class="dos"><div class="do"><h4>${L.icon('user', 20)}Designer</h4><ul><li>Direction, principles and every design decision</li><li>Choice of references and what to borrow from them</li><li>Critique and rejection of outputs that were not good enough</li></ul></div><div class="do"><h4>${L.icon('grid', 20)}Claude</h4><ul><li>Brand book synthesis and token generation</li><li>Automated contrast checks across five themes</li><li>Code exports for four platforms</li><li>Building this site and automating the Figma file</li></ul></div></div>`) +
   sec('Rules kept', null, `<ul class="list"><li>No AI-generated imagery. Photography slots are marked for official Bentley media.</li><li>Every token is labelled brand book or proposal, so nothing invented passes as official.</li><li>Unverified product details, such as the Torcal's operating system, are stated as assumptions.</li></ul>`);
 
-/* ---------- Themes, surfaces, glass, widgets, motion, materials, Brand Book (16 Dec) ---------- */
+/* ---------- Themes, surfaces, glass, widgets, motion, Brand Book (16 Dec) ---------- */
 const fixedStage = (theme, mood, html, extra = '') => `<div class="stage ${theme === 'light' ? (mood === 'bentley' ? 't-daylight' : 't-daylight t-daylight-' + mood) : 't-' + mood} ${SURF[theme]} ${extra}">${html}</div>`;
 const roleDemo = th => `<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">${L.widgetCard({ size: 'S', label: 'Range and charge', icon: 'bolt', value: '231 miles', ctx: '74% charged', action: 'Charge settings' })}<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">${L.button({ size: 'sm', label: 'Unlock' })}${L.button({ size: 'sm', variant: 'secondary', label: 'Climate' })}${L.switch({ on: true })}</div></div>`;
 P.themes = () => head({ crumb: 'Tokens', title: 'Themes and Curation', lead: 'One design system, three themes. Underneath they share the variables, the type, the colour roles, the icons, the grid and how components behave. Each theme has a job. The Curation Engine sits on top of every theme.', tags: [BOOK, PROPOSAL] }) +
@@ -246,7 +246,7 @@ P.surfaces = () => {
     sec('Raised glass', 'Alerts, toasts and sheets use the same glass with a darker fill (Black at 48%) so they read over busy screens. Never a flat dark fill.', fixedStage('glass', S.mood, L.toast(), 'stage--start'));
 };
 
-P['glass-ios'] = () => head({ crumb: 'Tokens', title: 'Bentley glass and iOS glass', lead: 'The same idea, built for a different job. Material for the Part 2 discussion: harmonise the Bentley glass with Apple\'s glass, or align the app to ours.', tags: [PROPOSAL] }) +
+P['glass-ios'] = () => head({ crumb: 'Tokens', title: 'Bentley glass and iOS glass', lead: 'The same idea, built for a different job. For the app: harmonise the Bentley glass with Apple\'s glass, or align the app to ours.', tags: [PROPOSAL] }) +
   sec('Side by side', 'The same backdrop and the same content. Left: Bentley glass. Right: an approximation of Apple\'s system glass, for comparison only.', `<div class="vs">${[['vs__bentley', 'Bentley glass'], ['vs__ios', 'iOS glass (approximation)']].map(([c, n]) => `<div class="mat"><h3 class="h3">${n}</h3><div class="vs__stage glass-canvas t-${S.mood}" style="background:radial-gradient(30% 50% at 30% 40%,#4688c2,transparent 70%),radial-gradient(30% 40% at 70% 70%,var(--accent-a60),transparent 70%),linear-gradient(112deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%),#040404"><div class="vs__card ${c}"><b>Range and charge</b><span>231 miles</span><small>74% charged, full by 06:40</small></div></div></div>`).join('')}</div>`) +
   sec('What is shared', null, `<ul class="list"><li><strong>Layering.</strong> Content sits underneath; controls and cards float above it.</li><li><strong>Background blur.</strong> What passes underneath softens, so the layer reads as a layer.</li><li><strong>Legibility first.</strong> Both fall back to a solid surface when Reduce Transparency is on.</li><li><strong>Light, not colour,</strong> carries the depth.</li></ul>`) +
   sec('What is different', null, table(['', 'Bentley glass', 'iOS glass'], [
@@ -282,14 +282,6 @@ P.motion = () => {
     sec('Reduced motion', null, `<p class="muted">With reduce motion on, every movement becomes a short fade at <code>duration-quick</code>, on every platform. Nothing jumps.</p>`);
 };
 
-P.materials = () => {
-  const ratio = (a, b) => { const x = lum(a), y = lum(b); return ((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(1); };
-  const byKey = {}; T.material.forEach(m => { const k = m.name.replace(/^material-|-(glass|light)$/g, ''); (byKey[k] = byKey[k] || []).push(m); });
-  return head({ crumb: 'Proposal', title: 'Part 2 materials', lead: 'A new direction: authentic surfaces captured from real cabin materials. Four directions, each in Light and Glass. The same layout and the same widgets in every direction; only the card surface changes. Dark goes.', tags: [PROPOSAL] }) +
-    sec('Four directions', T.materialNote.replace(/^\[Proposal\]\s*/, ''), `<div class="mats">${Object.values(byKey).map(pair => `<div class="mat"><h3 class="h3">${pair[0].label.split(',')[0]}<span class="prop">Proposal</span></h3><p class="small">${pair[0].usage.replace(/^\[Proposal\]\s*/, '')}</p><div class="mat__pair">${pair.map(m => `<div class="mat__pane mat__pane--${m.name.endsWith('glass') ? 'glass' : 'light'}"><div class="mat__card" style="background:${m.fill};box-shadow:${m.edge};color:${m.text}"><b>${m.name.endsWith('glass') ? 'Glass' : 'Light'}</b><span>21°C</span><b>AA ${ratio(m.text, m.base)}:1</b></div></div>`).join('')}</div></div>`).join('')}</div>`) +
-    sec('Status', null, `<ul class="list"><li>All four are proposals. None is an official Bentley value.</li><li>Glass (cut crystal) is the recommendation, without ruling the others out.</li><li>Metal has no stone surface yet.</li><li>Solid is the control, renamed from Flat.</li></ul>`);
-};
-
 P['brand-book'] = () => head({ crumb: 'Resources', title: 'Brand Book audit', lead: 'Everything in the design system audited against the public Bentley Brand Book (brand.bentley.co.uk). Full results, with file references, in docs/brand-book-audit.md.', tags: [BOOK] }) +
   sec('Results', null, table(['Rule', 'Result'], [
     ['Primary colours at their exact codes: Bentley Green #183319, Heritage White #DCD8C0, White, Black #040404', 'Pass'],
@@ -313,7 +305,6 @@ const NAV = [
   ['In-car', [['climate', 'Climate bar'], ['widgets', 'Home screen widgets'], ['incar-home', 'In-car home']]],
   ['App', [['app-home', 'App home']]],
   ['Assets', [['icons', 'Icons'], ['logo', 'Logo']]],
-  ['Proposal', [['materials', 'Part 2 materials']]],
   ['Resources', [['brand-book', 'Brand Book audit'], ['ai', 'How AI was used']]]
 ];
 const side = $('#side');
@@ -334,7 +325,7 @@ function route() {
   const main = $('#main');
   const flat = NAV.flatMap(([g, items]) => items.map(([k, t]) => [k, t, g]));
   const ix = flat.findIndex(x => x[0] === id), nx = flat[(ix + 1) % flat.length];
-  main.innerHTML = P[id]() + `<nav class="pager" aria-label="Next page"><a href="#${nx[0]}">${L.icon('chevron-right', 28)}<span><small>${nx[2]}</small>${nx[1]}</span></a></nav><footer class="foot"><span>Last modified on 16 December 2026. Bentley Digital v2.0, a concept, not an official Bentley Motors site.</span><span>Tokens generated from tokens.json. Contrast checked in every theme, mood and material.</span></footer>`;
+  main.innerHTML = P[id]() + `<nav class="pager" aria-label="Next page"><a href="#${nx[0]}">${L.icon('chevron-right', 28)}<span><small>${nx[2]}</small>${nx[1]}</span></a></nav><footer class="foot"><span>Last modified on 16 December 2026. Bentley Digital v2.0, a concept, not an official Bentley Motors site.</span><span>Tokens generated from tokens.json. Contrast checked in every theme and mood.</span></footer>`;
   $$('[data-nav]').forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
   const title = (NAV.flatMap(g => g[1]).find(x => x[0] === id) || [0, 'Introduction'])[1];
   document.title = title + ', Bentley Digital';

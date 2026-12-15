@@ -413,30 +413,6 @@
   --paper-shadow: 0 1px 2px rgba(4, 4, 4, 0.03), 0 8px 24px rgba(24, 51, 25, 0.08);
   --solid-fill: #181714;
   --solid-outline: rgba(255, 255, 255, 0.10);
-  --material-crystal-glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(70, 136, 194, 0.06) 55%, rgba(4, 4, 4, 0.22));
-  --material-crystal-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --material-crystal-glass-text: #ffffff;
-  --material-crystal-light-fill: linear-gradient(160deg, #ffffff, #eef3f8);
-  --material-crystal-light-edge: inset 0 1px 0 #ffffff, 0 8px 24px rgba(70, 136, 194, 0.14);
-  --material-crystal-light-text: #040404;
-  --material-metal-glass-fill: linear-gradient(180deg, #34373b, #222427);
-  --material-metal-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --material-metal-glass-text: #ffffff;
-  --material-metal-light-fill: linear-gradient(180deg, #eceef0, #d6dadd);
-  --material-metal-light-edge: inset 0 1px 0 #ffffff, 0 8px 24px rgba(4, 4, 4, 0.08);
-  --material-metal-light-text: #040404;
-  --material-wood-copper-glass-fill: linear-gradient(170deg, #3a2618, #24170e);
-  --material-wood-copper-glass-edge: inset 0 1px 0 #b87333;
-  --material-wood-copper-glass-text: #ffffff;
-  --material-wood-copper-light-fill: linear-gradient(170deg, #f3ebe0, #e6d8c6);
-  --material-wood-copper-light-edge: inset 0 1px 0 #9a5b26, 0 8px 24px rgba(58, 38, 24, 0.10);
-  --material-wood-copper-light-text: #040404;
-  --material-solid-glass-fill: #181714;
-  --material-solid-glass-edge: none;
-  --material-solid-glass-text: #ffffff;
-  --material-solid-light-fill: #ffffff;
-  --material-solid-light-edge: 0 8px 24px rgba(24, 51, 25, 0.08);
-  --material-solid-light-text: #040404;
 }
 [data-surface="glass"] { --card-bg: var(--glass-sheen), var(--glass-fill); --card-shadow: var(--glass-specular), var(--glass-shadow); --card-blur: blur(var(--glass-blur)) saturate(var(--glass-saturate)); --card-outline: var(--glass-outline-default); }
 [data-surface="paper"] { --card-bg: var(--paper-fill); --card-shadow: var(--paper-shadow); --card-blur: none; --card-outline: none; }

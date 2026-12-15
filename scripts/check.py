@@ -17,7 +17,7 @@ for theme in th:
     if r<mn: bad+=1; print("FAIL",theme,a,b,round(r,2),mn)
 print("fails",bad)
 for theme in th: print(theme, res('accent',theme), res('surface-raised',theme), round(C(res('accent',theme)).contrast(C(res('surface-raised',theme))),2))
-# Part 2 materials [Proposal]: text on each material's composited base, AA 4.5:1 (16 Dec).
+# Part 2 materials (only when BENTLEY_PART2=1 put them in tokens.json; not part of the design system): AA 4.5:1.
 mb=0
 for m in t.get('material',{}).get('tokens',[]):
     r=C(m['text']).contrast(C(m['base']))

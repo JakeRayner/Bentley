@@ -27,7 +27,6 @@ const hexA = (h, a) => { const n = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2)
 let css = ':root{\n';
 for (const [k, v] of Object.entries(prim)) css += `  --${k}:${v};\n`;
 for (const k of ['spacing', 'radius', 'blur', 'duration', 'easing', 'borderWidth', 'opacity', 'layout', 'surface']) for (const x of (tok[k] || { tokens: [] }).tokens) css += `  --${x.name}:${x.value};\n`;
-for (const m of (tok.material || { tokens: [] }).tokens) for (const k of ['fill', 'edge', 'text']) css += `  --${m.name}-${k}:${m[k]};\n`;
 css += '}\n';
 for (const th of THEMES) {
   css += `.t-${th}{color-scheme:${th.startsWith('daylight') ? 'light' : 'dark'};\n`;
@@ -36,7 +35,7 @@ for (const th of THEMES) {
   for (const a of [10, 14, 18, 20, 22, 34, 60]) css += `  --accent-a${a}:${hexA(sem.accent[th], a / 100)};\n`;
   css += '}\n';
 }
-const TOKENS = { prim, sem, usage, themes: tok.color.themes, type: tok.type, spacing: tok.spacing.tokens, radius: tok.radius.tokens, blur: tok.blur.tokens, duration: tok.duration.tokens, durationNote: tok.duration.note, easing: tok.easing.tokens, layout: tok.layout.tokens, surface: tok.surface ? tok.surface.tokens : [], surfaceNote: tok.surface ? tok.surface.note : '', material: tok.material ? tok.material.tokens : [], materialNote: tok.material ? tok.material.note : '', themeRoles: tok.themeRoles || null };
+const TOKENS = { prim, sem, usage, themes: tok.color.themes, type: tok.type, spacing: tok.spacing.tokens, radius: tok.radius.tokens, blur: tok.blur.tokens, duration: tok.duration.tokens, durationNote: tok.duration.note, easing: tok.easing.tokens, layout: tok.layout.tokens, surface: tok.surface ? tok.surface.tokens : [], surfaceNote: tok.surface ? tok.surface.note : '', themeRoles: tok.themeRoles || null };
 
 /* ---------- assets ---------- */
 const FONTDIR = path.join(ROOT, 'Bentley Fonts/Bentley update WEB/WOFF-TT/Fonts');

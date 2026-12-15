@@ -28,8 +28,6 @@ for theme in th[1:]:
 # Theme roles and surfaces (16 Dec): Light = paper, Glass = glass on black, Dark = flat solid.
 L.append(":root {")
 for x in t.get('surface',{}).get('tokens',[]): L.append(f"  --{x['name']}: {x['value']};")
-for x in t.get('material',{}).get('tokens',[]):
-    for k in ('fill','edge','text'): L.append(f"  --{x['name']}-{k}: {x[k]};")
 L.append("}")
 L.append("[data-surface=\"glass\"] { --card-bg: var(--glass-sheen), var(--glass-fill); --card-shadow: var(--glass-specular), var(--glass-shadow); --card-blur: blur(var(--glass-blur)) saturate(var(--glass-saturate)); --card-outline: var(--glass-outline-default); }")
 L.append("[data-surface=\"paper\"] { --card-bg: var(--paper-fill); --card-shadow: var(--paper-shadow); --card-blur: none; --card-outline: none; }")
@@ -51,10 +49,6 @@ for k,v in other.items():
     L.append("} as const;\n")
 L.append("export const surface = {")
 for x in t.get('surface',{}).get('tokens',[]): L.append(f"  {camel(x['name'])}: {repr(x['value'])},")
-L.append("} as const;\n")
-L.append("// [Proposal] Part 2 materials, Light and Glass.")
-L.append("export const material = {")
-for x in t.get('material',{}).get('tokens',[]): L.append(f"  {camel(x['name'])}: {{ fill: {repr(x['fill'])}, edge: {repr(x['edge'])}, text: '{x['text']}' }},")
 L.append("} as const;\n")
 L.append("/** Theme role: the app follows the phone (dark = glass, light = light); Reduce Transparency swaps glass for dark. */")
 L.append("export type ThemeRole = 'light' | 'glass' | 'dark';")

@@ -51,7 +51,7 @@ The audit against these rules is in `docs/brand-book-audit.md`.
 | I1 | Authentic, candid photography: people relaxed and at home in their cars. Natural light, 28 to 75 mm, an invisible grade. | [Brand book] |
 | I2 | **No AI imagery in the real product.** AI must not be used to generate, produce or substantially contribute to any content. | [Brand book] |
 | I3 | Use official Bentley media (Bentley Media, the live site). | [Brand book] |
-| I4 | For this concept only: AI-generated stand-ins (car renders, the Ask Bentley orb, the Part 2 material backgrounds) are captioned "AI-generated stand-in" wherever they appear, and would be replaced by CAD renders and real captures. | [Design system] |
+| I4 | For this concept only: AI-generated stand-ins (car renders, the Ask Bentley orb, and the Part 2 concept backgrounds in Figma) are captioned "AI-generated stand-in" wherever they appear, and would be replaced by CAD renders and real captures. | [Design system] |
 
 ## 6. Tone of voice
 

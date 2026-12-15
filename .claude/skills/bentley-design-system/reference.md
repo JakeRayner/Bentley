@@ -89,8 +89,6 @@ Glass rules: light bleeds through every block, so there is always some transpare
 
 - **Never scaled.** Examples and specimens are drawn at real size. A page never shrinks a component with a transform: a 1 px outline must land on a whole pixel. The Surfaces examples are columns of 520 that wrap to fit the page, and they use each component at its own size (no local restyling; a part only takes the width of its cell).
 
-- **Part 2 materials [Proposal] (16 Dec).** Four surface directions, each in Light and Glass, all text AA (checked by `scripts/check.py`): Glass (cut crystal), Metal, Wood and copper, Solid (no material; renamed from Flat). Tokens `material-*` in `design-system/tokens.json`. Same layout and widgets in every direction; only the card surface changes.
-
 ## 5. Site structure
 
 Menu, in order (15 Dec): Home, Foundations, Core Components (the shared set), Vehicle (the car: HMI and Kombi), App (the connected car app), Web & Configurator, Examples. Vehicle and App are separate sections, with no sub-headers inside.
