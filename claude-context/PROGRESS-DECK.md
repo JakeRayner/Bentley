@@ -96,3 +96,15 @@ Source page: https://www.bentleymedia.com/en/images. Originals via https://www.b
 - Slide 2: the old Bentley app image (none public).
 - Slide 30: Cayenne Electric and Li Auto reference frames.
 - Slide 43: the two app screens are shown without labels; which one is iOS glass is in the notes only.
+
+## 16 Dec, 21:30 feedback pass (section 4 of FEEDBACK-16DEC-2130.md, no new screens)
+
+48 slides now: slide 31 Benchmarking added after Synergies (notes split from Synergies, words unchanged; 0:05 each, total 15:00).
+- Dark slides use the dark infotainment background (Figma 1038:204410, `deck/g/bg-dark.jpg`), not the glass plate.
+- 3 images per brief item; 4 new process diagram; 6 HMI collage; 7 Torcal press photo as the HMI; 8 Dark half on the dark background, Light in black text, no title or fallback line.
+- 13 tilted mosaic of design system pages, widget boards (Figma 712:1525, 712:1559 as `wl-*`, `wd-*`) and app screens.
+- 30 Torcal next to the Porsche Cayenne Electric (Figma 238:29918, Porsche AG); 31 benchmarks 238:30078, 239:37535, 239:49088... (`bench-1..4`), credits on the slide.
+- 33 mosaic of web, app and HMI screens; 45 full-bleed crystal with the steps in a card; 46 new forum and release diagram; 47 an image per point; 48 centred close with Q&A.
+- PROPOSAL removed from 12-app-refresh, 24-app-sunroof, 24-car-sunroof, 27-car-next, 28-app-precon, 29-app-apps, 29-car-apps (painted out in the JPGs).
+- Stepped slides show small dots beside the slide number.
+- Still to do (needs Jake's approval of new screens in Figma): 12 all five modes, fewer pairs on 22, 28, 29, renders in dark with the green battery, "AI-generated stand-in" text baked into some screen exports.

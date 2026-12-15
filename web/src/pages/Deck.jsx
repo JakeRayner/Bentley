@@ -11,7 +11,7 @@ import { SCRIPT, SECTIONS, notesFor } from '../deck-script.js'
 // full-bleed instead of the layout below. Stepped slides also take sNNa.jpg and sNNb.jpg (and sNNc, sNNd on slide 38), crossfaded.
 // No rebuild needed: the deck checks which exports exist when it opens. The list of what each slide uses is deck/slide-images.json.
 
-const DIM = { 'screens/15-kombi': [5760, 1518], 'screens/40-surfaces': [4096, 2669], 'screens/43-a': [1930, 4196], 'screens/43-b': [1930, 4196], 'bm-torcal-interior': [3840, 2560], 'bm-torcal-dusk': [3840, 2560], 'bm-crystal-light': [3840, 3072], 'bm-crystal-cut': [1920, 1280], 'bm-crystal-hand': [1920, 2880], 'bm-gt-interior': [1920, 1280], 'app-dark': [402, 874], 'app-today': [402, 874], 'bg-inlay': [900, 859], 'car-today': [1300, 1241], 'f-app-ask': [1206, 2622], 'f-app-askdef': [1206, 2622], 'f-app-charge': [1206, 2622], 'f-app-dark': [1248, 2664], 'f-app-doors': [1206, 2622], 'f-app-glass': [1206, 2622], 'f-app-light': [1248, 2664], 'f-app-reply': [1206, 2622], 'f-dash': [2988, 1408], 'f-web-home': [1440, 1800], 'f-web-torcal': [1440, 1800], 'ff-web-dark': [1400, 927], 'ff-web-light': [1400, 927], 'inlay-photo': [1200, 688], 'p-material': [500, 261], 's-home-glass': [2400, 1500], 's-home-light': [2400, 1500], 'sl-app-dark': [804, 1748], 'sl-app-sport': [804, 1748], 'sl-web-dark': [1400, 875], 'w-prepare': [700, 700], 'web-today': [1440, 1222], 'x-concepts': [1600, 1093], 'x-patterns': [1640, 1119], 'f/opt1': [239, 520], 'f/opt3': [239, 520] }
+const DIM = { 'torcal-press': [2000, 1334], 'bench-cayenne': [2400, 1351], 'ds-home-light': [1600, 1000], 'screens/15-kombi': [5760, 1518], 'screens/40-surfaces': [4096, 2669], 'screens/43-a': [1930, 4196], 'screens/43-b': [1930, 4196], 'bm-torcal-interior': [3840, 2560], 'bm-torcal-dusk': [3840, 2560], 'bm-crystal-light': [3840, 3072], 'bm-crystal-cut': [1920, 1280], 'bm-crystal-hand': [1920, 2880], 'bm-gt-interior': [1920, 1280], 'app-dark': [402, 874], 'app-today': [402, 874], 'bg-inlay': [900, 859], 'car-today': [1300, 1241], 'f-app-ask': [1206, 2622], 'f-app-askdef': [1206, 2622], 'f-app-charge': [1206, 2622], 'f-app-dark': [1248, 2664], 'f-app-doors': [1206, 2622], 'f-app-glass': [1206, 2622], 'f-app-light': [1248, 2664], 'f-app-reply': [1206, 2622], 'f-dash': [2988, 1408], 'f-web-home': [1440, 1800], 'f-web-torcal': [1440, 1800], 'ff-web-dark': [1400, 927], 'ff-web-light': [1400, 927], 'inlay-photo': [1200, 688], 'p-material': [500, 261], 's-home-glass': [2400, 1500], 's-home-light': [2400, 1500], 'sl-app-dark': [804, 1748], 'sl-app-sport': [804, 1748], 'sl-web-dark': [1400, 875], 'w-prepare': [700, 700], 'web-today': [1440, 1222], 'x-concepts': [1600, 1093], 'x-patterns': [1640, 1119], 'f/opt1': [239, 520], 'f/opt3': [239, 520] }
 const CAR = 1668 / 1592, PHONE = 402 / 874
 const ar = n => (DIM[n] ? DIM[n][0] / DIM[n][1] : CAR)
 const src = n => (n.includes('/') ? `./deck/${n}.jpg` : `./deck/g/${n}.jpg`)
@@ -56,23 +56,34 @@ const T = ({ x, y, children, size = 28, w = 300, fill = 'currentColor', anchor =
   </text>
 )
 const ProcessSVG = () => {
-  const steps = [['Discovery,', 'benchmarking', 'and research'], ['Exploration'], ['Review and refine'], ['Final design']]
+  // four stages; the band opens out while exploring (find the edges), then closes in on one design
+  const st = [
+    ['Discovery', ['Brand Book fundamentals', 'Audit: web, app, Torcal', 'Benchmarks, car and app']],
+    ['Exploration', ['Several directions', 'Fall off the edges', 'To find where they are']],
+    ['Review and refine', ['With the team', 'In front of users', 'Fewer, better options']],
+    ['Final design', ['One direction', 'Built from the system', 'Ready to hand over']],
+  ]
+  const W = 1680, cw = W / 4, mid = 300
+  // envelope: half-height at each x, smooth: narrow, wide through exploration, narrowing to a point
+  const top = `M0 ${mid} C ${cw * 0.5} ${mid} ${cw * 0.7} ${mid - 150} ${cw * 1.5} ${mid - 160} C ${cw * 2.2} ${mid - 168} ${cw * 2.4} ${mid - 80} ${cw * 3} ${mid - 40} C ${cw * 3.4} ${mid - 14} ${cw * 3.6} ${mid} ${cw * 3.72} ${mid}`
+  const bot = `C ${cw * 3.6} ${mid} ${cw * 3.4} ${mid + 14} ${cw * 3} ${mid + 40} C ${cw * 2.4} ${mid + 80} ${cw * 2.2} ${mid + 168} ${cw * 1.5} ${mid + 160} C ${cw * 0.7} ${mid + 150} ${cw * 0.5} ${mid} 0 ${mid} Z`
+  // ideas: many while exploring, fewer while refining, one at the end
+  const dots = [[0.55, -40], [0.75, 60], [0.95, -90], [1.1, 20], [1.2, -130], [1.3, 110], [1.45, -60], [1.55, 70], [1.65, -10], [1.75, 130], [1.85, -120], [1.95, 40], [2.05, -70], [2.15, 100], [2.3, -20], [2.5, 50], [2.6, -50], [2.8, 15], [2.95, -25]]
   return (
-    <svg className="x-svg" style={{ left: 120, top: 300, width: 1680, height: 580 }} viewBox="0 0 1680 580" aria-label="Process: discovery, benchmarking and research, then exploration, then review and refine, then final design">
-      {steps.map((s, k) => (
-        <g key={k}>
-          <T x={k * 430} y={24} size={18} ex ls="5">{'0' + (k + 1)}</T>
-          <T x={k * 430} y={84} size={40}>{s}</T>
-          <line x1={k * 430} y1={250} x2={k * 430} y2={560} stroke={HW} strokeOpacity=".3" strokeWidth="1" />
+    <svg className="x-svg" style={{ left: 120, top: 250, width: W, height: 720 }} viewBox={`0 0 ${W} 720`} aria-label="Process: discovery, exploration, review and refine, final design">
+      <path d={top + ' ' + bot} fill="url(#pf)" stroke={HW} strokeWidth="1" />
+      <defs><linearGradient id="pf" x1="0" x2="1"><stop offset="0" stopColor={HW} stopOpacity="0" /><stop offset=".4" stopColor={HW} stopOpacity=".07" /><stop offset="1" stopColor={HW} stopOpacity=".02" /></linearGradient></defs>
+      {dots.map(([x, y], k) => <rect key={k} x={x * cw - 4} y={mid + y - 4} width="8" height="8" fill="none" stroke="#ffffff" strokeOpacity=".7" strokeWidth="1" />)}
+      <rect x={cw * 3.72 - 7} y={mid - 7} width="14" height="14" fill={HW} />
+      {st.map(([name, lines], k) => (
+        <g key={name}>
+          {k > 0 && <line x1={k * cw} y1="40" x2={k * cw} y2="700" stroke="#ffffff" strokeOpacity=".14" strokeWidth="1" />}
+          <T x={k * cw + 28} y={32} size={18} ex ls="5" fill={HW}>{'0' + (k + 1)}</T>
+          <T x={k * cw + 28} y={84} size={40} fill="#ffffff">{name}</T>
+          <line x1={k * cw + 28} y1="540" x2={k * cw + cw - 40} y2="540" stroke="#ffffff" strokeOpacity=".35" strokeWidth="1" />
+          <T x={k * cw + 28} y={590} size={24} fill="#ffffff">{lines}</T>
         </g>
       ))}
-      {/* the shape of the work: open out to find the edges, then close in on one design */}
-      <g transform="translate(0 60)">
-      <path d="M0 345 C 220 345 300 215 560 215 C 820 215 900 215 1060 260 C 1200 300 1300 345 1560 345 C 1300 345 1200 390 1060 430 C 900 475 820 475 560 475 C 300 475 220 345 0 345 Z" fill="none" stroke={HW} strokeWidth="1" />
-      <line x1="0" y1="345" x2="1620" y2="345" stroke={HW} strokeWidth="1" strokeDasharray="2 8" />
-      <rect x="1556" y="337" width="16" height="16" fill={HW} />
-      <path d="M1600 337 L1616 345 L1600 353" fill="none" stroke={HW} strokeWidth="1" />
-      </g>
     </svg>
   )
 }
@@ -127,49 +138,50 @@ const TemplateSVG = () => (
   </svg>
 )
 const ForumSVG = () => {
-  const who = ['Brand', 'HMI', 'Engineering', 'Digital', 'Retail', 'Material experts', 'Dealership']
-  const cx = 470, cy = 380, r = 260
+  const who = ['Brand', 'HMI', 'Engineering', 'Digital', 'Retail', 'Dealership', 'Material experts']
+  const cx = 380, cy = 380, r = 250
   return (
-    <svg className="x-svg" style={{ left: 120, top: 270, width: 1680, height: 700 }} viewBox="0 0 1680 720" aria-label="Making it real: one design forum, and aligned delivery">
-      <T x={0} y={24} size={18} ex ls="5" fill={HW}>THE FORUM</T>
+    <svg className="x-svg" style={{ left: 120, top: 250, width: 1680, height: 720 }} viewBox="0 0 1680 720" aria-label="Making it real: one design forum, and aligned delivery">
+      <T x={0} y={24} size={18} ex ls="5" fill={HW}>01</T>
+      <T x={0} y={70} size={34} fill="#ffffff">One forum</T>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="#ffffff" strokeOpacity=".22" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r={r * 0.46} fill="none" stroke={HW} strokeOpacity=".6" strokeWidth="1" />
       {who.map((w, k) => {
-        const a = -Math.PI / 2 + k * 2 * Math.PI / who.length, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), right = Math.cos(a) > 0.2, left = Math.cos(a) < -0.2
+        const a = -Math.PI / 2 + k * 2 * Math.PI / who.length, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), c = Math.cos(a), sn = Math.sin(a)
+        const lx = cx + (r + 28) * c, ly = cy + (r + 28) * sn + 9
         return (
           <g key={w}>
-            <line x1={cx} y1={cy} x2={x} y2={y} stroke="#ffffff" strokeOpacity=".35" strokeWidth="1" />
-            <rect x={x - 6} y={y - 6} width="12" height="12" fill="#ffffff" />
-            <T x={x + (right ? 24 : left ? -24 : 0)} y={y + (Math.sin(a) < -0.9 ? -24 : Math.sin(a) > 0.5 ? 44 : 10)} size={28} anchor={right ? 'start' : left ? 'end' : 'middle'} fill="#ffffff">{w}</T>
+            <line x1={cx + r * 0.46 * c} y1={cy + r * 0.46 * sn} x2={x} y2={y} stroke="#ffffff" strokeOpacity=".22" strokeWidth="1" />
+            <rect x={x - 6} y={y - 6} width="12" height="12" fill="#040404" stroke="#ffffff" strokeWidth="1" />
+            <T x={lx} y={sn < -0.95 ? ly - 14 : ly} size={26} anchor={c > 0.2 ? 'start' : c < -0.2 ? 'end' : 'middle'} fill="#ffffff">{w}</T>
           </g>
         )
       })}
-      <rect x={cx - 130} y={cy - 46} width="260" height="92" fill="#040404" stroke={HW} strokeWidth="1" />
-      <T x={cx} y={cy + 10} size={30} anchor="middle" fill={HW}>Design forum</T>
+      <T x={cx} y={cy - 4} size={30} anchor="middle" fill={HW}>Design</T>
+      <T x={cx} y={cy + 32} size={30} anchor="middle" fill={HW}>forum</T>
 
-      <g transform="translate(900 0)">
-        <T x={0} y={24} size={18} ex ls="5" fill={HW}>DELIVERY</T>
-        {[['Car', 230], ['App', 390], ['Web', 550]].map(([n, y]) => (
-          <g key={n}><T x={0} y={y + 10} size={30} fill="#ffffff">{n}</T><line x1="110" y1={y} x2="780" y2={y} stroke="#ffffff" strokeOpacity=".3" strokeWidth="1" /></g>
+      <g transform="translate(860 0)">
+        <T x={0} y={24} size={18} ex ls="5" fill={HW}>02</T>
+        <T x={0} y={70} size={34} fill="#ffffff">One release plan</T>
+        {[['Car', 250], ['App', 410], ['Web', 570]].map(([n, y]) => (
+          <g key={n}><T x={0} y={y + 10} size={28} fill="#ffffff">{n}</T><line x1="110" y1={y} x2="820" y2={y} stroke="#ffffff" strokeOpacity=".2" strokeWidth="1" /></g>
         ))}
-        {/* car: one version for a model cycle */}
-        <rect x="110.5" y="206.5" width="669" height="47" fill="none" stroke={HW} strokeWidth="1" />
-        <T x={130} y={240} size={24} fill={HW}>One version for a model cycle</T>
-        {/* app and web move faster */}
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => <rect key={k} x={130 + k * 78} y={378} width="24" height="24" fill="none" stroke="#ffffff" strokeWidth="1" />)}
-        {Array.from({ length: 22 }, (_, k) => <line key={k} x1={130 + k * 29} y1={538} x2={130 + k * 29} y2={562} stroke="#ffffff" strokeWidth="1" />)}
-        {/* OTA lands with the matching app release */}
-        <line x1="520" y1="130" x2="520" y2="402" stroke={HW} strokeWidth="1" strokeDasharray="4 6" />
-        <rect x="508" y="378" width="24" height="24" fill={HW} />
-        <rect x="510" y="220" width="20" height="20" fill={HW} />
-        <T x={520} y={110} size={24} anchor="middle" fill={HW}>Over the air, with the matching app release</T>
-        {/* validated before launches and marketing */}
-        <line x1="110" y1="160" x2="110" y2="600" stroke="#ffffff" strokeWidth="1" />
-        <T x={110} y={650} size={24} fill="#ffffff">Validated before launches and marketing</T>
+        <rect x="140.5" y="226.5" width="660" height="47" fill="none" stroke={HW} strokeWidth="1" />
+        <T x={160} y={258} size={22} fill={HW}>Model cycle</T>
+        {Array.from({ length: 8 }, (_, k) => <rect key={k} x={152 + k * 86} y={398} width="24" height="24" fill="none" stroke="#ffffff" strokeWidth="1" />)}
+        {Array.from({ length: 23 }, (_, k) => <line key={k} x1={150 + k * 29} y1={558} x2={150 + k * 29} y2={582} stroke="#ffffff" strokeOpacity=".8" strokeWidth="1" />)}
+        <line x1="508" y1="160" x2="508" y2="422" stroke={HW} strokeWidth="1" strokeDasharray="4 6" />
+        <rect x="496" y="398" width="24" height="24" fill={HW} />
+        <rect x="498" y="240" width="20" height="20" fill={HW} />
+        <T x={508} y={140} size={22} anchor="middle" fill={HW}>Car update and app release, together</T>
+        <line x1="140" y1="180" x2="140" y2="620" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1" />
+        <T x={140} y={664} size={22} fill="#ffffff">Validated before launch</T>
       </g>
     </svg>
   )
 }
 
-// ---------- the 47 slides ----------
+// ---------- the 48 slides ----------
 // Visual direction (Jake's reference board, 16 Dec): predominantly black, light only for the Brand Book and website moments.
 // Screen slides carry no words on screen: only the mockup and the small "AI-generated stand-in" caption. The words are in the notes.
 // Every screen is a real Figma frame, exported on its own (public/deck/screens/<slide>-<name>.jpg) and composed here.
@@ -242,6 +254,25 @@ const Board = k => () => <img className="x-full" src={g(S_('38-board-' + k))} al
 // car screens in a row with labels
 const Cars = ({ ns, labels = [], h = 620 }) => { const w = h * CAR, gap = 40, l = (1920 - ns.length * w - (ns.length - 1) * gap) / 2; return ns.map((n, k) => <CarS key={n + k} n={n} l={l + k * (w + gap)} t={TOP + (BIG - h) / 2 - 20} h={h} label={labels[k]} />) }
 
+// a tilted mosaic of screens (rows of tiles, like a press collage); each tile keeps its own proportions
+const Mosaic = ({ rows, h = 330, rot = -12, gap = 28, dim }) => (
+  <div className="x-mos"><div className="x-mos-in" style={{ transform: `translate(-50%, -50%) rotate(${rot}deg)`, gap }}>
+    {rows.map((r, k) => (
+      <div key={k} className="x-mos-row" style={{ gap, marginLeft: k % 2 ? -260 : 0 }}>
+        {r.map((n, j) => { const [file, kind] = n.split('|'); return <img key={j} src={g(file)} alt="" decoding="async" className={'x-mt ' + (kind || '')} style={{ height: h }} /> })}
+      </div>
+    ))}
+  </div>{dim && <i className="x-mos-dim" />}</div>
+)
+// a small view of the three screens together: web behind, car, phone in front
+const Trio = () => (
+  <div className="x-trio">
+    <img src={g(S_('11-web-desktop'))} alt="" className="w" />
+    <img src={g(S_('09-car-home'))} alt="" className="c" />
+    <img src={g(S_('10-app-glass'))} alt="" className="p" />
+  </div>
+)
+
 const X = [
   { t: 'dark', r: () => (<>
     <div className="bgi"><img src={g('bm-torcal-interior')} alt="" /></div>
@@ -256,23 +287,28 @@ const X = [
     <h1 className="x-h big" style={{ left: 1180, top: 380, width: 660 }}>The First UX Playbook</h1>
   </>) },
   { t: 'dark', r: () => (<>
-    <H top={140} size="big">The Brief</H>
-    <ol className="x-list" style={{ top: 420 }}>
-      <li><Ico k="system" /><span className="ey">01</span><b>One Design System</b><i>Car, web and mobile, aligned to the Brand Book</i></li>
-      <li><Ico k="screens" /><span className="ey">02</span><b>Three Screens From It</b><i>In-car home, app landing page, web page</i></li>
-      <li><Ico k="concept" /><span className="ey">03</span><b>A New Concept</b><i>From scratch</i></li>
+    <H top={100} size="big">The Brief</H>
+    {[0, 1, 2].map(k => <figure key={k} className="x-bimg" style={{ left: 120 + k * (1568 / 3 + 56), top: 300, width: 1568 / 3, height: 330 }}>
+      {k === 0 ? <img src={g('ds-home-light')} alt="The design system" /> : k === 1 ? <Trio /> : <img src={g(S_('34-car-glass'))} alt="A new concept" className="tease" />}
+    </figure>)}
+    <ol className="x-list" style={{ top: 680 }}>
+      <li><span className="ey">01</span><b>One Design System</b><i>Car, web and mobile, aligned to the Brand Book</i></li>
+      <li><span className="ey">02</span><b>Three Screens From It</b><i>In-car home, app landing page, web page</i></li>
+      <li><span className="ey">03</span><b>A New Concept</b><i>From scratch</i></li>
     </ol>
   </>) },
   { t: 'dark', r: () => (<><H>Process</H><ProcessSVG /></>) },
   { t: 'light', cap: 'The Brand Book Is Light', sub: 'So is the website, and the app', r: () => { const h = 800, w = h * ar('web-today'), pw = h * PHONE, l = (1920 - w - pw - 120) / 2; return (<><Pic n="web-today" l={l} t={TOP + 20} h={h} /><Phone n="app-today" l={l + w + 120} t={TOP + 20} h={h} /></>) } },
-  { t: 'dark', cap: 'The Car Is Dark', sub: 'Glare, contrast, glanceability', foot: false, r: () => <Cover n="torcal-press" pos="right center" /> },
-  { t: 'dark', cap: 'Three Touchpoints, Three Different Bentleys', r: () => { const h = 620, a = h * ar('web-today'), b = h * PHONE, c = h * CAR, gap = (1680 - a - b - c) / 2; return (<><Pic n="web-today" l={120} t={150} h={h} label="Website" /><Phone n="app-today" l={120 + a + gap} t={150} h={h} label="App" /><Car n="car-today" l={120 + a + b + 2 * gap} t={150} h={h} label="HMI" /></>) } },
+  { t: 'dark', cap: 'The Car Is Dark', sub: 'Glare, contrast, glanceability', r: () => (<>
+    <figure className="x-f x-ph" style={{ left: 120, top: 110, width: 1000, height: 820 }}><img src={g('torcal-press')} alt="The Torcal cabin at night" /></figure>
+    <Car n="car-today" l={1160} t={110} h={480} />
+    <figure className="x-f x-ph" style={{ left: 1160, top: 630, width: 640, height: 300 }}><img src={g('f-dash')} alt="The Torcal dashboard" /></figure>
+  </>) },
+  { t: 'dark', cap: 'Three Touchpoints, Three Different Bentleys', r: () => { const h = 520, a = h * ar('web-today'), b = h * PHONE, c = h * ar('torcal-press'), gap = (1680 - a - b - c) / 2; return (<><Pic n="web-today" l={120} t={200} h={h} label="Website" /><Phone n="app-today" l={120 + a + gap} t={200} h={h} label="App" /><Pic n="torcal-press" l={120 + a + b + 2 * gap} t={200} h={h} label="HMI" /></>) } },
   { t: 'dark', foot: false, r: () => (<>
-    <div className="x-half l" /><div className="x-half r"><img src={g('plate-glass')} alt="" /></div>
-    <h1 className="x-h x-ctr" style={{ top: 120 }}>One System, Two Modes</h1>
-    <div className="x-card lt" style={{ left: 200, top: 400 }}><b>Light</b><span>The Brand Book</span></div>
-    <div className="x-card dk2" style={{ left: 1160, top: 400 }}><b>Dark</b><span>Glass on black</span></div>
-    <p className="x-note" style={{ left: 1160, top: 760 }}>Reduce transparency falls back to flat</p>
+    <div className="x-half l" /><div className="x-half r"><img src={g('bg-dark')} alt="" /></div>
+    <div className="x-card lt" style={{ left: 200, top: 390 }}><b>Light</b><span>The Brand Book</span></div>
+    <div className="x-card dk2" style={{ left: 1160, top: 390 }}><b>Dark</b><span>The infotainment, in dark</span></div>
   </>) },
   { t: 'dark', cap: 'The Car', views: [situ('09-car-home'), () => <Big n="09-car-home" />] },
   { t: 'dark', cap: 'The App Follows the Phone', r: () => <Phones ns={['10-app-light', '10-app-glass', '10-app-flatdark']} labels={['Light', 'Dark', 'Reduce transparency']} h={760} gap={160} /> },
@@ -283,10 +319,15 @@ const X = [
   ] },
   { t: 'dark', cap: 'The Curation Engine, on Every Screen', r: () => { const h = 600, t = TOP + 100, cw = h * CAR, pw = PH(h), gap = 48, l = (1920 - 2 * cw - pw - 2 * gap) / 2; return (<><CarS n="12-car-mode-a" l={l} t={t} h={h} label="Comfort" /><CarS n="12-car-mode-b" l={l + cw + gap} t={t} h={h} label="Sport" /><PhoneF n="12-app-refresh" l={l + 2 * (cw + gap)} t={t} h={h} label="App, Refresh" /></>) } },
   { t: 'dark', r: () => (<>
-    <H top={300} w={560} size="big">The Design System</H>
+    <Mosaic dim h={300} rows={[
+      ['wl-1', 'screens/10-app-light|ph', 'ds-colour', 'wd-1', 'screens/16-app-climate|ph', 'ds-button', 'wl-2'],
+      ['ds-home-light', 'wd-2', 'screens/24-app-doors|ph', 'ds-card', 'wl-3', 'screens/10-app-glass|ph', 'ds-toggle'],
+      ['wd-3', 'ds-widgets', 'screens/17-app-charging|ph', 'ds-imagery', 'wl-1', 'screens/29-app-apps|ph', 'ds-motion'],
+      ['ds-tokens', 'screens/12-app-refresh|ph', 'wl-2', 'ds1-widgets', 'screens/27-app-calendar|ph', 'wd-1', 'ds-home'],
+    ]} />
+    <H top={300} w={620} size="big">The Design System</H>
     <Lk href="#/" k="desktop" top={600}>Web design system</Lk>
     <Lk href="https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=735-112575" k="figma" top={672} blank>Figma</Lk>
-    <Pic n="ds-home-light" l={760} t={190} w={1040} cls="ol" />
   </>) },
   { t: 'dark', cap: 'Home Screen Template', views: [0, 1].map(v => () => {
     const h = BIG, w = h * CAR, z = y => y / 1592 * h
@@ -324,24 +365,25 @@ const X = [
     return (<><CarS n="28-car-ask-2" l={l} t={t} h={h} /><PhoneF n="28-app-precon" l={l + cw + gap} t={t} h={h} /><PhoneF n="12-app-refresh" l={l + cw + pw + 2 * gap} t={t} h={h} /></>)
   }] },
   { t: 'dark', cap: 'Apps, Car and App', r: () => <Duo car="29-car-apps" phone="29-app-apps" /> },
-  { t: 'dark', r: () => (<>
-    <H top={300} size="big">Group-Aligned.<br />Industry-Proven.</H>
-    <div className="x-cols" style={{ top: 640 }}>
-      <div><span className="ey">01</span><b>Torcal and Cayenne Electric</b><i>PPE, Premium Platform Electric</i></div>
-      <div><span className="ey">02</span><b>Widgets and the 3D Car</b><i>As at Li Auto</i></div>
-    </div>
-  </>) },
+  { t: 'dark', cap: 'Group-Aligned', r: () => { const h = 470, a = h * ar('torcal-press'), b = h * ar('bench-cayenne'), l = (1920 - a - b - 60) / 2; return (<>
+    <figure className="x-f x-ph" style={{ left: l, top: 150, width: a, height: h }}><img src={g('torcal-press')} alt="Bentley Torcal" /><figcaption className="x-lab">Bentley Torcal</figcaption></figure>
+    <figure className="x-f x-ph" style={{ left: l + a + 60, top: 150, width: b, height: h }}><img src={g('bench-cayenne')} alt="Porsche Cayenne Electric" /><figcaption className="x-lab">Porsche Cayenne Electric</figcaption></figure>
+    <p className="x-sub x-c" style={{ top: 760 }}>One platform: PPE, Premium Platform Electric</p>
+    <p className="x-credit" style={{ right: 120, top: 26 }}>Porsche image: Porsche AG</p>
+  </>) } },
+  { t: 'dark', cap: 'Benchmarking', r: () => { const w = 700, h = 394, l = (1920 - 2 * w - 40) / 2; return (<>
+    {[['bench-1', 'Porsche Cayenne Electric'], ['bench-2', 'Li Auto L6'], ['bench-3', 'Mercedes-Benz EQS SUV'], ['bench-4', 'BMW i7']].map(([n, t], k) => (
+      <figure key={n} className="x-f x-ph" style={{ left: l + (k % 2) * (w + 40), top: 86 + (k > 1 ? h + 64 : 0), width: w, height: h }}><img src={g(n)} alt={t} /><figcaption className="x-lab">{t}</figcaption></figure>
+    ))}
+    <p className="x-credit" style={{ right: 120, top: 26 }}>Photos: Porsche AG; Wikimedia Commons, CC BY-SA 4.0: Ethan Llamas, deathpallie325, Dinkun Chen</p>
+  </>) } },
   { t: 'dark', cap: 'Render Driven', r: () => <Grid4 ns={['16-car-climate', '24-car-doors', '17-car-charging', '31-car-tyres']} /> },
-  { t: 'dark', cap: 'Part One, Together', r: () => {
-    const cars = ['09-car-home', '17-car-charging', '22-car-b', '25-car-detox'], h = 400, cw = h * CAR, pw = h * PHONE, t1 = 96, t2 = t1 + h + 24
-    return (<>
-      {cars.map((n, k) => <CarS key={n} n={n} l={120 + k * (cw + 24)} t={t1} h={h} />)}
-      <Phone n={S_('10-app-glass')} l={120 + 4 * (cw + 24)} t={t1} h={h} />
-      {['10-app-light', '16-app-home', '24-app-doors', '17-app-charging', '28-app-ask'].map((n, k) => <Phone key={n} n={S_(n)} l={120 + k * (pw + 24)} t={t2} h={h} />)}
-      <Frame n={S_('11-web-desktop')} l={120 + 5 * (pw + 24)} t={t2} w={h * 0.8} h={h} cls="x-top" />
-      <CarS n="20-full-2" l={120 + 5 * (pw + 24) + h * 0.8 + 24} t={t2} h={h} />
-    </>)
-  } },
+  { t: 'dark', cap: 'Part One, Together', r: () => <Mosaic h={340} rot={-10} rows={[
+    ['screens/09-car-home', 'screens/10-app-light|ph', 'screens/11-web-desktop|web', 'screens/17-car-charging', 'screens/24-app-doors|ph', 'screens/20-full-2', 'screens/11-config-1|web'],
+    ['screens/12-web-curation-2|web', 'screens/22-car-b', 'screens/10-app-glass|ph', 'screens/19-rest-2', 'screens/11-web-today|web', 'screens/16-app-climate|ph', 'screens/31-car-tyres'],
+    ['screens/24-car-doors', 'screens/17-app-charging|ph', 'screens/12-car-mode-a', 'screens/11-config-2|web', 'screens/28-app-ask|ph', 'screens/25-car-detox', 'screens/10-app-light|ph'],
+    ['screens/11-web-mobile|ph', 'screens/16-car-climate', 'screens/12-web-curation-3|web', 'screens/27-app-calendar|ph', 'screens/20-full-3', 'screens/29-app-apps|ph', 'screens/18-car-controls'],
+  ]} /> },
   { t: 'dark', r: () => (<>
     <div className="bgi"><img src={g('bm-crystal-light')} alt="" /></div>
     <No top={300}>Part 2</No>
@@ -357,31 +399,28 @@ const X = [
   { t: 'dark', cap: 'Flat Designs', views: [() => <Duo car="41-car-1" phone="41-app-1" />, () => <Duo car="41-car-2" phone="41-app-2" />] },
   { t: 'dark', cap: 'More Glass', r: () => <Grid4 ns={['42-1', '42-2', '42-3', '42-4']} /> },
   { t: 'dark', cap: 'Bentley Glass and iOS Glass', r: () => { const h = BIG, w = h * 1930 / 4196, l = (1920 - 2 * w - 200) / 2; return (<><Pic n={S_('43-a')} l={l} t={TOP} h={h - 60} cls="xc" label="iOS-style glass" /><Pic n={S_('43-b')} l={l + w + 200} t={TOP} h={h - 60} cls="xc" label="Bentley glass" /></>) } },
-  { t: 'dark', r: () => {
-    const items = [['bm-crystal-cut', 'Develop'], ['bm-crystal-hand', 'Capture'], ['bg-inlay', 'Digital Material'], ['f-car-glass', 'The UI on Top']], w = 390, base = 760
-    return (<>
-      <H top={140}>Physical to Digital</H>
-      {items.map(([n, b], k) => { const h = Math.min(w / ar(n), 380); return (
-        <React.Fragment key={b}>
-          <Pic n={n} l={120 + k * 430} t={base - h} h={h} />
-          <div className="x-step" style={{ left: 120 + k * 430, top: base + 28 }}><span className="ey">{'0' + (k + 1)}</span><b>{b}</b></div>
-        </React.Fragment>
-      ) })}
-    </>)
-  } },
-  { t: 'dark', r: () => (<><H top={140}>Making It Real</H><ForumSVG /></>) },
+  { t: 'dark', r: () => (<>
+    <div className="bgi"><img src={g('bm-crystal-cut')} alt="Hand-cut crystal" /></div>
+    <div className="x-pcard" style={{ left: 120, top: 330 }}>
+      <h2>Physical to Digital</h2>
+      <ol>{['Develop the surface with the makers', 'Capture it: light, photograph, film', 'Turn it into a digital material', 'Build the UI on top, car and app'].map((t, k) => <li key={k}><span className="ey">{'0' + (k + 1)}</span><b>{t}</b></li>)}</ol>
+    </div>
+  </>) },
+  { t: 'dark', r: () => (<><H top={110}>Making It Real</H><ForumSVG /></>) },
   { t: 'dark', r: () => (<>
     <H>Critical Analysis and AI</H>
-    <div className="x-cols three" style={{ top: 360 }}>
+    {[S_('34-car-glass'), 'bm-torcal-interior', S_('28-car-ask-1')].map((n, k) => <figure key={n} className="x-f x-ph" style={{ left: 120 + k * (1568 / 3 + 56), top: 230, width: 1568 / 3, height: 300 }}><img src={g(n)} alt="" /></figure>)}
+    <div className="x-cols three" style={{ top: 580 }}>
       <div><span className="ey">01</span><b>Ambitious for a Week</b><i>Glass is harder to build and test than flat. The render pipeline is a dependency.</i></div>
       <div><span className="ey">02</span><b>The Process Around It</b><i>Benchmarking, living with the cars, prototyping, owners, feasibility</i></div>
       <div><span className="ey">03</span><b>AI-Generated Stand-Ins</b><i>The car renders, the Ask Bentley orb, the material backgrounds. In real life: the 3D model and real captured surfaces.</i></div>
     </div>
   </>) },
   { t: 'dark', r: () => (<>
-    <div className="bgi"><img src={g('bm-torcal-dusk')} alt="" /></div>
-    <H top={330} size="hero shine">Product and Brand,<br />Shaping Each Other</H>
-    <Sub top={620}>Thank you</Sub>
+    <div className="bgi ctr"><img src={g('bm-torcal-dusk')} alt="" /></div>
+    <p className="x-sub x-c" style={{ top: 300 }}>Thank you</p>
+    <h1 className="x-h hero shine x-c" style={{ top: 370 }}>Product and Brand,<br />Shaping Each Other</h1>
+    <p className="x-qa x-c" style={{ top: 700 }}>Q&amp;A</p>
   </>) },
 ]
 // every slide renders through r: views become crossfaded layers
@@ -558,7 +597,7 @@ export default function Deck() {
     return x.appendix ? x.render(x) : x.r({ step: stp })
   }
   return (
-    <div className="dk" style={{ '--plate': 'url(./deck/g/plate-glass.jpg)' }} onClick={click} role="group" aria-roledescription="presentation" aria-label={`Presentation, ${MAIN} slides and an appendix`}>
+    <div className="dk" style={{ '--plate': 'url(./deck/g/bg-dark.jpg)' }} onClick={click} role="group" aria-roledescription="presentation" aria-label={`Presentation, ${MAIN} slides and an appendix`}>
       <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale, visibility: ready ? 'visible' : 'hidden' }}>
         {SLIDES.map((x, n) => {
           const m = modeOf(n), bleed = m.kind !== 'layout'
@@ -567,7 +606,7 @@ export default function Deck() {
               <div className={'dk-in ' + (x.appendix ? x.kind || '' : 'x')}>{Math.abs(n - i) <= 1 ? body(x, n, n === i ? step : (memo.current[n] || 0)) : <PrintOnly>{body(x, n, 99)}</PrintOnly>}</div>
               {!bleed && x.cap && <div className="x-cap"><b>{x.cap}</b>{x.sub && <span>{x.sub}</span>}</div>}
               {!bleed && x.foot !== false && (
-                <div className="dk-foot"><img src={x.tone === 'dark' ? './assets/wings-negative.svg' : './assets/wings-positive.svg'} alt="Bentley" /><span className="sp" /><span className="ey">{label(n)}</span></div>
+                <div className="dk-foot"><img src={x.tone === 'dark' ? './assets/wings-negative.svg' : './assets/wings-positive.svg'} alt="Bentley" /><span className="sp" />{m.steps > 1 && <span className="x-dots" aria-label={`Step ${(n === i ? step : 0) + 1} of ${m.steps}`}>{Array.from({ length: m.steps }, (_, k) => <i key={k} className={k === Math.min(n === i ? step : 0, m.steps - 1) ? 'on' : ''} />)}</span>}<span className="ey">{label(n)}</span></div>
               )}
             </section>
           )

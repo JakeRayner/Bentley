@@ -1,5 +1,5 @@
 // The talk, slide by slide: one source for the deck's speaker notes (N in the deck), the run sheet (#/presenter) and deck/script.md.
-// Final script, 16 Dec: claude-context/SCRIPT-CLEAN.md, word for word. 47 slides, one per NEXT SLIDE cue. `title` is the cue, `say` is spoken.
+// Final script, 16 Dec: claude-context/SCRIPT-CLEAN.md, word for word. 48 slides, one per NEXT SLIDE cue (Synergies split into Synergies and Benchmarking). `title` is the cue, `say` is spoken.
 // `section` is the script's section. `time` is this slide's share of 15:00: the script's section timings, shared out by spoken words.
 // `cut` is the index of a line to cut if over time. `demo` is what to show live. `cue` is a click on the slide itself.
 // Generated once from the clean script; edit this file by hand from now on.
@@ -203,9 +203,15 @@ export const SCRIPT = [
     ],
   },
   {
-    title: 'Synergies', section: 7, time: '0:10',
+    title: 'Synergies', section: 7, time: '0:05',
     say: [
-      'The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric. It also follows industry leaders like Li Auto, so it\'s group-aligned and industry-proven.',
+      'The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric.',
+    ],
+  },
+  {
+    title: 'Benchmarking', section: 7, time: '0:05',
+    say: [
+      'It also follows industry leaders like Li Auto, so it\'s group-aligned and industry-proven.',
     ],
   },
   {

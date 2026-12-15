@@ -417,3 +417,40 @@
 .dk-in.x .x-note{color:#ffffff;font-weight:300;font-size:24px;line-height:32px}
 .dk-in.x .x-lk{left:120px;display:flex;align-items:center;gap:20px;color:inherit;text-decoration:none;font-weight:300;font-size:34px;line-height:44px}
 .dk-in.x .x-lk span{border-bottom:1px solid currentColor}
+/* 16 Dec 21:30 pass: the dark infotainment background, mosaics, brief images, cards, step dots */
+.dk-slide.dark{background:#040404 var(--plate) center top/cover no-repeat}
+.dk-in.x .x-ph{overflow:hidden;background:#0b0b0b}
+.dk-in.x .x-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dk-in.x .x-ph .x-lab{top:calc(100% + 14px)}
+.dk-in.x .x-ph{overflow:visible}
+.dk-in.x .x-ph>img{clip-path:inset(0)}
+.dk-in.x .x-bimg{margin:0;overflow:hidden;background:#0b0b0b;box-shadow:0 30px 70px -28px rgba(0,0,0,.6)}
+.dk-in.x .x-bimg>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dk-in.x .x-bimg>img.tease{object-position:center 30%;filter:brightness(.85)}
+.dk-in.x .x-trio{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1b1b1b,#070707 70%)}
+.dk-in.x .x-trio img{position:absolute;display:block;box-shadow:0 20px 40px -12px rgba(0,0,0,.8)}
+.dk-in.x .x-trio .w{left:24px;top:28px;width:300px;height:190px;object-fit:cover;object-position:top}
+.dk-in.x .x-trio .c{left:200px;top:70px;width:250px;height:239px}
+.dk-in.x .x-trio .p{left:400px;top:90px;width:100px;height:217px;border-radius:14px}
+.dk-in.x .x-mos{left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.dk-in.x .x-mos-in{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;width:max-content}
+.dk-in.x .x-mos-row{display:flex}
+.dk-in.x .x-mt{display:block;width:auto;flex:none;box-shadow:0 24px 50px -18px rgba(0,0,0,.85)}
+.dk-in.x .x-mt.ph{border-radius:26px}
+.dk-in.x .x-mt.web{aspect-ratio:1440/980;object-fit:cover;object-position:top}
+.dk-in.x .x-mos-dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,4,4,.94) 0,rgba(4,4,4,.82) 30%,rgba(4,4,4,.1) 58%,rgba(4,4,4,0) 100%)}
+.dk-in.x .x-c{left:0;width:1920px;max-width:none;text-align:center}
+.dk-in.x .x-qa{font-weight:300;font-size:44px;line-height:52px;letter-spacing:.04em}
+.dk-in.x .x-credit{font-size:14px;line-height:20px;font-weight:300;opacity:.7;text-align:right}
+.dk .bgi.ctr::after{background:radial-gradient(ellipse at 50% 50%,rgba(4,4,4,.55) 0,rgba(4,4,4,.85) 70%)}
+.dk-in.x .x-pcard{width:860px;padding:56px 56px 48px;background:rgba(6,6,6,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px rgba(0,0,0,.5)}
+.dk-in.x .x-pcard h2{font-weight:300;font-size:64px;line-height:72px;letter-spacing:-.01em;margin-bottom:28px}
+.dk-in.x .x-pcard ol{display:grid;gap:0}
+.dk-in.x .x-pcard li{display:grid;grid-template-columns:56px 1fr;align-items:baseline;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.dk-in.x .x-pcard li b{font-weight:300;font-size:30px;line-height:38px}
+.dk-in.x .x-card.lt b{color:#040404}
+.dk-in.x .x-card.dk2{background:linear-gradient(180deg,#1c1c1c,#111111);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px rgba(0,0,0,.55)}
+.dk-foot .x-dots{display:flex;gap:8px;align-items:center}
+.dk-foot .x-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3}
+.dk-foot .x-dots i.on{opacity:1}
+.dk-slide.dark .dk-foot{color:#fff}

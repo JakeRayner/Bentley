@@ -4,7 +4,7 @@ import { Icon } from '../icons.jsx'
 import { SCRIPT, SECTIONS } from '../deck-script.js'
 
 // Hidden route (#/presenter): every slide of the talk, in order, with its start time, and the three demos. Not in the navigation.
-// Built from ../deck-script.js, so it always matches the deck (47 slides, 15:00).
+// Built from ../deck-script.js, so it always matches the deck (48 slides, 15:00).
 const secs = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s }
 const mmss = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
 const DEMOS = {
@@ -19,8 +19,8 @@ SCRIPT.forEach((s, k) => {
   ;(DEMOS[n] || []).forEach(([l, h]) => RUN.push([mmss(at), l, h]))
   at += secs(s.time)
 })
-RUN.push([mmss(at), 'End of the talk', './?slide=47#/deck'])
-;['The light follows the drive mode', 'Both styles, light and dark, on the app', 'Ten themes and six patterns, to reach three', 'Why not platform glass', 'System one: parked, driving and edit', 'The widget library'].forEach((t, k) => RUN.push(['Q&A', `Appendix A${k + 1}. ${t}`, `./?slide=${48 + k}#/deck`]))
+RUN.push([mmss(at), 'End of the talk', `./?slide=${SCRIPT.length}#/deck`])
+;['The light follows the drive mode', 'Both styles, light and dark, on the app', 'Ten themes and six patterns, to reach three', 'Why not platform glass', 'System one: parked, driving and edit', 'The widget library'].forEach((t, k) => RUN.push(['Q&A', `Appendix A${k + 1}. ${t}`, `./?slide=${SCRIPT.length + 1 + k}#/deck`]))
 RUN.push(['Q&A', 'Backup: in-car demo (S, then M, then L)', './?demo=1#/prototype/in-car'], ['Q&A', 'Backup: app demo (1, 2, 3, then L)', './?opt=3#/prototype/app'], ['Q&A', 'Backup: today, side by side', '#/today'], ['Q&A', 'Backup: glass capture', '#/glass/capture'], ['Q&A', 'Backup: website prototype', '#/prototype/web'])
 const KEYS = [['Deck', [['→ or Space', 'Next slide, or play the slide’s animation first'], ['←', 'Previous slide'], ['N', 'Speaker notes']]], ['In-car', [['M', 'Next drive mode'], ['S', 'Mode switch screen'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off'], ['P', 'Presenter view']]], ['App', [['1 2 3', 'Compare the three options'], ['L', 'Light or dark material'], ['G', 'Glass layer on or off']]], ['Design system', [['G', 'Brand or In-Car'], ['L', 'Light or dark'], ['/', 'Search']]]]
 export default function Presenter() {

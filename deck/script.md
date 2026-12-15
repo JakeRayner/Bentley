@@ -218,11 +218,17 @@ Like the Porsche App Centre on the same platform, owners add group apps by categ
 
 ## Slide 30: Synergies
 
-Starts at 9:05, runs 0:10.
+Starts at 9:05, runs 0:05.
 
-The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric. It also follows industry leaders like Li Auto, so it's group-aligned and industry-proven.
+The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric.
 
-## Slide 31: Renders
+## Slide 31: Benchmarking
+
+Starts at 9:10, runs 0:05.
+
+It also follows industry leaders like Li Auto, so it's group-aligned and industry-proven.
+
+## Slide 32: Renders
 
 Starts at 9:15, runs 0:20.
 
@@ -230,13 +236,13 @@ It's render driven: open a door, aim the air, check tyre pressure, charge status
 
 In reality it relies on a render pipeline that's true to the customer's spec, or at least generic renders we can rotate and place cameras around, to animate every screen across the car, app and website. We'd take the CAD from the design team.
 
-## Slide 32: Everything together
+## Slide 33: Everything together
 
 Starts at 9:35, runs 0:05.
 
 It all feels like one experience, built on the principles in the design system. That's part one.
 
-## Slide 33: Part 2
+## Slide 34: Part 2
 
 Starts at 9:40, runs 0:20.
 
@@ -244,31 +250,31 @@ The second part of the brief asked for a new direction. I've approached it as a 
 
 I explored four UI themes built on authentic surfaces, captured from the real materials in Bentley's cabins.
 
-## Slide 34: Glass
+## Slide 35: Glass
 
 Starts at 10:00, runs 0:10.
 
 Bentley Glass. Ask Bentley comes out of the same material: an orb of glass and light when you speak.
 
-## Slide 35: Metal and Stone
+## Slide 36: Metal and Stone
 
 Starts at 10:10, runs 0:05.
 
 Metal and Stone.
 
-## Slide 36: Wood and Copper
+## Slide 37: Wood and Copper
 
 Starts at 10:15, runs 0:05.
 
 Wood and Copper.
 
-## Slide 37: Flat
+## Slide 38: Flat
 
 Starts at 10:20, runs 0:15.
 
 And Flat. At this level, product, UI, design system and brand stop pulling apart and work as one Bentley. Light and glass are the two themes, and text passes accessibility contrast in both.
 
-## Slide 38: Mood boards
+## Slide 39: Mood boards
 
 Starts at 10:35, runs 0:15.
 
@@ -276,19 +282,19 @@ I made my own mood boards from my research into Bentley: frosted glass, chrome, 
 
 **Click:** Click through the four boards: Glass, Metal and Stone, Wood and Copper, Flat.
 
-## Slide 39: All directions together
+## Slide 40: All directions together
 
 Starts at 10:50, runs 0:10.
 
 Many of my iterations were too much. There's a subtlety that makes or breaks it: too heavy is busy on a screen, which isn't good for driving and doesn't feel Bentley.
 
-## Slide 40: Surface options in situ
+## Slide 41: Surface options in situ
 
 Starts at 11:00, runs 0:15.
 
 For each direction I tried different card surfaces: clear, frosted, tinted, with and without a fine edge, and put them on real screens before choosing. The difference between right and wrong is a few percent of opacity.
 
-## Slide 41: Flat
+## Slide 42: Flat
 
 Starts at 11:15, runs 0:20.
 
@@ -296,19 +302,19 @@ Flat is calmer, but the new tech brands from China and America already use flat 
 
 What Bentley has that they don't is its material and heritage. That's where the future direction should focus.
 
-## Slide 42: More glass
+## Slide 43: More glass
 
 Starts at 11:35, runs 0:15.
 
 If I had to choose one, I'd go with glass. But the exploration and review should be much more detailed than I've had time for this week, so I don't want to rule the others out.
 
-## Slide 43: Bentley glass and iOS glass
+## Slide 44: Bentley glass and iOS glass
 
 Starts at 11:50, runs 0:10.
 
 On the app there's a consideration around native glass: it's iOS only. We can harmonise Bentley glass with iOS glass, or customise it to align to ours.
 
-## Slide 44: Capture process
+## Slide 45: Capture process
 
 Starts at 12:00, runs 1:20.
 
@@ -316,7 +322,7 @@ Bentley has already proved this. For the Torcal's display graphics, the team wor
 
 I'd make that a process. Develop the physical surfaces with the people who make the cabin materials. Capture them: light them, photograph them, film them. Turn them into digital materials in the design system. Then build the UI on top, in the car and the app.
 
-## Slide 45: Making it real
+## Slide 46: Making it real
 
 Starts at 13:20, runs 0:45.
 
@@ -330,7 +336,7 @@ Delivery is aligned too. Features are validated before vehicle launches and mark
 
 Customisation brings real risks: more to test, distraction, support, brand drift. That's why it's content, not brand.
 
-## Slide 46: Critical analysis and AI
+## Slide 47: Critical analysis and AI
 
 Starts at 14:05, runs 0:40.
 
@@ -342,7 +348,7 @@ On AI: I used it to move faster, for assets, batch work and building the prototy
 
 In real life they'd be the 3D model and real captured surfaces. With more time, I'd test with owners, check glanceability in a real car, and capture real surfaces properly.
 
-## Slide 47: Thank you
+## Slide 48: Thank you
 
 Starts at 14:45, runs 0:15.
 
