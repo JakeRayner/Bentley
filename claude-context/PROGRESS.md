@@ -40,6 +40,9 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - Figma: Dark examples on the ChatGPT glass plates (car a483..., phone 164d...): car home 1021:24666, Kombis 1021:24882 / 1022:38207, app home 1022:39248, Modes board Dark column 1013:33132, widget board Dark columns 1015:35173 / 1015:33836. Light and reduce transparency unchanged. Open: blurred light-streak ellipses still on top in those board columns; website Dark examples keep slice backgrounds.
 - Live site (running): structure restored to pre-tonight nav (extra pages out), Light page background Heritage with white containers, all text on Heritage black, contrast sweep, Dark examples on the glass plates.
 
+- Fable deck pass (Jake's spoken feedback + finalise brief): Title Case titles, captions on screen slides, AI labels removed from slide footers, auto animations removed (click steps only, no flicker), cabin mockup only on slides 9, 15, 17; slide 2 My Bentley app photo (jakerayner.com), slide 5 website + app, slide 6 Torcal press photo, slide 8 split Light / Dark, slide 10 Light / Dark / Reduce transparency with labels, slide 12 simplified, slide 13 light home + text links, slide 25 detox 77:305 + splash with the wings logo, Part 2 mood board before each direction, glass plate behind dark slides. PDF backup deck/bentley-deck-16-dec.pdf. Readiness review deck/readiness-review.html (live at /review/). Figma page ALL DESIGNS renamed KEY SCREENS and moved first. Components 2,672 / 333 sets.
+- Not done: Figma rollback (version history is manual), three-theme Themes page (site follows the two-mode instruction), KEY SCREENS rebuild (renamed ALL DESIGNS instead), script cue edits.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
