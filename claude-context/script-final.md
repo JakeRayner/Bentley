@@ -1,3 +1,5 @@
+> **SUPERSEDED 15 Dec 16:55.** The live script is the Google Doc "Bentley 16 Dec: final script (15 min)": https://docs.google.com/document/d/1rJ4G-kwjo-EHJRsZWZ59zONT_CuDCh_z0lccJ6UOxBc/edit . Read that, not this file. Its bold SLIDE headers define the deck.
+
 # Final script (synced from Jake's Google Doc "Bentley 16 Dec: final script (15 min)")
 
 Source of truth is the Google Doc. Use this for the deck's speaker notes; one deck section per beat.
