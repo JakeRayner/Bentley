@@ -31,6 +31,8 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - Deck live with real screens (main-DWmDskgR.js): per-screen 3x exports in web/public/deck/screens/, Jake's cabin mockup on car slides (in situ, then large), all 47 slides render (local check, no errors). Still without a screen: 2 (old app), 30 (benchmark picks), 44 (capture photos).
 - FABLE-TASKS-FINAL.md written (polish only, Part 2 and NEW SCREENS pages).
 
+- Live design system updated (main-DGiMEliI.js, commit 0ad6688): theme roles on the live site (in-car Light and Glass only, Dark = flat solid tile), widget library rebuilt from Figma (30 widgets, S/M/L, app and car sizes, three themes), glass tokens matched, Themes / Bentley glass and iOS glass / Brand Book audit pages, web slices Model / Technical detail / Curation + Page template, Part 2 removed from the design system. ds-audit 0, check.py pass. Deck intact after the republish (checked slide 17 live).
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
