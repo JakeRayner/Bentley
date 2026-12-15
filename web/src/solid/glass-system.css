@@ -74,11 +74,4 @@
 .sys-glass>main,.sys-glass>main>*{background:transparent!important}
 .bb-haze{--gw-a:.32;--gw-streak:.18}
 
-/* Glass never sits on glass. On a glass card, an alert or a sheet, the primary is solid white, the secondary a white
-   outline and the tertiary a flat tint: the button must read against the block it sits on. */
-.sys-glass :is(.sfd-card,.al-glass,.mc-alert,.mc-sheet,.icc-w) .ctl-btn.ctl-btn.primary{background:#fff!important;color:#040404!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.sys-glass :is(.sfd-card,.al-glass,.mc-alert,.mc-sheet,.icc-w) .ctl-btn.ctl-btn.primary:is(.is-pressed,:active){background:#c9cdd3!important}
-.sys-glass :is(.sfd-card,.al-glass,.mc-alert,.mc-sheet,.icc-w) .ctl-btn.ctl-btn.secondary{background:none!important;box-shadow:inset 0 0 0 1px #fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.sys-glass :is(.sfd-card,.al-glass,.mc-alert,.mc-sheet,.icc-w) .ctl-btn.ctl-btn.secondary:is(.is-pressed,:active){background:rgb(255 255 255/.16)!important}
-.sys-glass :is(.sfd-card,.al-glass,.mc-alert,.mc-sheet,.icc-w) .ctl-btn.ctl-btn.tertiary{background:rgb(255 255 255/.08)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.sys-glass .al-glass .al-btn{background:#fff!important;color:#040404!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Glass components use the glass buttons (Jake, 15 Dec): no solid or outline override on glass cards, alerts or sheets. */

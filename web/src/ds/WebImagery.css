@@ -43,8 +43,9 @@
 .wi-frost.left .wi-frost-h{font-family:'Bentley Expanded',Bentley,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:40px}
 .wi-frost-b{margin:0 0 16px;font-size:18px;line-height:1.6;font-weight:300}
 /* A glass card never carries a glass button. The frosted panel's action is the solid primary: white, in every mode. */
-.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary{background:#fff!important;color:#040404!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary:is(.is-pressed,:active){background:#c9cdd3!important;transform:none}
+/* Light and Dark only: on Glass the banner uses the Glass buttons */
+.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary:not(.sys-glass *){background:#fff!important;color:#040404!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wi-frost .wi-frost-panel .ctl-btn.ctl-btn.primary:not(.sys-glass *):is(.is-pressed,:active){background:#c9cdd3!important;transform:none}
 .wi-frost.mobile{width:390px;height:620px;padding:0 16px;justify-content:center;align-items:flex-end;padding-bottom:24px}
 .wi-frost.mobile .wi-frost-panel{width:100%;padding:36px 24px}
 .wi-frost.mobile .wi-frost-h{font-size:30px;line-height:40px}
