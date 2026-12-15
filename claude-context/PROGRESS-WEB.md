@@ -40,11 +40,28 @@ Curation Engine: the Mode property changes only the accent light (glow over the 
 
 Imagery: official only, image hashes reused from Reference R5, R6, R8 and the Torcal live capture (86:16888 driving shot, 73:160 and 73:161 studio, 86:17017 studio wide, 86:19030 cabin, 86:19031 studio side render, 86:19032 side cutout, 95:1350 wheel detail). No AI renders. Whole cars in frame.
 
-## Task 2: Web screens
+## Task 2: Web screens (done)
 
-In progress.
+New page "WEB SCREENS (16 Dec)" ([1000:11724](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-11724)), placed directly after "ALL DESIGNS". Every screen is built only from instances of the Task 1 sets; each frame has a black label above it.
+
+a) Torcal model page, slices alternating themes (Glass header, Glass hero, Light section intro, Light feature split, Dark technical detail, Glass Curation Engine, Light model slice, Dark banner, Dark footer):
+- Desktop 1440: [1000:11725](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-11725)
+- Mobile 390: [1000:12239](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-12239)
+
+b) Same page as the live site does it today, with the flat green slice (Light header, Dark hero, Today flat green, Light model, Light feature split, Today flat green, Light footer), Desktop: [1000:12523](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-12523)
+
+c) Curation Engine in all four modes side by side, Desktop:
+- Glass: Bentley [1000:12989](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-12989), Comfort [1000:13018](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13018), Sport [1000:13047](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13047), Refresh [1000:13076](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13076)
+- Light (extra row): Bentley [1000:13106](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13106), Comfort [1000:13132](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13132), Sport [1000:13158](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13158), Refresh [1000:13184](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13184)
+
+d) Configurator, paint step (step bar, car view, paint option tiles, summary panel):
+- Light Desktop [1000:13211](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13211), Glass Desktop [1000:13332](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13332)
+- Light Mobile [1000:13465](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13465), Glass Mobile [1000:13578](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1000-13578)
 
 ## Not done / notes
+
+- Nothing from the brief is left undone.
+- Mobile banner: panel sits below the photo (no overlap) so the car stays whole; photo is cropped to the car side of the official wide image.
 
 - Paint names on the option tiles (Electrum, Moonbeam, Beluga, Glacier White, Verdant, Orange Flame) are Bentley paint names; only Electrum is confirmed from the file for Torcal.
 - "Standard wheel" tile is a crop of the official studio side render; label is generic.
