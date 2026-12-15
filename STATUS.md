@@ -1,3 +1,14 @@
+# Update, 16 December, late: Opus prep (partial)
+
+Done:
+- Surface options in situ: ALL DESIGNS page (new, under DECK SCREENS), board 988:5074. 13 shortlisted options (Glass A to G, Wood A to C, Metal A, Flat A and B), each on a copy of Jake's car home 854:188939 and app home 754:5104 with its own plate. Only the card surfaces change. AA measured on every one, lowest 13.2:1 (Metal A, app). Waiting for Jake's pick per direction.
+- claude-context/SCREEN-GAP-REPORT.md: final slide list (47), HAVE 19, NEEDS FIXING 21, MISSING 7, plus the Fable screens prompt.
+- claude-context/FIGMA-AUDIT.md (page level), deck/slide-map.md (with the Fable deck prompt), claude-context/DEMO-ROUTE.md.
+- Component count: 2,247 components, 289 sets, unchanged.
+
+Not done (see FIGMA-AUDIT.md and slide-map.md): frame-level audit and moving frames into ALL DESIGNS (held back after the lost move), design system changes in section 5 of the brief (themes, widgets, web components, Brand Book audit, motion), mockups, 3x exports, diagrams, crossfades.
+Open: Flat B in situ keeps white status-bar icons on the light background; the two Google Docs were not readable through the Drive connector.
+
 # Update, 16 December, later: plates in, P2 / Stage, glass styled
 
 - **Plates** (Background files only; no Stage files, no Flat files): Glass VAR01, Metal VAR01, Wood VAR03, picked as the calmest and darkest of each set. CAR_BACKGROUND in every car Plate layer, APP_BACKGROUND (3x) in every app Plate layer, image fill set to fill (crop), never stretched. Sources kept in the Components section https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=963-12837. Every plated frame keeps "AI-generated stand-in for a captured surface".
