@@ -1,5 +1,8 @@
 # PROGRESS (Opus, 16 Dec night). Read this first after any context reset, then carry on from "Next".
 
+## MUST DO BEFORE FINISHING AND SENDING
+- REMIND JAKE: password-protect the deck so it is not public (it is on public GitHub Pages now). Recommend how, then do it on his say.
+
 ## Rules for every Figma step
 Never move frames between pages. Clone to the target, verify, leave the original. Never detach. Delete nothing. Old masters page untouched.
 
