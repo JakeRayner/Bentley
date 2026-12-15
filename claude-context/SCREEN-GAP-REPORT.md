@@ -4,6 +4,8 @@
 
 Source: the detailed script with notes (pasted by Jake, 16 Dec). The Google Docs could not be opened through the Drive connector ("not found"), so the pasted text was used. Order checked line by line against that script.
 
+**1b re-check (16 Dec, late) against claude-context/SCRIPT-CLEAN.md and SCRIPT-DETAILED-WITH-NOTES.md:** the clean script's 47 NEXT SLIDE cues match slides 1 to 47 below one to one, same order. No changes. "Flat" is now "Solid (no material)".
+
 **Changes from the brief's section 6 list after the check:**
 - Nothing removed, order unchanged: every bold SLIDE / Show / Animation line maps to slides 1 to 47.
 - Added to slide 11: mobile 390 web pages, required by the brief (desktop and mobile) and missing in the file.
@@ -48,14 +50,14 @@ Source: the detailed script with notes (pasted by Jake, 16 Dec). The Google Docs
 | 31 | Renders | HAVE | [777:114245](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=777-114245), [733:4983](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=733-4983), [945:18288](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=945-18288) | yes | Tyre pressure view missing (optional). |
 | 32 | Overview tile | HAVE | deck-built | n/a |  |
 | 33 | Part 2 opener | HAVE | deck bg-inlay | n/a |  |
-| 34 | Glass car + app with orb | NEEDS FIXING | archived [970:12805](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-12805), [971:18067](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18067); orb [947:8322](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=947-8322) | yes | Rebuild on Jake's pick. |
-| 35 | Metal car + app | NEEDS FIXING | archived [970:13097](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-13097), [971:18205](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18205) | yes | FLAG: script says Metal & Stone, no stone surface exists. |
-| 36 | Wood & Copper car + app | NEEDS FIXING | archived [970:16686](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-16686), [971:19581](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-19581) | yes | Rebuild on pick. |
-| 37 | Flat car + app | NEEDS FIXING | archived [970:11837](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-11837), [971:17612](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-17612) | yes | Rebuild on pick. |
-| 38 | Mood boards, one per direction | NEEDS FIXING | [588:167962](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=588-167962) | no | Jake's four boards (Flat, Glass, Metal & Stone, Wood & Copper) are only in chat; need placing as frames. |
-| 39 | All directions together | NEEDS FIXING | archived [970:17129](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-17129) | yes | Rebuild after picks. |
+| 34 | Glass car + app with orb | HAVE (provisional pick, PART 2 SCREENS 993:14416, 993:14759, 993:28411, 993:28582) | archived [970:12805](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-12805), [971:18067](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18067); orb [947:8322](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=947-8322) | yes | Rebuild on Jake's pick. |
+| 35 | Metal car + app | HAVE (993:15640, 993:15983) | archived [970:13097](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-13097), [971:18205](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-18205) | yes | FLAG: script says Metal & Stone, no stone surface exists. |
+| 36 | Wood & Copper car + app | HAVE (993:16144, 993:16328) | archived [970:16686](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-16686), [971:19581](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-19581) | yes | Rebuild on pick. |
+| 37 | Solid (was Flat) car + app | HAVE (993:16917, 993:17259) | archived [970:11837](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-11837), [971:17612](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=971-17612) | yes | Rebuild on pick. |
+| 38 | Mood boards, one per direction | HAVE (993:29258 to 993:29264) | [588:167962](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=588-167962) | no | Jake's four boards (Flat, Glass, Metal & Stone, Wood & Copper) are only in chat; need placing as frames. |
+| 39 | All directions together | HAVE (section on PART 2 SCREENS) | archived [970:17129](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=970-17129) | yes | Rebuild after picks. |
 | 40 | Surface options in situ | HAVE | [988:5074](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=988-5074) | yes | Built tonight. |
-| 41 | Flat designs | MISSING |  |  |  |
+| 41 | Solid designs | HAVE (993:28875 to 993:28945) |  |  |  |
 | 42 | More glass designs | HAVE | [810:6078](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=810-6078), [694:82727](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=694-82727), [646:18371](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=646-18371) | yes | Jake's explorations. |
 | 43 | Bentley glass vs iOS glass, app | MISSING |  |  |  |
 | 44 | Capture process (Torcal + Cumbria Crystal) | NEEDS FIXING | [63:72](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=63-72), deck slide 25 | no | Public Bentley imagery and Jake's captures needed. |

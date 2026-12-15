@@ -1,0 +1,24 @@
+# PROGRESS (Opus, 16 Dec night). Read this first after any context reset, then carry on from "Next".
+
+## Rules for every Figma step
+Never move frames between pages. Clone to the target, verify, leave the original. Never detach. Delete nothing. Old masters page untouched.
+
+## Done
+- 1b check: SCRIPT-CLEAN.md has the same 47 slides in the same order as SCREEN-GAP-REPORT.md. No changes. "Flat" direction renamed "Solid (no material)".
+- Surface options in situ: ALL DESIGNS board https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=988-5074 (Jake's original tile beside each option, outlines removed, rings use the card surface, outline versions set aside in their own row, Solid B white on white with dark icons).
+- PART 2 SCREENS (16 Dec) page, provisional picks Glass G, Metal A, Wood A, Solid B. Each direction's cards and rings are bound to paint + effect styles "Part 2 / <Direction> / Card": changing the style swaps the pick everywhere.
+  - Slides 34 to 37: Glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-14416 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-14759, Ask Bentley on glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28411 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28582; Metal https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-15640 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-15983; Wood https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-16144 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-16328; Solid https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-16917 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-17259.
+  - Slide 38 mood boards (Jake's four, centred titles): https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29258 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29260 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29262 https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29264.
+  - Slide 39 all directions, slide 41 Solid designs https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28875, slide 43 Bentley glass vs iOS glass https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-28969 + https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=993-29113.
+
+## Doing (parallel agents, each writes its own progress file)
+- Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
+- Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
+- New car and app screens (slides 10, 17 to 29, 31) on NEW SCREENS (16 Dec): PROGRESS-SCREENS.md.
+- Audit every frame, ALL DESIGNS rows 1 to 47, DECK SCREENS mockups, page tidy: PROGRESS-FIGMA.md.
+
+## Next
+1. When the agents finish: review screenshots of each new page, fix what's below the bar.
+2. Deck (E): rebuild to 47 slides from SCRIPT-CLEAN.md with 3x exports from DECK SCREENS, SVG diagrams (4, 8, 14, 45), crossfades 22 to 27, AI stand-in captions, Light font, no clipping. Screenshot every slide.
+3. F: demo route check, animation pairs, prototype only if time.
+4. Finish: FABLE-TASKS-FINAL.md, counts, final reply.
