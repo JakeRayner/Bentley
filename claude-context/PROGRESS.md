@@ -24,6 +24,8 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - A and B (Figma audit and consolidation), commit 569e6df: FIGMA-AUDIT.md frame-level (129 rows). ALL DESIGNS: 47 slide sections (HAVE 36, MISSING 2: slides 2 and 44, DECK ONLY 8). DECK SCREENS: 47 "Deck NN" sections in mockups; mockup component "Deck / Car interior mockup" 999:16841. Page tidy done ("ARCHIVED, Car and app screens"). Components now 2,389 / 303 sets (was 2,247 / 289): +110 / +14 web sets, +19 new widgets, +1 mockup, +12 accidental copies of section 810:6078's local components (inside 998:59159 and hidden 1003:45333; unused, safe to delete).
 - Fixes after review: quick control master labels to sentence case; stray Kombi inset hidden on Deck 15.
 
+- E (deck): 47 slides in clean-script order, notes word for word, 15:00, black editorial style, Bentley Light, mockup-only screen slides, SVG diagrams 4 / 8 / 14 / 45, crossfades 22 to 27, wireframe-then-design on 14, AI stand-in captions, run sheet rebuilt, Bentley Media images on 1, 2, 33, 44, 47. Live: main-B50nXStH.js. Drop-in: web/public/deck/g/sNN.jpg shows full-bleed.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
