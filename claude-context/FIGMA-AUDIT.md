@@ -2,7 +2,7 @@
 
 Figma links: https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=X-Y (replace the colon in an ID with a hyphen).
 
-Component count (whole file, read-only count, every page loaded): **before tonight's consolidation: 2,247 components, 289 component sets** (re-measured 16 Dec by agent D). After: see PROGRESS-FIGMA.md.
+Component count (whole file, read-only count, every page loaded): **before tonight's consolidation: 2,247 components, 289 component sets** (re-measured 16 Dec by agent D). After (end of agent D's run): 2,389 components, 303 sets; +13 from agent D (1 mockup component, 12 accidental copies from cloning section 810:6078), the rest from parallel agents.
 
 ## Every top-level frame and section, by page
 
@@ -151,4 +151,5 @@ Maker key: Jake = Jake's own sections (743:4844, 810:6078, 716:2191, 717:3109, 7
 ## Not done (and why)
 - No originals moved or archived (rule for tonight: clone only). Every frame on ALL DESIGNS and DECK SCREENS is a clone.
 - Quality ratings are by section and by inspection of key sections, not a screenshot of every one of ~1,000 frames.
-- NEW SCREENS (16 Dec) and WEB SCREENS (16 Dec) were still being built by another agent at audit time; see PROGRESS-FIGMA.md for what was cloned from them.
+- NEW SCREENS (16 Dec) and WEB SCREENS (16 Dec) were built while this audit ran; their frames were cloned into ALL DESIGNS and DECK SCREENS at the end (PROGRESS-FIGMA.md). They are rated READY (final per the coordinator), not audited frame by frame.
+- Slide 2 and slide 44 still have MISSING placeholders.

@@ -86,8 +86,8 @@ Web screens (slides 11, 12, 21) are re-cloned at the very end because WEB SCREEN
 | 08 | [1001:25007](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-25007) | 1001:25009 |
 | 09 | [1001:26062](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-26062) | 1001:26064 |
 | 10 | [1001:26412](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-26412) | 1002:7755 (v2; v1 1001:26414 hidden) |
-| 11 | [1001:27426](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-27426) | 1001:27428 (to be replaced by v2 with the new web screens) |
-| 12 | [1001:29533](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-29533) | 1001:29535 (to be replaced by v2) |
+| 11 | [1001:27426](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-27426) | 1003:162342 (11a Torcal page) and 1003:163077 (11b Configurator), v2 from the final WEB SCREENS; v1 1001:27428 hidden |
+| 12 | [1001:29533](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-29533) | 1003:163538 (v2: two car modes, app Refresh, two web Curation slices); v1 1001:29535 hidden |
 | 13 | [1001:31099](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31099) | 1001:31101 |
 | 14 | [1001:31103](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31103) | 1001:31105 |
 | 15 | [1001:31548](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1001-31548) | 1001:31550 |
@@ -96,6 +96,7 @@ Web screens (slides 11, 12, 21) are re-cloned at the very end because WEB SCREEN
 | 18 | [1002:9668](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-9668) | 1002:9670 |
 | 19 | [1002:10082](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-10082) | 1002:10084 |
 | 20 | [1002:10849](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-10849) | 1002:10851 |
+| 21 | [1003:164148](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1003-164148) | 1003:164150 (light app + Torcal desktop, final web) |
 | 22 | [1002:11877](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-11877) | 1002:11879 |
 | 23 | [1002:13286](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-13286) | 1002:13288 |
 | 24 | [1002:14410](https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=1002-14410) | 1002:14412 |
@@ -126,3 +127,16 @@ Web screens (slides 11, 12, 21) are re-cloned at the very end because WEB SCREEN
 ## Task D: page tidy (done)
 - "Car and app screens" (empty) renamed "ARCHIVED, Car and app screens" and moved to the end of the archive block.
 - Order: DECK SCREENS, ALL DESIGNS, PART 2 SCREENS (16 Dec), NEW SCREENS (16 Dec), WEB SCREENS (16 Dec), -----, Design System, 7 Bentley Glass Design System, Mood Board, Reference, PRESENTATION INSPO, NEW DESIGNS, EXAMPLES, ----, numbered pages and explorations, ---- ALSO TO REVIEW ----, ---- RESEARCH ----, ---- ARCHIVE ---- and archived pages. No other renames.
+
+## Final web re-clone (done, last step)
+WEB SCREENS (16 Dec) re-cloned after its update into ALL DESIGNS slides 11 (1003:160760 to 1003:161815), 12 (1003:161929 to 1003:162016) and 21 (1003:162047), under a "WEB SCREENS, final clone (16 Dec)" label; the earlier web clones are hidden, not deleted. Deck 11, 12 and 21 built from these.
+
+## Component counts
+- Before: 2,247 components, 289 sets. After: 2,389 components, 303 sets.
+- Mine: +13 components, 0 sets. 1 intended (Deck / Car interior mockup 999:16841). 12 accidental: section 810:6078 holds 6 local components ("Widget / Car / Dial ...", "Widget / Car / Image ...", "Widget / Car / Range and ..."), so cloning it for slide 42 duplicated them in ALL DESIGNS (inside 998:59159) and in DECK SCREENS (inside the hidden Deck 42 v1 frame 1003:45333). Not deleted (rule: delete nothing); safe for Jake to delete those 12 copies, nothing uses them.
+- The rest (+110 components and +14 sets on Design System, 19 on NEW SCREENS) came from the other agents working in parallel.
+
+## Not done
+- Slide 2 and slide 44 still MISSING (public images and capture photos to supply).
+- Deck 05 and 07 browsers crop at 900 px (built before the 1600 px crop rule); Deck 39 and 40 are whole boards scaled down (k 0.24 and 0.10); Deck 32 tiles are small (k 0.18).
+- Mockup perspective is an affine approximation of the press photo, not a true perspective warp.
