@@ -29,7 +29,7 @@ Written by the script Claude for the deck Claude. The script lives in Jake's Goo
 16. Divider: the brief's two routes (align, or set a new direction). Part 2 = light and glass; glass is our dark, derived from crystal; light is Bentley Green on white with Heritage White.
 17. Jake's own mood boards and the exploration board: flat, embossed, frosted, chrome, prism light, cut crystal, knurled.
 17a. A FLAT direction (no glass): car home and app home, calm and uncluttered, Bentley Green, Heritage White and white. Jake's point: some glass explorations were too busy; flat is calmer but is what Chinese and American tech brands already do, so material is the differentiator.
-17b. Material explorations beyond crystal: leather (grain, stitching), wood veneer, knurled metal, each as a captured surface behind the same car home or app home widgets. Use only Bentley Media photography or Jake's own photos as the source; no AI imagery.
+17b. Material explorations beyond crystal: leather (grain, stitching), wood veneer, wool, knurled metal. Each one ABSTRACTED from a photo of the real material into a quiet surface (soft, low contrast, not busy) behind the same car home or app home widgets. The point: authentic does not have to mean glass and busy. Use only Bentley Media photography or Jake's own photos as the source; no AI imagery.
 17c. One comparison board: glass vs flat vs a material surface on the same screen, so the choice is visible.
 18. Three app options side by side: platform glass, the car's glass copied, a Bentley-owned material (the pick).
 19. Cut, not frosted: real cabin materials (crystal, knurling, veneer) from Bentley Media, credited; the Torcal Cumbria Crystal graphics, credited.
