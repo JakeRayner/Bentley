@@ -194,7 +194,7 @@ That’s part one: what you asked for, built on the Brand Book and the Bentley e
 
 Part two is the future design direction, the concept from scratch. This is my honest view.
 
-The brief gave two routes: align with the current direction, or set a new one. Part one aligned with what exists today. Part two sets a new standard for the future: light and glass, and nothing in between. Glass is our dark, and it’s derived from the crystal. Light is the brand: Bentley Green on white, with Heritage White. The separate dark theme goes.
+The brief gave two routes: align with the current direction, or set a new one. Part one aligned with what exists today. Part two sets a new standard for the future: a calm UI built on authentic surfaces, captured from real materials. Two themes, light and glass. Light is the brand: Bentley Green on white, with Heritage White. Glass is our dark, derived from the crystal. The separate dark theme goes.
 
 This is where I think product should shape the brand as much as the brand shapes the product. The interface is where most owners meet Bentley every day. So I kept the core of the Brand Book, the colour, the type and the tone, and let the product lead the visual treatment. In reality I’d do this with the brand team, not around them.
 
@@ -204,6 +204,8 @@ This is where I think product should shape the brand as much as the brand shapes
 Runs about 1:15. Show the exploration board.
 
 Same process as part one. I didn’t jump straight to an answer. I made my own mood boards from my research into Bentley, and used them to explore. I explored a load of directions: flat, embossed, frosted glass, chrome, prism light, cut crystal and the knurled effect from the cabin. Falling off the edges to find where the edges are.
+
+I also explored a flat direction, with no glass at all. Honestly, some of the glass I tried was too much: too busy and too cluttered on a screen. Flat is calmer. But a lot of the new tech brands, from China and America, already go flat, so flat alone doesn’t make Bentley different. What Bentley has that they don’t is material: leather, wood, metal, crystal. So I explored those too. [SHOW the flat direction and the material explorations.]
 
 For the app, it came down to three real options.
 
@@ -231,7 +233,7 @@ Runs about 1:15.
 
 That’s what I’d lean into, and make it a process rather than a one-off.
 
-First, develop the physical surfaces, with partners like Cumbria Crystal and the people who design the cabin materials.
+First, develop the physical surfaces, with partners like Cumbria Crystal and the people who design the cabin materials. And authentic doesn’t have to mean glass and busy. It can be as simple as photographing wool, leather or wood, and turning it into an abstraction of that surface: quiet enough to sit behind the UI, but real. Crystal is the lead example because of the Torcal. Leather, wood and wool come next.
 
 Then capture them. Light them, photograph them and film them in a capture room, so we get real refraction and real highlights.
 
