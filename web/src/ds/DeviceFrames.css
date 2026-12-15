@@ -79,7 +79,7 @@
 .df-zone-dial{background:var(--df-wire-dial);border-radius:50%;color:var(--df-ink-dial)}
 .df-crease{position:absolute;left:0;top:1069px;width:100%;height:2px;background:var(--df-wire-line)}
 .df-notch{position:absolute;left:637.5px;top:414px;display:block;fill:var(--df-wire-notch)}
-.df-notch-lab{position:absolute;left:0;right:0;top:456px;text-align:center;color:var(--c-core-black)}
+.df-notch-lab{position:absolute;left:0;right:0;top:456px;text-align:center;color:var(--c-core-white)}
 
 /* App OS components, 1:1 */
 .bd-sec.df-parts{gap:48px}

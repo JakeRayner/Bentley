@@ -9,4 +9,5 @@
   --frosted:#121212;--frosted-strong:#1c1c1c}
 .rt-flat *,.rt-flat *::before,.rt-flat *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .rt-flat .bb-haze,.rt-flat .icc-rays,.rt-flat .icc-amb,.rt-flat .wg-lights,.rt-flat .ws-streaks{display:none!important}
-.rt-flat .icc-glass{background:#121212!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.10)!important}
+.rt-flat .icc-glass:not([data-theme^=daylight] .icc-glass){background:#121212!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.10)!important}
+.rt-flat .wi-frost-panel{background:#121212!important}

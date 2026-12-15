@@ -11,7 +11,6 @@ import { Today, Directions } from './pages/Story.jsx'
 import { GlassCapture, GlassA11y } from './pages/GlassDocs.jsx'
 import Presenter from './pages/Presenter.jsx'
 import { ModeSwitch } from './docs/ModeSwitch.jsx'
-import { Themes, GlassVsIos, BrandAudit } from './pages/Themes.jsx'
 
 const Glass = lazy(() => import('./pages/Glass.jsx'))
 const InCar = lazy(() => import('./pages/InCar.jsx'))
@@ -22,13 +21,13 @@ const Deck = lazy(() => import('./pages/Deck.jsx'))
 const PAGES = {
   '/': Overview, '/foundations/tokens': Tokens, '/foundations/accessibility': Accessibility, '/foundations/drive-modes': DriveModes,
   '/glass': Glass, '/today': Today, '/directions': Directions, '/glass/capture': GlassCapture, '/glass/accessibility': GlassA11y, '/presenter': Presenter,
-  '/foundations/themes': Themes, '/foundations/glass-ios': GlassVsIos, '/foundations/brand-book-audit': BrandAudit,
   '/prototype/in-car': InCar, '/prototype/app': AppProto, '/prototype/web': Website, '/deck': Deck,
 }
 Object.assign(PAGES, DS)
 Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} entry={r.entry} {...props} /> })
 // examples open inside the shell, with the menu, so every other page is one click away; only the deck is full screen
 const FULL = p => p === '/deck'
+// data-plate: Dark examples sit on Jake's glass plate for this page, car or app (plates.css)
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
 // One design system, two modes (Jake, 16 Dec, late). Light = Bentley Green and Heritage White on white: the phone
@@ -101,7 +100,7 @@ export default function App({ system = 'brand' }) {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (!light && reduce ? ' rt-flat' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp}>
+      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (!light && reduce ? ' rt-flat' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp} data-plate={/^\/(components\/app|prototype\/app)/.test(known) ? 'app' : 'car'}>
         <a className="skip" href="#content">Skip to content</a>
         {glass && <div className="cl-dark cl-ambient bb-haze" data-cl-mode="bentley" aria-hidden="true" />}
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>

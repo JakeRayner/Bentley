@@ -120,8 +120,6 @@ const PLATFORMS = [
 const RES = [
   { t: 'Figma Library', h: FIGMA },
   { t: 'Brand Book', h: BOOK },
-  { t: 'Themes', h: '#/foundations/themes', own: true },
-  { t: 'Brand Book Audit', h: '#/foundations/brand-book-audit', own: true },
   { t: 'Presentation', h: '#/deck', own: true },
 ]
 

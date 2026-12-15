@@ -21,7 +21,7 @@ const MODES = [
   { id: 'dirt-trail', theme: 'dirt-trail', name: 'Dirt & Trail', title: 'Dirt & Trail', icon: 'dirt', desc: 'Optimised stability and clearance for rugged terrain',
     grad: ['#8A5A36', '#6B4426'], on: '#FFFFFF', accent: '#C9A27A', second: '#7A4A26', deep: '#3A2414', calm: '#8A5A36', off: '#2A1A0E', note: 'Earth: warm brown, never pink' },
   { id: 'snow-grass', theme: 'snow-grass', name: 'Snow & Grass', title: 'Snow & Grass', icon: 'snow', desc: 'Enhanced traction and control on slippery surfaces',
-    grad: ['#5E9486', '#3F7366'], on: '#FFFFFF', accent: '#9CCBBE', second: '#7FA79B', deep: '#1E3A34', calm: '#5E9486', off: '#16292A', note: 'Teal, as the frost on grass' },
+    grad: ['#4A7A6E', '#3F7366'], on: '#FFFFFF', accent: '#9CCBBE', second: '#7FA79B', deep: '#1E3A34', calm: '#5E9486', off: '#16292A', note: 'Teal, as the frost on grass' },
 ]
 const SW = [['accent', 'Accent', 'Icons, needle'], ['second', 'Second', 'Crystal, streaks'], ['deep', 'Background', 'Mode background', true], ['calm', 'Calm selected', 'Quiet selection'], ['off', 'Switch off', 'Off track']]
 

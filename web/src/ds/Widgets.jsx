@@ -163,7 +163,7 @@ export function WidgetLibrary({ shellLight, glass }) {
   const [plat, setPlat] = React.useState('app')
   const theme = shellLight ? 'light' : glass ? 'glass' : 'dark'
   return (
-    <div className={'wg-lib wg-stage-' + theme} data-theme={theme === 'light' ? 'daylight' : 'bentley'}>
+    <div className={'wg-lib wg-stage-' + theme + ' wg-plat-' + plat} data-theme={theme === 'light' ? 'daylight' : 'bentley'}>
       <div className="wg-lib-bar">
         <div className="pp-seg" role="group" aria-label="App or car sizes">{[['app', 'App'], ['car', 'Car']].map(([k, l]) => <button key={k} type="button" aria-pressed={plat === k} onClick={() => setPlat(k)}>{l}</button>)}</div>
         <p className="wg-lib-note">{THEMES.find(t => t[0] === theme)[1]}. {plat === 'app' ? 'App sizes: S 175 x 175, M 370 x 175, L 370 x 370.' : 'Car sizes, native components: S 292 x 292, M 608 x 292, L 608 x 608.'} Switch Light or Dark, and Reduce transparency, at the top of the page.</p>
