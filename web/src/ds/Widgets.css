@@ -29,7 +29,10 @@
 .wg-line{display:flex;align-items:center;gap:var(--gap2)}
 .wg-line.sb{justify-content:space-between}
 .wg-line.end{align-items:flex-end}
-.wg-line.c{justify-content:center;gap:calc(var(--gap2) * 3)}
+.wg-line.c{justify-content:center;gap:24px}
+.wg-car .wg-line.c{gap:40px}
+.wg-line.c .wg-round{width:32px;height:32px}
+.wg-car .wg-line.c .wg-round{width:56px;height:56px}
 .wg-line.two>*{flex:1}
 .wg-col{display:flex;flex-direction:column;justify-content:space-between;gap:var(--gap2);flex:1;min-width:0}
 .wg-cols{display:flex;gap:var(--pad);height:100%}

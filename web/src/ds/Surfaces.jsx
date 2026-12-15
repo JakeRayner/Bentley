@@ -24,9 +24,9 @@ const BRAND_BLACK = [
   ['card', 'Card', 'Tiles, widgets, cards: solid', [['Fill', '--rt-surface', '#121212'], ['Edge', '--rt-edge', '#FFFFFF 10%, 1 px']]],
   ['raised', 'Card Raised', 'Sheets, menus, toasts: solid', [['Fill', '--rt-surface-raised', '#1C1C1C'], ['Blur', 'none', 'no blur, no transparency']]],
 ]
-// Dark: the glass, the car today and the app in dark mode. Aligned to the widget library (Figma 712:1524).
+// Dark: the dark infotainment style. Cards are Jake's dark widget style (Figma 712:1524 and NEW DESIGNS).
 const GLASS = [
-  ['Background', 'Black, lit by light streaks in the mood colour', [['Fill', '--surface-canvas', '#040404'], ['Light', '--accent-glow', 'mode colour, blurred streaks']]],
+  ['Background', 'The dark infotainment background: black with a soft fall of light from above (Figma 1038:204409)', [['Fill', '--surface-canvas', '#040404'], ['Image', 'ds/dark/menu-bg.jpg', 'Torcal / Light background']]],
   ['Card', 'Tiles, widgets, cards, bars', [['Fill', '--glass-fill', '#040404 22%'], ['Sheen', '--glass-sheen-top', '#FFFFFF 7.5% to 2%'], ['Blur', 'backdrop-filter', '24, saturate 140%'], ['Top edge', '--glass-specular', '#FFFFFF 14%, 1 px'], ['Outline', '--glass-outline', 'none, 10% at most']]],
   ['Card Raised', 'Toasts, alerts, sheets', [['Fill', '--glass-tint-dark', '#040404 62% to 48%'], ['Top edge', '--glass-specular', '#FFFFFF 14%, 1 px']]],
 ]
@@ -71,9 +71,7 @@ function GlassSet({ mode }) {
     <ul className="sf-grid">
       {GLASS.map(([name, use, rows], i) => (
         <li key={name} className="sf-item">
-          <Tone dark mode={mode} className="sf-page sf-cl" aria-hidden="true">
-            <Ambient className="sf-fill">{i > 0 && <SolidLight quiet={i === 1} className="sf-card" />}</Ambient>
-          </Tone>
+          <div className="sf-page sf-dk" data-theme="bentley" aria-hidden="true">{i > 0 && <div className={'sf-dk-card' + (i === 2 ? ' is-raised' : '')} />}</div>
           <Info name={name} use={use} rows={rows} />
         </li>
       ))}
@@ -96,7 +94,7 @@ export default function Surfaces() {
       </section>
       <section className="bd-sec">
         <h2>Dark</h2>
-        <p className="sf-lead">The shiny dark glass on black: how the car looks today, and the app when the phone is in dark mode. A subtle black fill, background blur, a soft sheen and a bright top edge, over light streaks. The Curation mood lights the streaks; it never changes legibility.</p>
+        <p className="sf-lead">The dark infotainment style: how the car looks today, and the app when the phone is in dark mode. The dark background with its shape and depth, and the dark cards of the widgets: a subtle black fill, a soft sheen and a bright top edge. The Curation mood changes the light; it never changes legibility.</p>
         <GlassSet mode={mode} />
         <h4 className="sf-name sf-ex">Examples</h4>
         <div className="pp-bar sf-bar"><div className="pp-seg" role="group" aria-label="Drive mode">{MODES.map(([id, l]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{l}</button>)}</div></div>

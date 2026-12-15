@@ -104,7 +104,7 @@ export const WIDGETS = [
     <Head label="Ask Bentley" /><div className="wg-line sb"><Val v="Table for two" /><Img src={ORB} cls="wg-orb" /></div><Row l="Booked, The Pig, 12:30" r="2 min ago" />
   </>],
   ['Now playing', 'Media and people', ['M', 'L'], 'music', s => s === 'M' ? <div className="wg-split">
-    <Art /><div className="wg-pad wg-col"><div className="wg-stack"><span className="wg-title">Let It Happen</span><Ctx>Tame Impala</Ctx></div><div className="wg-stack"><Bar p={40} /><div className="wg-line sb"><Icon name="prev" size={16} /><Icon name="pause" size={16} /><Icon name="next" size={16} /></div></div></div>
+    <Art /><div className="wg-pad wg-col"><div className="wg-stack"><span className="wg-title">Let It Happen</span><Ctx>Tame Impala</Ctx></div><div className="wg-stack"><Bar p={40} /><div className="wg-line c"><Icon name="prev" size={16} /><Round icon="pause" /><Icon name="next" size={16} /></div></div></div>
   </div> : <div className="wg-tall">
     <Art /><div className="wg-pad wg-col"><div className="wg-line sb end"><div className="wg-stack"><span className="wg-title">Let It Happen</span><Ctx>Tame Impala</Ctx></div><Icon name="volume" size={16} /></div><div className="wg-stack"><Bar p={36} /><Row l="1:52" r="5:03" /></div><div className="wg-line c"><Icon name="prev" size={16} /><Round icon="pause" /><Icon name="next" size={16} /></div></div>
   </div>],

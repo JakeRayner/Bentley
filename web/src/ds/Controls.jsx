@@ -202,13 +202,14 @@ function Btn({ kind, size, state, car, raw }) {
   if (state === 'Success') return <button type="button" className={cls}><Icon name="check" size={20} /><span>{raw ? 'Done' : 'Saved'}</span></button>
   return <button type="button" className={cls} disabled={state === 'Disabled'}>{withIcon && <Icon name="arrowRight" size={20} />}<span>{label}</span></button>
 }
-const B_ROWS = [['primary-lg', 'Primary'], ['primary-sm', 'Primary Small'], ['secondary-lg', 'Secondary'], ['secondary-sm', 'Secondary Small'], ['tertiary-lg', 'Tertiary'], ['tertiary-sm', 'Tertiary Small'], ['text-lg', 'Text'],
+// 16 Dec 21:30: the small buttons are gone; one size, as the vehicle
+const B_ROWS = [['primary-lg', 'Primary'], ['secondary-lg', 'Secondary'], ['tertiary-lg', 'Tertiary'], ['text-lg', 'Text'],
   ...B_KINDS.map(([t, k]) => [k + '-it', t + ' Icon and Text']), ...B_KINDS.map(([t, k]) => [k + '-wide', t + ' Icon']), ...B_KINDS.map(([t, k]) => [k + '-icon', t + ' Icon Small'])]
 const B_COLS = B_STATES.map(s => [s, s])
 function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const cell = (rk, st) => { const [kind, size] = rk.split('-'); return <Btn kind={kind} size={size} state={st} car={car} raw={raw} /> }
-  // One button set for every mode and every experience: Light is Bentley Green, Dark is solid white, Glass is glass.
+  // One button set for every mode and every experience: Light is Bentley Green, Dark is solid white.
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
@@ -351,7 +352,7 @@ export const PARTS = [
   {
     id: 'button', title: 'Buttons', sec: 'button', themes: true, raw: true, Example: perExp(ExButtons), Render: perExp(Buttons),
     code: `<Button hierarchy="primary" onClick={action}>Action</Button>
-<Button hierarchy="secondary" size="small">Action</Button>
+<Button hierarchy="secondary">Action</Button>
 <Button hierarchy="tertiary" loading>Action</Button>
 <Button hierarchy="text" disabled>Action</Button>
 <Button hierarchy="primary" fullWidth>Action</Button>

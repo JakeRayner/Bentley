@@ -79,7 +79,27 @@ function Menu({ breakpoint = 'mobile' }) {
     </nav>
   )
 }
-const MenuPart = ({ shellLight }) => <Stage shellLight={shellLight}><Vars><Var name="Desktop"><Menu breakpoint="desktop" /></Var><Var name="Mobile"><Menu breakpoint="mobile" /></Var></Vars></Stage>
+// Desktop menu (16 Dec 21:30): opened from the header, it runs the full page width. The main links on the left,
+// the open link's pages beside them, the two actions and a picture on the right. Mobile keeps the single list.
+const SUB = { Culture: ['Latest Articles', 'Collaborations'], Collaborations: ['Mulliner', 'Partners'], 'Your Bentley': ['Services', 'Technology', 'Accessories', 'Connected Car Support'], 'About Bentley': ['News', 'History and Heritage', 'People and Expertise', 'Factory Tours'] }
+function DesktopMenu({ shellLight }) {
+  const [open, setOpen] = useState('Your Bentley')
+  return (
+    <nav className="wc-dmenu" aria-label="Menu, desktop">
+      <div className="wc-dmenu-top"><Wings tone={shellLight === false ? 'negative' : 'positive'} width={110} /><button type="button" aria-label="Close menu"><Icon name="close" size={16} /></button></div>
+      <div className="wc-dmenu-cols">
+        <ul className="wc-dmenu-main">{Object.keys(SUB).map(n => <li key={n}><button type="button" className="wc-menu-item" aria-expanded={open === n} onClick={() => setOpen(n)}>{n}<Icon name="chevronRight" size={16} /></button></li>)}</ul>
+        <ul className="wc-dmenu-sub" aria-label={open}>{SUB[open].map(n => <li key={n}><button type="button" className="wc-dmenu-link">{n}</button></li>)}</ul>
+        <div className="wc-dmenu-side">
+          <img src={IMG.front[0]} alt={IMG.front[1]} loading="lazy" />
+          <button type="button" className="wc-menu-item wc-ic"><Icon name="sliders" />Configurator</button>
+          <button type="button" className="wc-menu-item wc-ic"><Icon name="pin" />Locate dealer</button>
+        </div>
+      </div>
+    </nav>
+  )
+}
+const MenuPart = ({ shellLight }) => <Stage fill min={1024} shellLight={shellLight}><Vars col><Var name="Desktop"><DesktopMenu shellLight={shellLight} /></Var><Var name="Mobile"><Menu breakpoint="mobile" /></Var></Vars></Stage>
 
 // ---- Web / Anchor nav: Desktop, Mobile ----
 export function AnchorNav({ breakpoint = 'desktop', current, onChange }) {
@@ -217,16 +237,18 @@ const BannerPart = ({ shellLight }) => (
     </Vars>
   </Stage>
 )
+// 16 Dec 21:30: mosaic and stack sit in full-width containers (the page width, its margins kept), as on a page
+const Full = ({ children }) => <div className="wc-full">{children}</div>
 const StackPart = ({ shellLight }) => (
   <Stage fill shellLight={shellLight}>
-    <Vars>
-      <Var name="Back Right"><div style={{ width: 520 }}><ImageStack side="right" /></div></Var>
-      <Var name="Back Left"><div style={{ width: 520 }}><ImageStack side="left" back="seats" front="green" /></div></Var>
+    <Vars col>
+      <Var name="Back Right"><Full><ImageStack side="right" /></Full></Var>
+      <Var name="Back Left"><Full><ImageStack side="left" back="seats" front="green" /></Full></Var>
       <Var name="Mobile"><div style={{ width: 358 }}><ImageStack side="right" back="dash" front="rear" /></div></Var>
     </Vars>
   </Stage>
 )
-const MosaicPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Desktop"><div style={{ width: '100%', maxWidth: 1100 }}><ImageMosaic /></div></Var><Var name="Mobile"><div style={{ width: 358 }}><ImageMosaic /></div></Var></Vars></Stage>
+const MosaicPart = ({ shellLight }) => <Stage fill shellLight={shellLight}><Vars col><Var name="Desktop"><Full><ImageMosaic /></Full></Var><Var name="Mobile"><div style={{ width: 358 }}><ImageMosaic /></div></Var></Vars></Stage>
 const FeatureStackPart = ({ shellLight }) => (
   <Stage scroll shellLight={shellLight}>
     <Vars col>
@@ -251,8 +273,9 @@ const SlicePart = () => (
   <Stage fill shellLight>
     <Vars col>
       {/* the band alone: what goes in it is its own component, laid over it */}
-      <Var name="White"><Slice t="light"><div className="wx-slice-space" /></Slice></Var>
-      <Var name="Black"><Slice t="dark"><div className="wx-slice-space" /></Slice></Var>
+      {/* 16 Dec 21:30: every slice shows a picture, as it would on a page */}
+      <Var name="White"><Slice t="light"><div className="wx-slice-pic"><img src={IMG.front[0]} alt={IMG.front[1]} loading="lazy" /></div></Slice></Var>
+      <Var name="Black"><Slice t="dark"><div className="wx-slice-pic"><img src={IMG.silver[0]} alt={IMG.silver[1]} loading="lazy" /></div></Slice></Var>
       <Var name="Image"><Slice t="glass" image="cabin"><div className="wx-slice-space" /></Slice></Var>
     </Vars>
   </Stage>

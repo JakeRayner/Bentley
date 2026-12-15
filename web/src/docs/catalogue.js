@@ -7,7 +7,7 @@
 // A part with a brand and a vehicle version (themes: true in its PARTS entry) shows brand in Light, vehicle in Dark and Glass.
 export const CATALOGUE = [
   ['Components', {
-    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. One set for every mode: Bentley Green in Light, glass in Dark, solid white with Reduce transparency. Icon only where space is tight, with a label for screen readers.' },
+    '/components/controls/button': { t: 'Buttons', o: 1, d: 'Starts an action. Primary for the one main action on a screen, secondary and tertiary for the rest, text for the least emphasis. One set for every mode: Bentley Green in Light, solid white in Dark. Icon only where space is tight, with a label for screen readers.' },
     '/components/inputs/input': { t: 'Inputs', o: 2, d: 'Takes what people type or choose: text, a password, a choice from a list, several lines, a date or a search. In-car, search also listens.' },
     '/components/controls/radios': { t: 'Radio and Checkbox', o: 3, d: 'A radio picks one option from a short list that stays on screen. A checkbox turns an option on or off, alone or in a list where several can be chosen.' },
     '/components/controls/switches': { t: 'Switch', o: 4, d: 'Turns a setting on or off straight away.' },
@@ -20,10 +20,10 @@ export const CATALOGUE = [
   ['In-Car Components', {
     '/components/assistant/ask-bentley': { t: 'Ask Bentley', d: 'The assistant: a crystal orb. Default, Thinking and Speaking. It sits on a dark surface, and the drive mode colours the glow behind it.' },
     '/components/collections/dials': { t: 'Dials', d: 'Every dial: speed and power in the cluster, the cluster centre view, and the Detox clocks and watches.' },
-    '/components/collections/widgets': { t: 'Widgets', d: 'One widget library for the car and the app (Figma BY-26, 712:1524 and 996:16138). Every widget has the same anatomy: label and icon, one value, one line of context, one action. Labels in sentence case. Sizes S, M and L; in Light (paper) and Dark (the glass card), and flat with Reduce transparency on. Owners add, remove and reorder them in the car and from the app.' },
+    '/components/collections/widgets': { t: 'Widgets', d: 'One widget library for the car and the app (Figma BY-26, 712:1524 and 996:16138). Every widget has the same anatomy: label and icon, one value, one line of context, one action. Labels in sentence case. Sizes S, M and L; in Light (white with a soft shadow) and Dark (the dark widget style), and flat with Reduce transparency on. Owners add, remove and reorder them in the car and from the app.' },
     '/components/collections/iod': { t: "IOD", d: "Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge." },
     '/components/collections/alerts': { t: "Alerts and Messages", d: "Everything that tells the driver something: toast, alert, notification card and the Kombi message." },
-    '/components/collections/vehicle-controls': { t: "Vehicle Controls", d: "The controls that set the car: quick setting tiles, slider, battery slab, battery slab 3D, charge cable, segmented buttons, pill toggle, doors and roof." },
+    '/components/collections/vehicle-controls': { t: "Vehicle Controls", d: "The controls that set the car: quick setting tiles, slider, battery slab 3D, charge cable, segmented buttons, pill toggle, doors and roof." },
     '/components/collections/drive-mode': { t: "Drive Mode", d: "One drive mode, off or on, and the selector that picks it." },
     '/components/collections/menus': { t: "Menus and Headings", d: "Menu rows, the settings rail and rows, headings, the overlay header and the accent divider." },
     '/components/collections/screen': { t: "Screen Furniture", d: "What every head unit screen carries: the status bar, the climate strip, page dots, the app dock and the curved zone." },
@@ -59,7 +59,7 @@ export const CATALOGUE = [
     '/components/web/hero': { t: 'Hero', d: 'The opening image and title of a page.' },
     '/components/web/section-intro': { t: 'Section Intro', d: 'A title and short text that open a section.' },
     '/components/web/feature-split': { t: 'Feature Split', d: 'An image beside text, for one feature.' },
-    '/components/web/banner': { t: 'Banner', d: 'A frosted glass panel over an image: the photograph bleeds through, a lighter pane sits behind it. Left, centre or right.' },
+    '/components/web/banner': { t: 'Banner', d: 'A frosted panel over an image: the photograph shows through, a lighter pane sits behind it. Desktop has three types: left, centre and right. On mobile the panel takes the full width of the screen, so the three are one type there.' },
     '/components/web/feature-stack': { t: 'Feature Stack', d: 'Text beside an image stack, the image on either side.' },
     '/components/web/image-stack': { t: 'Image Stack', d: 'Two images stacked: one offset behind, one in front. They drift apart a few pixels as the page scrolls.' },
     '/components/web/slice': { t: 'Slice', d: 'One full-width band of a page: white, black, or a full-bleed photograph for glass. Every component sits in a slice and takes its look from it.' },

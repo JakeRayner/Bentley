@@ -7,12 +7,12 @@
 /* a fluid part: the stage takes the page width and the part fills it, up to its 1440 design width */
 /* narrower than its desktop layout holds (1024, or the part's own --wc-min) the stage scrolls instead */
 .wc-fill{width:100%;max-width:1488px}
-.wc-fill>*{width:100%;min-width:var(--wc-min,1024px)}
+.wc-fill>.wc-fit-in>*{width:100%;min-width:var(--wc-min,1024px)}
 /* its variants: the fluid ones take a full line each; in a row, Desktop grows and Mobile keeps its own width */
-.wc-fill>.bd-vars.col>.bd-var{width:100%}
-.wc-fill>.bd-vars:not(.col)>.bd-var:first-child{flex:1 1 1024px;max-width:1440px}
+.wc-fill>.wc-fit-in>.bd-vars.col>.bd-var{width:100%}
+.wc-fill>.wc-fit-in>.bd-vars:not(.col)>.bd-var:first-child{flex:1 1 1024px;max-width:1440px}
 /* a fixed 1440 design: the stage scrolls sideways within itself, its padding kept at both ends */
-.wc-scroll>.bd-vars{width:max-content;max-width:none}
+.wc-scroll>.wc-fit-in>.bd-vars{width:max-content;max-width:none}
 .wc-scroll .bd-var{max-width:none}
 .wc-r p{margin:0;max-width:none;text-wrap:wrap}
 .wc-r h4{margin:0;font-weight:300;letter-spacing:0;text-wrap:wrap}
@@ -151,9 +151,9 @@
 .wc-banner.mobile .wc-body{line-height:25px}
 
 /* ---- Web / Card ---- */
-.wc-card{display:flex;flex-direction:column;gap:16px;width:320px;color:var(--text-primary)}
-/* Glass: the same card as on black, sitting on one glass card */
-.sys-glass .wc-card{box-sizing:content-box;padding:16px}
+.wc-card{display:flex;flex-direction:column;gap:0;width:320px;color:var(--text-primary);background:var(--card-bg);box-shadow:var(--card-shadow)}
+/* 16 Dec 21:30: light and dark alike, the image runs full width and the words sit in a 16 px margin below it */
+.wc-card-txt{padding:16px}
 .wc-card img{width:320px;height:440px;object-fit:cover}
 .wc-card.mobile,.wc-card.mobile img{width:358px}
 .wc-r .wc-card-t{font-size:24px;line-height:33px}
@@ -177,3 +177,28 @@
 .wc-dsbtn .ctl-btn:not(.full):not(.text){width:320px}
 .wc-dsbtn .ctl-btn.sm:not(.full):not(.text){width:240px}
 .wc-dsbtn[data-theme=bentley] .ctl-btn.secondary{background:none}
+
+/* fit to the page (16 Dec 21:30): the stage never scrolls; the inner part takes the stage width */
+.bd-stage.wc-fit{overflow:hidden;width:100%;max-width:none}
+.wc-fit-in{width:max-content;min-width:100%}
+.wc-fill .wc-fit-in{width:100%}
+
+/* ---- Web / Menu, desktop (16 Dec 21:30): full width, three columns ---- */
+.wc-dmenu{width:100%;max-width:1440px;box-sizing:border-box;padding:32px 80px 64px;background:var(--surface-canvas);color:var(--text-primary)}
+.wc-dmenu-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:48px}
+.wc-dmenu-top button{display:block}
+.wc-dmenu-cols{display:grid;grid-template-columns:320px 1fr 360px;gap:64px;align-items:start}
+.wc-dmenu ul{list-style:none;margin:0;padding:0}
+.wc-dmenu-main .wc-menu-item{justify-content:space-between;border-bottom:1px solid var(--stroke-hairline)}
+.wc-dmenu-main .wc-menu-item[aria-expanded=true]{text-decoration:underline;text-underline-offset:5px}
+.wc-dmenu-sub{display:grid;gap:8px;padding-top:12px}
+.wc-dmenu-link{padding:8px 0;font-size:20px;line-height:28px;font-weight:300;text-align:left}
+.wc-dmenu-link:hover{text-decoration:underline;text-underline-offset:5px}
+.wc-dmenu-side{display:grid;gap:4px}
+.wc-dmenu-side img{width:360px;height:240px;object-fit:cover;margin-bottom:16px}
+
+.wc-full{width:100%;box-sizing:border-box;padding:0 80px}
+.wx-slice-pic{padding:64px 80px}
+.wx-slice-pic img{display:block;width:100%;height:320px;object-fit:cover}
+.wc-full .wi-stack{max-width:640px}
+.wc-full .wi-stack.right{margin-left:auto}

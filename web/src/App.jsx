@@ -27,11 +27,16 @@ Object.assign(PAGES, DS)
 Object.entries(PARTROUTES).forEach(([p, r]) => { PAGES[p] = props => <PartPage key={p} part={r.part} entry={r.entry} {...props} /> })
 // examples open inside the shell, with the menu, so every other page is one click away; only the deck is full screen
 const FULL = p => p === '/deck'
-// data-plate: Dark examples sit on Jake's glass plate for this page, car or app (plates.css)
+// pages whose examples sit straight on the white page in Light, with no box (Jake, 16 Dec 21:30)
+const PLAIN = p => /^\/foundations\/(colour|typography|layout|icons|logos|imagery|drive-modes)$/.test(p) || /^\/components\/(controls|inputs)\//.test(p) || p === '/components/web/accordion'
+// car pages open in Dark and hand the mode back when you leave
+const CAR = p => /^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates|prototype\/in-car)/.test(p)
 const read = () => { const p = (window.location.hash.replace(/^#/, '') || '/').replace(/\/$/, '') || '/'; if (REDIRECTS[p]) { window.history.replaceState(null, '', '#' + REDIRECTS[p]); return REDIRECTS[p] } return p }
 
 // One design system, two modes (Jake, 16 Dec, late). Light = Bentley Green and Heritage White on white: the phone
 // in light mode. Dark = the shiny dark glass on black (solid/glass-system.css): the phone in dark mode. Glass IS Dark.
+// Dark (Jake, 16 Dec 21:30) is the dark infotainment style: the vehicle components on the infotainment background,
+// cards in Jake's dark widget style. No glass skin in Part 1 (the old sys-glass skin is off).
 // Reduce transparency is not a theme: a switch inside Dark that flattens every component (black #040404 canvas,
 // #121212 solid surfaces, no blur, no transparency), as iOS Reduce Transparency or the HMI setting does.
 // The choice persists: localStorage, and ?mode=dark&rt=1 in the URL. solid.html opens in Dark.
@@ -72,6 +77,11 @@ export default function App({ system = 'brand' }) {
     if (/^\/(components\/(in-car|kombi|alerts|detox|collections|assistant)|examples\/templates)/.test(known)) { setExpRaw('car') }
     else if (/^\/components\/(app|web|configurator)/.test(known)) setExpRaw(e => { if (e !== 'brand') setLightRaw(true); return 'brand' })
   }, [known])
+  const auto = React.useRef(null)
+  useEffect(() => {
+    if (CAR(known)) { if (auto.current === null) { auto.current = light; if (light) setLightRaw(false) } }
+    else if (auto.current !== null) { if (auto.current) setLightRaw(true); auto.current = null }
+  }, [known])
   // L switches light and dark on every documentation page
   useEffect(() => {
     if (FULL(known)) return
@@ -100,9 +110,9 @@ export default function App({ system = 'brand' }) {
   const hits = q.trim() ? FLAT.filter(f => f.l.toLowerCase().includes(q.trim().toLowerCase())) : null
   return (
     <GlassProvider reduceTransparency={reduce}>
-      <div className={'shell ds bb' + (glass ? ' sys-glass' : '') + (!light && reduce ? ' rt-flat' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp} data-plate={/^\/(components\/app|prototype\/app)/.test(known) ? 'app' : 'car'}>
+      <div className={'shell ds bb' + (glass ? ' dk' : '') + (!light && reduce ? ' rt-flat' : '') + (open ? ' nav-open' : '') + (PARTROUTES[known] ? ' on-part' : '') + (known === '/' ? ' on-home' : '')} data-theme={theme} data-exp={exp} data-route={known} data-plain={PLAIN(known) ? '' : undefined}>
         <a className="skip" href="#content">Skip to content</a>
-        {glass && <div className="cl-dark cl-ambient bb-haze" data-cl-mode="bentley" aria-hidden="true" />}
+        
         <button className="bb-menu" aria-label={open ? 'Close menu' : 'Menu'} aria-controls="sidenav" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={open ? 16 : 24} /></button>
         <aside className="bb-side">
           <a className="bb-logo" href="#/" aria-label="Bentley Design System, home"><img src={light ? './assets/wings-positive.svg' : './assets/wings-negative.svg'} alt="" width="150" height="84" /></a>

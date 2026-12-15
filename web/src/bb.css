@@ -137,7 +137,7 @@
 /* 16 Dec, late: two modes. Light = paper. Dark = the glass card of the widget library (Figma 712:1524):
    Black 22%, sheen 7.5% to 2%, blur 24, a bright top edge, outline none (10% at most), shadow below only.
    Reduce transparency (a switch inside Dark): the solid #121212 tile on #040404, no blur, no transparency. */
-[data-theme=bentley]{--card-bg:#121212;--card-shadow:inset 0 0 0 1px rgb(255 255 255/.10);--card-raised-shadow:inset 0 0 0 1px rgb(255 255 255/.10),0 16px 48px rgb(4 4 4/.6);--card-blur:none}
+[data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-sheen-top,#ffffff13),var(--glass-sheen-bottom,#ffffff05)),var(--glass-fill,#04040438);--card-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-raised-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-blur:blur(24px) saturate(140%)}
 .sys-glass.sys-glass,.sys-glass [data-theme=bentley]{--card-bg:linear-gradient(180deg,var(--glass-sheen-top,#ffffff13),var(--glass-sheen-bottom,#ffffff05)),var(--glass-fill,#04040438);--card-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-raised-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);--card-blur:blur(24px) saturate(140%)}
 .bb :is(.bd-box,.mo-row,.mo-box,.logo-rules){background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);border-radius:0;color:var(--text-primary)}
 .bb[data-theme=bentley] .col-panel-light{background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;color:var(--text-primary)}

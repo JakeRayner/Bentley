@@ -28,11 +28,29 @@ export function WBtn({ kind = 'secondary', small, block, children, ...rest }) {
 //   min: the narrowest the part's desktop layout holds (1024 unless given). On a narrower page the stage scrolls sideways.
 // scroll: the part is a fixed 1440 design, wider than the page, so the stage scrolls sideways within itself.
 // dark: the part is drawn on black in both themes.
+// 16 Dec 21:30 (Jake): web components never scroll sideways. The stage fits the page width, margins included:
+// when the part's design width is wider than the stage, the whole part is shown smaller (CSS zoom, so layout follows).
 export function Stage({ shellLight, fill, min, scroll, dark, children }) {
+  const ref = React.useRef(null), inner = React.useRef(null)
+  const [z, setZ] = React.useState(1)
+  React.useLayoutEffect(() => {
+    const st = ref.current, el = inner.current
+    if (!st || !el) return undefined
+    const fit = () => {
+      el.style.zoom = 1
+      const cs = getComputedStyle(st), avail = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      const need = el.scrollWidth
+      const k = need > avail + 1 ? Math.max(.2, avail / need) : 1
+      el.style.zoom = k; setZ(k)
+    }
+    fit()
+    const ro = new ResizeObserver(fit); ro.observe(st)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <div className={'bd-stage wc-r' + (fill ? ' wc-fill' : '') + (scroll ? ' wc-scroll' : '')} data-theme={dark || shellLight === false ? 'bentley' : 'daylight'}
-      style={fill && min ? { '--wc-min': min + 'px' } : undefined}>
-      {children}
+    <div ref={ref} className={'bd-stage wc-r wc-fit' + (fill ? ' wc-fill' : '') + (scroll ? ' wc-scroll' : '')} data-theme={dark || shellLight === false ? 'bentley' : 'daylight'}
+      style={fill && min ? { '--wc-min': min + 'px' } : undefined} data-zoom={z < 1 ? z.toFixed(2) : undefined}>
+      <div ref={inner} className="wc-fit-in">{children}</div>
     </div>
   )
 }

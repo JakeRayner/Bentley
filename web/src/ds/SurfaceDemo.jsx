@@ -11,10 +11,11 @@ import { Icon } from '../icons.jsx'
 import { PARTS as ICC } from './InCarComponents.jsx'
 import { Field, ROWS } from './Inputs.jsx'
 import { useTabLine, TabLine } from './Controls.kit.jsx'
-import { Tone, Ambient } from './CutLight.kit.jsx'
+import { Widget as NewWidget } from './Widgets.jsx'
 
-const W = id => ICC.find(p => p.id === id)
-const Widget = ({ id, light }) => { const p = W(id); return p ? <div className="sfd-w pp-ex"><p.Render shellLight={light} exp="car" /></div> : null }
+// 16 Dec 21:30: the examples use the new widget library (Widgets.jsx, Figma 712:1525 light, Jake's dark widgets)
+const NEWW = { 'widget-media': ['Now playing', 'M'], 'widget-navigation': ['Navigation', 'M'], 'widget-weather': ['Weather at destination', 'S'], 'widget-assistant': ['Ask Bentley', 'M'], 'widget-agenda': ['Next appointment', 'M'], 'widget-drive-mode': ['Curation mood', 'M'], 'widget-calls': ['Favourites', 'M'], 'widget-range': ['Range and charge', 'M'], 'widget-climate': ['Climate', 'M'], 'widget-charging': ['Charging', 'M'], 'widget-energy': ['Trip energy', 'M'], 'widget-seats': ['Massage', 'S'] }
+const Widget = ({ id, light, flat, mood }) => { const w = NEWW[id]; return w ? <div className="sfd-w"><NewWidget name={w[0]} size={w[1]} theme={light ? 'light' : flat ? 'dark' : 'glass'} mood={light ? 'bentley' : mood} /></div> : null }
 const row = kind => ROWS.find(r => r.kind === kind)
 
 // One card per surface: the white card, the dark tile (the same tile as the widgets), the glass block.
@@ -105,18 +106,19 @@ const C2 = ['widget-agenda', 'widget-drive-mode']
 const C3 = ['widget-calls']
 const C4 = ['widget-range', 'widget-climate', 'widget-charging', 'widget-energy', 'widget-seats']
 export default function SurfaceDemo({ surface, mode = 'bentley' }) {
-  const glass = surface === 'glass', light = surface === 'white'
+  const glass = surface === 'glass', light = surface === 'white', flat = surface === 'black'
   // Light draws the brand controls; Black and Glass draw the vehicle's, the same ones the car uses
-  const ctl = light ? 'ctl-stage ctl-brand inp-stage inp-brand' : 'ctl-stage ctl-car inp-stage inp-car hmi-stage' + (glass ? ' sys-glass' : '')
+  const ctl = light ? 'ctl-stage ctl-brand inp-stage inp-brand' : 'ctl-stage ctl-car inp-stage inp-car hmi-stage' + ''
   // the control columns carry their own data-theme, so Glass is set on them too (or their cards fall back to the Black card)
   const grid = (
-    <div className={'sfd-grid' + (glass ? ' sys-glass' : '')} data-theme={light ? 'daylight' : 'bentley'}>
-      <div className="sfd-col">{C1.map(id => <Widget key={id} id={id} light={light} />)}</div>
-      <div className={'sfd-col ' + ctl} data-theme={light ? 'daylight' : 'bentley'}><Controls part="a" car={!light} />{C2.map(id => <Widget key={id} id={id} light={light} />)}</div>
-      <div className={'sfd-col ' + ctl} data-theme={light ? 'daylight' : 'bentley'}><Controls part="b" car={!light} />{C3.map(id => <Widget key={id} id={id} light={light} />)}</div>
-      <div className="sfd-col">{C4.map(id => <Widget key={id} id={id} light={light} />)}</div>
+    <div className={'sfd-grid' + ''} data-theme={light ? 'daylight' : 'bentley'}>
+      <div className="sfd-col">{C1.map(id => <Widget key={id} id={id} light={light} flat={flat} mood={mode} />)}</div>
+      <div className={'sfd-col ' + ctl} data-theme={light ? 'daylight' : 'bentley'}><Controls part="a" car={!light} />{C2.map(id => <Widget key={id} id={id} light={light} flat={flat} mood={mode} />)}</div>
+      <div className={'sfd-col ' + ctl} data-theme={light ? 'daylight' : 'bentley'}><Controls part="b" car={!light} />{C3.map(id => <Widget key={id} id={id} light={light} flat={flat} mood={mode} />)}</div>
+      <div className="sfd-col">{C4.map(id => <Widget key={id} id={id} light={light} flat={flat} mood={mode} />)}</div>
     </div>
   )
   // drawn at real size, never scaled: every outline stays a true 1 px. The columns wrap to fit the page.
-  return glass ? <Tone dark mode={mode} className="sfd sfd-glass"><Ambient className="sfd-amb">{grid}</Ambient></Tone> : <div className={'sfd sfd-' + surface} data-theme={light ? 'daylight' : 'bentley'}>{grid}</div>
+  // Dark: the infotainment background (plates.css .sfd-glass) and the dark cards; Reduce transparency: flat
+  return <div className={'sfd sfd-' + surface + (flat ? ' rt-flat' : '')} data-theme={light ? 'daylight' : 'bentley'}>{grid}</div>
 }

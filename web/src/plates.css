@@ -1,12 +1,16 @@
-/* 16 Dec, late. Light mode: the main content area is Heritage White, so white cards and examples read against it;
-   the sidebar stays white. Dark (glass): examples and screens sit on Jake's glass plates, car or app, cover. */
-.bb[data-theme^=daylight] main{background:var(--c-core-heritage-white,#dcd8c0)}
-.bb[data-theme^=daylight] .pager{border-top-color:rgb(4 4 4/.16)}
-.bb.sys-glass[data-plate=car] .pp-ex>.bd-stage,.bb.sys-glass[data-plate=car] .pp-ex>.bd>.bd-stage,.bb.sys-glass[data-plate=car] .pp-ex.pp-car>.bd-stage,.bb.sys-glass[data-plate=car] .pp-ex>.col-set,.bb.sys-glass .cx-stage,.bb.sys-glass .sfd-glass{background:#040404 url(/ds/plates/glass-car.jpg) center/cover no-repeat}
-.bb.sys-glass[data-plate=app] .pp-ex>.bd-stage,.bb.sys-glass[data-plate=app] .pp-ex>.bd>.bd-stage,.bb.sys-glass .ax-screen{background:#040404 url(/ds/plates/glass-app.jpg) center/cover no-repeat}
-.bb.sys-glass .wg-lib.wg-stage-glass{background:#040404 url(/ds/plates/glass-car.jpg) center/cover no-repeat}
-.bb.sys-glass .wg-lib.wg-stage-glass.wg-plat-app{background-image:url(/ds/plates/glass-app.jpg);background-size:cover}
-.bb.sys-glass .wg-lib.wg-stage-glass .wg-lights{display:none}
+/* 16 Dec, 21:30 (Jake). Light: the page is white; Heritage 50 only where white cards need to show (Surfaces).
+   Foundations and Core components show their examples with no box. Dark: the dark infotainment background
+   (Figma 1038:204409, Torcal / Light background) behind the page and every example; the car stage
+   (Figma 1038:204097 Scene) only behind the car render. Cards are Jake's dark widget style (the glass tokens). */
+.bb[data-theme^=daylight] main{background:#fff}
+.bb[data-theme^=daylight][data-route="/foundations/surfaces"] main{background:var(--c-core-heritage-50,#fbfaf5)}
+.bb[data-theme^=daylight][data-plain] main :is(.bd-box,.mo-row,.mo-box,.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage){background:transparent!important;box-shadow:none!important}
+.bb[data-theme^=daylight][data-plain] main :is(.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage){padding-left:0;padding-right:0}
+.bb.dk main{background:#040404 url(/ds/dark/menu-bg.jpg) center top/cover no-repeat fixed}
+.bb.dk .bb-haze{display:none}
+.bb.dk :is(.mc-stage,.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage,.pp-ex.pp-car>.bd-stage,.pp-ex>.col-set,.cx-stage,.sfd-glass,.ax-screen,.wg-lib.wg-stage-glass){background:#040404 url(/ds/dark/menu-bg.jpg) center top/cover no-repeat}
+.bb.dk[data-route="/components/in-car/car-render"] :is(.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage,.pp-ex.pp-car>.bd-stage){background-image:url(/ds/dark/car-stage.jpg)}
+.bb.dk .wg-lib.wg-stage-glass .wg-lights{display:none}
 /* light panels inside a Dark (glass) page keep black ink: the glass skin's --g-ink resolves per subtree */
 .sys-glass [data-theme^=daylight]{--g-ink:var(--text-primary)}
 /* contrast fixes (16 Dec, late): text is black or white, never grey; status colour moves to the dot */
@@ -14,6 +18,18 @@
 .app-remote.active .app-remote-t i{background:var(--status-success)}
 .app-remote.error .app-remote-t i{background:var(--status-error)}
 [data-theme^=daylight] .tp-home-search{color:var(--c-core-black)}
-.bb.sys-glass .ax-screen :is(.app-info,.app-range,.app-doors,.app-remote,.app-note){background-color:rgb(4 4 4/.35)!important}
+.bb.dk .ax-screen :is(.app-info,.app-range,.app-doors,.app-remote,.app-note){background-color:rgb(4 4 4/.35)!important}
 /* white example containers on the Heritage White page */
 .bb[data-theme^=daylight] main :is(.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage){background-color:#fff}
+/* wide examples never clip at the margin (16 Dec 21:30): they scroll edge to edge, from the menu to the right edge,
+   and start lined up with the page title */
+.bb main .bd-scroll,.bb main .pp-ex{margin-left:-56px;margin-right:-56px;padding-left:56px;padding-right:56px;max-width:none}
+.bb main .pp-ex{overflow-x:auto;box-sizing:border-box}
+.bb main .pp-ex>.bd-stage:not(.wc-fit),.bb main .pp-ex>.bd>.bd-stage:not(.wc-fit){max-width:none;overflow:visible}
+@media (max-width:900px){.bb main .bd-scroll,.bb main .pp-ex{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+/* Surfaces, Dark examples (16 Dec 21:30): the infotainment background and the dark card, in either page mode */
+.sfd-glass,.sf-dk{background:#040404 url(/ds/dark/menu-bg.jpg) center top/cover no-repeat}
+.sfd-black{background:#040404}
+.sf-dk{position:relative;display:grid;place-items:center}
+.sf-dk-card{width:62%;height:56%;background:linear-gradient(180deg,#ffffff13,#ffffff05),#04040438;box-shadow:inset 0 1px 0 #ffffff24,0 20px 60px -15px #04040473;-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+.sf-dk-card.is-raised{background:linear-gradient(180deg,#ffffff13,#ffffff05),#0404047a}
