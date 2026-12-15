@@ -25,3 +25,17 @@ Cloned from existing library widgets, same structure.
 - Charging car 996:99257 (dup of 945:18288), slab and cable toned to Bentley mode white; widgets Charging stop M, Charge limit S, Scheduled S, Charging S; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=996-99257
 - Charging app 996:99470 (dup of 946:16338): Charging M, Charge limit M, Scheduled charging M; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=996-99470
 - Charging app, scrolled 996:99622: Scheduled charging M, Charging stop M, Stop charging; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=996-99622
+
+## Slide 18: customise controls, section 998:11329
+- Customise controls 998:11330: car with rings and remove badges, Done, ring library (10 options with switches) below the crease; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-11330
+
+## Slide 19: rest states, section 998:26707
+- Rest, car in mode light 998:26708 (dup of 854:188939, no controls); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-26708
+- Rest, clock and photo 998:26894 (dup of 810:7001); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-26894
+- Rest, time only 998:27034 (black, large time); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-27034
+
+## Slide 20: full views in glass, section 998:39432
+- Media, now playing 998:39433; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-39433
+- Navigation, map 998:39669; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-39669
+- CarPlay, glass 998:39888 (dup of 604:36904 from 1 Car, glass background and cards); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-39888
+- Top tabs on all three: Navigation, Media, CarPlay (Torcal / Tabs)
