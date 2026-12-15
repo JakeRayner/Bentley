@@ -39,3 +39,17 @@ Cloned from existing library widgets, same structure.
 - Navigation, map 998:39669; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-39669
 - CarPlay, glass 998:39888 (dup of 604:36904 from 1 Car, glass background and cards); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-39888
 - Top tabs on all three: Navigation, Media, CarPlay (Torcal / Tabs)
+
+## Slide 22: send to car and drive mode, section 998:45861
+- App, send to car 998:45862 (dup of 717:3120, share sheet "Send to Torcal", The Pig, Brockenhurst); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-45862
+- Car home, sent destination first 998:45963 (dup of 854:188939, Navigation M first, toast "Sent from your iPhone"); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-45963
+- Drive mode, Comfort 998:46148 (dup of 716:2425); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-46148
+- Drive mode, Sport 998:46169 (dup of 716:2659); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-46169
+
+## Slide 24: sunroof, section 998:65098 (PROPOSAL)
+- Sunroof, car 998:65099 (dup of 733:4983): rings Tilt, Open, Close, Frosted glass; panel with Position and Glass segmented controls; car kept above the crease; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-65099
+- Sunroof, app 998:65287 (dup of 789:6886); https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-65287
+
+## Slide 25: app splash, section 998:66926
+- App splash, iPhone 998:66927; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-66927
+- App splash, Android 998:66933; https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=998-66933
