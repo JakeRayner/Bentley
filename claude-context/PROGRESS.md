@@ -14,6 +14,8 @@ Never move frames between pages. Clone to the target, verify, leave the original
 - C (repo and site), commit b50e20e: theme roles Light / Glass / Dark (Dark = flat accessible, Reduce Transparency fallback, app follows the phone) across tokens, code, site, docs and CLAUDE.md (old lines marked "Superseded 16 Dec"); glass tokens matched to the widget library; widget library page; motion tokens (slow 560); Bentley glass vs iOS glass page; Part 2 materials as Proposal; docs/brand-book-rules.md and docs/brand-book-audit.md (11 fixes). check.py pass (0 contrast fails), ds-audit.py pass (0), site/dist offline (no http URLs).
   Open from C: in-car widget titles in Figma are still block capitals; tokens/build_tokens.py has #000000 in three Figma-bound places; the global skill copy in ~/.claude/skills could not be updated (permission).
 
+- C (Figma web), commit c320b61: 14 web component sets on the Design System page (Hero, Section Intro, Today flat green, Feature Split, Banner, Model, Technical Detail, Curation Engine with Mode, Header, Footer, configurator Step Bar, Option Tiles, Summary Panel, Car View), Theme x Breakpoint, bound to Mode variables. Design System page components 1,645 to 1,755, sets 225 to 239. WEB SCREENS (16 Dec) 1000:11724: Torcal page Desktop 1000:11725 and Mobile 1000:12239, today with flat green 1000:12523, Curation four modes (Glass and Light), configurator paint step Light and Glass, Desktop and Mobile. Reviewed: good.
+
 ## Doing (parallel agents, each writes its own progress file)
 - Design system repo + site (section 5): design-system/, site/, docs/brand-book-rules.md, brand-book-audit.md. Agent A.
 - Web components (Design System page, "Web" boards) + WEB SCREENS (16 Dec) page: PROGRESS-WEB.md.
