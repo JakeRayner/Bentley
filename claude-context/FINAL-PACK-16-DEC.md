@@ -10,7 +10,7 @@ Three parts: (1) today's to-do list, (2) the script cut to 15:00, (3) the design
 - [ ] Read the script below aloud once, with a timer, demos included. Mark anything that trips you up.
 
 ## 1pm to 3pm
-- [ ] Shoot your materials: leather, wood, wool and any cut glass, close up, in soft side light, on black and on white. 20 minutes. Drop them into `assets/glass-capture/` in the repo and tell Claude Code.
+- [ ] Materials come from public images online (principle only), credited. No AI imagery.
 - [ ] Review what Claude Code has built. Pick the screens. Kill anything that isn't on the design list.
 
 ## 3pm to 6pm
@@ -133,7 +133,7 @@ Bentley has already proved this. For the Torcal's display graphics, the team wor
 
 I'd make that a process. Develop the physical surfaces with the people who make the cabin materials. Capture them: light them, photograph them, film them. Turn them into digital materials in the design system. Then build the UI on top, in the car and the app.
 
-And authentic doesn't have to mean busy. It can be as simple as photographing wool, leather or wood, and abstracting it into a surface quiet enough to sit behind the UI, but real. [SAY if true: "I did a small version myself, these are my photos."]
+And authentic doesn't have to mean busy. It can be as simple as photographing wool, leather or wood, and abstracting it into a surface quiet enough to sit behind the UI, but real.
 
 ## 12. The new direction, live (12:30, 1:15)
 Here's what that looks like: the car home and the app home, the same widgets and the same car, on captured surfaces, in light and glass. The motion is the same on both, and text passes accessibility contrast, including the app in daylight.
@@ -172,7 +172,7 @@ In script order. MUST = needed for the script above. NICE = only if time allows.
 - MUST 11. Divider: two routes, the new standard (light and glass, authentic surfaces).
 - MUST 12. Your mood boards and the exploration board, including a flat direction.
 - MUST 13. Three app options side by side.
-- MUST 14. Physical to digital: real material, then the abstracted surface, then the UI on it. Crystal (Torcal, credited), plus leather, wood and wool from your own photos.
+- MUST 14. Physical to digital: real material, then the abstracted surface, then the UI on it. Crystal (Torcal, credited), plus leather, wood and wool from public photos (Bentley Media cabin shots or free stock such as Unsplash), credited on the slide.
 - MUST 15. New direction screens: car home and app home on captured surfaces, light and glass, iOS and Android, contrast annotated, Ask Bentley orb (labelled as a stand-in).
 - MUST 16. Sign-off flow diagram.
 - NICE 17. Glass vs flat vs material comparison board.
