@@ -1,5 +1,8 @@
 # Handover: Bentley Senior UX Designer assessment
 
+> **Latest (15 Dec 2026):** for the presentation and script, read `claude-context/SCRIPT-HANDOVER.md` first. It supersedes the dates and deck notes below. Jake's standing preferences are in `claude-context/memory/` (the `bentley-*.md` files are the newest).
+
+
 For a Claude Code session on another account picking this project up. Written 30 Nov 2026.
 
 ## Read first

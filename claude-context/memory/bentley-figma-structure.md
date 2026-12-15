@@ -1,0 +1,37 @@
+---
+name: bentley-figma-structure
+description: "BY-26 Figma structure: design system = page FINAL Design System 735:112575 (rebuilt 14 Dec to match the site; old page 0:1 deleted), then NEW DESIGNS, EXAMPLES, 1 Car / 2 App / 3 Web, Crystal Style, review, research, archive"
+metadata:
+  type: project
+---
+
+Jake restructured the Bentley Figma file (BY-26, b1439ZjOEc1e7kGeahpbtl) on 10 Dec 2026 because he was "really lost in this Figma file". Keep to this structure; do not add new pages without asking.
+
+- **Design System** (one page, page id 0:1): brand book plus car elements combined, matching the website. Rows: Foundations, Components, In-Car Versions.
+- **1 Car, 2 App, 3 Web and Configurator**: every screen. Left column "Today, Built From The Design System", right column "New Ideas". Section names end "(design system N%)".
+- **4 Watch, Widgets and Other Devices**: Apple Watch, iPhone widgets, Vision Pro, CarPlay, Wear OS, home displays (page id 531:109546). A design system components page for these is still to be added.
+- **5 Crystal Style**: the future glass / crystal components and screens (the assessment's free concept).
+- On pages 1 to 3 the left column is now "Now, Design System Applied" and holds only the canonical current screens; repeated mode and theme variations and earlier concept sets were moved to Archive on 10 Dec because Jake said there were too many near-identical designs. New ideas should be a few clearly different options (hero live home, widget home, environment home that changes with the drive mode, parking cameras, CarPlay).
+- Then dividers: ALSO TO REVIEW (Review Map, Presentation deck, Exports), RESEARCH, ARCHIVE. Pages named "zz empty, safe to delete" are emptied shells.
+
+**Why:** two design system pages and scattered screens pages made the file unreadable to him; he wants one design system and to see which screens are built from it.
+**How to apply:** new design system work goes on the Design System page; new screens go into the matching column on pages 1 to 3 or 4; look pages and nodes up by id, not by name. Full move log: ~/Bentley-private/figma-reorganisation-10-dec.md. Related: [[bentley-assessment]], [[bentley-ds-site-rules]].
+
+11 Dec: page `6 Concepts, New Theme` (621:17659) added after 5 Crystal Style: ten free concept sections (621:17660 to 621:17669), each with Car landing, App landing and a second car state. Deliberately outside the design system (black, frosted glass, Bentley fonts). Jake called the earlier widget dashboard "terrible, so busy": car landings need one focal point, driving-first.
+
+14 Dec: page "9 Design System, as on the web" (688:17904) mirrors the site menu (Foundations, Components, In-Car, App, Web), one Light + Dark board pair per site page, built from instances of the page 0:1 masters (theme modes daylight 3:5 / bentley 3:1, radius Torcal 101:0 for in-car). Rebuild it with scratchpad figma/mirror-builder.js logic when pages change. Ambient light archived.
+
+14 Dec (evening): page "10 Examples, from the site" (736:4487) = the site's example designs as editable plain layers (35 frames: Car, App, Website). Made with scratchpad tools/freeze.mjs (Playwright freeze: inline computed styles, pseudo elements made real, images to data URIs, dash-trick arcs to paths, W=4084 so car screens are native size) then html_to_figma (cssSelector .cap, up to 20 per POST, frames land on whichever page is open, here Page 28), then fig/post.js via use_figma (detach bound variables to raw values, clear modes, re-set text so it lays out in Bentley, rename, move). Radial gradients arrive with the wrong centre: reset gradientTransform by hand.
+
+**14 Dec (night), supersedes the Design System notes above:** Jake asked for the Figma design system to be rebuilt to match the site one to one and the old one nuked ("make it simple"). Now:
+- Design system = page "FINAL Design System" 735:112575, site menu order (Foundations, Components, Vehicle Components In-Car and App, Brand Components, Examples). Boards `Section / Page / Mode`; 118 component sets named as the site with prefix `In-Car /`, `App /`, `Web /` and the mode as the last part (one set per mode, not variable-driven).
+- Variables: only Colour, Mode (Light / Dark / Glass), Spacing, Radius. Text styles `Web/`, `App/`, `In-Car/`. Effect styles `Card/White|Black|Glass` (+ raised). "zz Old, ..." collections are hidden leftovers the NEW DESIGNS screens are still bound to: never use them.
+- Old page 0:1 and page 9 (688:17904) are deleted. 21 old masters still used by NEW DESIGNS sit on "Old masters, still used by NEW DESIGNS" 806:25657. Jake's page order at the top: NEW DESIGNS 694:82724 (BY DESIGN's), EXAMPLES 736:4487 (his hand edits, plain layers), FINAL Design System.
+- Built by capturing the site: repo `scripts/figma-capture/` (freeze-labelled.mjs marks specimens and icons via aria-label, process.js turns them into component sets and library icon instances). Rules: `design-system/DESIGN-SYSTEM.md` section 6.
+- Wrap lesson: component text must be auto width when one line, or instance overrides wrap at the old word width (Jake's standing complaint). Judge wrap by measuring nodes; the screenshot preview has no Bentley font.
+
+**15 Dec (round 2):** Jake's feedback on the first rebuild, all now rules: no grid layouts (auto layout H/V, grouped and spaced), clipping off unless it crops a picture / rounds a device / holds a glow, no containers inside containers, components must be real and nested (a switch in a row is an instance of Switch), buttons and inputs 390 wide, icon buttons live in the one Buttons set (icon and text, icon 390, icon square), every web slice has Desktop and Mobile, examples are built from the components as the in-situ check. Pipeline v3 in repo `scripts/figma-capture/` (freeze3 marks specimens §c, nested parts §n, example parts §e; process3, link3, layout3). Gotchas: Figma prefixes layer names with the role ("Navigation - §c|..."), fix a site fault at the source then re-capture, run in-car pages wide so nothing is scaled, check a few boards by eye after every pass.
+
+**15 Dec 2026 (round 3):** FINAL Design System page rebuilt again from the site: 218 boards, 217 sets, 1,578 components; every earlier node id on that page is dead, find parts by name. Every frame must hug width and height (Jake checks this first): after any capture run the hug pass, then check that no board is wider than its content. New sets: App / iOS Glass, Brand / Slice, Nav Bar "Status Only". Jake's rules from this round: never recolour a component inside an instance (use the Light / Dark / Glass variant), scale a component (rescale) instead of resizing it, leave his manual Figma edits alone and align the site to them. Capture scripts v4 live in the repo at scripts/figma-capture.
+
+**15 Dec 2026, Jake on the Surfaces board ("use your brain"):** never wrap a page or section in one component set, and never leave a component or variant named with a number: name it what it is (Energy, Charging stop, Settings, Modal, Media). White, Black and Glass are separate components. Examples are built from instances of the real components, not captured layers. After any automated pass, look for numbered variants and page-sized sets before handing over. Surfaces board 858:4206 is now built natively (sections White 904:13397, Black 904:13823, Glass 904:14259): do not recapture it. Also: never scale components on the site (outlines went to half pixels); draw at real size and let columns wrap.
