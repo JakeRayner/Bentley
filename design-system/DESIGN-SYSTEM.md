@@ -75,6 +75,8 @@ Glass rules: light bleeds through every block, so there is always some transpare
 - **The website does not switch mode.** Each slice of a page picks one of the three themes, Light, Dark or Glass, so one page can carry all three. A slice with a glass card over an image takes the solid button.
 - **Everything used in a screen lives in the system.** No private one-off components. If a part is missing, add it to the system first (Figma master and a page on the site), then use it.
 
+- **Never scaled.** Examples and specimens are drawn at real size. A page never shrinks a component with a transform: a 1 px outline must land on a whole pixel. The Surfaces examples are columns of 520 that wrap to fit the page, and they use each component at its own size (no local restyling; a part only takes the width of its cell).
+
 ## 5. Site structure
 
 Foundations (Colour, Surfaces, Typography, Layout and Frames, Motion, Icon Library, Logos, Imagery, Drive Modes), Components (the shared set), Vehicle Components (In-Car, App), Brand Components (Website and Configurator), Examples (In-Car, App, Website).
@@ -93,6 +95,10 @@ One page, "FINAL Design System" (735:112575). It matches the site one to one: sa
 - **Icons and logos:** the Icon Library and Logos boards on the same page. Every icon in a component is an instance of a library icon.
 - **Examples** are built from component instances. A part stays plain layers only where the screen draws it differently from its component; that is a finding to fix on the site, not to hide.
 - **Layout:** auto layout, horizontal or vertical, with parts grouped and spaced. No grid layouts. Clipping is off, except where it crops a picture, rounds a device screen or holds a light effect inside its stage.
+- **Names say what the thing is.** A component or variant is never a number. Tabs are `Selected=Tab 1`, telltales carry their name (`Turn signal left`), the mode selector is `Mode=Sport`. If a part has no name on the site, name it on the site first.
+- **A page is not a component.** Documentation sections (Typography, Layout and Frames, Motion, Imagery, Drive Modes) are plain named frames. Only real parts are components, one per thing and per mode, never one set that wraps a page.
+- **Surfaces board:** per surface (White, Black, Glass) the components `Surfaces / Background`, `Card`, `Card Raised`, and the example cards `Surfaces / Modal`, `Quick Settings`, `Settings`, `Form`. The example is four columns of 520, built from instances: widgets from In-Car / Widgets, controls from Components. On a glass card the buttons are the Dark set (no glass on glass).
+- **Components stretch.** Inputs, cells, buttons and the segmented control keep their designed width as the default and fill a wider cell when placed in one. The Segmented Control is three instances of its own Segment.
 - **Hug:** every frame hugs what is in it, width and height. The only fixed sizes are a component's own designed size (a 390 button, an input, a device screen), table cells (so columns line up) and picture crops.
 - **Nesting:** a part used inside another part is an instance of the real component (a switch in a row goes back to the Switch).
 - **Text in components** is auto width when it is one line, so changing the words never wraps at the old width.

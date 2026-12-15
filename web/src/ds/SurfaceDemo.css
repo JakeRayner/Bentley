@@ -1,15 +1,14 @@
 /* Surfaces, Examples: a screen of design system components on White, Black and Glass.
-   Laid out at 2264 px wide and drawn smaller to fit the page (SurfaceDemo.jsx). */
-.sfd-fit{position:relative;width:100%;overflow:hidden}
-.sfd-canvas{position:absolute;left:0;top:0;transform-origin:0 0}
-.sfd{position:relative;overflow:hidden;padding:40px;color:var(--text-primary)}
+   Drawn at real size, never scaled, so every outline is a true 1 px. Four columns of 520 (the widget width) that wrap to fit the page.
+   Every part is the design system component at its own size: nothing is restyled here, parts only take the width of their cell. */
+.sfd{position:relative;overflow:hidden;padding:40px 16px;color:var(--text-primary)}
 .sfd-white{background:#ffffff;box-shadow:inset 0 0 0 1px rgb(4 4 4/.06)}
 .sfd-black{background:#040404}
 .sfd-glass{padding:0;background:#050505}
-.sfd-amb{padding:40px;--cl-base:#050505}
-.sfd-grid{display:grid;grid-template-columns:repeat(4,528px);gap:24px;align-items:start;justify-content:space-between;color:var(--text-primary)}
-.sfd-col{display:grid;gap:24px;min-width:0;align-content:start}
-.sfd .sfd-col.ctl-stage{background:none!important;padding:0!important;width:auto;box-shadow:none!important;overflow:visible}
+.sfd-amb{padding:40px 16px;--cl-base:#050505}
+.sfd-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:center;color:var(--text-primary)}
+.sfd-col{display:grid;gap:24px;flex:none;width:520px;max-width:100%;min-width:0;align-content:start}
+.sfd .sfd-col.ctl-stage{background:none!important;padding:0!important;width:520px;box-shadow:none!important;overflow:visible}
 /* widgets: the design system widget, drawn without its specimen stage */
 .sfd .pp-ex.sfd-w{background:none!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
 .sfd .sfd-w.pp-ex>.bd-stage{background:none!important;padding:0!important;box-shadow:none!important;min-height:0!important}
@@ -30,15 +29,14 @@
 .sfd-list{display:grid;gap:12px;min-width:0}
 .sfd-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sfd .ctl-ex-row,.sfd .ctl-cell{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
-.sfd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sfd-cards .ctl-card{width:auto;min-width:0;height:168px;padding:12px;font-size:15px;line-height:20px}
+.sfd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sfd-cards .ctl-card{width:auto;min-width:0}
 .sfd-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .sfd-inputs{display:grid;gap:16px}
 .sfd-inputs .inp-wrap{width:100%;max-width:none}
 .sfd .ctl-segs{display:flex;width:100%}
-.sfd .ctl-segs .ctl-seg{flex:1;min-width:0!important;padding-left:8px!important;padding-right:8px!important}
+.sfd .ctl-segs .ctl-seg{flex:1;width:auto;min-width:0}
 .sfd .ctl-tabs{width:100%}
-.sfd .ctl-tab{padding-left:16px;padding-right:16px}
 .sf-ex{margin:40px 0 12px}
 .sf-bar{margin-bottom:16px}
 .sfd .sfd-grid{background:none!important}

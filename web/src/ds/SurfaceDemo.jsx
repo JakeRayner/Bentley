@@ -2,7 +2,7 @@
 // light and dark themes on their background and cards; Glass is black, lit by the drive mode, with every card
 // and control in glass (solid/glass-system.css). Everything here is a design system component: widgets,
 // buttons, tabs, segmented control, switches, cells, toggle cards, radios, checkboxes and inputs.
-import React, { useState, useId, useRef, useLayoutEffect } from 'react'
+import React, { useState, useId } from 'react'
 import './Controls.css'
 import './Inputs.css'
 import './InCarComponents.css'
@@ -29,7 +29,7 @@ function Controls({ part, car }) {
   const [seg, setSeg] = useState(2)
   const [sw, setSw] = useState([true, false, true])
   const [cell, setCell] = useState(0)
-  const [cards, setCards] = useState([true, false, false])
+  const [cards, setCards] = useState([true, false])
   const [radio, setRadio] = useState(0)
   const [chk, setChk] = useState([true, false])
   if (part === 'a') return (
@@ -45,7 +45,7 @@ function Controls({ part, car }) {
       </Card>
       <Card title="Quick settings">
         <div className="sfd-cards">
-          {[['gauge', 'Speed warning'], ['wifi', 'Wi-Fi hotspot'], ['seatHeat', 'Seat heating']].map(([ic, l], i) => (
+          {[['gauge', 'Speed warning'], ['wifi', 'Wi-Fi hotspot']].map(([ic, l], i) => (
             <button key={l} type="button" role="switch" className="ctl-card centred" aria-checked={cards[i]} onClick={() => setCards(s => s.map((x, n) => (n === i ? !x : x)))}>
               <span className="ctl-card-i"><Icon name={ic} size={32} /></span><span className="ctl-sw" data-on={cards[i]} /><span className="ctl-card-l">{l}</span>
             </button>
@@ -99,21 +99,13 @@ function Controls({ part, car }) {
   )
 }
 
-// twelve widgets, spread so the four columns end near the same line
+// twelve widgets in four columns of 520; the columns wrap when the page is narrower
 const C1 = ['widget-media', 'widget-navigation', 'widget-weather', 'widget-assistant']
 const C2 = ['widget-agenda', 'widget-drive-mode']
 const C3 = ['widget-calls']
 const C4 = ['widget-range', 'widget-climate', 'widget-charging', 'widget-energy', 'widget-seats']
-const CANVAS = 2264 // the examples are laid out at this width (every widget at its real size), then drawn smaller to fit the page
-
 export default function SurfaceDemo({ surface, mode = 'bentley' }) {
   const glass = surface === 'glass', light = surface === 'white'
-  const outer = useRef(null), inner = useRef(null)
-  const [k, setK] = useState(.6), [h, setH] = useState(0)
-  useLayoutEffect(() => {
-    const fit = () => { if (outer.current && inner.current) { setK(Math.min(1, outer.current.clientWidth / CANVAS)); setH(inner.current.offsetHeight) } }
-    fit(); const ro = new ResizeObserver(fit); ro.observe(outer.current); ro.observe(inner.current); return () => ro.disconnect()
-  }, [])
   // Light draws the brand controls; Black and Glass draw the vehicle's, the same ones the car uses
   const ctl = light ? 'ctl-stage ctl-brand inp-stage inp-brand' : 'ctl-stage ctl-car inp-stage inp-car hmi-stage'
   const grid = (
@@ -124,6 +116,6 @@ export default function SurfaceDemo({ surface, mode = 'bentley' }) {
       <div className="sfd-col">{C4.map(id => <Widget key={id} id={id} light={light} />)}</div>
     </div>
   )
-  const body = <div ref={inner} className="sfd-canvas" style={{ width: CANVAS, transform: `scale(${k})` }}>{glass ? <Tone dark mode={mode} className="sfd sfd-glass"><Ambient className="sfd-amb">{grid}</Ambient></Tone> : <div className={'sfd sfd-' + surface} data-theme={light ? 'daylight' : 'bentley'}>{grid}</div>}</div>
-  return <div ref={outer} className="sfd-fit" style={{ height: h * k }}>{body}</div>
+  // drawn at real size, never scaled: every outline stays a true 1 px. The columns wrap to fit the page.
+  return glass ? <Tone dark mode={mode} className="sfd sfd-glass"><Ambient className="sfd-amb">{grid}</Ambient></Tone> : <div className={'sfd sfd-' + surface} data-theme={light ? 'daylight' : 'bentley'}>{grid}</div>
 }
