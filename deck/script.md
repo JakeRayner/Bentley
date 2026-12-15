@@ -1,14 +1,14 @@
-# The script: draft 4, 14 Dec
+# The script: draft 5, 15 Dec
 
 Written to be spoken. About 15 minutes with the demos inside the time. The same words are the speaker notes in the deck (press N). Source: `web/src/deck-script.js`.
 
-## Slide 1: A design system for the Torcal
+## Slide 1: Bentley Design System
 
 Starts at 0:00, runs 0:30.
 
 Thanks for having me back. Before I start, a bit of context.
 
-When I was at Bentley, there was always a tussle between the brand playbook and the in-car UI. They were pulling in different directions.
+When I was at Bentley back in 2018-21, when I created the first UX Playbook, there was always a tussle between the brand playbook and the in-car UI. They were pulling in different directions.
 
 This task gave me the chance to work out how I’d close that gap, so that’s the story I’m going to walk you through.
 

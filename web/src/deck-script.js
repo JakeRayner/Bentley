@@ -2,10 +2,10 @@
 // `say` is spoken. `demo` is what to show live. `check` is for the owner to confirm before saying it.
 export const SCRIPT = [
   {
-    title: 'A design system for the Torcal', time: '0:30',
+    title: 'Bentley Design System', time: '0:30',
     say: [
       'Thanks for having me back. Before I start, a bit of context.',
-      'When I was at Bentley, there was always a tussle between the brand playbook and the in-car UI. They were pulling in different directions.',
+      'When I was at Bentley back in 2018-21, when I created the first UX Playbook, there was always a tussle between the brand playbook and the in-car UI. They were pulling in different directions.',
       'This task gave me the chance to work out how I’d close that gap, so that’s the story I’m going to walk you through.',
       'It’s in two parts. First the design system and the screens that come from it. Then the future design direction.',
     ],
