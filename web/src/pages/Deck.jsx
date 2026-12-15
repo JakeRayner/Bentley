@@ -11,7 +11,7 @@ import { SCRIPT, SECTIONS, notesFor } from '../deck-script.js'
 // full-bleed instead of the layout below. Stepped slides also take sNNa.jpg and sNNb.jpg (and sNNc, sNNd on slide 38), crossfaded.
 // No rebuild needed: the deck checks which exports exist when it opens. The list of what each slide uses is deck/slide-images.json.
 
-const DIM = { 'bm-torcal-interior': [3840, 2560], 'bm-torcal-dusk': [3840, 2560], 'bm-crystal-light': [3840, 3072], 'bm-crystal-cut': [1920, 1280], 'bm-crystal-hand': [1920, 2880], 'bm-gt-interior': [1920, 1280], 'app-dark': [402, 874], 'app-today': [402, 874], 'bg-inlay': [900, 859], 'car-today': [1300, 1241], 'f-app-ask': [1206, 2622], 'f-app-askdef': [1206, 2622], 'f-app-charge': [1206, 2622], 'f-app-dark': [1248, 2664], 'f-app-doors': [1206, 2622], 'f-app-glass': [1206, 2622], 'f-app-light': [1248, 2664], 'f-app-reply': [1206, 2622], 'f-dash': [2988, 1408], 'f-web-home': [1440, 1800], 'f-web-torcal': [1440, 1800], 'ff-web-dark': [1400, 927], 'ff-web-light': [1400, 927], 'inlay-photo': [1200, 688], 'p-material': [500, 261], 's-home-glass': [2400, 1500], 's-home-light': [2400, 1500], 'sl-app-dark': [804, 1748], 'sl-app-sport': [804, 1748], 'sl-web-dark': [1400, 875], 'w-prepare': [700, 700], 'web-today': [1440, 1222], 'x-concepts': [1600, 1093], 'x-patterns': [1640, 1119], 'f/opt1': [239, 520], 'f/opt3': [239, 520] }
+const DIM = { 'screens/15-kombi': [5760, 1518], 'screens/40-surfaces': [4096, 2669], 'screens/43-a': [1930, 4196], 'screens/43-b': [1930, 4196], 'bm-torcal-interior': [3840, 2560], 'bm-torcal-dusk': [3840, 2560], 'bm-crystal-light': [3840, 3072], 'bm-crystal-cut': [1920, 1280], 'bm-crystal-hand': [1920, 2880], 'bm-gt-interior': [1920, 1280], 'app-dark': [402, 874], 'app-today': [402, 874], 'bg-inlay': [900, 859], 'car-today': [1300, 1241], 'f-app-ask': [1206, 2622], 'f-app-askdef': [1206, 2622], 'f-app-charge': [1206, 2622], 'f-app-dark': [1248, 2664], 'f-app-doors': [1206, 2622], 'f-app-glass': [1206, 2622], 'f-app-light': [1248, 2664], 'f-app-reply': [1206, 2622], 'f-dash': [2988, 1408], 'f-web-home': [1440, 1800], 'f-web-torcal': [1440, 1800], 'ff-web-dark': [1400, 927], 'ff-web-light': [1400, 927], 'inlay-photo': [1200, 688], 'p-material': [500, 261], 's-home-glass': [2400, 1500], 's-home-light': [2400, 1500], 'sl-app-dark': [804, 1748], 'sl-app-sport': [804, 1748], 'sl-web-dark': [1400, 875], 'w-prepare': [700, 700], 'web-today': [1440, 1222], 'x-concepts': [1600, 1093], 'x-patterns': [1640, 1119], 'f/opt1': [239, 520], 'f/opt3': [239, 520] }
 const CAR = 1668 / 1592, PHONE = 402 / 874
 const ar = n => (DIM[n] ? DIM[n][0] / DIM[n][1] : CAR)
 const src = n => (n.includes('/') ? `./deck/${n}.jpg` : `./deck/g/${n}.jpg`)
@@ -171,33 +171,66 @@ const ForumSVG = () => {
 
 // ---------- the 47 slides ----------
 // Visual direction (Jake's reference board, 16 Dec): predominantly black, light only for the Brand Book and website moments.
-// Screen slides carry no words on screen: only the mockup, as large as it fits, and the small "AI-generated stand-in" caption. The words are in the notes.
+// Screen slides carry no words on screen: only the mockup and the small "AI-generated stand-in" caption. The words are in the notes.
+// Every screen is a real Figma frame, exported on its own (public/deck/screens/<slide>-<name>.jpg) and composed here.
+// Car screens: first in the cabin (in situ), then a click shows them large on black.
 // t: tone. ai: shows a car render, the Ask Bentley orb or a material plate, so it carries "AI-generated stand-in".
-// steps: clicks inside the slide (crossfades). auto: the first step plays by itself after 1.5 s.
-// uses / todo: the images it shows and the screens still to come, for deck/slide-images.json.
-const TOP = 80, BIG = 840 // screen slides: the frames sit from y 80, up to 840 high, above the footer
-// a car and a phone side by side, centred, as big as fits; phoneFirst puts the phone on the left
-const Pair = ({ car, carTo, carTodo, phone, phoneTo, phoneTodo, step, phoneFirst, h = BIG }) => {
-  const cw = h * CAR, pw = h * PHONE, gap = 120, l = (1920 - cw - pw - gap) / 2
-  const c = <Car n={car} to={carTo} step={step} todo={carTodo} l={phoneFirst ? l + pw + gap : l} t={TOP} h={h} />
-  const p = <Phone n={phone} to={phoneTo} step={step} todo={phoneTodo} l={phoneFirst ? l : l + cw + gap} t={TOP} h={h} />
-  return <>{c}{p}</>
+// views: the slide's states, crossfaded one to the next on a click (560 ms). auto: views that move on by themselves after 1.5 s.
+const S_ = n => 'screens/' + n
+const TOP = 80, BIG = 840 // screen slides: frames from y 80, up to 840 high, above the footer
+const PH = (h, android) => (h - 24) * (android ? 412 / 915 : PHONE) + 24 // a phone in its frame: total width for a total height
+
+// The cabin (Jake's mockup, Figma 995:72077): the head unit screen sits at x 832, y 336, 332 x 317 on the 1920 x 1080 photo
+const CarMockup = ({ src }) => (
+  <div className="x-mock">
+    <img className="x-mock-bg" src={g('cabin-mockup')} alt="The Torcal cabin" />
+    <div className="x-mock-hu"><img src={g(S_(src))} alt="Head unit" /><i className="x-sheen" /></div>
+    <i className="x-mock-shade" />
+  </div>
+)
+// a phone in a simple black device frame (radius 56, 12 px bezel)
+const PhoneF = ({ n, l, t, h, android, todo }) => {
+  const w = PH(h, android)
+  return (
+    <figure className="x-dev" style={{ left: l, top: t, width: Math.round(w), height: h }}>
+      {n ? <img src={g(S_(n))} alt="" decoding="async" /> : <ToCome label={todo} />}
+    </figure>
+  )
 }
+// a web page in a thin browser frame, the top of the page shown (cover, from the top)
+const Browser = ({ n, l, t, w, h }) => (
+  <figure className="x-web" style={{ left: l, top: t, width: Math.round(w), height: Math.round(h) }}>
+    <div className="x-bar"><i /><i /><i /><span /></div>
+    <img src={g(S_(n))} alt="" decoding="async" />
+  </figure>
+)
+const CarS = ({ n, ...p }) => <Car n={S_(n)} {...p} />
+// one car screen, large on black
+const Big = ({ n }) => <CarS n={n} l={(1920 - BIG * CAR) / 2} t={TOP} h={BIG} />
+// a car screen and a phone side by side; phoneFirst puts the phone on the left
+const Duo = ({ car, phone, phoneFirst, android, h = BIG }) => {
+  const cw = h * CAR, pw = PH(h, android), gap = 120, l = (1920 - cw - pw - gap) / 2
+  return (<>
+    <CarS n={car} l={phoneFirst ? l + pw + gap : l} t={TOP + (BIG - h) / 2} h={h} />
+    <PhoneF n={phone} android={android} l={phoneFirst ? l : l + cw + gap} t={TOP + (BIG - h) / 2} h={h} />
+  </>)
+}
+// a row of phones, centred
+const Phones = ({ ns, h = BIG, gap = 120 }) => { const w = PH(h), l = (1920 - ns.length * w - (ns.length - 1) * gap) / 2; return ns.map((n, k) => <PhoneF key={n + k} n={n} l={l + k * (w + gap)} t={TOP + (BIG - h) / 2} h={h} />) }
 // three car screens in a row, full width
-const Three = ({ ns }) => { const w = (1680 - 80) / 3, h = w / CAR; return ns.map((n, k) => <Car key={n + k} n={n} l={120 + k * (w + 40)} t={(986 - h) / 2} h={h} />) }
-// two cars and a phone, full width
-const TwoAndPhone = ({ a, b, p }) => { const h = 1600 / (2 * CAR + PHONE), t = (986 - h) / 2; return (<>
-  <Car n={a} l={120} t={t} h={h} /><Car n={b} l={120 + h * CAR + 40} t={t} h={h} /><Phone n={p} l={1800 - h * PHONE} t={t} h={h} />
-</>) }
+const Row3 = ({ ns }) => { const w = (1680 - 80) / 3, h = w / CAR; return ns.map((n, k) => <CarS key={n} n={n} l={120 + k * (w + 40)} t={(986 - h) / 2} h={h} />) }
+// four car screens, two by two
+const Grid4 = ({ ns }) => { const h = 420, w = h * CAR, l = (1920 - 2 * w - 40) / 2; return ns.map((n, k) => <CarS key={n} n={n} l={l + (k % 2) * (w + 40)} t={TOP + (k > 1 ? h + 20 : 0)} h={h} />) }
 const No = ({ children, top }) => <span className="ey x-ey" style={{ top }}>{children}</span>
+const situ = n => () => <CarMockup src={n} />
 
 const X = [
-  { t: 'dark', uses: ['bm-torcal-interior'], r: () => (<>
+  { t: 'dark', r: () => (<>
     <div className="bgi dim"><img src={g('bm-torcal-interior')} alt="" /></div>
     <H top={330} size="hero">Bentley design system<br />and concept</H>
     <div className="x-meta" style={{ top: 640 }}><span>Jake Rayner</span><span>Design task</span><span>16 December 2026</span></div>
   </>) },
-  { t: 'dark', uses: ['bm-gt-interior'], todo: ['The Bentley app, 2018 to 2021'], r: () => (<>
+  { t: 'dark', todo: ['The Bentley app, 2018 to 2021'], r: () => (<>
     <div className="bgi"><img src={g('bm-gt-interior')} alt="The Continental GT cabin and its rotating display" /></div>
     <No top={300}>2018 to 2021</No>
     <H top={350} w={620} size="big">The first UX Playbook</H>
@@ -213,82 +246,90 @@ const X = [
     </ol>
   </>) },
   { t: 'dark', r: () => (<><H>Process</H><ProcessSVG /></>) },
-  { t: 'light', uses: ['web-today'], r: () => (<>
+  { t: 'light', r: () => (<>
     <No top={300}>03</No>
     <H top={350} w={620} size="big">The Brand Book is light</H>
     <Sub top={580} w={620}>So is the website</Sub>
     <Pic n="web-today" l={880} t={110} h={800} cls="ol" />
   </>) },
-  { t: 'dark', uses: ['car-today'], r: () => (<>
+  { t: 'dark', r: () => (<>
     <H top={350} w={620} size="big">The car is dark</H>
     <Sub top={480} w={620}>Glare, contrast, glanceability</Sub>
     <Car n="car-today" l={940} t={110} h={800} />
   </>) },
-  { t: 'light', uses: ['web-today', 'app-today', 'car-today'], r: () => (<>
+  { t: 'light', r: () => (<>
     <Pic n="web-today" l={120} t={250} h={600} />
     <Phone n="app-today" l={880} t={250} h={600} />
     <Car n="car-today" l={1172} t={250} h={600} />
   </>) },
   { t: 'dark', r: () => (<><No top={96}>04</No><H top={140}>One system, three themes</H><ThemesSVG /></>) },
-  { t: 'dark', ai: 1, uses: ['f-dash', 'f-car-glass'], r: () => <InCar s={2} cx={960} cy={500} /> },
-  { t: 'dark', ai: 1, uses: ['f-app-glass', 'f-app-light', 'f-app-dark'], todo: ['Flat dark app home (Reduce Transparency), rebuilt'], r: () => {
-    const h = BIG, w = h * PHONE, l = (1920 - 3 * w - 240) / 2
-    return ['f-app-glass', 'f-app-light', 'f-app-dark'].map((n, k) => <Phone key={n} n={n} l={l + k * (w + 120)} t={TOP} h={h} />)
-  } },
-  { t: 'dark', ai: 1, uses: ['f-web-torcal', 'ff-web-dark'], todo: ['Mobile 390 web slices'], r: () => (<>
-    <Pic n="f-web-torcal" l={120} t={TOP} h={820} />
-    <Pic n="ff-web-dark" l={840} t={TOP + 92} w={960} />
-  </>) },
-  { t: 'dark', ai: 1, uses: ['sl-car-bentley', 'sl-car-day', 'sl-car-sport'], todo: ['App Refresh with preconditioning', 'Web Curation slice'], r: () => <Three ns={['sl-car-bentley', 'sl-car-day', 'sl-car-sport']} /> },
-  { t: 'dark', uses: ['s-home-glass'], r: () => (<>
+  // 9 car screen
+  { t: 'dark', ai: 1, views: [situ('09-car-home'), () => <Big n="09-car-home" />] },
+  // 10 app: today and the rebuilt reference, then glass, light and flat dark
+  { t: 'dark', ai: 1, views: [() => <Phones ns={['10-app-today', '10-app-glass']} gap={200} />, () => <Phones ns={['10-app-glass', '10-app-light', '10-app-flatdark']} />] },
+  // 11 web: the Torcal page desktop and mobile, today's flat green slice, then the configurator
+  { t: 'dark', ai: 1, views: [
+    () => (<><Browser n="11-web-desktop" l={120} t={TOP} w={1800 - 120 - PH(BIG) - 60} h={BIG} /><PhoneF n="11-web-mobile" l={1800 - PH(BIG)} t={TOP} h={BIG} /></>),
+    () => <Browser n="11-web-today" l={(1920 - 1300) / 2} t={TOP} w={1300} h={BIG} />,
+    () => (<><Browser n="11-config-1" l={120} t={TOP + 140} w={820} h={673 + 32} /><Browser n="11-config-2" l={980} t={TOP + 140} w={820} h={673 + 32} /></>),
+    () => <Phones ns={['11-config-3', '11-config-4']} gap={200} />,
+  ] },
+  // 12 Curation Engine: the mode changes the light in the car, the app shows Refresh, the web slice follows
+  { t: 'dark', ai: 1, auto: [1], views: [
+    situ('12-car-mode-a'),
+    () => <Duo car="12-car-mode-a" phone="12-app-refresh" />,
+    () => <Duo car="12-car-mode-b" phone="12-app-refresh" />,
+    () => { const h = 410, w = (h - 32) * 1440 / 986, l = (1920 - 2 * w - 40) / 2; return ['12-web-curation-1', '12-web-curation-2', '12-web-curation-3', '12-web-curation-4'].map((n, k) => <Browser key={n} n={n} l={l + (k % 2) * (w + 40)} t={TOP + (k > 1 ? h + 20 : 0)} w={w} h={h} />) },
+  ] },
+  { t: 'dark', r: () => (<>
     <No top={300}>05</No>
     <H top={350} w={560} size="big">The design system</H>
     <Go href="#/" style={{ left: 120, top: 600 }}>Open the site</Go>
     <Go href="https://www.figma.com/design/b1439ZjOEc1e7kGeahpbtl/BY-26?node-id=735-112575" blank style={{ left: 120, top: 680 }}>Open Figma</Go>
     <Pic n="s-home-glass" l={760} t={220} w={1040} cls="ol" />
   </>) },
-  { t: 'dark', ai: 1, steps: 2, uses: ['f-car-glass'], r: ({ step }) => {
+  // 14 home template: the wireframe first, then the design
+  { t: 'dark', ai: 1, views: [0, 1].map(v => () => {
     const h = BIG, w = h * CAR, z = y => y / 1592 * h
     return (<>
-      <figure className="x-f xcar" style={{ left: 120, top: TOP, width: Math.round(w), height: h }}>
-        <TemplateSVG />
-        <img className={'x-l x-b' + (step ? ' on' : '')} src={g('f-car-glass')} alt="The home screen, populated" />
-      </figure>
+      <CarS n={v ? '09-car-home' : '14-template'} l={120} t={TOP} h={h} />
       <div className="x-zones" style={{ left: 120 + w + 72, top: TOP, height: h }}>
         <div style={{ top: z(160) }}><span className="ey">01</span><b>Hero</b><span>The owner's choice</span></div>
         <div style={{ top: z(1110) }}><span className="ey">02</span><b>Widget zone</b><span>From the widget library</span></div>
         <div style={{ top: z(1460) }}><span className="ey">03</span><b>Climate status</b></div>
       </div>
     </>)
-  } },
-  { t: 'dark', ai: 1, uses: ['f-dash', 'f-car-glass'], todo: ['Kombi in the glass system'], r: () => <InCar s={1.3} cx={1080} cy={500} /> },
-  { t: 'dark', ai: 1, uses: ['f-car-climate'], todo: ['App climate'], r: () => <Pair car="f-car-climate" phoneTodo="App climate" /> },
-  { t: 'dark', ai: 1, uses: ['f-car-glass', 'f-charge', 'f-app-charge'], r: () => <TwoAndPhone a="f-car-glass" b="f-charge" p="f-app-charge" /> },
-  { t: 'dark', ai: 1, uses: ['f-dash', 'f-car-edit'], todo: ['Controls customisation (choose the rings)'], r: () => <InCar screen="f-car-edit" s={2} cx={960} cy={500} /> },
-  { t: 'dark', ai: 1, uses: ['f-comfort', 'f-idea-paper', 'f-idea-detox2'], r: () => <Three ns={['f-comfort', 'f-idea-paper', 'f-idea-detox2']} /> },
-  { t: 'dark', uses: ['f-car-dark'], todo: ['Media, CarPlay and nav full views, CarPlay in the tabs'], r: () => {
-    const h = 780, w = h * CAR, t = (986 - h) / 2
-    return (<><Car n="f-car-dark" l={120} t={t} h={h} /><Car todo="Media, CarPlay and nav, full views" l={1800 - w} t={t} h={h} /></>)
-  } },
-  { t: 'dark', ai: 1, uses: ['f-app-glass', 'f-web-torcal', 'f-web-home'], r: () => {
-    const h = 780, t = (986 - h) / 2, p = h * PHONE, wb = h * 1440 / 1800, gap = (1680 - p - 2 * wb) / 2
-    return (<><Phone n="f-app-glass" l={120} t={t} h={h} /><Pic n="f-web-torcal" l={120 + p + gap} t={t} h={h} /><Pic n="f-web-home" l={1800 - wb} t={t} h={h} /></>)
-  } },
-  { t: 'dark', ai: 1, steps: 2, auto: 1, uses: ['f-car-glass', 'f-car-sport', 'sl-app-dark', 'sl-app-sport'], todo: ['Send to car: destination and song, start and end frames'], r: ({ step }) => (<>
-    <Pair car="f-car-glass" carTo="f-car-sport" phone="sl-app-dark" phoneTo="sl-app-sport" step={step} h={800} />
-    <Go href="./?demo=1#/prototype/in-car" style={{ left: 1680, top: TOP }}>Car</Go>
-    <Go href="#/prototype/app" style={{ left: 1680, top: TOP + 76 }}>App</Go>
-  </>) },
-  { t: 'dark', ai: 1, steps: 2, auto: 1, uses: ['f-car-glass', 'f-car-climate'], todo: ['App climate, closed and open'], r: ({ step }) => <Pair car="f-car-glass" carTo="f-car-climate" step={step} phoneTodo="App climate" /> },
-  { t: 'dark', ai: 1, steps: 2, auto: 1, uses: ['f-app-glass', 'f-app-doors'], todo: ['Car doors and sunroof screen', 'App sunroof'], r: ({ step }) => <Pair carTodo="Doors and sunroof, car" phone="f-app-glass" phoneTo="f-app-doors" step={step} /> },
-  { t: 'dark', ai: 1, steps: 2, auto: 1, uses: ['f-comfort', 'f-idea-detox2'], todo: ['App splash with the Bentley B'], r: ({ step }) => <Pair car="f-comfort" carTo="f-idea-detox2" step={step} phoneTodo="App splash, the Bentley B" /> },
-  { t: 'dark', ai: 1, steps: 2, auto: 1, uses: ['f-car-edit', 'f-car-glass'], todo: ['App: edit the car home'], r: ({ step }) => <Pair phoneFirst phoneTodo="App, edit the car home" car="f-car-edit" carTo="f-car-glass" step={step} /> },
-  { t: 'dark', steps: 2, auto: 1, todo: ['App calendar appointment', 'Car home, next appointment first'], r: () => <Pair phoneFirst phoneTodo="App, calendar appointment" carTodo="Car home, the next destination first" /> },
-  { t: 'dark', ai: 1, uses: ['f-car-ask', 'f-app-askdef', 'w-prepare'], todo: ['App preconditioning, Refresh mode'], r: () => {
-    const h = 720, t = (986 - h) / 2, cw = h * CAR, pw = h * PHONE, sq = 1680 - cw - pw - 2 * 48
-    return (<><Car n="f-car-ask" l={120} t={t} h={h} /><Phone n="f-app-askdef" l={120 + cw + 48} t={t} h={h} /><Pic n="w-prepare" l={1800 - sq} t={t + (h - sq) / 2} w={sq} /></>)
-  } },
-  { t: 'dark', uses: ['f-car-dark'], todo: ['Apps by category, car and app'], r: () => <Pair car="f-car-dark" phoneTodo="App, apps by category" /> },
+  }) },
+  // 15 the Kombi with the head unit: the cabin, with the Kombi in a black band below
+  { t: 'dark', ai: 1, views: [
+    () => (<><div className="x-crop" style={{ height: 690 }}><CarMockup src="09-car-home" /></div><Pic n={S_('15-kombi')} l={(1920 - 1300) / 2} t={700} w={1300} /></>),
+    () => (<><CarS n="09-car-home" l={(1920 - 500 * CAR) / 2} t={60} h={500} /><Pic n={S_('15-kombi')} l={(1920 - 1560) / 2} t={580} w={1560} /></>),
+  ] },
+  { t: 'dark', ai: 1, views: [situ('16-car-climate'), () => <Duo car="16-car-climate" phone="16-app-climate" />] },
+  { t: 'dark', ai: 1, views: [situ('17-car-home'), () => {
+    const h = 620, t = (986 - h) / 2, pw = PH(h)
+    return (<><CarS n="17-car-home" l={120} t={t} h={h} /><CarS n="17-car-charging" l={120 + h * CAR + 40} t={t} h={h} /><PhoneF n="17-app-charging" l={1800 - pw} t={t} h={h} /></>)
+  }] },
+  { t: 'dark', ai: 1, views: [situ('18-car-controls'), () => <Big n="18-car-controls" />] },
+  { t: 'dark', ai: 1, views: [situ('19-rest-1'), () => <Row3 ns={['19-rest-1', '19-rest-2', '19-rest-3']} />] },
+  { t: 'dark', ai: 1, views: [situ('20-full-1'), () => <Big n="20-full-1" />, () => <Big n="20-full-2" />, () => <Big n="20-full-3" />] },
+  { t: 'dark', ai: 1, r: () => (<><PhoneF n="10-app-light" l={120} t={TOP} h={BIG} /><Browser n="11-web-desktop" l={120 + PH(BIG) + 80} t={TOP} w={1800 - 120 - PH(BIG) - 80} h={BIG} /></>) },
+  // 22 to 27: start and end frames, crossfaded on a click or after 1.5 s
+  { t: 'dark', ai: 1, auto: [0, 2], views: [situ('22-car-a'), situ('22-car-b'), () => <Duo phoneFirst phone="22-app-send" car="22-car-b" />, () => <Duo phoneFirst phone="22-app-send" car="22-car-sent" />],
+    links: () => (<><Go href="./?demo=1#/prototype/in-car" style={{ left: 1680, top: 24 }}>Car</Go><Go href="#/prototype/app" style={{ left: 1520, top: 24 }}>App</Go></>) },
+  { t: 'dark', ai: 1, auto: [0, 2], views: [situ('09-car-home'), situ('16-car-climate'), () => <Duo car="09-car-home" phone="16-app-home" />, () => <Duo car="16-car-climate" phone="16-app-climate" />] },
+  { t: 'dark', ai: 1, auto: [1], views: [situ('24-car-doors'), () => <Duo car="24-car-doors" phone="24-app-doors" />, () => <Duo car="24-car-sunroof" phone="24-app-sunroof" />] },
+  { t: 'dark', ai: 1, auto: [1], views: [situ('25-car-detox'), () => <Big n="25-car-detox" />, () => {
+    const h = BIG, a = PH(h), b = PH(h, true), l = (1920 - a - b - 160) / 2
+    return (<><PhoneF n="25-app-splash-ios" l={l} t={TOP} h={h} /><PhoneF n="25-app-splash-android" android l={l + a + 160} t={TOP} h={h} /></>)
+  }] },
+  { t: 'dark', ai: 1, auto: [1], views: [situ('09-car-home'), () => <Duo phoneFirst phone="26-app-edit" car="09-car-home" />, () => <Duo phoneFirst phone="26-app-edit" car="26-car-result" />] },
+  { t: 'dark', ai: 1, auto: [1], views: [situ('09-car-home'), () => <Duo phoneFirst phone="27-app-calendar" car="09-car-home" />, () => <Duo phoneFirst phone="27-app-calendar" car="27-car-next" />] },
+  { t: 'dark', ai: 1, views: [situ('28-car-ask-1'), () => <Duo car="28-car-ask-1" phone="28-app-ask" />, () => {
+    const h = 720, t = (986 - h) / 2, cw = h * CAR, pw = PH(h), gap = 48, l = (1920 - cw - 2 * pw - 2 * gap) / 2
+    return (<><CarS n="28-car-ask-2" l={l} t={t} h={h} /><PhoneF n="28-app-precon" l={l + cw + gap} t={t} h={h} /><PhoneF n="12-app-refresh" l={l + cw + pw + 2 * gap} t={t} h={h} /></>)
+  }] },
+  { t: 'dark', ai: 1, views: [situ('29-car-apps'), () => <Duo car="29-car-apps" phone="29-app-apps" />] },
   { t: 'dark', todo: ['Cayenne Electric and Li Auto reference frames'], r: () => (<>
     <H top={300} size="big">Group-aligned.<br />Industry-proven.</H>
     <div className="x-cols" style={{ top: 640 }}>
@@ -296,39 +337,35 @@ const X = [
       <div><span className="ey">02</span><b>Widgets and the 3D car</b><i>As at Li Auto</i></div>
     </div>
   </>) },
-  { t: 'dark', ai: 1, uses: ['f-car-climate2', 'f-charge', 'f-app-doors'], r: () => <TwoAndPhone a="f-car-climate2" b="f-charge" p="f-app-doors" /> },
-  { t: 'dark', ai: 1, uses: ['f-car-glass', 'f-comfort', 'f-car-sport', 'f-charge', 'f-app-glass', 'f-app-light', 'f-app-dark', 'f-app-doors', 'f-app-charge', 'f-app-askdef', 'f-web-torcal', 'f-idea-paper'], r: () => {
-    const cars = ['f-car-glass', 'f-comfort', 'f-car-sport', 'f-charge'], h = 340, cw = h * CAR, pw = h * PHONE, t1 = 210, t2 = t1 + h + 24
+  { t: 'dark', ai: 1, views: [situ('31-car-tyres'), () => <Grid4 ns={['16-car-climate', '24-car-doors', '17-car-charging', '31-car-tyres']} />] },
+  { t: 'dark', ai: 1, r: () => {
+    const cars = ['09-car-home', '17-car-charging', '22-car-b', '25-car-detox'], h = 340, cw = h * CAR, pw = h * PHONE, t1 = 210, t2 = t1 + h + 24
     return (<>
       <No top={96}>Part one</No>
-      {cars.map((n, k) => <Car key={n} n={n} l={120 + k * (cw + 24)} t={t1} h={h} />)}
-      <Phone n="f-app-glass" l={120 + 4 * (cw + 24)} t={t1} h={h} />
-      {['f-app-light', 'f-app-dark', 'f-app-doors', 'f-app-charge', 'f-app-askdef'].map((n, k) => <Phone key={n} n={n} l={120 + k * (pw + 24)} t={t2} h={h} />)}
-      <Pic n="f-web-torcal" l={120 + 5 * (pw + 24)} t={t2} h={h} />
-      <Car n="f-idea-paper" l={120 + 5 * (pw + 24) + h * 0.8 + 24} t={t2} h={h} />
+      {cars.map((n, k) => <CarS key={n} n={n} l={120 + k * (cw + 24)} t={t1} h={h} />)}
+      <Phone n={S_('10-app-glass')} l={120 + 4 * (cw + 24)} t={t1} h={h} />
+      {['10-app-light', '10-app-flatdark', '24-app-doors', '17-app-charging', '28-app-ask'].map((n, k) => <Phone key={n} n={S_(n)} l={120 + k * (pw + 24)} t={t2} h={h} />)}
+      <Frame n={S_('11-web-desktop')} l={120 + 5 * (pw + 24)} t={t2} w={h * 0.8} h={h} cls="x-top" />
+      <CarS n="20-full-2" l={120 + 5 * (pw + 24) + h * 0.8 + 24} t={t2} h={h} />
     </>)
   } },
-  { t: 'dark', uses: ['bm-crystal-light'], r: () => (<>
+  { t: 'dark', r: () => (<>
     <div className="bgi"><img src={g('bm-crystal-light')} alt="" /></div>
     <No top={300}>Part 2</No>
     <H top={350} size="hero">A new standard</H>
   </>) },
-  { t: 'dark', ai: 1, uses: ['f-ask-default', 'f-app-askdef'], r: () => <Pair car="f-ask-default" phone="f-app-askdef" /> },
-  ...['Metal and Stone', 'Wood and Copper', 'Flat'].map(d => ({ t: 'dark', ai: 1, todo: [d + ' car home', d + ' app home'], r: () => <Pair carTodo={d + ', car home'} phoneTodo={d + ', app home'} /> })),
-  { t: 'dark', steps: 4, todo: ['Mood boards: Glass, Metal and Stone, Wood and Copper, Flat (s38a to s38d)'], r: ({ step }) => (<>
-    {['Glass', 'Metal and Stone', 'Wood and Copper', 'Flat'].map((m, k) => (
-      <div key={m} className={'x-board' + (step === k ? ' on' : '')}><span className="ey">{'0' + (k + 1)}</span><h2>{m}</h2></div>
-    ))}
-  </>) },
-  { t: 'dark', ai: 1, uses: ['x-concepts'], r: () => <Pic n="x-concepts" l={(1920 - 860 * ar('x-concepts')) / 2} t={TOP} h={860} /> },
-  { t: 'dark', ai: 1, uses: ['x-patterns'], r: () => <Pic n="x-patterns" l={(1920 - 860 * ar('x-patterns')) / 2} t={TOP} h={860} /> },
-  { t: 'dark', ai: 1, todo: ['Flat (Solid) designs, car and app'], r: () => <Pair carTodo="Flat, car" phoneTodo="Flat, app" /> },
-  { t: 'dark', ai: 1, uses: ['f-idea-dials', 'f-idea-wall', 'f-idea-detox'], r: () => <Three ns={['f-idea-dials', 'f-idea-wall', 'f-idea-detox']} /> },
-  { t: 'dark', ai: 1, uses: ['f-app-glass'], todo: ['iOS glass version of the same app home'], r: () => {
-    const h = BIG, w = h * PHONE, l = (1920 - 2 * w - 160) / 2
-    return (<><Phone todo="The same app home, iOS glass" l={l} t={TOP} h={h} /><Phone n="f-app-glass" l={l + w + 160} t={TOP} h={h} /></>)
-  } },
-  { t: 'dark', ai: 1, uses: ['bm-crystal-cut', 'bm-crystal-hand', 'bg-inlay', 'f-car-glass'], r: () => {
+  { t: 'dark', ai: 1, views: [situ('34-car-glass'), () => <Duo car="34-car-glass" phone="34-app-glass" />, () => <Duo car="34-car-ask" phone="34-app-ask" />] },
+  { t: 'dark', ai: 1, views: [situ('35-car'), () => <Duo car="35-car" phone="35-app" />] },
+  { t: 'dark', ai: 1, views: [situ('36-car'), () => <Duo car="36-car" phone="36-app" />] },
+  { t: 'dark', ai: 1, views: [situ('37-car'), () => <Duo car="37-car" phone="37-app" />] },
+  // 38 mood boards, one per click
+  { t: 'dark', views: [1, 2, 3, 4].map(k => () => <img className="x-full" src={g(S_('38-board-' + k))} alt={'Mood board ' + k} />) },
+  { t: 'dark', ai: 1, r: () => <Grid4 ns={['34-car-glass', '35-car', '36-car', '37-car']} /> },
+  { t: 'dark', ai: 1, r: () => <Pic n={S_('40-surfaces')} l={(1920 - 860 * 4096 / 2669) / 2} t={TOP} h={860} /> },
+  { t: 'dark', ai: 1, views: [situ('41-car-1'), () => <Duo car="41-car-1" phone="41-app-1" />, () => <Duo car="41-car-2" phone="41-app-2" />] },
+  { t: 'dark', ai: 1, views: [situ('42-1'), () => <Grid4 ns={['42-1', '42-2', '42-3', '42-4']} />] },
+  { t: 'dark', ai: 1, r: () => { const h = BIG, w = h * 1930 / 4196, l = (1920 - 2 * w - 200) / 2; return (<><Pic n={S_('43-a')} l={l} t={TOP} h={h} /><Pic n={S_('43-b')} l={l + w + 200} t={TOP} h={h} /></>) } },
+  { t: 'dark', ai: 1, r: () => {
     const items = [['bm-crystal-cut', 'Develop'], ['bm-crystal-hand', 'Capture'], ['bg-inlay', 'Digital material'], ['f-car-glass', 'The UI on top']], w = 390, base = 760
     return (<>
       <No top={96}>10</No>
@@ -350,12 +387,19 @@ const X = [
       <div><span className="ey">03</span><b>AI-generated stand-ins</b><i>The car renders, the Ask Bentley orb, the material backgrounds. In real life: the 3D model and real captured surfaces.</i></div>
     </div>
   </>) },
-  { t: 'dark', uses: ['bm-torcal-dusk'], r: () => (<>
+  { t: 'dark', r: () => (<>
     <div className="bgi dim"><img src={g('bm-torcal-dusk')} alt="" /></div>
     <H top={330} size="hero">Product and brand,<br />shaping each other</H>
     <Sub top={620}>Thank you</Sub>
   </>) },
 ]
+// every slide renders through r: views become crossfaded layers
+X.forEach(s => {
+  if (!s.views) return
+  const vs = s.views, links = s.links
+  s.steps = vs.length
+  s.r = ({ step }) => (<>{vs.map((v, k) => <div key={k} className={'x-view' + (Math.min(step, vs.length - 1) === k ? ' on' : '')}>{v()}</div>)}{links && links()}</>)
+})
 
 // The old deck's widgets, still used by the appendix
 const Shot = ({ n, alt = '', l, t, w, h, pos = 'top', cls = '', tag, tagInv }) => (
@@ -505,9 +549,10 @@ export default function Deck() {
   // animated slides play their second frame by themselves after 1.5 s (or on a click)
   const mode = modeOf(i), s = SLIDES[i]
   useEffect(() => {
-    const auto = mode.kind === 'frames' ? !!s.auto || (s.no >= 22 && s.no <= 27) : !!s.auto
-    if (!auto || step !== 0 || mode.steps < 2) return
-    const t = setTimeout(() => setSt(v => (v.i === i && v.step === 0 ? { i, step: 1 } : v)), 1500)
+    // s.auto lists the views that move on by themselves; exported frames on slides 22 to 27 play their first step
+    const auto = mode.kind === 'frames' ? (s.no >= 22 && s.no <= 27 ? [0] : []) : mode.kind === 'layout' ? (s.auto || []) : []
+    if (!auto.includes(step) || step >= mode.steps - 1) return
+    const t = setTimeout(() => setSt(v => (v.i === i && v.step === step ? { i, step: step + 1 } : v)), 1500)
     return () => clearTimeout(t)
   }, [i, step, mode.kind, mode.steps])
   useEffect(() => { try { window.history.replaceState(null, '', window.location.pathname + '?slide=' + (i + 1) + '#/deck') } catch (e) { /* ignore */ } document.title = `${SLIDES[i].appendix || i + 1}. ${SLIDES[i].title}` }, [i])

@@ -5,72 +5,77 @@ Live: https://jakerayner.github.io/Bentley/?slide=1#/deck (N for notes, #/presen
 ## What it is
 
 - `web/src/deck-script.js`: 47 entries, one per NEXT SLIDE cue in `claude-context/SCRIPT-CLEAN.md`, words verbatim. Times are the script's section timings scaled to 15:00 and split by words (slide 13, the live demo, takes the rounding).
-- `web/src/pages/Deck.jsx`: 47 slides then appendix A1 to A6. Black by default, light only for slides 5 and 7 (Brand Book, website). Screen slides have no words on screen, only the mockup and the "AI-generated stand-in" caption.
+- `web/src/pages/Deck.jsx`: 47 slides then appendix A1 to A6. Black by default, light only for slides 5 and 7 (Brand Book, website). Screen slides have no words on screen, only the mockup and the "AI-generated stand-in" caption. Pure HTML: every screen is a real Figma frame exported on its own (scale 3, JPG q88, car screens 5004 wide, 3336 when over 2.5 MB; tall web pages kept at 2x and the first 2400 px) into `web/public/deck/screens/<slide>-<name>.jpg`, composed in Deck.jsx. Car screens show first in Jake's cabin mockup (Figma 995:72077, photo `deck/g/cabin-mockup.jpg`, head unit box x 832, y 336, 332 x 317), then a click shows them large on black. Phones sit in a black device frame (radius 56, 12 px bezel; Android 412 wide), web pages in a thin browser bar.
 - Diagrams as inline SVG: 4 process, 8 three themes, 14 home template (wireframe first, click for the design), 45 forum and delivery.
 - Crossfades 22 to 27 (560 ms, play after 1.5 s or on click). Slide 38 clicks through four mood boards. `?step=1` in the URL opens a stepped slide on its end frame.
 - `deck/slide-images.json`: per slide, the files used and what is still to come. `deck/script.md` regenerated (`node scripts/mkscript.mjs .`).
 
-## Dropping in the Figma exports (no rebuild needed)
 
-1. Export each section "Deck NN: ..." on the Figma page DECK SCREENS at 1920 x 1080 (3x, then downsize to 1920 or 3840 wide), as JPG.
-2. Name it `sNN.jpg` (s01 to s47) and put it in `web/public/deck/g/` (and in the gh-pages branch under `deck/g/` for the live site).
-3. Extra frames make a slide stepped and crossfaded (560 ms): `sNNb.jpg`, `sNNc.jpg`, `sNNd.jpg` follow `sNN.jpg` (or `sNNa.jpg` as the first frame). Slides 22 to 27 play the second frame by themselves after 1.5 s; any other slide (for example s11b, s38b to s38d) steps on a click or the next key.
-4. The deck checks for these when it opens: an export replaces that slide's layout full-bleed, with no footer (the title stays in the notes). Then rebuild (`cd web && sh build-public.sh`) and publish, or copy the files straight into gh-pages `deck/g/`.
-5. Refresh `deck/slide-images.json`: open the deck, run `JSON.stringify(window.__deckManifest)` in the console.
+## Views and clicks
 
-## Slide by slide
+Each slide with `views` crossfades (560 ms) from one view to the next on a click or the next key. Slides 12, 22 to 27 move some views on by themselves after 1.5 s (`auto`). `?slide=N&step=K` opens view K.
 
-| # | Slide | Uses now | Waiting for |
-|---|---|---|---|
-| 1 | Title | bm-torcal-interior.jpg | s01.jpg export (optional) |
-| 2 | The Bentley app and the Continental GT infotainment | bm-gt-interior.jpg | The Bentley app, 2018 to 2021 |
-| 3 | The brief | SVG / text | s03.jpg export (optional) |
-| 4 | Process | SVG / text | s04.jpg export (optional) |
-| 5 | Brand and website, light | web-today.jpg | s05.jpg export (optional) |
-| 6 | The HMI, dark | car-today.jpg | s06.jpg export (optional) |
-| 7 | Website, app and HMI together | web-today.jpg, app-today.jpg, car-today.jpg | s07.jpg export (optional) |
-| 8 | Design system, three themes | SVG / text | s08.jpg export (optional) |
-| 9 | Car screen | f-dash.jpg, f-car-glass.jpg | s09.jpg export (optional) |
-| 10 | App screen | f-app-glass.jpg, f-app-light.jpg, f-app-dark.jpg | Flat dark app home (Reduce Transparency), rebuilt |
-| 11 | Website and configurator | f-web-torcal.jpg, ff-web-dark.jpg | Mobile 390 web slices |
-| 12 | Curation Engine across car, app and web | sl-car-bentley.jpg, sl-car-day.jpg, sl-car-sport.jpg | App Refresh with preconditioning; Web Curation slice |
-| 13 | Design system | s-home-glass.jpg | s13.jpg export (optional) |
-| 14 | Home screen template | f-car-glass.jpg | s14.jpg export (optional) |
-| 15 | Home screen and Kombi, in the car | f-dash.jpg, f-car-glass.jpg | Kombi in the glass system |
-| 16 | Climate, car and app | f-car-climate.jpg | App climate |
-| 17 | Car render home and charging | f-car-glass.jpg, f-charge.jpg, f-app-charge.jpg | s17.jpg export (optional) |
-| 18 | Customising the controls | f-dash.jpg, f-car-edit.jpg | Controls customisation (choose the rings) |
-| 19 | Rest states | f-comfort.jpg, f-idea-paper.jpg, f-idea-detox2.jpg | s19.jpg export (optional) |
-| 20 | Media, CarPlay and nav | f-car-dark.jpg | Media, CarPlay and nav full views, CarPlay in the tabs |
-| 21 | App and web | f-app-glass.jpg, f-web-torcal.jpg, f-web-home.jpg | s21.jpg export (optional) |
-| 22 | Demo or animation, app and car side by side | f-car-glass.jpg, f-car-sport.jpg, sl-app-dark.jpg, sl-app-sport.jpg | Send to car: destination and song, start and end frames |
-| 23 | Climate | f-car-glass.jpg, f-car-climate.jpg | App climate, closed and open |
-| 24 | Doors and sunroof | f-app-glass.jpg, f-app-doors.jpg | Car doors and sunroof screen; App sunroof |
-| 25 | Detox and splash | f-comfort.jpg, f-idea-detox2.jpg | App splash with the Bentley B |
-| 26 | Set the car up from the app | f-car-edit.jpg, f-car-glass.jpg | App: edit the car home |
-| 27 | Calendar to car | SVG / text | App calendar appointment; Car home, next appointment first |
-| 28 | Ask Bentley and preconditioning | f-car-ask.jpg, f-app-askdef.jpg, w-prepare.jpg | App preconditioning, Refresh mode |
-| 29 | Apps, car and app | f-car-dark.jpg | Apps by category, car and app |
-| 30 | Synergies | SVG / text | Cayenne Electric and Li Auto reference frames |
-| 31 | Renders | f-car-climate2.jpg, f-charge.jpg, f-app-doors.jpg | s31.jpg export (optional) |
-| 32 | Everything together | f-car-glass.jpg, f-comfort.jpg, f-car-sport.jpg, f-charge.jpg, f-app-glass.jpg, f-app-light.jpg, f-app-dark.jpg, f-app-doors.jpg, f-app-charge.jpg, f-app-askdef.jpg, f-web-torcal.jpg, f-idea-paper.jpg | s32.jpg export (optional) |
-| 33 | Part 2 | bm-crystal-light.jpg | s33.jpg export (optional) |
-| 34 | Glass | f-ask-default.jpg, f-app-askdef.jpg | s34.jpg export (optional) |
-| 35 | Metal and Stone | SVG / text | Metal and Stone car home; Metal and Stone app home |
-| 36 | Wood and Copper | SVG / text | Wood and Copper car home; Wood and Copper app home |
-| 37 | Flat | SVG / text | Flat car home; Flat app home |
-| 38 | Mood boards | SVG / text | Mood boards: Glass, Metal and Stone, Wood and Copper, Flat (s38a to s38d) |
-| 39 | All directions together | x-concepts.jpg | s39.jpg export (optional) |
-| 40 | Surface options in situ | x-patterns.jpg | s40.jpg export (optional) |
-| 41 | Flat | SVG / text | Flat (Solid) designs, car and app |
-| 42 | More glass | f-idea-dials.jpg, f-idea-wall.jpg, f-idea-detox.jpg | s42.jpg export (optional) |
-| 43 | Bentley glass and iOS glass | f-app-glass.jpg | iOS glass version of the same app home |
-| 44 | Capture process | bm-crystal-cut.jpg, bm-crystal-hand.jpg, bg-inlay.jpg, f-car-glass.jpg | s44.jpg export (optional) |
-| 45 | Making it real | SVG / text | s45.jpg export (optional) |
-| 46 | Critical analysis and AI | SVG / text | s46.jpg export (optional) |
-| 47 | Thank you | bm-torcal-dusk.jpg | s47.jpg export (optional) |
+Whole-slide exports (sNN.jpg in deck/g) are no longer used, by Jake's decision; the fallback code stays but no sNN files are added.
 
-Placeholders ("Screen to come") on: 2 (old app), 16, 23 (app climate), 20 (media/CarPlay/nav), 24 (car doors and sunroof), 25 (app splash), 26 (app edit), 27 (both), 29 (app apps), 35, 36, 37, 41 (car and app), 43 (iOS glass). Slide 38 shows the four board titles on black until s38a to s38d land. Slide 30 is text until reference frames land.
+## Slide by slide (from deck/slide-images.json)
+
+| # | Slide | Views | Images | Still to come |
+|---|---|---|---|---|
+| 1 | Title | 1 | bm-torcal-interior.jpg |  |
+| 2 | The Bentley app and the Continental GT infotainment | 1 | bm-gt-interior.jpg | The Bentley app, 2018 to 2021 |
+| 3 | The brief | 1 | SVG / text |  |
+| 4 | Process | 1 | SVG / text |  |
+| 5 | Brand and website, light | 1 | web-today.jpg |  |
+| 6 | The HMI, dark | 1 | car-today.jpg |  |
+| 7 | Website, app and HMI together | 1 | web-today.jpg, app-today.jpg, car-today.jpg |  |
+| 8 | Design system, three themes | 1 | SVG / text |  |
+| 9 | Car screen | 2 | cabin-mockup.jpg, 09-car-home.jpg |  |
+| 10 | App screen | 2 | 10-app-today.jpg, 10-app-glass.jpg, 10-app-light.jpg, 10-app-flatdark.jpg |  |
+| 11 | Website and configurator | 4 | 11-web-desktop.jpg, 11-web-mobile.jpg, 11-web-today.jpg, 11-config-1.jpg, 11-config-2.jpg, 11-config-3.jpg, 11-config-4.jpg |  |
+| 12 | Curation Engine across car, app and web | 4 | cabin-mockup.jpg, 12-car-mode-a.jpg, 12-app-refresh.jpg, 12-car-mode-b.jpg, 12-web-curation-1.jpg, 12-web-curation-2.jpg, 12-web-curation-3.jpg, 12-web-curation-4.jpg |  |
+| 13 | Design system | 1 | s-home-glass.jpg |  |
+| 14 | Home screen template | 2 | 14-template.jpg, 09-car-home.jpg |  |
+| 15 | Home screen and Kombi, in the car | 2 | cabin-mockup.jpg, 09-car-home.jpg, 15-kombi.jpg |  |
+| 16 | Climate, car and app | 2 | cabin-mockup.jpg, 16-car-climate.jpg, 16-app-climate.jpg |  |
+| 17 | Car render home and charging | 2 | cabin-mockup.jpg, 17-car-home.jpg, 17-car-charging.jpg, 17-app-charging.jpg |  |
+| 18 | Customising the controls | 2 | cabin-mockup.jpg, 18-car-controls.jpg |  |
+| 19 | Rest states | 2 | cabin-mockup.jpg, 19-rest-1.jpg, 19-rest-2.jpg, 19-rest-3.jpg |  |
+| 20 | Media, CarPlay and nav | 4 | cabin-mockup.jpg, 20-full-1.jpg, 20-full-2.jpg, 20-full-3.jpg |  |
+| 21 | App and web | 1 | 10-app-light.jpg, 11-web-desktop.jpg |  |
+| 22 | Demo or animation, app and car side by side | 4 | cabin-mockup.jpg, 22-car-a.jpg, 22-car-b.jpg, 22-app-send.jpg, 22-car-sent.jpg |  |
+| 23 | Climate | 4 | cabin-mockup.jpg, 09-car-home.jpg, 16-car-climate.jpg, 16-app-home.jpg, 16-app-climate.jpg |  |
+| 24 | Doors and sunroof | 3 | cabin-mockup.jpg, 24-car-doors.jpg, 24-app-doors.jpg, 24-car-sunroof.jpg, 24-app-sunroof.jpg |  |
+| 25 | Detox and splash | 3 | cabin-mockup.jpg, 25-car-detox.jpg, 25-app-splash-ios.jpg, 25-app-splash-android.jpg |  |
+| 26 | Set the car up from the app | 3 | cabin-mockup.jpg, 09-car-home.jpg, 26-app-edit.jpg, 26-car-result.jpg |  |
+| 27 | Calendar to car | 3 | cabin-mockup.jpg, 09-car-home.jpg, 27-app-calendar.jpg, 27-car-next.jpg |  |
+| 28 | Ask Bentley and preconditioning | 3 | cabin-mockup.jpg, 28-car-ask-1.jpg, 28-app-ask.jpg, 28-car-ask-2.jpg, 28-app-precon.jpg, 12-app-refresh.jpg |  |
+| 29 | Apps, car and app | 2 | cabin-mockup.jpg, 29-car-apps.jpg, 29-app-apps.jpg |  |
+| 30 | Synergies | 1 | SVG / text |  |
+| 31 | Renders | 2 | cabin-mockup.jpg, 31-car-tyres.jpg, 16-car-climate.jpg, 24-car-doors.jpg, 17-car-charging.jpg |  |
+| 32 | Everything together | 1 | 09-car-home.jpg, 17-car-charging.jpg, 22-car-b.jpg, 25-car-detox.jpg, 10-app-glass.jpg, 10-app-light.jpg, 10-app-flatdark.jpg, 24-app-doors.jpg, 17-app-charging.jpg, 28-app-ask.jpg, 11-web-desktop.jpg, 20-full-2.jpg |  |
+| 33 | Part 2 | 1 | bm-crystal-light.jpg |  |
+| 34 | Glass | 3 | cabin-mockup.jpg, 34-car-glass.jpg, 34-app-glass.jpg, 34-car-ask.jpg, 34-app-ask.jpg |  |
+| 35 | Metal and Stone | 2 | cabin-mockup.jpg, 35-car.jpg, 35-app.jpg |  |
+| 36 | Wood and Copper | 2 | cabin-mockup.jpg, 36-car.jpg, 36-app.jpg |  |
+| 37 | Flat | 2 | cabin-mockup.jpg, 37-car.jpg, 37-app.jpg |  |
+| 38 | Mood boards | 4 | 38-board-1.jpg, 38-board-2.jpg, 38-board-3.jpg, 38-board-4.jpg |  |
+| 39 | All directions together | 1 | 34-car-glass.jpg, 35-car.jpg, 36-car.jpg, 37-car.jpg |  |
+| 40 | Surface options in situ | 1 | 40-surfaces.jpg |  |
+| 41 | Flat | 3 | cabin-mockup.jpg, 41-car-1.jpg, 41-app-1.jpg, 41-car-2.jpg, 41-app-2.jpg |  |
+| 42 | More glass | 2 | cabin-mockup.jpg, 42-1.jpg, 42-2.jpg, 42-3.jpg, 42-4.jpg |  |
+| 43 | Bentley glass and iOS glass | 1 | 43-a.jpg, 43-b.jpg |  |
+| 44 | Capture process | 1 | bm-crystal-cut.jpg, bm-crystal-hand.jpg, bg-inlay.jpg, f-car-glass.jpg |  |
+| 45 | Making it real | 1 | SVG / text |  |
+| 46 | Critical analysis and AI | 1 | SVG / text |  |
+| 47 | Thank you | 1 | bm-torcal-dusk.jpg |  |
+
+Only slide 2 (the old Bentley app, 2018 to 2021, no public image) still shows a "Screen to come" box. Slide 44 uses the Bentley media crystal photos and the AI material plate; slide 30 is text (no Cayenne Electric or Li Auto frames).
+
+## Figma frames exported
+
+09 854:188939; 10 754:5104, 717:3312, 1001:21868, 111:10144; 11 1000:11725, 1000:12239, 1000:12523, 1000:13211, 1000:13332, 1000:13465, 1000:13578; 12 716:2425, 716:2659, 999:29180, 1000:12989, 1000:13018, 1000:13047, 1000:13076; 14 908:15675 (zones wireframe, child of 908:15669); 15 744:5965; 16 777:114245, 717:3120, 762:5747; 17 996:99059, 996:99257, 996:99470; 18 998:11330; 19 998:26708, 998:26894, 998:27034; 20 998:39433, 998:39669, 998:39888; 22 998:46148, 998:46169, 998:45862, 998:45963; 24 733:4983, 789:6886, 998:65099, 998:65287; 25 865:13036, 998:66927, 998:66933; 26 999:11541, 999:11330; 27 999:28789, 999:28911; 28 947:8322, 947:8620, 948:8730, 999:29340; 29 1000:11330, 1000:11581; 31 1001:25897; 34 993:14416, 993:14759, 993:28411, 993:28582; 35 993:15640, 993:15983; 36 993:16144, 993:16328; 37 993:16917, 993:17259; 38 993:29258, 993:29260, 993:29262, 993:29264; 40 988:5074 (scale 1); 41 993:28875, 993:28899, 993:28921, 993:28945; 42 810:6446, 810:7965, 694:82860, 865:12531; 43 993:28969, 993:29113; cabin 995:72078 (scale 2).
+
+To refresh a screen: re-export the frame at scale 3 as PNG, convert to JPG q88 with the same file name in web/public/deck/screens/, rebuild, publish.
 
 ## Bentley media images (bentleymedia.com, largest size, JPG q90)
 
@@ -85,8 +90,9 @@ Source page: https://www.bentleymedia.com/en/images. Originals via https://www.b
 | bm-crystal-hand.jpg | Torcal diamonds - 4.jpg | 1920 | https://www.bentleymedia.com/attachment/adbbb772-aed9-4df8-bdac-80635e23e38b | 44 |
 | bm-gt-interior.jpg | GT Rotating Display - Award - 3.jpg | 1920 | https://www.bentleymedia.com/attachment/f7f70d39-8ffa-4705-9320-fdad350490be | 2 |
 
+
 ## Not done
 
-- Exports from Figma DECK SCREENS (none in the repo yet).
-- Renders comparison with real Bentley photography: not added.
-- The old Bentley app (2018 to 2021) image on slide 2: no public image found on bentleymedia.com.
+- Slide 2: the old Bentley app image (none public).
+- Slide 30: Cayenne Electric and Li Auto reference frames.
+- Slide 43: the two app screens are shown without labels; which one is iOS glass is in the notes only.
