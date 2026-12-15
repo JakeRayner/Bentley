@@ -107,7 +107,8 @@ const C4 = ['widget-range', 'widget-climate', 'widget-charging', 'widget-energy'
 export default function SurfaceDemo({ surface, mode = 'bentley' }) {
   const glass = surface === 'glass', light = surface === 'white'
   // Light draws the brand controls; Black and Glass draw the vehicle's, the same ones the car uses
-  const ctl = light ? 'ctl-stage ctl-brand inp-stage inp-brand' : 'ctl-stage ctl-car inp-stage inp-car hmi-stage'
+  const ctl = light ? 'ctl-stage ctl-brand inp-stage inp-brand' : 'ctl-stage ctl-car inp-stage inp-car hmi-stage' + (glass ? ' sys-glass' : '')
+  // the control columns carry their own data-theme, so Glass is set on them too (or their cards fall back to the Black card)
   const grid = (
     <div className={'sfd-grid' + (glass ? ' sys-glass' : '')} data-theme={light ? 'daylight' : 'bentley'}>
       <div className="sfd-col">{C1.map(id => <Widget key={id} id={id} light={light} />)}</div>

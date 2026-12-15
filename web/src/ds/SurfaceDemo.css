@@ -20,7 +20,7 @@
 /* Glass: one block for cards and widgets. A soft shine along the top, no outline, a shadow that falls below only. */
 /* widgets: the same card as the cards beside them, on every surface (bb.css --card-*). The wrappers the widget
    comes in add nothing: no margin, no fill, no shadow, so the card sits flush in its 520 column. */
-.sfd .sfd-w,.sfd .sfd-w>.bd-stage,.sfd .sfd-w .icc-wbox{display:block;margin:0!important;padding:0!important;width:100%;background:none!important;box-shadow:none!important}
+.sfd .sfd-w,.sfd .sfd-w>.bd-stage,.sfd .sfd-w .icc-wbox{display:block;margin:0!important;padding:0!important;width:100%;background:none!important;box-shadow:none!important;overflow:visible!important}
 .sfd .icc-w{width:100%;box-sizing:border-box;background:var(--card-bg)!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:var(--card-blur)!important;backdrop-filter:var(--card-blur)!important;border-radius:0!important}
 .sfd-glass-legacy{background:radial-gradient(150% 140% at 6% 112%,rgb(255 255 255/.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 62%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%)!important;backdrop-filter:blur(28px) saturate(160%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.10),0 24px 40px -24px rgb(0 0 0/.5)!important;border:0!important;border-radius:0 !important;outline:0!important}
 .sfd-glass .icc-w::before,.sfd-glass .icc-w::after{display:none!important}
