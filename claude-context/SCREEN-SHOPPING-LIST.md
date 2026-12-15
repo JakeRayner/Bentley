@@ -28,9 +28,12 @@ Written by the script Claude for the deck Claude. The script lives in Jake's Goo
 
 16. Divider: the brief's two routes (align, or set a new direction). Part 2 = light and glass; glass is our dark, derived from crystal; light is Bentley Green on white with Heritage White.
 17. Jake's own mood boards and the exploration board: flat, embossed, frosted, chrome, prism light, cut crystal, knurled.
+17a. A FLAT direction (no glass): car home and app home, calm and uncluttered, Bentley Green, Heritage White and white. Jake's point: some glass explorations were too busy; flat is calmer but is what Chinese and American tech brands already do, so material is the differentiator.
+17b. Material explorations beyond crystal: leather (grain, stitching), wood veneer, knurled metal, each as a captured surface behind the same car home or app home widgets. Use only Bentley Media photography or Jake's own photos as the source; no AI imagery.
+17c. One comparison board: glass vs flat vs a material surface on the same screen, so the choice is visible.
 18. Three app options side by side: platform glass, the car's glass copied, a Bentley-owned material (the pick).
 19. Cut, not frosted: real cabin materials (crystal, knurling, veneer) from Bentley Media, credited; the Torcal Cumbria Crystal graphics, credited.
-20. Physical to digital: develop the surface, capture it, turn it into a digital material, build the UI on it. Use Jake's crystal photos if he shoots them.
+20. Physical to digital: develop the surface, capture it, turn it into a digital material, build the UI on it. Show it working for crystal, leather and wood, not just crystal. Use Jake's crystal photos if he shoots them.
 21. Part 2 screens: car home and app home on the captured material, light and glass; app on iOS and Android; contrast ratios annotated.
 22. Ask Bentley orb in the car and in the app (AI-generated stand-in; label it as such).
 23. Making it real: sign-off flow (proposal, brand, HMI and engineering, VW Group, into the system); customisation risks; AI disclosure.
