@@ -112,3 +112,12 @@
   box-shadow:inset 0 1px 0 var(--glass-specular,#ffffff24),0 20px 60px -15px var(--glass-shadow,#04040473);
   -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 .kb-iod.kb-iod[data-tone=red]{--kb-tone:#F2453D}
+
+/* IOD (16 Dec pm, Jake, Figma 1063:18415, read off the instances): title and body both Bentley Light,
+   Info has no tone glow, a message in a Left / Right slot gets a 1 px white edge and a white glow (blur 48),
+   the Centre message a 1 px edge in its tone. Fill #000 22%, sheen #FFF 8% to 2%. */
+.kb-iod.kb-iod{background:radial-gradient(120% 90% at 50% -20%,color-mix(in srgb,var(--kb-tone) 16%,transparent),transparent 60%),linear-gradient(180deg,#ffffff14,#ffffff05),#00000038}
+.kb-iod.kb-iod[data-tone=info]{background:linear-gradient(180deg,#ffffff14,#ffffff05),#00000038}
+.kb-iod .kb-iod-t{font-weight:300}
+.kb-pos .kb-iod.kb-iod{background:radial-gradient(120% 90% at 50% -20%,#ffffff29,transparent 60%),linear-gradient(180deg,#ffffff14,#ffffff05);box-shadow:inset 0 0 0 1px #fff,0 20px 60px -15px #00000073;-webkit-backdrop-filter:blur(48px);backdrop-filter:blur(48px)}
+.kb-pos[data-pos=centre] .kb-iod.kb-iod{background:radial-gradient(120% 90% at 50% -20%,color-mix(in srgb,var(--kb-tone) 16%,transparent),transparent 60%),linear-gradient(180deg,#ffffff14,#ffffff05),#00000038;box-shadow:inset 0 0 0 1px var(--kb-tone),0 20px 60px -15px #00000073}
