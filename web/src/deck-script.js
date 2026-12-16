@@ -269,13 +269,14 @@ export const notesFor = i => {
   return [...s.say.map((t, k) => (k === s.cut ? 'CUT IF OVER: ' : '') + t), ...(s.cue ? ['CLICK: ' + s.cue] : []), ...(s.demo ? ['DEMO: ' + s.demo] : []), ...(s.check || []).map(c => 'CHECK: ' + c)]
 }
 
-// 16 Dec, 05:00: the deck follows the Figma slides (44). MAP[k] is the script slide (1 to 39) that slide k + 1 takes its words from.
-// Old slide 9 (website, app and HMI side by side) is not in the Figma deck: its words join slide 10, The Car Is Dark.
-export const MAP = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 10, 11, 12, 13, 13, 13, 14, 15, 16, 17, 18, 18, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
-const FIG = ['Title', 'The First UX Playbook', 'HMI vs App', 'The Brief', 'The Process', 'Brand Book, Audit and Benchmarking', 'Figma Exploration Wall', 'Figma Exploration Wall', 'The Brand Book Is Light', 'The Car Is Dark', 'Light and Dark', 'Car Home, Dark', 'App Home, Dark, Light and Flat', 'Website, Light and Dark', 'Configurator Components', 'iOS Widgets and Wearables', 'The Curation Engine on the HMI', 'Curation in the App and on the Web', 'The Design System', 'Design Examples', 'Home Screen Template', 'Car Home, Populated', 'Car Home and App Home', 'Head Unit and Kombi', 'Climate, Car and App', 'Controls Around the Car, and Charging', 'Choosing the Controls', 'Home Layouts and Rest Views', 'Media, Navigation and CarPlay', 'App and Web, Light', 'Detox and Splash', 'Group-Aligned, Industry-Proven', 'Render Driven', 'All the Part 1 Screens', 'A New Standard', 'Mood Boards', 'The Three Directions', 'Card Surface Options', 'More Glass', 'Bentley Glass and iOS Glass', 'Torcal and Cumbria Crystal', 'Ways of Working', 'Critical Analysis and AI', 'Thank You']
+// 16 Dec, 07:20: the deck follows the frozen Figma slides (47, DECK SLIDES, Render Driven hidden). MAP[k] is the script slide (1 to 39) that slide k + 1 takes its words from.
+// Beats with no slide of their own join another: 9 joins 8 (The Car Is Dark), 22 joins 23 (Car Home, Clock), 28 joins 27 (Group-Aligned), 34 joins 35 (Directions on the App).
+export const MAP = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 10, 11, 12, 13, 13, 13, 14, 15, 16, 17, 18, 23, 23, 23, 23, 23, 23, 23, 23, 19, 20, 21, 24, 25, 26, 27, 29, 30, 31, 33, 33, 32, 35, 36, 37, 38, 39]
+const JOIN = { 8: [9], 23: [22], 27: [28], 35: [34] }
+const FIG = ['Title', 'The First UX Playbook', 'HMI vs App', 'The Brief', 'The Process', 'Brand Book, Audit and Benchmarking', 'Figma Exploration Wall', 'Figma Exploration Wall', 'The Brand Book Is Light', 'The Car Is Dark', 'Light and Dark', 'Car Home, Dark', 'App Home, Dark, Light and Flat', 'Website and Configurator, Light and Dark', 'Configurator Components', 'iOS Widgets and Wearables', 'The Curation Engine on the HMI', 'Curation in the App and on the Web', 'The Design System', 'Part 1 Divider', 'Home Screen Template', 'Car Home, Clock', 'Car Home, Populated', 'Car Home, Wallpaper', 'Car Home, Rest', 'Car Home, Centre Clock', 'Car Home, Edit Mode', 'Car Home, Ask Bentley', 'Car Home and App Home', 'Kombi Template and Layouts', 'Climate, Car and App', 'Charging, Car and App', 'Media, Navigation and CarPlay', 'App and Web, Light', 'Detox and Splash', 'Group-Aligned, Industry-Proven', 'All the Part 1 Screens', 'A New Standard', 'Mood Boards', 'Card Surface Options', 'The Three Card Surfaces', 'The Three Directions', 'The Three Directions on the App', 'Torcal and Cumbria Crystal', 'Ways of Working', 'Critical Analysis and AI', 'Thank You']
 export const SCRIPT = MAP.map((o, k) => {
   const s = SCRIPT0[o - 1]
   if (k > 0 && MAP[k - 1] === o) return { title: FIG[k], section: s.section, time: '0:00', say: ['Carry on from the last slide.'] }
-  if (o === 8) return { ...s, title: FIG[k], say: [...s.say, ...SCRIPT0[8].say] }
-  return { ...s, title: FIG[k] }
+  const extra = (JOIN[o] || []).flatMap(j => SCRIPT0[j - 1].say)
+  return { ...s, title: FIG[k], say: [...(JOIN[o] && o === 23 ? extra : []), ...s.say, ...(JOIN[o] && o !== 23 ? extra : [])] }
 })

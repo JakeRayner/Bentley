@@ -600,7 +600,7 @@ const APPENDIX = [
   },
 ]
 
-// 44 slides from the Figma page DECK SLIDES (editable): each shows public/deck/g/sNN.jpg; MAP gives the old layout kept as a fallback
+// 47 slides from the Figma page DECK SLIDES (editable, frozen 16 Dec): each shows public/deck/g/sNN.jpg; MAP gives the old layout kept as a fallback
 const MAIN = X.length
 // Export names a slide can take: sNN.jpg, and for stepped slides sNNa, sNNb (to sNNd on slide 38)
 // Every slide can take sNN.jpg; extra frames sNNb, sNNc, sNNd (and sNNa as an alternative first frame) make it a stepped, crossfaded slide.
