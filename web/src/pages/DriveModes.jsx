@@ -69,18 +69,11 @@ function Palette({ m }) {
   )
 }
 
-const SCREENS = [['home-bentley', 'Home, Bentley'], ['home-comfort', 'Home, Comfort'], ['home-sport', 'Home, Sport'], ['home-refresh', 'Home, Refresh'], ['home-dirt-trail', 'Home, Dirt and Trail'], ['home-snow-grass', 'Home, Snow and Grass'], ['dial-screen', 'Dial screen'], ['landing-bentley', 'Mode landing, Bentley'], ['landing-sport', 'Mode landing, Sport']]
 export default function DriveModes() {
   return (
     <article className="bd dmp">
       <header><h1>Drive Modes / Themes</h1></header>
-      {/* 17 Dec (Jake): every screen from the Figma section CAR: Curation Engine (1043:56886) */}
-      <section className="bd-sec dm-screens" aria-label="Curation Engine screens">
-        <h2 className="bd-h">Curation Engine screens</h2>
-        <div className="dm-shots">
-          {SCREENS.map(([f, t]) => <figure key={f}><img src={'./ds/curation/' + f + '.jpg'} alt={t} width="1668" height="1592" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
-        </div>
-      </section>
+      {/* 16 Dec (Jake): no car HMI screens here (selector, car home, Curation screens): only the themes */}
       <div className="dm-rows">
         {MODES.map(m => (
           <section key={m.id} className="dm-row" aria-label={m.title}>

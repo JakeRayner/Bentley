@@ -13,6 +13,7 @@ const BOOK = 'https://brand.bentley.co.uk/hub/516'
 
 // Graphics. One family: a 1 px line in the text colour (.l), and three flat fills: Bentley Green (.a),
 // Heritage White (.b) and the tile's own surface (.c). Drawn on whole pixels, shown at their real size.
+// Dark (16 Dec, Jake): no green or heritage fills, every graphic is a white 1 px outline (see overview.css).
 const G = ({ w = 72, h = 48, children }) => <svg className="ov-gfx" width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" aria-hidden="true" focusable="false">{children}</svg>
 const ART = {
   // Components: a few squares
@@ -27,10 +28,10 @@ const ART = {
   // Colour: a palette of swatches
   colour: (
     <G>
-      <rect className="a" x="8" y="4" width="14" height="40" />
-      <rect className="b" x="22" y="4" width="14" height="40" />
-      <rect className="w" x="36" y="4" width="14" height="40" />
-      <rect className="k" x="50" y="4" width="14" height="40" />
+      <rect className="a sw" x="8" y="4" width="14" height="40" />
+      <rect className="b sw" x="22" y="4" width="14" height="40" />
+      <rect className="w sw" x="36" y="4" width="14" height="40" />
+      <rect className="k sw" x="50" y="4" width="14" height="40" />
       <path className="l" d="M22.5 4.5v39M36.5 4.5v39M50.5 4.5v39" />
       <rect className="l" x="8.5" y="4.5" width="55" height="39" />
     </G>

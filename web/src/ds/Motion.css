@@ -207,3 +207,12 @@
 .mc .mc-tabs .ctl-tab.ctl-tab{border-bottom-color:transparent!important}
 .mc .mc-tabs .ctl-tab.ctl-tab::before,.mc .mc-tabs .ctl-tab.ctl-tab::after{display:none!important}
 .sys-glass .mc-line{background:var(--g-line,#fff)}
+
+/* Play and track (16 Dec, Jake): the Play button keeps its own width, so the track takes the rest of the
+   cell and the square travels inside it, never over "Used in". Easing cards are narrow: Play above, the track under. */
+.mo-run>.mc-play{flex:none;width:auto!important;max-width:none}
+.mo-run>.mo-track{flex:1 1 0;overflow:hidden}
+.mo-row .mo-run{padding-right:8px;box-sizing:border-box}
+.mo-ease .mo-run{flex-direction:column;align-items:stretch;gap:12px}
+.mo-ease .mo-run>.mc-play{align-self:flex-start}
+.mo-ease .mo-run>.mo-track{flex:none;width:100%}

@@ -51,7 +51,7 @@ export default function Typography({ exp }) {
       <section className="bd-sec" aria-label="Typeface">
         <div className="typ-spec">
           {SPECIMENS.map(([name, weight]) => (
-            <div key={name} className="bd-box typ-card" style={{ fontWeight: weight }}>
+            <div key={name} className="typ-card" style={{ fontWeight: weight }}>
               <p className="typ-glyph" aria-hidden="true">Aa</p>
               <h2 className="typ-name">{name}</h2>
               <p className="typ-chars">

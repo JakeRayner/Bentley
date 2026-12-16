@@ -2,9 +2,10 @@
 .typ{--typ-rule:var(--c-core-off-black-300)}
 [data-theme^=daylight] .typ{--typ-rule:var(--c-core-heritage-300)}
 
-/* Specimen: two soft shadow boxes, no outline */
+/* Specimen: two cards in the Card surface (16 Dec, Jake): Light = white card on elevation 1,
+   Dark = glass fill, sheen, blur 24, top edge, no outline. Same tokens as Surfaces > Card. */
 .typ-spec{display:flex;flex-wrap:wrap;gap:32px;min-width:0}
-.typ-card{flex:1 1 520px;max-width:1012px;min-width:0;padding:56px;display:flex;flex-direction:column;gap:24px}
+.typ-card{background:var(--card-bg);box-shadow:var(--card-shadow);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);color:var(--text-primary);flex:1 1 520px;max-width:1012px;min-width:0;padding:56px;display:flex;flex-direction:column;gap:24px}
 .typ-card p{margin:0;max-width:none}
 .typ-glyph{font-size:240px;line-height:240px;letter-spacing:-9.6px;font-weight:inherit}
 .typ-name{font-size:40px;line-height:46px;letter-spacing:-.6px;font-weight:inherit;margin:0}

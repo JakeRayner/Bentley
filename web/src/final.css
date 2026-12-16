@@ -40,11 +40,6 @@
 /* 8. Ask Bentley page: no animations */
 .bb[data-route="/components/assistant/ask-bentley"] .ab *,.bb[data-route="/components/assistant/ask-bentley"] .ab{animation:none!important}
 /* 10. Drive Modes: the Curation Engine screens */
-.dm-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
-.dm-shots figure{margin:0;display:grid;gap:8px}
-.dm-shots img{display:block;width:100%;height:auto;aspect-ratio:1668/1592;object-fit:cover;background:#040404}
-.dm-shots figcaption{font-size:14px;color:var(--text-primary)}
-.dm-screens{margin-bottom:48px}
 .df-car-img{display:block;height:auto;max-width:none}
 /* 13, 14. iOS glass from Apple's iOS and iPadOS 27 kit (5GwNwnqXLazxdAo9jv5uoF): Liquid Glass, Regular, Small.
    Dark 5426:6767: #999999 at 17%, luminosity blend, a 0.5 px rim of #A6A6A6 with 1.25 px side highlights,

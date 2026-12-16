@@ -34,7 +34,11 @@
 .ov-gfx .w{fill:var(--c-core-white)}
 .ov-gfx .k{fill:var(--c-core-black)}
 .ov-gfx .t{fill:currentColor;font-family:Bentley,sans-serif;font-size:46px;font-weight:300;letter-spacing:-.02em}
-[data-theme=bentley] .ov-gfx .l2{stroke:var(--c-core-green-400)}
+/* Dark (16 Dec, Jake): white outlines only. The fills go, the shapes that were only a fill get a 1 px line.
+   The palette swatches (.sw) already have their lines, so they only lose the fill. */
+[data-theme=bentley] .ov-gfx .l2{stroke:currentColor}
+[data-theme=bentley] .ov-gfx :is(.a,.b,.w,.k){fill:none}
+[data-theme=bentley] .ov-gfx :is(.a,.b):not(.l):not(.sw){stroke:currentColor;stroke-width:1;shape-rendering:crispEdges}
 /* sections */
 .ov-sec{display:grid;gap:24px;width:100%;max-width:432px}
 .ov-h{margin:0;font-size:32px;line-height:40px;font-weight:300;letter-spacing:-.01em}
