@@ -209,11 +209,13 @@ const B_COLS = B_STATES.map(s => [s, s])
 function Buttons({ exp, shellLight, raw }) {
   const car = isCar(exp)
   const cell = (rk, st) => { const [kind, size] = rk.split('-'); return <Btn kind={kind} size={size} state={st} car={car} raw={raw} /> }
+  // 17 Dec: no tertiary in Dark (the car look)
+  const rows = car ? B_ROWS.filter(([k]) => !k.startsWith('tertiary')) : B_ROWS
   // One button set for every mode and every experience: Light is Bentley Green, Dark is solid white.
   return (
     <St exp={exp} shellLight={shellLight}>
       <Groups>
-        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={B_ROWS} cell={cell} min={390} labelW={220} className="tg-btns" /></Group>
+        <Group title="Buttons"><TypeGrid label="Buttons, by type and state" cols={B_COLS} rows={rows} cell={cell} min={390} labelW={220} className="tg-btns" /></Group>
       </Groups>
     </St>
   )

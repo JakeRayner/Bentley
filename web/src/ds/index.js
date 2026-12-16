@@ -20,6 +20,7 @@ import * as Detox from './Detox.jsx'
 import * as Templates from './Templates.jsx'
 import * as Collections from './Collections.jsx'
 import * as Assistant from './Assistant.jsx'
+import * as AppNew from './AppNew.jsx'
 export const MODS = {
   '/foundations/colour': Colour,
   '/foundations/surfaces': Surfaces,
@@ -41,5 +42,6 @@ export const MODS = {
   '/examples/templates': Templates,
   '/components/collections': Collections,
   '/components/assistant': Assistant,
+  '/components/app-new': AppNew,
 }
 export const DS = Object.fromEntries(Object.entries(MODS).map(([p, m]) => [p, m.default]))

@@ -27,7 +27,8 @@ const Switch = ({ on = true }) => <span className={'wg-switch' + (on ? ' on' : '
 const Btn = ({ kind = 'primary', children }) => <span className={'wg-btn ' + kind}>{children}</span>
 const Img = ({ src, cls }) => <img className={'wg-img ' + (cls || '')} src={src} alt="" loading="lazy" />
 const Map = ({ w, h }) => <div className="wg-map"><StreetMap w={w} h={h} label="Map" /></div>
-const Art = () => <div className="wg-art" aria-hidden="true" />
+// Now playing: the album artwork as in the Figma widgets (1040:33835), Tame Impala, Currents
+const Art = () => <img className="wg-art" src="./ds/media/currents.jpg" alt="Album artwork: Tame Impala, Currents" loading="lazy" />
 
 // [name, group, sizes, icon, render(size, platform)]
 export const WIDGETS = [

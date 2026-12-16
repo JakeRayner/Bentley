@@ -491,7 +491,8 @@ export const PARTS = [
   },
   {
     id: 'ios-glass', title: 'iOS Glass', label: 'iOS Glass', group: 'Bars',
-    Render: () => <Back><Var name="Button"><i className="app-glass app-gbg app-gspec" style={{ width: 44, height: 44, borderRadius: 22 }} /></Var><Var name="Bar"><i className="app-glass app-gbg app-gspec" style={{ width: 360, height: 62, borderRadius: 31 }} /></Var></Back>,
+    // 17 Dec: from Apple's iOS and iPadOS 27 kit, Liquid Glass, Regular, Small (dark 5426:6767, light 5564:42811), 48 round
+    Render: () => <Back>{[['Light', 'daylight', '#ffffff'], ['Dark', 'bentley', '#040404']].map(([n, t, bg]) => <Var key={n} name={n}><div className="app-x app-glass-demo" data-theme={t} style={{ background: bg, padding: 24, display: 'flex', gap: 24, alignItems: 'center' }}><span className="app-gbtn" style={{ width: 48, height: 48 }}><Glass /><Icon name="back" /></span><span style={{ position: 'relative', width: 360, height: 62, borderRadius: 31, display: 'block' }}><i className="app-glass app-gbg" style={{ position: 'absolute', inset: 0, borderRadius: 31 }} /></span></div></Var>)}</Back>,
     code: `<Glass />   // the layer behind a bar button (44 round) or the tab bar (360 x 62)`,
   },
   {

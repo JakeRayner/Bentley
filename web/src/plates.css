@@ -20,7 +20,7 @@
 [data-theme^=daylight] .tp-home-search{color:var(--c-core-black)}
 .bb.dk .ax-screen :is(.app-info,.app-range,.app-doors,.app-remote,.app-note){background-color:rgb(4 4 4/.35)!important}
 /* white example containers on the Heritage White page */
-.bb[data-theme^=daylight] main :is(.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage){background-color:#fff}
+.bb[data-theme^=daylight] main :is(.pp-ex>.bd-stage,.pp-ex>.bd>.bd-stage):not([data-theme=bentley]){background-color:#fff}
 /* wide examples never clip at the margin (16 Dec 21:30): they scroll edge to edge, from the menu to the right edge,
    and start lined up with the page title */
 .bb main .bd-scroll,.bb main .pp-ex{margin-left:-56px;margin-right:-56px;padding-left:56px;padding-right:56px;max-width:none}

@@ -2,18 +2,17 @@
 // Reduce transparency is a switch inside Dark: the same components, flat (#040404 canvas, #121212 surfaces, no blur).
 // Each has its background, card and raised card, then Examples: the same screen of design system components on it.
 // Each surface is a small page with the card that sits on it, drawn from the tokens, with its token and value underneath.
-import React, { useState } from 'react'
+import React from 'react'
 import './board.css'
 import './Colour.css'
 import './CutLight.css'
 import './CutLight.page.css'
 import './Surfaces.css'
-import { Tone, Ambient, SolidLight } from './CutLight.kit.jsx'
-import SurfaceDemo from './SurfaceDemo.jsx'
 
 // [id, name, use, rows: [label, token, value]]
 const BRAND_WHITE = [
   ['background', 'Background', 'Pages and screens', [['Fill', '--surface-canvas', '#FFFFFF']]],
+  ['heritage', 'Background, Heritage 50', 'Only where white cards need to show', [['Fill', '--c-core-heritage-50', '#FBFAF5']]],
   ['card', 'Card', 'Cards and tiles', [['Fill', '--surface-canvas', '#FFFFFF'], ['Shadow', '--elevation-1', '0 1 2 #040404 3%, 0 8 24 #040404 5%']]],
   ['raised', 'Card Raised', 'Sheets, menus, toasts', [['Fill', '--surface-overlay', '#FFFFFF'], ['Shadow', '--elevation-2', '0 2 4 #040404 3%, 0 16 48 #040404 7%']]],
 ]
@@ -26,6 +25,7 @@ const BRAND_BLACK = [
 ]
 // Dark: the dark infotainment style. Cards are Jake's dark widget style (Figma 712:1524 and NEW DESIGNS).
 const GLASS = [
+  ['Example box', 'A plain black box that holds examples on a page (Figma 860:4589). Never a background image inside a box', [['Fill', '--surface-canvas', '#040404']]],
   ['Background', 'The dark infotainment background: black with a soft fall of light from above (Figma 1038:204409)', [['Fill', '--surface-canvas', '#040404'], ['Image', 'ds/dark/menu-bg.jpg', 'Torcal / Light background']]],
   ['Card', 'Tiles, widgets, cards, bars', [['Fill', '--glass-fill', '#040404 22%'], ['Sheen', '--glass-sheen-top', '#FFFFFF 7.5% to 2%'], ['Blur', 'backdrop-filter', '24, saturate 140%'], ['Top edge', '--glass-specular', '#FFFFFF 14%, 1 px'], ['Outline', '--glass-outline', 'none, 10% at most']]],
   ['Card Raised', 'Toasts, alerts, sheets', [['Fill', '--glass-tint-dark', '#040404 62% to 48%'], ['Top edge', '--glass-specular', '#FFFFFF 14%, 1 px']]],
@@ -53,8 +53,8 @@ function Brand({ list, theme, lit }) {
         const page = lit ? 'col-sf-' + id + (id !== 'stage' ? ' col-sf-lit' : '') : dark ? (id === 'raised' ? 'col-sf-overlay' : '') : cls
         return (
           <li key={id} className="sf-item">
-            <div className={'col-sf-page sf-page ' + page} data-theme={theme} aria-hidden="true">
-              {id !== 'background' && id !== 'stage' && <div className="col-sf-card" />}
+            <div className={'col-sf-page sf-page ' + page} data-theme={theme} aria-hidden="true" style={id === 'heritage' ? { background: 'var(--c-core-heritage-50,#FBFAF5)' } : undefined}>
+              {id !== 'background' && id !== 'heritage' && id !== 'stage' && <div className="col-sf-card" />}
               {id === 'stage' && <img className="sf-car" src="./ds/incar/car-front.webp" alt="" />}
             </div>
             <Info name={name} use={use} rows={rows} />
@@ -66,12 +66,12 @@ function Brand({ list, theme, lit }) {
 }
 
 // Glass: black only. Background, card and raised card.
-function GlassSet({ mode }) {
+function GlassSet() {
   return (
     <ul className="sf-grid">
       {GLASS.map(([name, use, rows], i) => (
         <li key={name} className="sf-item">
-          <div className="sf-page sf-dk" data-theme="bentley" aria-hidden="true">{i > 0 && <div className={'sf-dk-card' + (i === 2 ? ' is-raised' : '')} />}</div>
+          <div className={'sf-page ' + (i === 0 ? 'sf-black' : 'sf-dk')} data-theme="bentley" aria-hidden="true">{i > 1 && <div className={'sf-dk-card' + (i === 3 ? ' is-raised' : '')} />}</div>
           <Info name={name} use={use} rows={rows} />
         </li>
       ))}
@@ -81,31 +81,19 @@ function GlassSet({ mode }) {
 
 const MODES = [['bentley', 'Bentley'], ['comfort', 'Comfort'], ['sport', 'Sport'], ['refresh', 'Refresh']]
 export default function Surfaces() {
-  const [mode, setMode] = useState('bentley')
+  // 17 Dec (Jake): surfaces only, Light and Dark: the backgrounds and the tiles. No widgets, no examples.
   return (
-    <article className="bd sf" data-cl-mode={mode}>
+    <article className="bd sf">
       <header><h1>Surfaces</h1></header>
       <section className="bd-sec">
         <h2>Light</h2>
-        <p className="sf-lead">Bentley Green and Heritage White on white. Paper with a soft shadow. You get this when the phone is in light mode.</p>
+        <p className="sf-lead">Bentley Green and Heritage White on white. White cards with a soft shadow. Heritage 50 is the page background only where white cards need to show.</p>
         <Brand list={BRAND_WHITE} theme="daylight" />
-        <h4 className="sf-name sf-ex">Examples</h4>
-        <SurfaceDemo surface="white" />
       </section>
       <section className="bd-sec">
         <h2>Dark</h2>
-        <p className="sf-lead">The dark infotainment style: how the car looks today, and the app when the phone is in dark mode. The dark background with its shape and depth, and the dark cards of the widgets: a subtle black fill, a soft sheen and a bright top edge. The Curation mood changes the light; it never changes legibility.</p>
-        <GlassSet mode={mode} />
-        <h4 className="sf-name sf-ex">Examples</h4>
-        <div className="pp-bar sf-bar"><div className="pp-seg" role="group" aria-label="Drive mode">{MODES.map(([id, l]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{l}</button>)}</div></div>
-        <SurfaceDemo surface="glass" mode={mode} />
-      </section>
-      <section className="bd-sec">
-        <h2>Dark, reduce transparency</h2>
-        <p className="sf-lead">Not a theme: a switch inside Dark. The same components, flat: a plain black #040404 canvas, #121212 solid surfaces, no blur, no transparency. It appears when someone turns on Reduce Transparency (iOS Accessibility, Display and Text Size; Android has a similar option), and the HMI offers it as a setting for people who prefer it.</p>
-        <Brand list={BRAND_BLACK} theme="bentley" />
-        <h4 className="sf-name sf-ex">Examples</h4>
-        <SurfaceDemo surface="black" />
+        <p className="sf-lead">The car look. The dark infotainment background is the page background; boxes that hold examples are plain black; tiles and cards are the dark widget style: a subtle black fill, a soft sheen and a bright top edge. With Reduce transparency on, the same tiles go flat: #121212 on #040404.</p>
+        <GlassSet />
       </section>
     </article>
   )

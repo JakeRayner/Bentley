@@ -11,5 +11,6 @@ import './ds/CutLight.css'
 import './solid/glass-system.css'
 import './rtflat.css'
 import './plates.css'
+import './final.css'
 import App from './App.jsx'
 createRoot(document.getElementById('root')).render(<App />)

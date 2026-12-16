@@ -150,17 +150,14 @@ function Telltales({ shellLight }) {
     </>
   )
 }
+// Centre View (17 Dec, Jake): just the different IODs, the messages the centre of the cluster shows
 function CentreViews({ shellLight }) {
   return (
     <St shellLight={shellLight}>
       <Vars col className="kb-views">
-        <Vars className="kb-views-4">
-          <Var name="Map"><MapView /></Var>
-          <Var name="Map, Route"><MapView route /></Var>
-          <Var name="ADAS"><AdasView /></Var>
-          <Var name="Door"><DoorView /></Var>
-        </Vars>
-        <Var name="Map Background"><MapBackground /></Var>
+        {['red', 'amber', 'info', 'confirm', 'mode'].map(tone => (
+          <Var key={tone} name={tone[0].toUpperCase() + tone.slice(1)}><Vars w={400}>{IODS[tone].map(([t, b, i]) => <Iod key={t} tone={tone} title={t} body={b} icon={i} />)}</Vars></Var>
+        ))}
       </Vars>
     </St>
   )
@@ -189,7 +186,7 @@ export const PARTS = [
   { id: 'iod-mode', title: 'IOD Mode', group: G2, Render: IodRow('mode'), code: `<Iod tone="mode" title="Bentley mode"\n  body="A signature balance of performance and comfort."\n  icon={['ic', 'Bentley B']} />` },
   { id: 'iod-slot', title: 'IOD Slot', group: G2, Render: IodSlotPart, code: `<IodPos pos="Left"><Iod tone="info" title="In 200 yd, turn left" body="Onto Pyms Lane, Crewe." icon={['ic', 'Navigate']} /></IodPos>\n<IodPos pos="Centre"><MapView route /></IodPos>\n<IodPos pos="Right"><Iod tone="info" title="Clair de Lune" body="Debussy" icon={['ic', 'Music']} /></IodPos>\n<IodSlot />` },
   { id: 'telltales', title: 'Telltales', group: G3, Render: Telltales, code: `<Telltale name="Main beam" />\n<Telltale name="Brake system" />\n<Telltale name="Tyre pressure" size={34} k={2 / 3} />` },
-  { id: 'centre-view', title: 'Centre View', group: G4, Render: CentreViews, code: `<MapView />\n<MapView route />\n<AdasView />\n<DoorView />\n<MapBackground />` },
+  { id: 'centre-view', title: 'Centre View', group: G4, Render: CentreViews, code: `<Iod tone="red" title="Brake system" body="Stop safely." />\n<Iod tone="amber" … />\n<Iod tone="info" … />\n<Iod tone="confirm" … />\n<Iod tone="mode" … />` },
   { id: 'power-dial', title: 'Power Dial', group: G4, Render: PowerDials, code: `<PowerDial value={42} power={42} />\n<PowerDial value={0} power={0} />\n<PowerDial value={150} power={80} />` },
 ]
 const SECTIONS = [[G1, 'Speed Dial'], [G2, 'IODs, Driver Information Messages'], [G3, 'Telltales'], [G4, 'Two-Dial']]

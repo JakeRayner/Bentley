@@ -288,22 +288,15 @@ export default function DeviceFrames({ shellLight, embedded }) {
 
       <section className="bd-sec df-sec df-car">
         <h2>In-Car</h2>
-        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Head unit layouts, scrolls sideways">
-          <ul className="df-row">
-            {HEAD_UNIT.map(([name, zones]) => (
-              <Item key={name} name={name} caption="1668 × 1592 px">
-                <HeadUnit name={name} zones={zones} />
-              </Item>
-            ))}
-          </ul>
-        </div>
-        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Kombi layouts, scrolls sideways">
-          <ul className="df-row">
-            {KOMBI.map(([name, zones]) => (
-              <Item key={name} name={name} caption="1920 × 506 px">
-                <Kombi name={name} zones={zones} />
-              </Item>
-            ))}
+        {/* 17 Dec (Jake): the car layout frames from Figma, Home template 1056:226491 and Kombi template 1044:51064 */}
+        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Car layouts, scrolls sideways">
+          <ul className="df-row df-car-frames">
+            <Item name="Head unit, home template" caption="1668 × 1592 px. Car and ring controls above the crease, widgets below it (S 292, M 608 × 292), page dots, climate strip">
+              <img className="df-car-img" src="./ds/layout/home-template.png" width="834" height="796" alt="Head unit home template: status bar, car and ring controls zone, the crease, two medium widgets and a small widget, page dots, climate strip" />
+            </Item>
+            <Item name="Kombi, template" caption="1920 × 506 px">
+              <img className="df-car-img" src="./ds/layout/kombi-template.png" width="1440" height="380" alt="Kombi template, 1920 by 506" />
+            </Item>
           </ul>
         </div>
       </section>

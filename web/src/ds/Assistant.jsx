@@ -31,7 +31,7 @@ function AskBentleyPart() {
     <Stage exp="car" shellLight={false} cls="ctl">
       <Groups>
         <Group title="States"><Vars>{STATES.map(st => <Var key={st} name={st}><AskBentley state={st} size={280} /></Var>)}</Vars></Group>
-        <Group title="Voice Waveform"><div className="ab-wave-wrap"><img className="ab-wave" src="./ds/car-hmi/voice-waveform.svg" width="1424" height="240" alt="" /><p className="ab-note">Glass only. Not drawn for Light yet.</p></div></Group>
+        {/* 17 Dec (Jake): the voice waveform is not shown on this page */}
         <Group title="Drive Mode Light"><Vars>{MODES.map(([id, name]) => <Var key={id} name={name}><AskBentley mode={id} size={200} /></Var>)}</Vars></Group>
       </Groups>
     </Stage>

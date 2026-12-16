@@ -1,0 +1,77 @@
+/* The new app pieces (17 Dec). 402 wide, padding 16, radius 0 (round only for the round controls). */
+.an-col{width:402px;box-sizing:border-box;padding:24px 16px;color:var(--text-primary);font-weight:300;display:grid;gap:16px}
+.an-light{background:#fff}
+.an-dark{background:#040404}
+.rt-flat .an-dark{background:#040404}
+/* vehicle title */
+.an-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.an-title h3{margin:0;font-size:32px;line-height:38px;font-weight:300;letter-spacing:-.015em}
+.an-title p{margin:4px 0 0;font-size:14px;line-height:18px}
+.an-orb{width:48px;height:48px;padding:0;border-radius:50%;overflow:hidden;background:#040404;flex:none}
+.an-orb img{display:block;width:48px;height:48px;object-fit:cover}
+/* hero render */
+.an-hero{display:grid;place-items:center;height:200px}
+.an-hero img{display:block;width:350px;height:auto}
+.an-light .an-hero{background:radial-gradient(60% 60% at 50% 70%,#f1f0ea,#fff 70%)}
+/* round controls */
+.an-quick{display:flex;justify-content:space-between}
+.an-round{display:grid;justify-items:center;gap:8px;width:84px;padding:0;color:var(--text-primary)}
+.an-round-c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;background:var(--surface-canvas)}
+.an-round.on .an-round-c{background:var(--text-primary);color:var(--surface-canvas)}
+.an-round-l{font-size:15px;line-height:20px}
+.an-round:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+/* widget grid */
+.an-grid{display:grid;gap:20px}
+.an-row{display:flex;gap:20px}
+/* climate */
+.an-climate{display:grid;gap:24px}
+.an-temps{display:flex;justify-content:space-around;text-align:center}
+.an-temps b{display:block;font-size:56px;line-height:64px;font-weight:300}
+.an-k{font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase}
+.an-seats{display:flex;justify-content:space-around}
+.an-seat{display:grid;grid-template-columns:repeat(3,12px);gap:4px;justify-items:center}
+.an-seat svg{grid-column:1 / span 3}
+.an-seat i{height:2px;width:12px}
+.an-seat.heat i{background:var(--status-error)}
+.an-seat.cool i{background:var(--status-info)}
+/* doors */
+.an-doors{display:grid;gap:24px}
+.an-doors-car{position:relative;height:480px}
+.an-doors-car img{position:absolute;left:50%;top:100px;width:136px;height:auto;transform:translateX(-50%)}
+.an-door{position:absolute}
+.an-door.top{left:50%;top:0;transform:translateX(-50%)}
+.an-door.bottom{left:50%;bottom:0;transform:translateX(-50%)}
+.an-door.mid{left:50%;top:200px;transform:translateX(-50%)}
+.an-door.l1{left:0;top:132px}.an-door.r1{right:0;top:132px}
+.an-door.l2{left:0;top:252px}.an-door.r2{right:0;top:252px}
+.an-btns{display:grid;gap:8px}
+.an-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.an-btn{height:48px;padding:0 16px;font-size:14px;line-height:20px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-primary);box-shadow:inset 0 0 0 1px currentColor}
+.an-btn.wide{width:100%}
+.an-light .an-btn.wide:last-child{background:var(--action-primary);color:var(--text-on-action);box-shadow:none}
+/* charging */
+.an-charge b{display:block;font-size:44px;line-height:48px;font-weight:300}
+.an-charge p{margin:8px 0 16px;font-size:15px;line-height:20px}
+.an-charge-car{position:relative;width:300px}
+.an-charge-car img{display:block;width:300px;height:auto}
+.an-charge-fill{position:absolute;left:28%;top:48%;height:22%;background:var(--status-success);opacity:.8;mix-blend-mode:screen}
+.an-light .an-charge-fill{mix-blend-mode:multiply}
+/* Ask Bentley */
+.an-ask{display:grid;gap:24px}
+.an-ask-head{display:grid;justify-items:center;gap:12px;font-size:16px;letter-spacing:.06em}
+.an-ask-head img{border-radius:50%;background:#040404}
+.an-ask-h{margin:24px 0;text-align:center;font-size:24px;line-height:32px}
+.an-pills{display:grid;gap:8px;justify-items:start}
+.an-pill{height:36px;padding:0 16px;font-size:14px;line-height:20px;color:var(--text-primary);background:var(--card-bg);box-shadow:var(--card-shadow)}
+.an-light .an-pill{background:#fff;box-shadow:inset 0 0 0 1px rgb(4 4 4/.16)}
+.an-input{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--card-bg);box-shadow:var(--card-shadow)}
+.an-light .an-input{background:#fff;box-shadow:inset 0 0 0 1px rgb(4 4 4/.24)}
+.an-input input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--text-primary)}
+.an-input input::placeholder{color:var(--text-primary)}
+/* edit car home */
+.an-edit h3{margin:0;font-size:32px;line-height:38px;font-weight:300}
+.an-edit p{margin:0;font-size:14px}
+.an-edit h4{margin:8px 0 0;font-size:18px;line-height:24px;font-weight:300}
+.an-edit-row{display:flex;gap:20px}
+.an-edit-w{position:relative}
+.an-badge{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--text-primary);color:var(--surface-canvas)}
