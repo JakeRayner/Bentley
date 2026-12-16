@@ -465,3 +465,16 @@
 .dk-in.x .x-slot-ph b{font-weight:300;font-size:34px;line-height:40px}
 .dk-in.x .x-slot-ph span{font-weight:300;font-size:22px;line-height:30px}
 .dk-in.x .x-slot-ph .f{font-size:16px;opacity:.7}
+
+/* Figma slides built in code (FigSlide): each layer at its Figma position; elements fade up in order on entry, full-bleed images just fade */
+.dk-slide.on .dk-in>.fg{animation:none}
+.fg{position:absolute;inset:0;overflow:hidden;font-family:Bentley,sans-serif;font-kerning:normal}
+.fg-e{position:absolute;margin:0;opacity:var(--o,1);display:block}
+.fg-t{font-family:Bentley,sans-serif}
+.fg-n{left:1600px;top:996px;width:200px;height:27px;font-weight:400;font-size:18px;line-height:27px;letter-spacing:.72px;text-align:right}
+.dk-slide.on .fg-e{animation:fg-in 560ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 80ms)}
+.dk-slide.on .fg-bg{animation-name:fg-fade}
+@keyframes fg-in{from{opacity:0;transform:translateY(14px)}to{opacity:var(--o,1);transform:none}}
+@keyframes fg-fade{from{opacity:0}to{opacity:var(--o,1)}}
+@media print{.dk-slide .fg-e{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.dk-slide.on .fg-e{animation:none}}

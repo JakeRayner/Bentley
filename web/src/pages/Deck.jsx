@@ -3,6 +3,7 @@ import '../deck.css'
 import { Icon } from '../icons.jsx'
 import { checks } from '../directions.js'
 import { SCRIPT, SECTIONS, notesFor, MAP } from '../deck-script.js'
+import SPEC from '../deck-spec.json'
 
 // 39 slides, one per slide line in claude-context/SCRIPT-FINAL-16-DEC.md (FIRST / NEXT SLIDE, the live demo and the divider after it), 15 minutes, 1920 x 1080, then an appendix for questions.
 // The words live in ../deck-script.js (press N). The slides carry the pictures and a few words.
@@ -538,7 +539,38 @@ const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(
 // Built in code: the Figma slide title -> its coded layout in X0 (animated). Slides not listed show the Figma export. Press F for the exact Figma export of any slide.
 const CODE = { 'Title': 1, 'The First UX Playbook': 2, 'HMI vs App': 9, 'The Brief': 3, 'The Process': 4, 'Brand Book, Audit and Benchmarking': 5, 'Figma Exploration Wall': 6, 'The Brand Book Is Light': 7, 'The Car Is Dark': 8, 'Light and Dark': 10, 'Car Home, Dark': 11, 'App Home, Dark, Light and Flat': 12, 'Website and Configurator, Light and Dark': 13, 'The Curation Engine on the HMI': 14, 'Curation in the App and on the Web': 15, 'The Design System': 16, 'Part 1 Divider': 17, 'Home Screen Template': 18, 'Kombi Template and Layouts': 19, 'Climate, Car and App': 20, 'Charging, Car and App': 21, 'Media, Navigation and CarPlay': 24, 'App and Web, Light': 25, 'Detox and Splash': 26, 'Group-Aligned, Industry-Proven': 27, 'A New Standard': 30, 'Mood Boards': 31, 'Torcal and Cumbria Crystal': 36, 'Critical Analysis and AI': 38, 'Thank You': 39 }
 const seen = new Set()
-const X = MAP.map((o, k) => { const t = SCRIPT[k].title, c = CODE[t]; if (c && !seen.has(t)) { seen.add(t); return { ...X0[c - 1], code: true } } return { ...X0[o - 1], code: false } })
+const X = MAP.map((o, k) => ({ ...X0[o - 1], fs: SPEC[k] }))
+
+// Every slide is the frozen Figma slide (DECK SLIDES 1071:14710) built in code: deck-spec.json holds each layer at its Figma position.
+// Images are 3x exports of each image box (public/deck/c/<node>.webp); text is live Bentley type with Figma's size, weight, leading, tracking and colour.
+// Spec rows: ['i', node, x, y, w, h, opacity?] and ['t', x, y, w, h, text, L|R|S weight, size, lineHeight px (0 = normal), letterSpacing px, uppercase, colour, align L|C|R, noWrap, opacity].
+const FW = { L: 300, R: 400, S: 600 }, FA = { L: 'left', C: 'center', R: 'right', J: 'justify' }
+// slides whose Figma fill stack is black plus the soft top light (one shared 3x plate)
+const BG_DARK = new Set([1, 2, 3, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 45, 46, 47])
+// Wrapped text keeps Figma's line count: the web font sets a hair narrower, so nudge the box width until the lines match.
+const fitLines = root => root && root.querySelectorAll('.fg-t[data-l]').forEach(el => {
+  const want = +el.dataset.l, lh = parseFloat(el.style.lineHeight), w0 = parseFloat(el.style.width)
+  const lines = () => Math.round(el.offsetHeight / lh)
+  for (let k = 0, w = w0; k < 80 && lines() !== want; k++) { w += lines() > want ? 1 : -1; el.style.width = w + 'px' }
+})
+const FigSlide = ({ s }) => {
+  const [n, bg, num, els] = s, ref = useRef(null)
+  useEffect(() => { const r = ref.current; if (document.fonts) document.fonts.ready.then(() => fitLines(r)); else fitLines(r) }, [])
+  return (
+    <div className="fg" ref={ref} style={{ background: BG_DARK.has(n) ? `#${bg} url(./deck/c/bg-dark.webp) center/cover` : '#' + bg }}>
+      {els.map((e, j) => {
+        const d = { '--d': Math.min(j, 16) * 45 + 'ms' }
+        if (e[0] === 'i') {
+          const [, id, x, y, w, h, op] = e, full = w >= 1919 && h >= 1079
+          return <img key={j} className={'fg-e' + (full ? ' fg-bg' : '')} src={`./deck/c/${id.replace(':', '_')}.webp`} alt="" decoding="async" style={{ left: x, top: y, width: w, height: h, '--o': op ?? 1, ...d }} />
+        }
+        const [, x, y, w, h, t, st, sz, lh0, ls, up, c, al, nw, o] = e, lh = lh0 || sz * 1.375, nl = Math.round(h / lh)
+        return <div key={j} data-l={!nw && nl > 1 ? nl : undefined} className="fg-e fg-t" style={{ left: x, top: y, width: w, fontWeight: FW[st], fontSize: sz, lineHeight: lh + 'px', letterSpacing: ls || 0, textTransform: up ? 'uppercase' : 'none', color: '#' + c, '--o': o ?? 1, textAlign: FA[al], whiteSpace: nw ? 'pre' : 'pre-wrap', ...d }}>{t}</div>
+      })}
+      <div className="fg-e fg-t fg-n" style={{ color: '#' + num }}>{String(n).padStart(2, '0')} / {String(SPEC.length).padStart(2, '0')}</div>
+    </div>
+  )
+}
 const APPENDIX = [
   {
     tone: 'dark', kind: 'apx', appendix: 'A1', section: 'Appendix', title: 'The light follows the drive mode', time: 'Q&A',
@@ -645,7 +677,7 @@ export default function Deck() {
   const modeOf = n => {
     const s = SLIDES[n]
     if (s.appendix) return { kind: 'layout', steps: 1 }
-    if (s.code && !fig) return { kind: 'layout', steps: s.steps || (s.views ? s.views.length : 1) }
+    if (s.fs && !fig) return { kind: 'fig', steps: 1 }
     const [base, fa, ...more] = exportsFor(s.no), first = have.has(fa) ? fa : have.has(base) ? base : null, rest = more.filter(f => have.has(f))
     if (first && rest.length) { const f = [first, ...rest]; return { kind: 'frames', frames: f, steps: f.length } }
     if (first) return { kind: 'full', steps: 1, file: first }
@@ -689,6 +721,7 @@ export default function Deck() {
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); if (e.clientX - r.left < r.width * 0.25) prev(); else next() }
   const body = (x, n, stp) => {
     const m = modeOf(n)
+    if (m.kind === 'fig') return <FigSlide s={x.fs} />
     if (m.kind === 'full') return <img className="x-full" src={g(m.file)} alt={x.title} />
     if (m.kind === 'frames') return <div className="x-full">{m.frames.map((f, k) => <img key={f} src={g(f)} alt={k ? '' : x.title} className={'x-l' + (k ? ' x-b' + (stp >= k ? ' on' : '') : '')} />)}</div>
     return x.appendix ? x.render(x) : x.r({ step: stp })
