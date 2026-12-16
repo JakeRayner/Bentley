@@ -274,9 +274,42 @@ export const notesFor = i => {
 export const MAP = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 10, 11, 12, 13, 13, 13, 14, 15, 16, 17, 18, 23, 23, 23, 23, 23, 23, 23, 23, 19, 20, 21, 24, 25, 26, 27, 29, 30, 31, 33, 33, 32, 35, 36, 37, 38, 39]
 const JOIN = { 8: [9], 23: [22], 27: [28], 35: [34] }
 const FIG = ['Title', 'The First UX Playbook', 'HMI vs App', 'The Brief', 'The Process', 'Brand Book, Audit and Benchmarking', 'Figma Exploration Wall', 'Figma Exploration Wall', 'The Brand Book Is Light', 'The Car Is Dark', 'Light and Dark', 'Car Home, Dark', 'App Home, Dark, Light and Flat', 'Website and Configurator, Light and Dark', 'Configurator Components', 'iOS Widgets and Wearables', 'The Curation Engine on the HMI', 'Curation in the App and on the Web', 'The Design System', 'Part 1 Divider', 'Home Screen Template', 'Car Home, Clock', 'Car Home, Populated', 'Car Home, Wallpaper', 'Car Home, Rest', 'Car Home, Centre Clock', 'Car Home, Edit Mode', 'Car Home, Ask Bentley', 'Car Home and App Home', 'Kombi Template and Layouts', 'Climate, Car and App', 'Charging, Car and App', 'Media, Navigation and CarPlay', 'App and Web, Light', 'Detox and Splash', 'Group-Aligned, Industry-Proven', 'All the Part 1 Screens', 'A New Standard', 'Mood Boards', 'Card Surface Options', 'The Three Card Surfaces', 'The Three Directions', 'The Three Directions on the App', 'Torcal and Cumbria Crystal', 'Ways of Working', 'Critical Analysis and AI', 'Thank You']
-export const SCRIPT = MAP.map((o, k) => {
+const SCRIPT1 = MAP.map((o, k) => {
   const s = SCRIPT0[o - 1]
   if (k > 0 && MAP[k - 1] === o) return { title: FIG[k], section: s.section, time: '0:00', say: ['Carry on from the last slide.'] }
   const extra = (JOIN[o] || []).flatMap(j => SCRIPT0[j - 1].say)
   return { ...s, title: FIG[k], say: [...(JOIN[o] && o === 23 ? extra : []), ...s.say, ...(JOIN[o] && o !== 23 ? extra : [])] }
+})
+
+// 16 Dec, 08:45: words moved to the slide they describe, and a line for every slide that only carried on.
+// Keys are deck slide numbers (1 to 47). `say` replaces the spoken words; `cue` is a click with nothing new to say.
+const P = n => SCRIPT1[n - 1].say
+const OVR = {
+  2: { say: P(2).slice(0, 2) },
+  3: { say: [P(2)[2]] },
+  8: { say: [], cue: 'More of the wall. Nothing new to say, move on.' },
+  10: { say: P(10).slice(0, 2) },
+  11: { say: [...P(10).slice(2), ...P(11)] },
+  15: { say: ['The configurator is built from the same components, in light and dark.'] },
+  16: { say: ['The system goes beyond the app, onto the home screen with iOS widgets, and onto wearables.'] },
+  21: { say: ['Here are the screens from that system. The home screen has two zones. Above the crease is the hero, and the owner chooses what goes there. Below it is a widget zone, customisable from a library of widgets aligned to the app.'] },
+  22: { say: ['The hero is the 3D car by default, with the time.'] },
+  23: { say: ['Or the owner\'s choice: dials and watch faces, a detox zone or a photo gallery. These can be customised to the owner\'s needs.'] },
+  24: { say: ['Or the owner\'s own photo as the wallpaper.'] },
+  25: { say: ['After 30 seconds, the screen steps back to a rest view of the owner\'s choice: the car render in the mode\'s light, a clock and a photo, or just the time.'] },
+  26: { say: ['Or a centre clock: a dial between two tiles.'] },
+  27: { say: ['In edit mode, the widget library has every size, by category. Hold a widget to remove or replace it.'] },
+  28: { say: ['Ask Bentley uses the same template, for a new scenario.'] },
+  29: { say: ['And the car home next to the app home: the same widgets on both.'] },
+  41: { say: [P(42)[0]] },
+  42: { say: P(42).slice(1) },
+}
+const secs = s => s.demo ? 60 + Math.round(s.say.join(' ').split(/\s+/).filter(Boolean).length / 2.5) : Math.max(3, Math.round(s.say.join(' ').split(/\s+/).filter(Boolean).length / 2.5))
+const mmss = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
+export const SCRIPT = SCRIPT1.map((s, k) => {
+  const o = OVR[k + 1]
+  if (!o) return s
+  const n = { ...s, ...o }
+  if (n.say.length === 1 && n.say[0] === 'Carry on from the last slide.') n.say = []
+  return { ...n, time: mmss(secs(n)) }
 })
