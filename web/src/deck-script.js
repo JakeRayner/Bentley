@@ -1,332 +1,266 @@
 // The talk, slide by slide: one source for the deck's speaker notes (N in the deck), the run sheet (#/presenter) and deck/script.md.
-// Final script, 16 Dec: claude-context/SCRIPT-CLEAN.md, word for word. 48 slides, one per NEXT SLIDE cue (Synergies split into Synergies and Benchmarking). `title` is the cue, `say` is spoken.
-// `section` is the script's section. `time` is this slide's share of 15:00: the script's section timings, shared out by spoken words.
-// `cut` is the index of a line to cut if over time. `demo` is what to show live. `cue` is a click on the slide itself.
-// Generated once from the clean script; edit this file by hand from now on.
-export const SECTIONS = {"1":"Intro","2":"The ask, and how I approached it","3":"The gap today","4":"One system, three themes","5":"The design system, live","6":"Task one: the screens","7":"Same feature, car and app","8":"Part 2: a new standard","9":"Exploring","10":"Authentic surfaces","11":"Making it real","12":"Close"}
+// Final script: claude-context/SCRIPT-FINAL-16-DEC.md, word for word, 39 slides (one per FIRST / NEXT SLIDE line, plus the live demo and the divider after it).
+// `title` is the slide line, `say` is spoken. `time` shares 15:00 by spoken words, with an extra minute on the live demo.
+// Generated from the script file; regenerate rather than edit by hand.
+export const SECTIONS = {"1":"Intro","2":"The ask and the approach","3":"The gap today","4":"One system, two themes","5":"The design system, live","6":"Alignment across platforms","7":"Part 2: a new standard","8":"Ways of working","9":"Close"}
 export const SCRIPT = [
   {
-    title: 'Title', section: 1, time: '0:05',
+    title: 'Title', section: 1, time: '0:10',
     say: [
-      'Thanks for having me back. There\'s a lot to get through, so I\'ll get going.',
+      'Hi both, hope you\'re well. Thanks for having me back. There\'s a lot to get through, so I\'ll get going.',
     ],
   },
   {
-    title: 'The Bentley app and the Continental GT infotainment', section: 1, time: '0:40',
+    title: 'Old My Bentley app and the Continental GT', section: 1, time: '0:50',
     say: [
-      'When I was at Bentley, from 2018 to 2021, I created the first UX Playbook. Back then design systems weren\'t really a thing. You had UI kits within teams, but no central documentation and no single source of truth.',
-      'There was always a tussle between the brand guidelines and the in-car UI. They were pulling in different directions.',
-      'My work on the app highlighted that, because it straddled the two worlds. This task gave me the chance to show how I\'d close that gap.',
+      'When I was at Bentley, from 2018 to 2021, I created the first UX Playbook, to bring consistency to the many internal and external apps. Back then design systems weren\'t really a thing. There were UI kits within teams, but no central documentation beyond the brand guidelines.',
+      'And there was always a tussle between the brand guidelines and the in-car UI. My work on the My Bentley app highlighted that, because it straddled the brand and the car. The app was owned by Sales and Marketing, along with the website, so it followed the brand guidelines.',
+      'This task gave me the chance to pick that back up, with the car in mind too: to align all the touchpoints, and put a design system in place to keep them consistent.',
     ],
   },
   {
-    title: 'The brief', section: 2, time: '0:25',
+    title: 'The brief', section: 2, time: '0:15',
     say: [
-      'The ask was a single design system for the car, the web and mobile, aligned to the Brand Book.',
-      'Then from it, an in-car home screen, an app landing page and a web page. The second part was a new concept from scratch.',
+      'The ask was a single design system for the car, the web and mobile, aligned to the Brand Book. Then from it, an in-car home screen, an app landing page and a web page. The second part was a new concept from scratch.',
     ],
   },
   {
-    title: 'Process', section: 2, time: '0:40',
+    title: 'Process diagram', section: 2, time: '0:05',
     say: [
-      'I didn\'t start in Figma. I started with discovery: the Brand Book, to understand the fundamentals, then an audit of the Bentley estate, the website, the app and the Torcal infotainment. Then benchmarking.',
-      'In reality I\'d explore several directions with the team and put them in front of users. You have to fall off the edges to find out where the edges are. I\'ve compressed that here, but you\'ll see the same shape later.',
-    ],
-    cut: 1,
-  },
-  {
-    title: 'Brand and website, light', section: 3, time: '0:15',
-    say: [
-      'The biggest challenge, and I think you\'re aware of it: the Brand Book is built around light, and the website follows it. It\'s predominantly white.',
+      'I didn\'t start in Figma. I started with discovery.',
     ],
   },
   {
-    title: 'The HMI, dark', section: 3, time: '0:20',
+    title: 'Benchmarking and Brand Book collage', section: 2, time: '0:35',
     say: [
-      'The HMI is black, as it should be. The car has to deal with glare, contrast and glanceability, and dark supports all of that. It\'s also a much more intimate experience, and it lets the Curation Engine come through.',
+      'A deep dive into the Brand Book, to immerse myself in the brand again, along with concept work like the EXP 100 GT and EXP 15. Then an audit of the website, the app and the Torcal infotainment. Then benchmarking: competitors in our sector, as well as tech-led and premium brands.',
+      'In reality, I wouldn\'t jump to a definition this quickly. I\'d explore several directions with the team, and get feedback from users and stakeholders first. You have to fall off the edges to find out where the edges are.',
     ],
   },
   {
-    title: 'Website, app and HMI together', section: 3, time: '0:40',
+    title: 'Wall of Figma exploration', section: 2, time: '0:10',
     say: [
-      'Then the app sits in the middle, with no dark mode, misaligned with the car it\'s a companion to.',
-      'So you\'ve got three touchpoints that don\'t feel like the same Bentley. The challenge was where to draw the alignment, while still letting each platform be styled for its job.',
-      'Building the white version from the Brand Book is the easy part. The dark version is the hard part. Invert it and you get something flat that feels like a website, and nothing like the car.',
+      'I\'ve compressed that process for this task, but I\'ve still done a lot of exploration, with my own reviews along the way, to get to this point.',
     ],
   },
   {
-    title: 'Design system, three themes', section: 4, time: '0:25',
+    title: 'Live website, mostly white', section: 3, time: '0:15',
     say: [
-      'So I built one design system with three themes: light, dark and glass. Underneath, it\'s one shared system: the variables, the type, the colour roles, the icons, the grid and how components behave.',
-      'Each theme has a job. Light is the Brand Book: Bentley Green and Heritage White on white. Glass is how the car looks today, so it leads. Dark is the flat, accessible version: the dark slices on the web, and the fallback when someone turns off transparency on their phone.',
+      'The biggest challenge, and I think you\'re aware of it: the Brand Book is built around a light theme, and the website and app follow it. They\'re predominantly white, and they don\'t align with the dark UI in the car.',
     ],
   },
   {
-    title: 'Car screen', section: 4, time: '0:05',
+    title: 'Torcal head unit', section: 3, time: '0:15',
     say: [
-      'Glass leads. The car uses glass.',
+      'The HMI is dark, as it should be. The car has to deal with glare, contrast and glanceability, and dark supports all of that. It\'s also a much more intimate experience, it lets the Curation Engine come through, and it feels more Bentley.',
     ],
   },
   {
-    title: 'App screen', section: 4, time: '0:15',
+    title: 'Website, app and HMI side by side', section: 3, time: '0:40',
     say: [
-      'The app uses glass by default to align to the car, and it follows the phone: phone in dark mode, you get glass; phone in light mode, you get light. The owner can override it. And if they turn on Reduce Transparency, it falls back to flat dark, so it\'s always readable.',
+      'So the app sits in the middle: no dark mode, and out of step with the car it\'s a companion to.',
+      'The question was where to draw the alignment, while still letting each platform do its own job. The light version, straight from the Brand Book, is the easy part. I\'ve looked at the HMI in light too. It needs more exploration, but the option to align is there if we choose it.',
+      'The dark version is the hard part. Invert the Brand Book and you get something flat that feels like a website, and nothing like the car.',
     ],
   },
   {
-    title: 'Website and configurator', section: 4, time: '0:20',
+    title: 'Light and dark themes', section: 4, time: '0:30',
     say: [
-      'The web is built from slices, and each slice can be light, dark or glass. I\'ve designed the existing web slices and some new ones in these styles, for desktop and mobile.',
-      'I\'ve also changed something I don\'t like on the live site today, the dark mode: it goes from nice textured glass into flat dark green slices that feel out of character next to the glass.',
+      'So I built one design system with two themes, light and dark. Underneath, it\'s one shared system: the variables, the type, the colour roles, the icons, the grid and how components behave.',
+      'Each theme has a job. Light is the Brand Book: Bentley Green and Heritage White on white. Dark aligns to the car, and it leads. Bentley is a car company: the product is the centrepiece, so it should lead.',
     ],
   },
   {
-    title: 'Curation Engine across car, app and web', section: 4, time: '0:10',
+    title: 'Car home in dark', section: 4, time: '0:05',
+    say: [
+      'Dark leads. The car uses dark.',
+    ],
+  },
+  {
+    title: 'App home in dark, light and flat', section: 4, time: '0:35',
+    say: [
+      'The app uses dark by default to align to the car, but it also follows the phone: phone in dark mode, you get the dark app; phone in light mode, you get light. Like most apps, the owner can override that in settings.',
+      'Quite a few people don\'t like the glass on iOS, so there\'s a flat dark fallback when someone turns on Reduce Transparency, on iOS and Android. It\'s always readable. And because the components exist, we could offer the same option in the car.',
+    ],
+  },
+  {
+    title: 'Web and configurator, light and dark', section: 4, time: '0:15',
+    say: [
+      'The web is built from slices, and each slice can be light, dark or flat dark. I\'ve designed the existing web slices and some new ones in these styles, for desktop and mobile.',
+    ],
+  },
+  {
+    title: 'Curation Engine on the HMI', section: 4, time: '0:10',
     say: [
       'The Curation Engine works on top of every theme, in the way that suits each touchpoint. The mood changes the light and the accent, never the legibility.',
     ],
   },
   {
-    title: 'Design system', section: 5, time: '1:35',
+    title: 'Curation in the app and on the web', section: 4, time: '0:15',
     say: [
-      'This is the design system I\'ve built. It exists as a website, and in Figma for designers. Foundations, components, motion, photography, layout. The Figma file is the working file, the site is the documentation, and you can copy the code straight out. It becomes the Bible.',
+      'It shows in the app and on the web too: on the website, where it explains the Curation Engine, and in the app, where you set the mode the car will be in, remotely.',
+    ],
+  },
+  {
+    title: 'Design system site, then Figma', section: 5, time: '1:55',
+    say: [
+      'This is the design system I\'ve built. It exists as a website, and in Figma for designers: foundations, components, motion, photography and layout. The Figma file is the working file, the site is the documentation, and you can copy the code straight out. It becomes the Bible.',
       'It\'s built fundamentals first: variables into controls, controls into components, components into screens. A big box of Lego bricks. And it\'s a two-way street: the people who use it also maintain it.',
-      'Designers pull components in from the Figma assets panel to design features, and add to the system when they develop something new. Figma MCP connections and agents help with this, and build the components in code on the design system site. Because the components exist in code, developers and agents can build prototypes from the real thing.',
-      'That\'s how the prototypes you\'ll see shortly were made.',
-      'Motion has one set of timings across car, app and web. The app follows native iOS and Android patterns. Widgets are universal: they work across app and car where it makes sense. And everything in the system has been audited against the Brand Book.',
+      'Designers pull components from the Figma assets panel, and add to the system when they make something new. Figma MCP and agents build those components in code on the site, so developers can prototype with the real thing.',
+      'Motion has one set of timings across car, app and web. The app follows native iOS and Android patterns. Widgets are universal: they work across the app and the car where it makes sense. And everything in the system has been audited against the Brand Book.',
     ],
-    demo: 'Switch to the live demo: the site, then Figma. 90 seconds max. Then back to the deck.',
+    demo: 'Switch to the live demo: the design system site, then Figma. Then back to the deck.',
   },
   {
-    title: 'Home screen template', section: 6, time: '0:20',
+    title: 'Alignment across platforms', section: 6, time: '0:05',
     say: [
-      'Here are the screens from that system. The home screen is two zones. Above the crease is the hero, and the owner chooses what goes there: the 3D car, dials and watch faces, a detox zone, a photo gallery. Below it is a widget zone, customisable from a library of widgets aligned to the app.',
+
     ],
-    cue: 'Click once: the wireframe gives way to the design.',
+    cue: 'Back to the deck.',
   },
   {
-    title: 'Home screen and Kombi, in the car', section: 6, time: '0:10',
+    title: 'Home wireframe, then the design', section: 6, time: '0:25',
     say: [
-      'The driver display, the Kombi, uses the same system: the same dials, telltales and mode light, kept simple because it\'s read at a glance.',
+      'Here are the screens from that system. The home screen has two zones. Above the crease is the hero, and the owner chooses what goes there: the 3D car by default, dials and watch faces, a detox zone or a photo gallery. Below it is a widget zone, customisable from a library of widgets aligned to the app.',
+    ],
+  },
+  {
+    title: 'Head unit and Kombi in the car', section: 6, time: '0:10',
+    say: [
+      'The driver display, the Kombi, uses components from the same system: the dials, icons, telltales and so on. I haven\'t gone too far into it today, for the sake of time.',
     ],
   },
   {
     title: 'Climate, car and app', section: 6, time: '0:10',
     say: [
-      'Climate is status only in the car, because the controls are physical. But I\'ve shown a view that expands it, to line up with the app\'s climate and curation controls, and nothing straddles the crease.',
+      'I\'ve shown a view that expands the climate strip to a full screen, and how it aligns with the app\'s climate and curation controls.',
     ],
   },
   {
-    title: 'Car render home and charging', section: 6, time: '0:10',
+    title: 'Car controls, then charging', section: 6, time: '0:10',
     say: [
       'Around the car render sit the controls that act on it: doors, frunk, boot, lowering for loading, the sunroof, and the charge port, which takes you straight into the charging screen.',
     ],
   },
   {
-    title: 'Customising the controls', section: 6, time: '0:05',
+    title: 'Choosing the controls', section: 6, time: '0:05',
     say: [
       'These can be customised to the owner\'s needs.',
     ],
   },
   {
-    title: 'Rest states', section: 6, time: '0:10',
+    title: 'Home layouts and rest views', section: 6, time: '0:10',
     say: [
-      'After 30 seconds they step back to a rest view of the owner\'s choice: the car render in the mode\'s light, a clock and a photo, or just the time.',
+      'After 30 seconds, the screen steps back to a rest view of the owner\'s choice: the car render in the mode\'s light, a clock and a photo, or just the time.',
     ],
   },
   {
-    title: 'Media, CarPlay and nav', section: 6, time: '0:25',
+    title: 'Media, CarPlay and nav', section: 6, time: '0:40',
     say: [
       'The tabs for nav, media and CarPlay sit along the top edge for a reason: there\'s something to rest your fingers on, so your arm isn\'t floating while you tap. I believe that\'s why you put them there.',
-      'A lot of the market fills the home screen with data. One of Bentley\'s principles is that technology has to add value, which is why there\'s no passenger display. I\'ve tried to stick to that here too.',
+      'A lot of the market fills the home screen with data. One of Bentley\'s principles is that technology has to add value, which is why there\'s no passenger display. I\'ve tried to stick to that here, while still letting the owner customise it. The widget library can keep growing, with app updates and over-the-air updates to the HMI.',
     ],
-    cut: 0,
   },
   {
-    title: 'App and web', section: 6, time: '0:15',
+    title: 'Light app and web pages', section: 6, time: '0:15',
     say: [
       'The app works the same way, with the same widgets. And when I say web, I mean the website and the configurator. The web components are built for heavy photography, and for technical detail alongside the story.',
     ],
   },
   {
-    title: 'Demo or animation, app and car side by side', section: 6, time: '0:10',
-    say: [
-      'Change the drive mode and the light follows. Send a destination or a song from the app, and it lands in the car.',
-      'The same features run through both, so they feel like one product.',
-    ],
-    demo: 'App and car side by side: change the drive mode in the in-car prototype, then send a destination or a song from the app. If the demo is not to hand, the slide plays the animation.',
-  },
-  {
-    title: 'Climate', section: 7, time: '0:05',
-    say: [
-      'Expand the climate bar in the car to reveal the full climate screen, and the app has the same controls.',
-    ],
-  },
-  {
-    title: 'Doors and sunroof', section: 7, time: '0:05',
-    say: [
-      'Doors and sunroof: the same screen on the same 3D car, in both.',
-    ],
-  },
-  {
-    title: 'Detox and splash', section: 7, time: '0:05',
+    title: 'Detox screen and app splash', section: 6, time: '0:10',
     say: [
       'The Bentley B on the app\'s splash screen is the same B on the car\'s detox screen. Small, but that\'s what makes it feel like one Bentley.',
     ],
   },
   {
-    title: 'Set the car up from the app', section: 7, time: '0:15',
+    title: 'Cayenne Electric and Li Auto', section: 6, time: '0:25',
     say: [
-      'And you set the car up from the app: arrange the car\'s home screen on your phone at home, not in the driver\'s seat.',
-      'Owners can add, remove and reorder widgets across the car and the app. Colour, type and material stay fixed, apart from the drive modes, where the light follows the mode.',
+      'The widget and 3D car approach lines up with two things. First, the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, the Premium Platform Electric. Porsche uses a similar design system, widget and render approach.',
+      'Second, my benchmarking: this widget approach follows industry leaders like Li Auto and Lucid. So it\'s group-aligned and industry-proven.',
     ],
   },
   {
-    title: 'Calendar to car', section: 7, time: '0:05',
+    title: 'Car render views', section: 6, time: '0:25',
     say: [
-      'The app links to your calendar, so when you get in, the next destination is already at the front of the home screen.',
+      'A big part of the experience is a UI driven by the vehicle render: open a door, set the fan direction, check tyre pressure or charge status, all shown on the car itself.',
+      'I\'ve simulated that with stand-in renders. In reality it needs a render pipeline from the design team\'s CAD, true to the customer\'s spec, so every screen can animate across the car, app and website.',
     ],
   },
   {
-    title: 'Ask Bentley and preconditioning', section: 7, time: '0:25',
+    title: 'All the Part 1 screens', section: 6, time: '0:10',
     say: [
-      'Ask Bentley, the AI assistant, does real work. Tell it you need to be somewhere by ten, and it sorts the route and the charging. Over time it learns how you use the car, which mood you pick and when, and starts to do it for you.',
-      'Preconditioning becomes preconditioning the Curation Engine: the right temperature, light and music waiting when you get in, set from the app.',
-      'And as a proposal, the car becomes a wearable you don\'t have to wear, with your wellbeing data feeding into your health app.',
-    ],
-    cut: 2,
-  },
-  {
-    title: 'Apps, car and app', section: 7, time: '0:15',
-    say: [
-      'Like the Porsche App Centre on the same platform, owners add group apps by category: music, video, gaming, smart home. The range varies by market, especially in China. Those apps sit inside our containers and use our variables. We\'re a partner on the shared platform, not a reskin at the end.',
+      'Principles, brand identity, a design system framework, and the logic of how it applies to every platform. That\'s part one.',
     ],
   },
   {
-    title: 'Synergies', section: 7, time: '0:05',
+    title: 'Part 2 opener', section: 7, time: '0:15',
     say: [
-      'The widgets and 3D car approach matches the Cayenne Electric, which sits on the same VW Group platform as the Torcal: PPE, Premium Platform Electric.',
+      'The second part of the brief asked for a new direction. I\'ve approached it as a development of what I\'ve just shown, not a tangent. I\'ve explored three UI themes built on authentic surfaces, inspired by real materials.',
     ],
   },
   {
-    title: 'Benchmarking', section: 7, time: '0:05',
+    title: 'Mood boards', section: 7, time: '0:10',
     say: [
-      'It also follows industry leaders like Li Auto, so it\'s group-aligned and industry-proven.',
+      'I made my own mood boards from my research into Bentley: frosted glass, chrome, prism light, cut crystal and the knurled effect; brushed metal and stone; and wood veneer with copper.',
     ],
   },
   {
-    title: 'Renders', section: 7, time: '0:20',
+    title: 'The three directions', section: 7, time: '0:30',
     say: [
-      'It\'s render driven: open a door, aim the air, check tyre pressure, charge status, all shown on the car itself. I\'ve simulated that with stand-in renders.',
-      'In reality it relies on a render pipeline that\'s true to the customer\'s spec, or at least generic renders we can rotate and place cameras around, to animate every screen across the car, app and website. We\'d take the CAD from the design team.',
+      'Many of my explorations looked cheap or were too much. There\'s a subtlety that makes or breaks it: too heavy is busy on a screen, which isn\'t good for driving and doesn\'t feel Bentley.',
+      'I also considered how these digital surfaces sit with the physical surfaces in the car, so they support them rather than clash. A car could unlock a digital material in the infotainment only if it\'s specced with the real one.',
     ],
   },
   {
-    title: 'Everything together', section: 7, time: '0:05',
+    title: 'Card surface options', section: 7, time: '0:15',
     say: [
-      'It all feels like one experience, built on the principles in the design system. That\'s part one.',
+      'For each direction I designed many card surfaces: clear, frosted, tinted, with and without a fine edge. I viewed them on real devices in different environments before taking the car and app screens further.',
     ],
   },
   {
-    title: 'Part 2', section: 8, time: '0:20',
+    title: 'More glass', section: 7, time: '0:30',
     say: [
-      'The second part of the brief asked for a new direction. I\'ve approached it as a development of what I\'ve just shown, not a tangent.',
-      'I explored four UI themes built on authentic surfaces, captured from the real materials in Bentley\'s cabins.',
+      'If I had to choose one, I\'d go with glass. From what I understand, it\'s a leading part of Bentley\'s strategy, and I\'d love to explore it further, developing the dark theme into Bentley glass.',
+      'But I\'m still curious about the others, like light through thin veneer, or leather, or carbon for the supersports cars. It needs more exploration than a week allows, so I don\'t want to rule them out too early.',
     ],
   },
   {
-    title: 'Glass', section: 8, time: '0:10',
+    title: 'Bentley glass and iOS glass', section: 7, time: '0:15',
     say: [
-      'Bentley Glass. Ask Bentley comes out of the same material: an orb of glass and light when you speak.',
+      'On the app, there\'s a consideration around native glass: it\'s iOS only. We can harmonise Bentley glass with iOS glass, or customise it to align with ours, while still following the platform\'s principles.',
     ],
   },
   {
-    title: 'Metal and Stone', section: 8, time: '0:05',
+    title: 'Torcal and Cumbria Crystal', section: 7, time: '1:00',
     say: [
-      'Metal and Stone.',
+      'I\'m leaning into an approach Bentley already uses, with a broader digital view. For the Torcal\'s display graphics, the team worked with Cumbria Crystal on hand-cut crystal and filmed light through it. Real footage, not animation.',
+      'I\'d build that process into the design system: develop the physical surfaces and textures with these expert partners, alongside the experienced people in the factory who curate and work with the materials.',
+      'For example, the particles in Comfort mode could be captured for real: bubbles dropped into water in a dark room, behind orange light. Those bubbles become the circle around the back arrow, and the particles in the car. It would look amazing, and it\'s relatively easy to do.',
+      'Materials are a big part of Bentley\'s heritage and its future. Capture them, turn them into materials in the design system, then build the UI on top.',
     ],
   },
   {
-    title: 'Wood and Copper', section: 8, time: '0:05',
+    title: 'Ways of working', section: 8, time: '0:50',
     say: [
-      'Wood and Copper.',
+      'Today has focused on UI and alignment, but there\'s a broader side of UX I\'d bring too: gathering requirements from stakeholders and functional owners, testing with users and owners, and working in sprints with developers to deliver the designs.',
+      'Alongside that, a regular design forum, where brand, HMI, engineering, digital and retail review the work together, so leadership is brought along for buy-in, not just sign-off. Engineering confirms what the technology can support, while design keeps pushing the art of the possible.',
+      'That\'s the balance I think I\'m good at: knowing when to explore, when to put a systems hat on, and when to align and present.',
+      'And delivery is aligned: over-the-air updates land with the matching app release, so the car and the app never disagree.',
     ],
   },
   {
-    title: 'Flat', section: 8, time: '0:15',
+    title: 'Critical analysis and AI', section: 8, time: '0:50',
     say: [
-      'And Flat. At this level, product, UI, design system and brand stop pulling apart and work as one Bentley. Light and glass are the two themes, and text passes accessibility contrast in both.',
+      'Critical analysis: I\'ve been ambitious, and hopefully you\'ve got a flavour of what I can bring to Bentley. I wanted to prototype more, but didn\'t get the chance, and as I\'ve said, there\'s a lot more I could have gone into.',
+      'On AI: I used it to move faster, and for images that illustrate my points where I\'d normally use real ones. I know real, not AI, is key to Bentley. I wanted to capture glass for real, but didn\'t want to get sidetracked.',
+      'Claude is a key part of my process now: batch work, prototypes and exploring at pace. Delivery cycles are speeding up, and China is accelerating that. But the ideas are mine. AI is a tool.',
     ],
   },
   {
-    title: 'Mood boards', section: 9, time: '0:15',
+    title: 'Thank you, Q&A', section: 9, time: '0:05',
     say: [
-      'I made my own mood boards from my research into Bentley: frosted glass, chrome, prism light, cut crystal and the knurled effect; brushed metal and stone; wood veneer with copper; and flat, as the control.',
-    ],
-    cue: 'Click through the four boards: Glass, Metal and Stone, Wood and Copper, Flat.',
-  },
-  {
-    title: 'All directions together', section: 9, time: '0:10',
-    say: [
-      'Many of my iterations were too much. There\'s a subtlety that makes or breaks it: too heavy is busy on a screen, which isn\'t good for driving and doesn\'t feel Bentley.',
-    ],
-  },
-  {
-    title: 'Surface options in situ', section: 9, time: '0:15',
-    say: [
-      'For each direction I tried different card surfaces: clear, frosted, tinted, with and without a fine edge, and put them on real screens before choosing. The difference between right and wrong is a few percent of opacity.',
-    ],
-  },
-  {
-    title: 'Flat', section: 9, time: '0:20',
-    say: [
-      'Flat is calmer, but the new tech brands from China and America already use flat a lot, and it\'s associated with mass market EVs. Flat alone doesn\'t make Bentley different.',
-      'What Bentley has that they don\'t is its material and heritage. That\'s where the future direction should focus.',
-    ],
-  },
-  {
-    title: 'More glass', section: 9, time: '0:15',
-    say: [
-      'If I had to choose one, I\'d go with glass. But the exploration and review should be much more detailed than I\'ve had time for this week, so I don\'t want to rule the others out.',
-    ],
-  },
-  {
-    title: 'Bentley glass and iOS glass', section: 9, time: '0:10',
-    say: [
-      'On the app there\'s a consideration around native glass: it\'s iOS only. We can harmonise Bentley glass with iOS glass, or customise it to align to ours.',
-    ],
-  },
-  {
-    title: 'Capture process', section: 10, time: '1:20',
-    say: [
-      'Bentley has already proved this. For the Torcal\'s display graphics, the team worked with Cumbria Crystal on hand-cut crystal and filmed light through it. Real footage, not animation.',
-      'I\'d make that a process. Develop the physical surfaces with the people who make the cabin materials. Capture them: light them, photograph them, film them. Turn them into digital materials in the design system. Then build the UI on top, in the car and the app.',
-    ],
-  },
-  {
-    title: 'Making it real', section: 11, time: '0:45',
-    say: [
-      'In reality, this runs through forums, not inboxes. A regular design forum where brand, HMI, engineering, digital and retail review the work together, so stakeholders align early and senior leadership is brought along for buy-in, not just sign-off.',
-      'Inside the team, design reviews and critique before anything goes out. Engineering confirms the technology can support it, while design keeps pushing the art of the possible.',
-      'It has to work at every touchpoint, including the dealership, where the configurator and showroom screens carry the same system. And the material experts are part of it, so the captured surfaces match the real cabin.',
-      'Delivery is aligned too. Features are validated before vehicle launches and marketing activations, and over-the-air updates land at the same time as the matching app release, so the car and the app never disagree. The car stays on a version for a model cycle, while the app and web move faster.',
-      'Customisation brings real risks: more to test, distraction, support, brand drift. That\'s why it\'s content, not brand.',
-    ],
-  },
-  {
-    title: 'Critical analysis and AI', section: 11, time: '0:40',
-    say: [
-      'Critical analysis: I\'ve been ambitious, and a week isn\'t enough to do this properly. Glass is harder to build and test than flat, and the render pipeline is a dependency the design team doesn\'t control.',
-      'What\'s missing is the process around it: deeper benchmarking, living with the cars, more prototyping, testing with owners, reviewing feasibility and constraints with technical stakeholders, and aligning with the teams who own the rest of the Bentley identity.',
-      'On AI: I used it to move faster, for assets, batch work and building the prototypes, not for the ideas. The car renders, the Ask Bentley orb and the material backgrounds are AI-generated stand-ins, because I don\'t have the CAD or a capture room at home.',
-      'In real life they\'d be the 3D model and real captured surfaces. With more time, I\'d test with owners, check glanceability in a real car, and capture real surfaces properly.',
-    ],
-  },
-  {
-    title: 'Thank you', section: 12, time: '0:15',
-    say: [
-      'To close where I started: the playbook and the car have always pulled apart.',
-      'My answer is one system where product and brand shape each other, and a capture process that keeps bringing Bentley\'s real materials onto the screen. Thank you.',
+      'Thank you. Happy to take any questions.',
     ],
   },
 ]
