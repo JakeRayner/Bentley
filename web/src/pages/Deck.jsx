@@ -535,7 +535,10 @@ const OldPhone = ({ n, alt = '', l, t, h }) => (
 )
 const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(o, true)[1].outdoors; const ok = d >= 4.5 && l >= 4.5; return <span className={'vd ' + (ok ? 'ok' : 'no')}>Outdoors: {d.toFixed(1)} dark, {l.toFixed(1)} light. {ok ? 'Passes AA' : 'Fails AA'}</span> }
 
-const X = MAP.map(o => X0[o - 1])
+// Built in code: the Figma slide title -> its coded layout in X0 (animated). Slides not listed show the Figma export. Press F for the exact Figma export of any slide.
+const CODE = { 'Title': 1, 'The First UX Playbook': 2, 'HMI vs App': 9, 'The Brief': 3, 'The Process': 4, 'Brand Book, Audit and Benchmarking': 5, 'Figma Exploration Wall': 6, 'The Brand Book Is Light': 7, 'The Car Is Dark': 8, 'Light and Dark': 10, 'Car Home, Dark': 11, 'App Home, Dark, Light and Flat': 12, 'Website and Configurator, Light and Dark': 13, 'The Curation Engine on the HMI': 14, 'Curation in the App and on the Web': 15, 'The Design System': 16, 'Part 1 Divider': 17, 'Home Screen Template': 18, 'Kombi Template and Layouts': 19, 'Climate, Car and App': 20, 'Charging, Car and App': 21, 'Media, Navigation and CarPlay': 24, 'App and Web, Light': 25, 'Detox and Splash': 26, 'Group-Aligned, Industry-Proven': 27, 'A New Standard': 30, 'Mood Boards': 31, 'Torcal and Cumbria Crystal': 36, 'Critical Analysis and AI': 38, 'Thank You': 39 }
+const seen = new Set()
+const X = MAP.map((o, k) => { const t = SCRIPT[k].title, c = CODE[t]; if (c && !seen.has(t)) { seen.add(t); return { ...X0[c - 1], code: true } } return { ...X0[o - 1], code: false } })
 const APPENDIX = [
   {
     tone: 'dark', kind: 'apx', appendix: 'A1', section: 'Appendix', title: 'The light follows the drive mode', time: 'Q&A',
@@ -636,12 +639,13 @@ function useExports() {
 
 export default function Deck() {
   const [have, ready] = useExports()
-  const [st, setSt] = useState(() => ({ i: fromHash(), step: stepFromHash() })), [notes, setNotes] = useState(false), [scale, setScale] = useState(1)
+  const [st, setSt] = useState(() => ({ i: fromHash(), step: stepFromHash() })), [notes, setNotes] = useState(false), [fig, setFig] = useState(() => /[?&]fig=1/.test(window.location.search)), [scale, setScale] = useState(1)
   const { i, step } = st
   // a slide's mode: a/b exports crossfade full-bleed; one export shows full-bleed; otherwise the layout
   const modeOf = n => {
     const s = SLIDES[n]
     if (s.appendix) return { kind: 'layout', steps: 1 }
+    if (s.code && !fig) return { kind: 'layout', steps: s.steps || (s.views ? s.views.length : 1) }
     const [base, fa, ...more] = exportsFor(s.no), first = have.has(fa) ? fa : have.has(base) ? base : null, rest = more.filter(f => have.has(f))
     if (first && rest.length) { const f = [first, ...rest]; return { kind: 'frames', frames: f, steps: f.length } }
     if (first) return { kind: 'full', steps: 1, file: first }
@@ -662,6 +666,7 @@ export default function Deck() {
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { if (e.target.closest && e.target.closest('a,button')) return; e.preventDefault(); next() }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev() }
       else if (e.key === 'n' || e.key === 'N') setNotes(v => !v)
+      else if (e.key === 'f' || e.key === 'F') setFig(v => !v)
       else if (e.key === 'Home') go(0)
       else if (e.key === 'End') go(MAIN - 1)
     }
