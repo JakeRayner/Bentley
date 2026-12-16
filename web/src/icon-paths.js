@@ -2,6 +2,7 @@
 // Each icon is a 24 x 24 box. p = parts: [path data, x offset, y offset, 's' stroked or 'f' filled].
 // Do not redraw these by hand. Re-export from Figma if the library changes.
 export const LIB = {
+  'Door': [['M0 18L0 6.5L6.5 0L16 0L16 18L0 18ZM0 8L16 8M10 11.5L13 11.5',4,3,'s']],
   'Bell': [['M1.5 11.5L1.5 6C1.5 4.41 2.13 2.88 3.26 1.76C4.38.63 5.91 0 7.5 0C9.09 0 10.62.63 11.74 1.76C12.87 2.88 13.5 4.41 13.5 6L13.5 11.5L15 13L0 13L1.5 11.5ZM5.5 15.5C5.5 16.03 5.71 16.54 6.09 16.91C6.46 17.29 6.97 17.5 7.5 17.5C8.03 17.5 8.54 17.29 8.91 16.91C9.29 16.54 9.5 16.03 9.5 15.5', 4.5, 5, 's']],
   'Check': [['M0 5L4.5 9.5L14 0', 5, 7.5, 's']],
   'Close': [['M0 0L12 12M12 0L0 12', 6, 6, 's']],
@@ -62,6 +63,7 @@ export const LIB = {
 }
 // Names used in the code, mapped to the library icon they come from.
 export const ALIAS = {
+  door: 'Door',
   home: 'Home (Torcal)', nav: 'Navigate', play: 'Play', phone: 'Phone', car: 'Car', climate: 'Fan', fan: 'Fan', seat: 'Seat', seatHeat: 'Seat Heat',
   charge: 'Charging', bolt: 'Bolt', apps: 'Grid', grid: 'Grid', lock: 'Lock', unlock: 'Unlock', search: 'Search', user: 'User', bell: 'Bell',
   chevron: 'Chevron Right', chevronRight: 'Chevron Right', back: 'Chevron Left', chevronLeft: 'Chevron Left', close: 'Close', thermo: 'Thermometer',

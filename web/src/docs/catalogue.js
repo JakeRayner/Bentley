@@ -47,7 +47,7 @@ export const CATALOGUE = [
     '/components/app/notification-row': { t: 'Notification Row', d: 'One notification in the list.' },
     '/components/app-new/vehicle-title': { t: 'Vehicle Title', o: 4, d: 'The top of the new app home: the car name, one line of status and the Ask Bentley orb (Figma app home 1040:32816 Light, 1040:32838 Dark).' },
     '/components/app-new/hero-render': { t: 'Hero Render', o: 5, d: 'The car, large, under the title. A CAD render of the owner\'s own car replaces this one.' },
-    '/components/app-new/quick-controls': { t: 'Quick Controls', o: 6, d: 'Four round controls under the render: lock, climate, boot and charge. On is filled.' },
+    '/components/app-new/quick-controls': { t: 'Quick Controls', o: 6, d: 'Three round controls under the render: lock, climate and doors, the same Doors control as the car. On is filled. In Light they are white circles with a soft shadow.' },
     '/components/app-new/widget-grid': { t: 'Widget Grid', o: 7, d: 'The widgets on the app home: one full-width widget, then pairs. The same widgets as the car.' },
     '/components/app-new/climate': { t: 'Climate Panel', o: 8, d: 'The climate screen (Figma 1041:16568): both temperatures, seat heat and cooling, and the round controls Auto, A/C, Sync and Defrost.' },
     '/components/app-new/doors': { t: 'Doors Control', o: 9, d: 'Doors and sunroof (Figma 1041:42385): the car from above, a round control at each door, the bonnet, boot and sunroof, then the actions.' },

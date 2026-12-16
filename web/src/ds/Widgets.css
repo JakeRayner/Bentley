@@ -101,3 +101,12 @@
 .wg-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .wg-fig{margin:0;display:flex;flex-direction:column;gap:8px}
 .wg-fig figcaption{font-size:12px;line-height:16px;color:var(--text-primary)}
+
+/* 16 Dec, Figma final: the charging bar is always the green gradient with a glow (713:1770) */
+.wg-bar.charge i{background:linear-gradient(90deg,#299e54,#5ceb85);box-shadow:0 0 8px #5ceb8599}
+/* Location S (1100:49472 Solid, 1100:49569 Glass): the map fills the tile and fades top and bottom, the car is a 12 px dot */
+.wg>.wg-locs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 40%,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,transparent 8%,#000 40%,#000 55%,transparent 92%)}
+.wg-locs .wg-map{width:100%;height:100%}
+.wg-locs .wg-dot{position:absolute;left:62%;top:46%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
+.wg[data-wt=light] .wg-locs .wg-dot{background:#040404}
+.wg[data-wt=light] .wg>.wg-locs,.wg[data-wt=light]>.wg-locs{opacity:.5}

@@ -19,7 +19,7 @@ const Head = ({ label, icon }) => <div className="wg-head"><span className="wg-l
 const Val = ({ v, u }) => <div className="wg-val"><b>{v}</b>{u && <span>{u}</span>}</div>
 const Ctx = ({ children }) => <p className="wg-ctx">{children}</p>
 const Row = ({ l, r }) => <div className="wg-row"><span>{l}</span><span>{r}</span></div>
-const Bar = ({ p = 60, knob }) => <div className={'wg-bar' + (knob ? ' knob' : '')}><i style={{ width: p + '%' }} />{knob && <b style={{ left: p + '%' }} />}</div>
+const Bar = ({ p = 60, knob, charge }) => <div className={'wg-bar' + (knob ? ' knob' : '') + (charge ? ' charge' : '')}><i style={{ width: p + '%' }} />{knob && <b style={{ left: p + '%' }} />}</div>
 const Segs = ({ n = 3, on = 1, ok }) => <div className={'wg-segs' + (ok ? ' ok' : '')}>{Array.from({ length: n }, (_, i) => <i key={i} className={i < on ? 'on' : ''} />)}</div>
 const Bars = ({ list = [3, 5, 4, 6, 4, 7, 5, 6, 8, 6, 5, 7, 6, 10] }) => <div className="wg-bars" aria-hidden="true">{list.map((h, i) => <i key={i} className={i === list.length - 1 ? 'on' : ''} style={{ height: h * 10 + '%' }} />)}</div>
 const Round = ({ icon, on, label }) => <span className="wg-round-w"><span className={'wg-round' + (on ? ' on' : '')}>{/^[A-Z]$/.test(icon) ? <b>{icon}</b> : <Icon name={icon} size={16} />}</span>{label && <span className="wg-round-l">{label}</span>}</span>
@@ -43,10 +43,10 @@ export const WIDGETS = [
     <div className="wg-pad wg-col"><div className="wg-line"><Round icon="back" /><div className="wg-stack"><Val v="0.4" u="mi" /><Ctx>Turn left onto A500</Ctx></div></div><div className="wg-line sb"><div className="wg-stack"><span className="wg-label">Pyms Lane, Crewe</span><Ctx>38 mi, 52 min</Ctx></div><div className="wg-stack r"><span className="wg-label">19:42</span><Ctx>Arrive</Ctx></div></div></div>
   </div>],
   ['Range and charge', 'Drive', ['S', 'M'], 'battery', s => s === 'S' ? <>
-    <Head label="Range" icon="battery" /><Val v="322" u="mi" /><div className="wg-stack"><Bar p={86} /><Ctx>86%</Ctx></div>
+    <Head label="Range" icon="battery" /><Val v="322" u="mi" /><div className="wg-stack"><Bar p={86} charge /><Ctx>86%</Ctx></div>
   </> : <>
     <Img src={CAR_SIDE} cls="wg-car-side" /><div className="wg-stack"><span className="wg-label">Range</span><Val v="322" u="mi" /></div>
-    <div className="wg-stack"><Bar p={86} /><Row l="86%, charging" r="Full by 06:40" /></div>
+    <div className="wg-stack"><Bar p={86} charge /><Row l="86%, charging" r="Full by 06:40" /></div>
   </>],
   ['Trip energy', 'Drive', ['M'], 'gauge', () => <>
     <Head label="This trip" icon="gauge" /><div className="wg-line sb end"><Val v="3.4" u="mi/kWh" /><Ctx>38 mi, 11.2 kWh</Ctx></div><Bars />
@@ -137,7 +137,10 @@ export const WIDGETS = [
   ['Doors', 'Car and home', ['S', 'M'], 'lock', s => <>
     <Head label="Doors" icon="lock" /><Val v="Closed" />{s === 'M' ? <Row l="Auto-close on" r="All locked" /> : <Ctx>Auto-close on</Ctx>}
   </>],
-  ['Location', 'Car and home', ['M', 'L'], 'pin', (s, p) => s === 'M' ? <div className="wg-split">
+  ['Location', 'Car and home', ['S', 'M', 'L'], 'pin', (s, p) => s === 'S' ? <>
+    <div className="wg-locs" aria-hidden="true"><Map w={SIZE[p].S[0]} h={SIZE[p].S[1]} /><i className="wg-dot" /></div>
+    <Head label="Location" icon="pin" /><div className="wg-stack"><span className="wg-title">Pyms Lane</span><Ctx>Crewe, 2 min walk</Ctx></div>
+  </> : s === 'M' ? <div className="wg-split">
     <Map w={SIZE[p].M[0] / 2} h={SIZE[p].M[1]} /><div className="wg-pad wg-col"><div className="wg-stack"><Ctx>Parked</Ctx><span className="wg-title">Pyms Lane, Crewe</span></div><Ctx>Locked, 2 min ago</Ctx></div>
   </div> : <div className="wg-tall">
     <Map w={SIZE[p].L[0]} h={SIZE[p].L[1] * .55} /><div className="wg-pad wg-col"><div className="wg-stack"><span className="wg-title">Pyms Lane, Crewe</span><Ctx>Parked and locked, 2 min ago</Ctx></div><div className="wg-line two"><Btn>Navigate</Btn><Btn kind="secondary">Flash lights</Btn></div></div>

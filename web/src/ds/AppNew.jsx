@@ -33,7 +33,7 @@ export function QuickControls() {
   return (
     <div className="an-quick" role="group" aria-label="Quick controls">
       <Round icon={lock ? 'lock' : 'unlock'} label={lock ? 'Lock' : 'Unlock'} on={lock} onClick={() => setLock(!lock)} />
-      <Round icon="thermo" label="Climate" /><Round icon="car" label="Boot" /><Round icon="charge" label="Charge" />
+      <Round icon="thermo" label="Climate" /><Round icon="door" label="Doors" />
     </div>
   )
 }
@@ -42,8 +42,8 @@ export function WidgetGrid({ light }) {
   return (
     <div className="an-grid">
       <Widget name="Range and charge" size="M" theme={t} />
-      <div className="an-row"><Widget name="Cabin" size="S" theme={t} /><Widget name="Tyres" size="S" theme={t} /></div>
-      <Widget name="Location" size="M" theme={t} />
+      <div className="an-row"><Widget name="Cabin" size="S" theme={t} /><Widget name="Location" size="S" theme={t} /></div>
+      <div className="an-row"><Widget name="Service" size="S" theme={t} /><Widget name="Weather at destination" size="S" theme={t} /></div>
     </div>
   )
 }
@@ -112,8 +112,8 @@ const P = (id, title, C, code) => ({ id, title, Render: ({ shellLight }) => <Col
 export const PARTS = [
   P('vehicle-title', 'Vehicle Title', VehicleTitle, '<VehicleTitle name="Torcal" status="Parked and locked, updated 2 min ago" />'),
   P('hero-render', 'Hero Render', HeroRender, '<HeroRender view="front34" />'),
-  P('quick-controls', 'Quick Controls', QuickControls, '<QuickControls items={["Lock", "Climate", "Boot", "Charge"]} />'),
-  P('widget-grid', 'Widget Grid', WidgetGrid, '<WidgetGrid>\n  <Widget name="Range and charge" size="M" />\n  <Widget name="Cabin" size="S" /><Widget name="Tyres" size="S" />\n  <Widget name="Location" size="M" />\n</WidgetGrid>'),
+  P('quick-controls', 'Quick Controls', QuickControls, '<QuickControls items={["Lock", "Climate", "Doors"]} />'),
+  P('widget-grid', 'Widget Grid', WidgetGrid, '<WidgetGrid>\n  <Widget name="Range and charge" size="M" />\n  <Widget name="Cabin" size="S" /><Widget name="Location" size="S" />\n  <Widget name="Service" size="S" /><Widget name="Weather at destination" size="S" />\n</WidgetGrid>'),
   P('climate', 'Climate Panel', ClimatePanel, '<ClimatePanel driver={21.5} passenger={22.5} />'),
   P('doors', 'Doors Control', DoorsControl, '<DoorsControl onOpen={open} onLock={lock} />'),
   P('charging', 'Charging Header', ChargingHeader, '<ChargingHeader level={80} message="Rapid charging, full to 80% in 18 min" />'),
