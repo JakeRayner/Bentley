@@ -106,3 +106,15 @@
 .df-kombi-frames .df-kombi-img.df-kombi-img{width:100%;max-width:100%;height:auto}
 .df-sec.df-car{min-width:0;max-width:100%}
 .df-kombi-frames{width:100%;max-width:100%;min-width:0}
+
+/* 16 Dec pm (Jake): Kombi templates smaller, in a column to the right of the head unit template */
+.df-car-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.df-car-grid .df-car-frames{margin:0;padding:0}
+.df-car-grid .df-car-frames>.df-item{min-width:0}
+.df-car-grid .df-car-frames .df-car-img{width:100%;max-width:100%;height:auto}
+.df-car-grid .df-kombi-frames{margin-top:0;gap:32px}
+@media (max-width:760px){.df-car-grid{grid-template-columns:minmax(0,1fr)}}
+.df-car-grid>.df-row{display:flex;flex-direction:column;width:100%;min-width:0;list-style:none}
+.df-car-grid>.df-row>.df-item{width:100%;min-width:0}
+.df-car-grid .df-car-img.df-car-img{width:100%;max-width:100%;height:auto}
+.df-car-grid .df-name,.df-car-grid .df-cap{white-space:normal;max-width:100%;min-width:0;text-wrap:wrap}

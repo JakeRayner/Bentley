@@ -289,15 +289,14 @@ export default function DeviceFrames({ shellLight, embedded }) {
       <section className="bd-sec df-sec df-car">
         <h2>In-Car</h2>
         {/* 17 Dec (Jake): the car layout frames from Figma, Home template 1056:226491 and Kombi template 1044:51064 */}
-        <div className="bd-scroll" tabIndex={0} role="group" aria-label="Car layouts, scrolls sideways">
+        <div className="df-car-grid">
           <ul className="df-row df-car-frames">
             <Item name="Head unit, home template" caption="1668 × 1592 px. Car and ring controls above the crease, widgets below it (S 292, M 608 × 292), page dots, climate strip">
               <img className="df-car-img" src="./ds/layout/home-template.png" width="834" height="796" alt="Head unit home template: status bar, car and ring controls zone, the crease, two medium widgets and a small widget, page dots, climate strip" />
             </Item>
           </ul>
-        </div>
         <ul className="df-row df-kombi-frames">
-            {/* 16 Dec (Jake): both Kombi templates in the deck style, Figma slide instances 1108:66680 (single dial) and 1108:66804 (dual dial), exactly as they are; stacked full width so both show */}
+            {/* 16 Dec (Jake): both Kombi templates in the deck style, Figma slide instances 1108:66680 (single dial) and 1108:66804 (dual dial), exactly as they are; stacked to the right of the head unit */}
             <Item name="Kombi, single dial template" caption="1920 × 506 px. One dial in the centre, a message either side">
               <img className="df-car-img df-kombi-img" src="./ds/layout/kombi-template-single.png" width="1440" height="380" alt="Kombi single dial template: a dial in the centre, a message zone left and right, telltale zones, the zone blocked by the driver camera" />
             </Item>
@@ -305,6 +304,7 @@ export default function DeviceFrames({ shellLight, embedded }) {
               <img className="df-car-img df-kombi-img" src="./ds/layout/kombi-template-dual.png" width="1440" height="380" alt="Kombi dual dial template: a dial left and right, the centre view between them, telltale zones, the zone blocked by the driver camera" />
             </Item>
         </ul>
+        </div>
       </section>
     </Tag>
   )
