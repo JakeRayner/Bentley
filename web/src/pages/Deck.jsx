@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import '../deck.css'
 import { Icon } from '../icons.jsx'
 import { checks } from '../directions.js'
-import { SCRIPT, SECTIONS, notesFor } from '../deck-script.js'
+import { SCRIPT, SECTIONS, notesFor, MAP } from '../deck-script.js'
 
 // 39 slides, one per slide line in claude-context/SCRIPT-FINAL-16-DEC.md (FIRST / NEXT SLIDE, the live demo and the divider after it), 15 minutes, 1920 x 1080, then an appendix for questions.
 // The words live in ../deck-script.js (press N). The slides carry the pictures and a few words.
@@ -314,7 +314,7 @@ const Slot = ({ n, l, t, w, h, label, cap }) => (
   </figure>
 )
 
-const X = [
+const X0 = [
   // 1 Title
   { t: 'dark', r: () => (<>
     <div className="bgi"><img src={g('bm-torcal-interior')} alt="" /></div>
@@ -516,7 +516,7 @@ const X = [
   </>) },
 ]
 // every slide renders through r: views become crossfaded layers
-X.forEach(s => {
+X0.forEach(s => {
   if (!s.views) return
   const vs = s.views, links = s.links
   s.steps = vs.length
@@ -535,6 +535,7 @@ const OldPhone = ({ n, alt = '', l, t, h }) => (
 )
 const Verdict = ({ o }) => { const d = checks(o, false)[1].outdoors, l = checks(o, true)[1].outdoors; const ok = d >= 4.5 && l >= 4.5; return <span className={'vd ' + (ok ? 'ok' : 'no')}>Outdoors: {d.toFixed(1)} dark, {l.toFixed(1)} light. {ok ? 'Passes AA' : 'Fails AA'}</span> }
 
+const X = MAP.map(o => X0[o - 1])
 const APPENDIX = [
   {
     tone: 'dark', kind: 'apx', appendix: 'A1', section: 'Appendix', title: 'The light follows the drive mode', time: 'Q&A',
@@ -599,6 +600,7 @@ const APPENDIX = [
   },
 ]
 
+// 44 slides from the Figma page DECK SLIDES (editable): each shows public/deck/g/sNN.jpg; MAP gives the old layout kept as a fallback
 const MAIN = X.length
 // Export names a slide can take: sNN.jpg, and for stepped slides sNNa, sNNb (to sNNd on slide 38)
 // Every slide can take sNN.jpg; extra frames sNNb, sNNc, sNNd (and sNNa as an alternative first frame) make it a stepped, crossfaded slide.

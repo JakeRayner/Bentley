@@ -3,7 +3,7 @@
 // `title` is the slide line, `say` is spoken. `time` shares 15:00 by spoken words, with an extra minute on the live demo.
 // Generated from the script file; regenerate rather than edit by hand.
 export const SECTIONS = {"1":"Intro","2":"The ask and the approach","3":"The gap today","4":"One system, two themes","5":"The design system, live","6":"Alignment across platforms","7":"Part 2: a new standard","8":"Ways of working","9":"Close"}
-export const SCRIPT = [
+const SCRIPT0 = [
   {
     title: 'Title', section: 1, time: '0:10',
     say: [
@@ -268,3 +268,14 @@ export const notesFor = i => {
   const s = SCRIPT[i]
   return [...s.say.map((t, k) => (k === s.cut ? 'CUT IF OVER: ' : '') + t), ...(s.cue ? ['CLICK: ' + s.cue] : []), ...(s.demo ? ['DEMO: ' + s.demo] : []), ...(s.check || []).map(c => 'CHECK: ' + c)]
 }
+
+// 16 Dec, 05:00: the deck follows the Figma slides (44). MAP[k] is the script slide (1 to 39) that slide k + 1 takes its words from.
+// Old slide 9 (website, app and HMI side by side) is not in the Figma deck: its words join slide 10, The Car Is Dark.
+export const MAP = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 10, 11, 12, 13, 13, 13, 14, 15, 16, 17, 18, 18, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+const FIG = ['Title', 'The First UX Playbook', 'HMI vs App', 'The Brief', 'The Process', 'Brand Book, Audit and Benchmarking', 'Figma Exploration Wall', 'Figma Exploration Wall', 'The Brand Book Is Light', 'The Car Is Dark', 'Light and Dark', 'Car Home, Dark', 'App Home, Dark, Light and Flat', 'Website, Light and Dark', 'Configurator Components', 'iOS Widgets and Wearables', 'The Curation Engine on the HMI', 'Curation in the App and on the Web', 'The Design System', 'Design Examples', 'Home Screen Template', 'Car Home, Populated', 'Car Home and App Home', 'Head Unit and Kombi', 'Climate, Car and App', 'Controls Around the Car, and Charging', 'Choosing the Controls', 'Home Layouts and Rest Views', 'Media, Navigation and CarPlay', 'App and Web, Light', 'Detox and Splash', 'Group-Aligned, Industry-Proven', 'Render Driven', 'All the Part 1 Screens', 'A New Standard', 'Mood Boards', 'The Three Directions', 'Card Surface Options', 'More Glass', 'Bentley Glass and iOS Glass', 'Torcal and Cumbria Crystal', 'Ways of Working', 'Critical Analysis and AI', 'Thank You']
+export const SCRIPT = MAP.map((o, k) => {
+  const s = SCRIPT0[o - 1]
+  if (k > 0 && MAP[k - 1] === o) return { title: FIG[k], section: s.section, time: '0:00', say: ['Carry on from the last slide.'] }
+  if (o === 8) return { ...s, title: FIG[k], say: [...s.say, ...SCRIPT0[8].say] }
+  return { ...s, title: FIG[k] }
+})
