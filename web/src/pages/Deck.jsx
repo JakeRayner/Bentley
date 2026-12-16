@@ -657,16 +657,17 @@ const stepFromHash = () => { const m = window.location.search.match(/[?&]step=(\
 
 // Which Figma exports are in public/deck/g: checked once when the deck opens
 function useExports() {
-  const [have, setHave] = useState(() => new Set()), [ready, setReady] = useState(false)
-  useEffect(() => {
-    const all = X.flatMap((_, k) => exportsFor(k + 1)), found = new Set()
-    let left = all.length, done = false
-    const finish = () => { if (done) return; done = true; setHave(new Set(found)); setReady(true) }
-    all.forEach(n => { const im = new Image(); im.onload = () => { found.add(n); if (--left === 0) finish() }; im.onerror = () => { if (--left === 0) finish() }; im.src = g(n) })
-    const t = setTimeout(finish, 1500)
-    return () => clearTimeout(t)
-  }, [])
-  return [have, ready]
+  // The Figma fallbacks s01 to s47 all ship in public/deck/g: no probing, so the slide's own images load first
+  const [have] = useState(() => new Set(X.map((_, k) => 's' + nn(k + 1))))
+  return [have, true]
+}
+
+// Warm the next slides' image boxes so they are ready before the click
+const warm = new Set()
+function preload(k) {
+  const s = X[k] && X[k].fs
+  if (!s) return
+  for (const e of s[3]) if (e[0] === 'i') { const u = `./deck/c/${e[1].replace(':', '_')}.webp`; if (!warm.has(u)) { warm.add(u); const im = new Image(); im.decoding = 'async'; im.src = u } }
 }
 
 export default function Deck() {
@@ -718,6 +719,7 @@ export default function Deck() {
   useEffect(() => { try { window.history.replaceState(null, '', window.location.pathname + '?slide=' + (i + 1) + '#/deck') } catch (e) { /* ignore */ } document.title = `${SLIDES[i].appendix || i + 1}. ${SLIDES[i].title}` }, [i])
   useEffect(() => () => { try { window.history.replaceState(null, '', window.location.pathname + window.location.hash) } catch (e) { /* ignore */ } }, [])
   useEffect(() => { if (ready) window.__deckManifest = manifest(have) }, [ready, have])
+  useEffect(() => { const t = setTimeout(() => { for (let k = i + 1; k <= i + 3; k++) preload(k) }, 400); return () => clearTimeout(t) }, [i])
   const click = e => { if (e.target.closest('a,button,.dk-notes,.dk-ui')) return; const r = e.currentTarget.getBoundingClientRect(); if (e.clientX - r.left < r.width * 0.25) prev(); else next() }
   const body = (x, n, stp) => {
     const m = modeOf(n)
