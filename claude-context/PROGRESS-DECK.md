@@ -1,3 +1,12 @@
+## 16 Dec, 02:45, BY DECK: final-script deck and site work list published
+
+- Deck rebuilt to the final script: 39 slides (title, 36 NEXT SLIDE cues, live demo, divider). Notes word for word from SCRIPT-FINAL-16-DEC.md. Commit dca5ac4. Live bundle main-B2Am_0de.js.
+- The deck agent stopped before committing (a permission refusal on reading a screenshot); the main session screenshotted all 39 slides, checked them and published.
+- Site work list (items 1 to 15 and 17) committed by the site agent (f5380a4) and published in the same build. The site agent died on a login error during its last screenshot check, so its final checks (contrast, ds-audit, check.py) are not confirmed.
+- Figma: Kombi and IODs on the widget surface, deck pairs (1f40edf); design system page matching the website, app components, music artwork, iOS dark glass (601be8a).
+- Running: editable deck slides in Figma on a new page "DECK SLIDES (editable)".
+- Not done: deck/script.md, deck/slide-images.json, PDF backup, password gate on the deck. Slide 33 (card surface options) shows the Figma board on a pale grey square.
+
 # PROGRESS-DECK (16 Dec). The HTML deck, 47 slides, rebuilt from the clean script.
 
 Live: https://jakerayner.github.io/Bentley/?slide=1#/deck (N for notes, #/presenter for the run sheet).
