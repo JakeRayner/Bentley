@@ -658,8 +658,16 @@ const stepFromHash = () => { const m = window.location.search.match(/[?&]step=(\
 // Which Figma exports are in public/deck/g: checked once when the deck opens
 function useExports() {
   // The Figma fallbacks s01 to s47 all ship in public/deck/g: no probing, so the slide's own images load first
-  const [have] = useState(() => new Set(X.map((_, k) => 's' + nn(k + 1))))
-  return [have, true]
+  const [have] = useState(() => new Set(X.map((_, k) => 's' + nn(k + 1)))), [ready, setReady] = useState(false)
+  // Show the deck only once the Bentley faces are in, so no slide ever flashes the fallback font
+  useEffect(() => {
+    let done = false
+    const go = () => { if (!done) { done = true; setReady(true) } }
+    Promise.all(['300', '400', '600'].map(w => document.fonts.load(`${w} 24px Bentley`))).then(() => document.fonts.ready).then(go, go)
+    const t = setTimeout(go, 5000)
+    return () => clearTimeout(t)
+  }, [])
+  return [have, ready]
 }
 
 // Warm the next slides' image boxes so they are ready before the click
