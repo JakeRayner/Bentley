@@ -559,7 +559,10 @@ const FigSlide = ({ s }) => {
   return (
     <div className="fg" ref={ref} style={{ background: BG_DARK.has(n) ? `#${bg} url(./deck/c/bg-dark.webp) center/cover` : '#' + bg }}>
       {els.map((e, j) => {
-        const d = { '--d': Math.min(j, 16) * 45 + 'ms' }
+        // Text that sits on a screen moves with that screen, as one object: it takes the screen's timing
+        let k = j
+        if (e[0] === 't') { const cx = e[1] + e[3] / 2, cy = e[2] + e[4] / 2; let best = Infinity; els.forEach((b, bi) => { if (b[0] === 'i' && !(b[4] >= 1919 && b[5] >= 1079) && cx >= b[2] && cx <= b[2] + b[4] && cy >= b[3] && cy <= b[3] + b[5] && b[4] * b[5] < best) { best = b[4] * b[5]; k = bi } }) }
+        const d = { '--d': Math.min(k, 16) * 45 + 'ms' }
         if (e[0] === 'i') {
           const [, id, x, y, w, h, op] = e, full = w >= 1919 && h >= 1079
           return <img key={j} className={'fg-e' + (full ? ' fg-bg' : '')} src={`./deck/c/${id.replace(':', '_')}.webp`} alt="" decoding="async" style={{ left: x, top: y, width: w, height: h, '--o': op ?? 1, ...d }} />
@@ -640,9 +643,9 @@ const MAIN = X.length
 // Export names a slide can take: sNN.jpg, and for stepped slides sNNa, sNNb (to sNNd on slide 38)
 // Every slide can take sNN.jpg; extra frames sNNb, sNNc, sNNd (and sNNa as an alternative first frame) make it a stepped, crossfaded slide.
 const exportsFor = k => { const base = 's' + nn(k); return [base, base + 'a', base + 'b', base + 'c', base + 'd'] }
+// 16 Dec: the appendix (A1 and on) is out; the deck ends at slide 47
 export const SLIDES = [
   ...X.map((s, k) => ({ ...s, tone: s.t, no: k + 1, title: SCRIPT[k].title, time: SCRIPT[k].time, section: SECTIONS[SCRIPT[k].section], notes: notesFor(k) })),
-  ...APPENDIX,
 ]
 // For deck/slide-images.json (window.__deckManifest, read by the screenshot script)
 const manifest = have => X.map((s, k) => {
@@ -737,7 +740,7 @@ export default function Deck() {
     return x.appendix ? x.render(x) : x.r({ step: stp })
   }
   return (
-    <div className="dk" style={{ '--plate': 'url(./deck/g/bg-dark.jpg)' }} onClick={click} role="group" aria-roledescription="presentation" aria-label={`Presentation, ${MAIN} slides and an appendix`}>
+    <div className="dk" style={{ '--plate': 'url(./deck/g/bg-dark.jpg)' }} onClick={click} role="group" aria-roledescription="presentation" aria-label={`Presentation, ${MAIN} slides`}>
       <div className="dk-stage" style={{ transform: `scale(${scale})`, marginLeft: -960 * scale, marginTop: -540 * scale, visibility: ready ? 'visible' : 'hidden' }}>
         {SLIDES.map((x, n) => {
           const m = modeOf(n), bleed = m.kind !== 'layout'
