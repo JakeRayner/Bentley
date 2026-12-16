@@ -62,3 +62,7 @@
 .mo-used b{position:relative;z-index:1;background:var(--surface-canvas);width:max-content;padding-right:8px}
 .an-door.mid .an-round-l{background:var(--surface-canvas);padding:0 4px}
 .bb[data-theme^=daylight] main .pp-ex>.bd-stage[data-theme=bentley],.bb[data-theme^=daylight] main .pp-ex>.bd>.bd-stage[data-theme=bentley]{background:#040404!important}
+
+/* Menu (16 Dec, Jake): dividers only between items, never above the first or below the last (Web & Configurator) */
+.bb-nav .bb-l1>li:last-child{border-bottom:0}
+.bb-nav .bb-l1>li:first-child{border-top:0}

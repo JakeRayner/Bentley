@@ -179,6 +179,18 @@ function AnalogueDials({ shellLight, board }) {
     </>
   )
 }
+// Dials page (16 Dec, Jake): every Detox dial in one grid at the same size: the nine analogue dials
+// (temperature, compass, chronometer in classic, mode and heritage) and the Breitling chronograph.
+export function DialSet({ shellLight }) {
+  return (
+    <St shellLight={shellLight}>
+      <Vars w={SMALL}>
+        {FINISHES.flatMap(([f, fn]) => TYPES.map(([t, tn]) => <Var key={f + t} name={tn + ', ' + fn}><AnalogueDial type={t} finish={f} size={SMALL} /></Var>))}
+        <Var name="Chronograph, Breitling"><ChronographWatch size={SMALL} /></Var>
+      </Vars>
+    </St>
+  )
+}
 const one = C0 => function Part1({ shellLight, board }) { return <St shellLight={shellLight}><C0 size={board ? SMALL : undefined} /></St> }
 function Widgets({ shellLight }) {
   return (

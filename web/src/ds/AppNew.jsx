@@ -5,9 +5,10 @@
 import React, { useState } from 'react'
 import { Icon } from '../icons.jsx'
 import { Widget } from './Widgets.jsx'
+import { BatterySlab3D } from './Alerts.jsx'
 import './AppNew.css'
 
-const ORB = './ds/assistant/orb-default.webp', CAR_34 = './ds/car/front34.webp', CAR_TOP = './ds/incar/car-top.webp', CAR_SIDE = './ds/car/side-right.webp'
+const ORB = './ds/assistant/orb-default.webp', ORB_LIGHT = './ds/assistant/orb-app-light.png' /* Figma app home Light, Ask Bentley I1073:17091;1040:32820 */, CAR_34 = './ds/car/front34.webp', CAR_TOP = './ds/incar/car-top.webp', CAR_SIDE = './ds/car/side-right.webp'
 const th = light => (light ? 'light' : 'glass')
 // the 402 wide app column every piece is drawn in: white in Light, the dark background in Dark
 const Col = ({ light, children, h }) => <div className={'an-col ' + (light ? 'an-light' : 'an-dark')} data-theme={light ? 'daylight' : 'bentley'} style={h ? { minHeight: h } : undefined}>{children}</div>
@@ -21,7 +22,7 @@ export function VehicleTitle({ light, name = 'Torcal', status = 'Parked and lock
   return (
     <div className="an-title">
       <div><h3>{name}</h3><p>{status}</p></div>
-      <button type="button" className="an-orb" aria-label="Ask Bentley"><img src={ORB} alt="" width="48" height="48" /></button>
+      <button type="button" className="an-orb" aria-label="Ask Bentley"><img src={light ? ORB_LIGHT : ORB} alt="" width="48" height="48" /></button>
     </div>
   )
 }
@@ -33,7 +34,7 @@ export function QuickControls() {
   return (
     <div className="an-quick" role="group" aria-label="Quick controls">
       <Round icon={lock ? 'lock' : 'unlock'} label={lock ? 'Lock' : 'Unlock'} on={lock} onClick={() => setLock(!lock)} />
-      <Round icon="thermo" label="Climate" /><Round icon="door" label="Doors" />
+      <Round icon="fan" label="Climate" /><Round icon="door" label="Doors" />
     </div>
   )
 }
@@ -73,22 +74,51 @@ export function DoorsControl() {
     </div>
   )
 }
-export function ChargingHeader() {
+// Climate Control (16 Dec, Jake, Figma climate screen 1073:24838): the car from above with a round seat control
+// at each seat, the cabin temperature between minus and plus, when it is ready, then Start climate and Schedule.
+export function ClimateControl() {
+  const [t, setT] = useState(21.5)
+  const [on, setOn] = useState([false, false, false, false])
+  const seat = (i, label) => <Round key={i} icon="seatHeat" label={label} on={on[i]} onClick={() => setOn(s => s.map((x, k) => (k === i ? !x : x)))} />
   return (
-    <div className="an-charge">
-      <b className="an-charge-v">80%</b>
-      <p>Rapid charging, full to 80% in 18 min</p>
-      <div className="an-charge-car"><img src={CAR_SIDE} alt="Torcal side view, battery at 80%" width="300" height="120" /><i className="an-charge-fill" style={{ width: '45%' }} /></div>
+    <div className="an-cc">
+      <div className="an-cc-car">
+        <div className="an-cc-side">{seat(0, 'Driver')}{seat(1, 'Rear')}</div>
+        <img src={CAR_TOP} alt="Torcal from above" width="150" height="330" />
+        <div className="an-cc-side">{seat(2, 'Passenger')}{seat(3, 'Rear')}</div>
+      </div>
+      <div className="an-cc-temp">
+        <Round icon="minus" onClick={() => setT(v => Math.max(16, +(v - 0.5).toFixed(1)))} />
+        <b aria-live="polite">{t.toFixed(1)}°</b>
+        <Round icon="plus" onClick={() => setT(v => Math.min(28, +(v + 0.5).toFixed(1)))} />
+      </div>
+      <p className="an-cc-ready">Ready in 12 min</p>
+      <div className="an-btns"><button type="button" className="an-btn wide an-cc-start">Start climate</button><button type="button" className="an-btn wide">Schedule</button></div>
     </div>
   )
 }
-export function AskBentleyPrompts() {
+// Charging Header (16 Dec, Jake, Figma 1088:38253): the car from the side with the Battery Slab 3D across it,
+// the charge in the centre, time to the limit, the bar, then power and range added.
+export function ChargingHeader({ level = 70, time = '8 minutes', to = 80, power = '165 kW', added = '+142 mi added' }) {
+  return (
+    <div className="an-charge">
+      <div className="an-charge-car"><img src={CAR_SIDE} alt="" width="350" height="140" /><span className="an-charge-slab"><BatterySlab3D value={level} label={'Battery ' + level + '%'} /></span></div>
+      <b className="an-charge-v">{level}%</b>
+      <p className="an-charge-t">{time}</p>
+      <p className="an-charge-k">To {to}%</p>
+      <div className="an-charge-bar" aria-hidden="true"><i style={{ width: level + '%' }} /></div>
+      <div className="an-charge-row"><span>{power}</span><span>{added}</span></div>
+    </div>
+  )
+}
+export function AskBentleyPrompts({ light }) {
   const [q, setQ] = useState('')
   return (
     <div className="an-ask">
-      <div className="an-ask-head"><img src={ORB} alt="" width="48" height="48" /><span>Ask Bentley</span></div>
+      <div className="an-ask-head"><img src={light ? ORB_LIGHT : ORB} alt="" width="48" height="48" /><span>Ask Bentley</span></div>
       <p className="an-ask-h">How can I help?</p>
-      <div className="an-pills">{['Warm the cabin for 07:30', 'Find a charger on my route', 'Is my Torcal locked?', 'Send The Pig to the car'].map(p => <button key={p} type="button" className="an-pill" style={{ borderRadius: 18 }} onClick={() => setQ(p)}>{p}</button>)}</div>
+      {/* Prompt pills (16 Dec, Jake, Figma 1098:40018): an icon and the prompt, no fill, a 1 px crystal edge, fully round */}
+      <div className="an-pills">{[['battery', 'Find a charging station'], ['fan', 'Warm the cabin to 21°'], ['play', 'Play something calm']].map(([ic, p]) => <button key={p} type="button" className="an-pill" onClick={() => setQ(p)}><Icon name={ic} size={20} /><span>{p}</span></button>)}</div>
       <label className="an-input"><input value={q} onChange={e => setQ(e.target.value)} placeholder="Ask anything" aria-label="Ask Bentley anything" /><Icon name="mic" size={24} /></label>
     </div>
   )
@@ -116,8 +146,9 @@ export const PARTS = [
   P('widget-grid', 'Widget Grid', WidgetGrid, '<WidgetGrid>\n  <Widget name="Range and charge" size="M" />\n  <Widget name="Cabin" size="S" /><Widget name="Location" size="S" />\n  <Widget name="Service" size="S" /><Widget name="Weather at destination" size="S" />\n</WidgetGrid>'),
   P('climate', 'Climate Panel', ClimatePanel, '<ClimatePanel driver={21.5} passenger={22.5} />'),
   P('doors', 'Doors Control', DoorsControl, '<DoorsControl onOpen={open} onLock={lock} />'),
-  P('charging', 'Charging Header', ChargingHeader, '<ChargingHeader level={80} message="Rapid charging, full to 80% in 18 min" />'),
-  P('ask-bentley', 'Ask Bentley Prompts', AskBentleyPrompts, '<AskBentleyPrompts prompts={[…]} onAsk={ask} />'),
+  P('climate-control', 'Climate Control', ClimateControl, '<ClimateControl temperature={21.5} ready="Ready in 12 min" onStart={start} onSchedule={schedule} />'),
+  P('charging', 'Charging Header', ChargingHeader, '<ChargingHeader level={70} time="8 minutes" to={80} power="165 kW" added="+142 mi added" />'),
+  P('ask-bentley', 'Ask Bentley Prompts', AskBentleyPrompts, '<AskBentleyPrompts prompts={[["battery", "Find a charging station"], ["fan", "Warm the cabin to 21°"], ["play", "Play something calm"]]} onAsk={ask} />'),
   P('edit-car-home', 'Edit Car Home', EditCarHome, '<EditCarHome onDone={save} />'),
 ]
 export default function AppNew() { return null }

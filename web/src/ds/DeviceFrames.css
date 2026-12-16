@@ -99,3 +99,10 @@
 .df-island-solo{display:block;width:126px;height:37px;border-radius:18.5px;background:var(--c-core-black)}
 .df-night .df-island-solo{box-shadow:inset 0 0 0 1px var(--stroke-strong)}
 .df-gesture-solo{position:relative;display:block;width:412px;max-width:100%}
+
+/* 16 Dec (Jake): Kombi templates stacked full width under the head unit template */
+.df-kombi-frames{display:flex;flex-direction:column;align-items:stretch;gap:48px;margin-top:48px;padding:0;list-style:none}
+.df-kombi-frames>.df-item{width:100%;min-width:0}
+.df-kombi-frames .df-kombi-img.df-kombi-img{width:100%;max-width:100%;height:auto}
+.df-sec.df-car{min-width:0;max-width:100%}
+.df-kombi-frames{width:100%;max-width:100%;min-width:0}

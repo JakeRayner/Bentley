@@ -81,3 +81,57 @@
 .an-light .an-round.on .an-round-c{background:#fff;color:var(--text-primary)}
 .an-round-l{text-transform:uppercase}
 .an-quick{justify-content:center;gap:24px}
+
+/* 16 Dec (Jake), Figma app home Light 1073:17091, Dark 1073:16947, Reduce transparency 1073:17361.
+   Vehicle Title: in Light the Ask Bentley sphere sits straight on the page, no black disc behind it. */
+.an-light .an-orb{background:transparent}
+/* Quick Controls: 56 chip, 24 icon, 8 gap, 13 px Bentley Light label in capitals. The state shows in the icon
+   and the label (Lock / Unlock), never as a filled chip.
+   Light: a white chip on elevation 1. Dark: a clear chip with a 1 px crystal edge (angular, white 15% to 100%).
+   Reduce transparency: a solid #121212 chip, no edge. */
+.an-round{gap:8px}
+.an-round-l{font-size:13px;line-height:17px;font-weight:300;letter-spacing:0}
+.an-light .an-round-c,.an-light .an-round.on .an-round-c{background:#fff;color:var(--text-primary);box-shadow:0 1px 2px rgb(4 4 4/.03),0 8px 24px rgb(4 4 4/.05)}
+.an-dark .an-round-c,.an-dark .an-round.on .an-round-c{position:relative;background:transparent;color:var(--text-primary);box-shadow:none}
+.an-dark .an-round-c::before{content:'';position:absolute;inset:0;border-radius:50%;padding:1px;pointer-events:none;
+  background:conic-gradient(from 0deg,rgb(255 255 255/.25),#fff 17%,rgb(255 255 255/.35) 33%,rgb(255 255 255/.15) 50%,#fff 67%,rgb(255 255 255/.3) 83%,rgb(255 255 255/.25));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rt-flat .an-dark .an-round-c,.rt-flat .an-dark .an-round.on .an-round-c{background:#121212}
+.rt-flat .an-dark .an-round-c::before{content:none}
+
+/* Charging Header (16 Dec, Jake, Figma 1088:38253) */
+.an-charge{display:grid;justify-items:center;text-align:center}
+.an-charge-car{position:relative;width:350px;max-width:100%}
+.an-charge-car img{display:block;width:100%;height:auto}
+.an-charge-slab{position:absolute;left:23%;top:42%;width:50%;line-height:0}
+.an-charge-slab .al-slab3d{width:100%;height:auto}
+.an-charge .an-charge-v{display:block;margin-top:20px;font-size:44px;line-height:48px;font-weight:300}
+.an-charge .an-charge-t{margin:20px 0 0;font-size:18px;line-height:24px;font-weight:300}
+.an-charge .an-charge-k{margin:4px 0 0;font-size:13px;line-height:16px;font-weight:300;text-transform:uppercase}
+.an-charge-bar{justify-self:stretch;height:3px;margin-top:24px;background:color-mix(in srgb,var(--text-primary) 16%,transparent)}
+.an-charge-bar i{display:block;height:100%;background:var(--status-success)}
+.an-charge-row{justify-self:stretch;display:flex;justify-content:space-between;margin-top:12px;font-size:15px;line-height:20px;font-weight:300}
+/* Ask Bentley prompt pills (16 Dec, Jake, Figma 1098:40018): no fill, a 1 px angular crystal edge, fully round */
+.an-ask-head img{background:transparent}
+.an-pill,.an-light .an-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;font-size:16px;line-height:22px;font-weight:300;background:transparent;box-shadow:none;color:var(--text-primary)}
+.an-pill::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 0deg,rgb(255 255 255/.25),#fff 17%,rgb(255 255 255/.35) 33%,rgb(255 255 255/.15) 50%,#fff 67%,rgb(255 255 255/.3) 83%,rgb(255 255 255/.25));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.an-light .an-pill::before{background:conic-gradient(from 0deg,rgb(4 4 4/.25),#040404 17%,rgb(4 4 4/.35) 33%,rgb(4 4 4/.15) 50%,#040404 67%,rgb(4 4 4/.3) 83%,rgb(4 4 4/.25))}
+.rt-flat .an-dark .an-pill{background:#121212}
+.rt-flat .an-dark .an-pill::before{background:rgb(255 255 255/.10)}
+
+/* Climate Control (16 Dec, Jake, Figma 1073:24838) */
+.an-cc{display:grid;gap:16px;justify-items:center}
+.an-cc-car{display:grid;grid-template-columns:84px 150px 84px;align-items:center;gap:16px}
+.an-cc-car img{display:block;width:150px;height:auto}
+.an-cc-side{display:grid;gap:24px}
+.an-cc-temp{display:flex;align-items:center;gap:24px}
+.an-cc-temp b{font-size:56px;line-height:60px;font-weight:300}
+.an-cc-temp .an-round{width:56px}
+.an-cc-ready{margin:0;font-size:15px;line-height:20px;font-weight:300}
+.an-cc .an-btns{justify-self:stretch}
+.an-cc .an-cc-start{background:var(--card-bg);box-shadow:var(--card-shadow)}
+.an-light .an-cc .an-cc-start{background:var(--action-primary);color:var(--text-on-action);box-shadow:none}
+.an-light .an-cc .an-btn.wide:last-child{background:transparent;color:var(--text-primary);box-shadow:inset 0 0 0 1px currentColor}
+.an-cc-side .an-round-l{text-transform:none}

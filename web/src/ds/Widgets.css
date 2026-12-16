@@ -110,3 +110,7 @@
 .wg-locs .wg-dot{position:absolute;left:62%;top:46%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
 .wg[data-wt=light] .wg-locs .wg-dot{background:#040404}
 .wg[data-wt=light] .wg>.wg-locs,.wg[data-wt=light]>.wg-locs{opacity:.5}
+
+/* 16 Dec (Jake), Figma widget masters 712:1524 and app home 1073:16947: the widget header label is in capitals
+   (RANGE, CABIN, TYRES ...). Labels inside the body (Driver, Passenger) stay as written. */
+.wg-head .wg-label{text-transform:uppercase;letter-spacing:0}

@@ -65,7 +65,7 @@ function KombiMap({ s }) {
   return (
     <Kombi s={s} label="Kombi, two dials, map" gear="D">
       <Dial x={110} value={65} unit="mph" frac={65 / 180} />
-      <I n="Centre View" to={C + 'kombi/centre-view'}><div className="cx-kc"><MapView route /></div></I>
+      <I n="Centre View" to={C + 'collections/alerts'}><div className="cx-kc"><MapView route /></div></I>
       <Dial x={1310} value={42} unit="kW" power={42} />
     </Kombi>
   )
@@ -74,7 +74,7 @@ function KombiAdas({ s }) {
   return (
     <Kombi s={s} label="Kombi, two dials, assisted driving" gear="D">
       <Dial x={110} value={65} unit="mph" frac={65 / 180} />
-      <I n="Centre View" to={C + 'kombi/centre-view'}><div className="cx-kc"><AdasView /></div></I>
+      <I n="Centre View" to={C + 'collections/alerts'}><div className="cx-kc"><AdasView /></div></I>
       <Dial x={1310} value={42} unit="kW" power={42} />
     </Kombi>
   )

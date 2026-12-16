@@ -68,8 +68,8 @@ export const WIDGETS = [
   ['Charging stop', 'Drive', ['M'], 'pin', () => <>
     <Head label="Charging stop" icon="pin" /><Val v="14:05" u="arrive, 20 min stop" /><div className="wg-stack"><Bar p={55} knob /><Row l="Ionity, Tamworth" r="34% on arrival" /></div>
   </>],
-  ['Cabin', 'Comfort', ['S'], 'seat', () => <>
-    <Head label="Cabin" icon="seat" /><div className="wg-stack"><Val v="21.5°" /><Ctx>Ready at 07:30</Ctx></div>
+  ['Cabin', 'Comfort', ['S'], 'fan', () => <>
+    <Head label="Cabin" icon="fan" /><div className="wg-stack"><Val v="21.5°" /><Ctx>Ready at 07:30</Ctx></div>
   </>],
   ['Climate', 'Comfort', ['M'], 'climate', () => <div className="wg-cols">
     {[['Driver', '21.5°', true], ['Passenger', '21.0°', false]].map(([l, v, on]) => <div key={l} className="wg-col"><span className="wg-label">{l}</span><Val v={v} /><div className="wg-line"><Round icon="seatHeat" on={on} /><Round icon="fan" /></div></div>)}
@@ -120,7 +120,7 @@ export const WIDGETS = [
     <Img src={CAR_34} cls="wg-car-34" /><div className="wg-line two"><Btn>Unlock</Btn><Btn kind="secondary">Climate</Btn></div>
   </>],
   ['Tyres', 'Car and home', ['S'], 'gauge', () => <>
-    <Head label="Tyres, bar" icon="gauge" /><div className="wg-tyres"><span>2.6</span><Img src={CAR_TOP} cls="wg-car-top" /><span>2.6</span><span>2.6</span><span>2.6</span></div>
+    <Head label="Tyres" icon="gauge" /><div className="wg-tyres"><span>2.6</span><Img src={CAR_TOP} cls="wg-car-top" /><span>2.6</span><span>2.6</span><span>2.6</span></div>
   </>],
   ['Service', 'Car and home', ['S'], 'key', () => <>
     <Head label="Service" icon="key" /><div className="wg-stack"><Val v="4,200" u="mi" /><Ctx>Until next visit</Ctx></div>

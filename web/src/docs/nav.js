@@ -39,9 +39,7 @@ const NAV_ALL = [
     [null, [...['/foundations/colour', '/foundations/surfaces', '/foundations/typography', '/foundations/layout', '/foundations/motion', '/foundations/icons', '/foundations/logos', '/foundations/imagery'].filter(has).map(f), ['/foundations/drive-modes', 'Drive Modes / Themes']]],
   ]],
   ...EXPERIENCES,
-  ['Examples', [
-    [null, [...['/examples/templates'].filter(has).map(f), ['/prototype/in-car', 'In-Car Home'], ['/prototype/app', 'App'], ['/prototype/web', 'Website']]],
-  ]],
+  // 16 Dec (Jake): no Examples section in the menu
 ]
 export const NAV = NAV_ALL.filter(([, gs]) => gs.some(g => g[1].length))
 const firstOf = sec => { sec = ({ Components: 'Core Components', 'In-Car Components': 'Vehicle', 'App Components': 'App', 'Web Components': 'Web & Configurator', 'Configurator Components': 'Web & Configurator' })[sec] || sec; const s = NAV.find(n => n[0] === sec); return s ? s[1][0][1][0][0] : '/' }
@@ -69,7 +67,7 @@ const RAW = {
   '/components/card': route('Web Components', 'Card'), '/components/list-row': firstOf('App Components'), '/components/badge': firstOf('App Components'), '/components/banner': route('App Components', 'Banner'), '/components/progress': firstOf('App Components'), '/components/dialog': route('In-Car Components', 'Alert'), '/components/tab-bar': '/components/app/tab-bar', '/components/navigation-bar': '/components/app/tab-bar',
   // app components are no longer split by platform, the status line is part of Vehicle Name And Status, and the section gap is the page background (Colour, Surfaces)
   '/components/app/header': '/components/app/nav-bar', '/components/app/top-app-bar': '/components/app/nav-bar', '/components/app/navigation-bar': '/components/app/tab-bar',
-  '/components/app/status-line': '/components/app/vehicle-name-and-status', '/components/app/section-gap': '/foundations/surfaces', '/components/app/frames': '/foundations/layout',
+  '/components/app/status-line': '/components/app-new/vehicle-title', '/components/app/section-gap': '/foundations/surfaces', '/components/app/frames': '/foundations/layout',
   '/components/app/template-ios-large-title': '/components/app/templates', '/components/app/template-ios-standard': '/components/app/templates', '/components/app/template-android-large-title': '/components/app/templates', '/components/app/template-android-small-bar': '/components/app/templates',
 }
 // widgets and dials now live on one page each
@@ -78,6 +76,12 @@ for (const p of Object.keys(ALL_PARTS)) {
   if (/^\/components\/(kombi\/(speed|power)-dial|detox\/(analogue-dial|chronograph-watch|breathing-ring))$/.test(p)) RAW[p] = '/components/collections/dials'
 }
 RAW['/components/in-car/ambient-light'] = '/components/in-car/light-background'
+// 16 Dec (Jake): Centre View, IOD and the Kombi message are on Alerts and Messages
+RAW['/components/kombi/centre-view'] = '/components/collections/alerts'; RAW['/components/collections/iod'] = '/components/collections/alerts'; RAW['/components/in-car/kombi-message'] = '/components/collections/alerts'
+// 16 Dec (Jake): the climate screen moved on (Figma 1073:24838) and the doors control is gone: both off the DS
+// 16 Dec (Jake): old app pieces removed
+for (const k of ['/components/app/greeting', '/components/app/vehicle-name-and-status', '/components/app/range', '/components/app/remote-card', '/components/app-new/edit-car-home']) RAW[k] = '/components/app-new/vehicle-title'
+RAW['/components/app-new/climate'] = '/components/app-new/quick-controls'; RAW['/components/app-new/doors'] = '/components/app-new/quick-controls'
 // any part route that is no longer catalogued (the crystal parts) opens its section's first page
 for (const p of Object.keys(ALL_PARTS)) if (!PARTROUTES[p] && !RAW[p]) RAW[p] = SH
 export const REDIRECTS = Object.fromEntries(Object.keys(RAW).map(k => { let v = RAW[k], n = 0; while (RAW[v] && RAW[v] !== v && n++ < 5) v = RAW[v]; return [k, v] }))

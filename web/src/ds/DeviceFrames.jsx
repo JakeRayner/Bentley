@@ -294,11 +294,17 @@ export default function DeviceFrames({ shellLight, embedded }) {
             <Item name="Head unit, home template" caption="1668 × 1592 px. Car and ring controls above the crease, widgets below it (S 292, M 608 × 292), page dots, climate strip">
               <img className="df-car-img" src="./ds/layout/home-template.png" width="834" height="796" alt="Head unit home template: status bar, car and ring controls zone, the crease, two medium widgets and a small widget, page dots, climate strip" />
             </Item>
-            <Item name="Kombi, template" caption="1920 × 506 px">
-              <img className="df-car-img" src="./ds/layout/kombi-template.png" width="1440" height="380" alt="Kombi template, 1920 by 506" />
-            </Item>
           </ul>
         </div>
+        <ul className="df-row df-kombi-frames">
+            {/* 16 Dec (Jake): both Kombi templates in the deck style, Figma slide instances 1108:66680 (single dial) and 1108:66804 (dual dial), exactly as they are; stacked full width so both show */}
+            <Item name="Kombi, single dial template" caption="1920 × 506 px. One dial in the centre, a message either side">
+              <img className="df-car-img df-kombi-img" src="./ds/layout/kombi-template-single.png" width="1440" height="380" alt="Kombi single dial template: a dial in the centre, a message zone left and right, telltale zones, the zone blocked by the driver camera" />
+            </Item>
+            <Item name="Kombi, dual dial template" caption="1920 × 506 px. Two dials, the centre view between them">
+              <img className="df-car-img df-kombi-img" src="./ds/layout/kombi-template-dual.png" width="1440" height="380" alt="Kombi dual dial template: a dial left and right, the centre view between them, telltale zones, the zone blocked by the driver camera" />
+            </Item>
+        </ul>
       </section>
     </Tag>
   )

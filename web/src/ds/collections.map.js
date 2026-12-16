@@ -2,8 +2,8 @@
 // [collection id, menu name, line under the title, [part routes]]. The old single-part routes redirect here.
 const IC = '/components/in-car/', KB = '/components/kombi/', AL = '/components/alerts/'
 export const GROUPS = [
-  ['iod', 'IOD', 'Driver information messages in the Kombi: red, amber, info, confirm and mode, and the slots they sit in. Each is an in-car glass card with a coloured edge.', [KB + 'iod-red', KB + 'iod-amber', KB + 'iod-info', KB + 'iod-confirm', KB + 'iod-mode', KB + 'iod-slot']],
-  ['alerts', 'Alerts and Messages', 'Everything that tells the driver something: toast, alert, notification card and the Kombi message.', [AL + 'toast', AL + 'alert', AL + 'notification-card', IC + 'kombi-message']],
+  // 16 Dec (Jake): Centre View, IOD and the old Kombi message were the same pop-ups: they all live here now (Figma 1063:18415)
+  ['alerts', 'Alerts and Messages', 'Everything that tells the driver something: toast, alert, notification card and the Kombi messages (IODs): red, amber, info, confirm, mode, and the slots they sit in.', [AL + 'toast', AL + 'alert', AL + 'notification-card', KB + 'iod-red', KB + 'iod-amber', KB + 'iod-info', KB + 'iod-confirm', KB + 'iod-mode', KB + 'iod-slot']],
   ['vehicle-controls', 'Vehicle Controls', 'The controls that set the car: quick setting tiles, slider, battery slab 3D, charge cable, segmented buttons, pill toggle, doors and roof.', [AL + 'quick-setting-tile', AL + 'slider', AL + 'battery-slab-3d', AL + 'charge-cable', AL + 'segmented-buttons', IC + 'pill-toggle', AL + 'door-control-tile', AL + 'roof-shade-option', AL + 'roof-visual']],
   ['drive-mode', 'Drive Mode', 'One drive mode, off or on, and the selector that picks it.', [IC + 'mode', IC + 'mode-selector']],
   ['menus', 'Menus and Headings', 'Menu rows, the settings rail and rows, headings, the overlay header and the accent divider.', [IC + 'menu-row', IC + 'settings-rail-item', IC + 'settings-row', IC + 'heading', IC + 'overlay-header', IC + 'accent-divider']],
